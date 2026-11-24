@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_asas_account_base" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.asas.account.base</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='account']" position="inside">
+                <block title="ASAS Accounting" name="asas_accounting_settings"
+                       groups="account.group_account_manager">
+                    <setting id="asas_localization_state_setting"
+                             string="Localization Progress"
+                             company_dependent="1"
+                             help="Foundation marker for future Syrian CoA / tax localization. No chart is loaded in Phase 1A.">
+                        <div class="content-group">
+                            <div class="row mt16">
+                                <label for="asas_localization_state" string="State" class="col-lg-3 o_light_label"/>
+                                <field name="asas_localization_state"/>
+                            </div>
+                            <div class="row">
+                                <label for="asas_localization_ready" string="CoA Template Ready" class="col-lg-3 o_light_label"/>
+                                <field name="asas_localization_ready"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="asas_currency_info_setting"
+                             string="Currency Guidance"
+                             company_dependent="1"
+                             help="ASAS target books currency is SYP. This setting is informational and does not change company currency.">
+                        <div class="content-group">
+                            <div class="row mt16">
+                                <label for="asas_target_currency_code" string="Target" class="col-lg-3 o_light_label"/>
+                                <field name="asas_target_currency_code"/>
+                            </div>
+                            <div class="row">
+                                <label for="asas_is_syp_company_currency" string="Using SYP" class="col-lg-3 o_light_label"/>
+                                <field name="asas_is_syp_company_currency"/>
+                            </div>
+                            <div class="row">
+                                <label for="currency_id" string="Company Currency" class="col-lg-3 o_light_label"/>
+                                <field name="currency_id" readonly="1"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="asas_grant_access_setting"
+                             string="Full Accounting Access"
+                             help="Community Administrator does not imply Show Full Accounting Features. Use ASAS accountant groups or this wizard.">
+                        <div class="content-group">
+                            <div class="mt16">
+                                <button name="action_asas_open_grant_accounting_access"
+                                        type="object"
+                                        string="Grant Access to Users"
+                                        class="btn-link"
+                                        icon="fa-users"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="asas_accounting_notes_setting"
+                             string="Setup Notes"
+                             company_dependent="1"
+                             help="Free-text notes for the ASAS finance rollout.">
+                        <div class="content-group">
+                            <div class="mt16">
+                                <field name="asas_accounting_notes" placeholder="Internal setup notes…"/>
+                            </div>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

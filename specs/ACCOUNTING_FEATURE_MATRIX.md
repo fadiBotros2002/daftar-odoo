@@ -1,0 +1,79 @@
+# Accounting Feature Matrix — Odoo 20 Community
+
+**Date**: 2026-11-23  
+**Legend**:
+
+| Label | Meaning |
+|-------|---------|
+| SOURCE | Implemented in Community source code |
+| UI | Accessible through Community menus/views (when groups + config allow) |
+| CONFIG | Requires company/settings/data configuration |
+| CUSTOM | Requires custom module development |
+| ENT | Relies on Enterprise module not present in this tree |
+| UNVERIFIED | Not confirmed at runtime against a live database/UI |
+
+---
+
+## Matrix (16 features)
+
+| # | Feature | SOURCE | UI | CONFIG | CUSTOM | Module(s) | Key models / methods | Permissions | Reports | Gap / notes |
+|---|---------|--------|----|--------|--------|-----------|----------------------|-------------|---------|-------------|
+| 1 | Chart of Accounts | Yes | Yes (config menus) | Yes (load template) | **Yes** for Syria/ASAS CoA | `account` | `account.account`, `account.chart.template.try_loading` | Manager CRUD; user read | None legal | No `l10n_sy*`; use custom CoA or adapted generic |
+| 2 | General Journal Entries | Yes | Yes if `group_account_readonly` | Journals + groups | Unlock groups in base | `account` | `account.move` (`move_type=entry`), `action_post` | Readonly/user for menus; invoice ACL has move CRUD | Journal entry list | Default Community privilege path hides accountant menus |
+| 3 | Customer Invoices | Yes | Yes | CoA, journals, taxes, products | Optional ASAS fields | `account` | `account.move` `out_invoice`/`out_refund` | `group_account_invoice` | Invoice PDF; Invoice Analysis | Solid Community coverage |
+| 4 | Vendor Bills | Yes | Yes | Same | Optional | `account` | `in_invoice`/`in_refund` | `group_account_invoice` | Invoice PDF; Invoice Analysis | Debit notes via optional `account_debit_note` |
+| 5 | Customer & Vendor Payments | Yes | Yes | Journals, payment methods | Optional | `account`, `account_payment` | `account.payment`, `account.payment.register` | `group_account_invoice` | Payment receipt PDF | Online portal payments via `account_payment` |
+| 6 | Receivables & Payables | Yes | Partial | Partner accounts | Aged reports custom | `account` | Receivable/payable account types; `reconcile()` | Invoice + user groups | Aged AR/AP **ENT** | Engine yes; aged statement UI missing |
+| 7 | Cash & Bank Journals | Yes | Yes | Create journals/accounts | Optional cash UX | `account` | `account.journal` types `cash`/`bank`/`credit` | Basic/user/manager | Bank statement PDF; Cashflow Analysis | Credit card journal type present |
+| 8 | Multi-Currency | Yes | Yes | Activate SYP + rates | Optional rate feed | `base`, `account` | `res.currency`, move/line currency fields, FX accounts | `group_multi_currency` auto | None specific | SYP exists inactive; live rates = ENT upgrade flag |
+| 9 | Taxes | Yes | Yes | Tax setup / fiscal country | Syria tax rules custom | `account` | `account.tax`, repartition, fiscal positions | Manager configure | Generic Tax Report data | Full tax closing UX may need CUSTOM |
+| 10 | Analytic Accounting | Yes | Yes if group enabled | Enable analytic + plans | ASAS plans/rules | `analytic`, `account` | `account.analytic.*`, `analytic_distribution` | `group_analytic_accounting` | Analytic Report | Project `account_id` links analytic |
+| 11 | Financial Reporting | Partial | Partial | Report activation | **Yes** for legal pack | `account` (engine + limited reports); `account_reports` **ENT** | `account.report` model; invoice/cashflow pivots | Readonly/invoice | Invoice Analysis, Cashflow, Analytic; **no** BS/P&L/GL/TB | Largest Community gap |
+| 12 | Bank Reconciliation | Partial | Limited | Suspense, reconcile models | Widget/UX if needed | `account` | `account.bank.statement(.line)`, reconcile models, `reconcile()` | Basic for statements | Statement PDF | Widget is ENT (source test comment) |
+| 13 | Fixed Assets | No | No | — | **Yes** | — (no `account_asset*`) | — | — | — | Greenfield `asas_asset_management` |
+| 14 | Employee Advances | No | No | — | **Yes** | Not in `hr_expense` | — | — | — | Distinct from expenses |
+| 15 | Payroll Accounting | No | No | — | **Yes** | No `hr_payroll*` | — | — | — | Needs payroll + GL bridge |
+| 16 | Dept & Project Costing | Partial | Partial | Analytic + projects | **Yes** for ASAS standards | `analytic`, `hr`, `project`, `project_account`, `hr_expense` | `hr.department`, `project.project.account_id`, analytic lines | Analytic + project groups | Analytic Report; project profitability snippets | Four-department structure custom |
+
+---
+
+## Evidence Paths (primary)
+
+| Area | Paths |
+|------|-------|
+| Account engine | `addons/account/__manifest__.py`, `addons/account/models/*.py` |
+| Security | `addons/account/security/account_security.xml`, `addons/account/security/ir.access.csv` |
+| Menus | `addons/account/views/account_menuitem.xml` |
+| Analytic | `addons/analytic/` |
+| Expenses | `addons/hr_expense/` |
+| HR dept/employee | `addons/hr/models/hr_department.py`, `hr_employee.py` |
+| Project analytic | `addons/project/models/project_project.py` |
+| SYP | `odoo/addons/base/data/res_currency_data.xml` (`base.SYP`) |
+| Bank recon ENT note | `addons/account/tests/test_account_payment.py` (~line 394) |
+| Report ENT refs | `addons/account/models/account_journal_dashboard.py` |
+
+---
+
+## Custom Module Mapping (proposed)
+
+| Feature # | Prefer existing | Proposed custom |
+|-----------|-----------------|-----------------|
+| 1–2, 8–9 config | `account` | `asas_account_base` |
+| 10, 16 | `analytic`, `project` | `asas_analytic_accounting` |
+| 6 reports, 11 | `account.report` engine | `asas_account_reports` |
+| 7, 12 UX | `account` journals/statements | `asas_cash_bank` (only if UX gap accepted) |
+| Expenses polish | `hr_expense` | `asas_expenses` (optional / thin) |
+| 14 | — | `asas_employee_advances` |
+| 15 | — | `asas_payroll_accounting` (after payroll scope) |
+| 13 | — | `asas_asset_management` |
+| Budgets | ENT `account_budget` absent | `asas_budget_management` |
+| Exec KPIs | — | `asas_financial_dashboard` (late) |
+
+---
+
+## UNVERIFIED Items
+
+- Whether local DB already has `account` installed and a chart loaded.
+- Exact admin menu tree after first login without custom group grants.
+- Practical usability of Community bank statement forms without Enterprise widget.
+- Completeness of Generic Tax Report interactive UI without `account_reports`.

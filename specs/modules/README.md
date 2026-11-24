@@ -1,0 +1,70 @@
+# Module Specifications
+
+One file per custom module: `<technical_module_name>.md`.
+
+Active module specs:
+
+- [asas_account_base.md](asas_account_base.md) — Phase 1A implemented
+
+Other planned modules: [../MODULE_REGISTRY.md](../MODULE_REGISTRY.md), [../ACCOUNTING_ROADMAP.md](../ACCOUNTING_ROADMAP.md).
+
+Use this template when creating a new module spec.
+
+---
+
+```markdown
+# <technical_module_name>
+
+## A. Module Overview
+
+- **Technical name**:
+- **Display name**:
+- **Business purpose**:
+- **Current status**: planned | in_progress | implemented | deprecated
+- **Version**:
+- **Dependencies** (`depends`):
+- **Related modules**:
+
+## B. Business Scenarios
+
+### Scenario: <name>
+- **Actors / roles**:
+- **Business requirements**:
+- **Preconditions**:
+- **Steps**:
+- **Expected results**:
+- **Exceptions / edge cases**:
+
+## C. Technical Architecture
+
+- **Odoo models used**:
+- **Inherited models**:
+- **New models**:
+- **Fields and relationships**:
+- **Computed fields**:
+- **Constraints**:
+- **Security rules** (groups, ACLs, record rules):
+- **XML views**:
+- **Menus and actions**:
+- **Scheduled actions**:
+- **External integrations**:
+
+## D. Implemented Features
+
+### Feature: <name>
+- **Business scenario**:
+- **Implementation details**:
+- **Important methods and fields**:
+- **Related file paths**:
+- **Dependencies**:
+- **Status**: planned | in_progress | implemented | deprecated
+
+## E. Change History
+
+### YYYY-MM-DD — <title>
+- **What changed**:
+- **Why**:
+- **Affected files**:
+- **Affected workflows**:
+- **Compatibility**:
+```
