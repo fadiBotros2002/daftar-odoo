@@ -1,3 +1,0 @@
-id,name,model_id,group_id/id,operation,domain
-access_asas_grant_accounting_access_wizard_manager,asas.grant.accounting.access.wizard manager,asas.grant.accounting.access.wizard,account.group_account_manager,cru,
-access_asas_grant_accounting_access_wizard_system,asas.grant.accounting.access.wizard system,asas.grant.accounting.access.wizard,base.group_system,cru,
