@@ -1,7 +1,9 @@
 # Accounting Roadmap — ASAS Ventures (Odoo 20 Community)
 
-**Status**: Phase 1A of `asas_account_base` implemented (2026-11-23); later phases still planned  
-**Constraint**: Community only; no Enterprise; no paid Accounting subscription; no core patches.
+**Current phase**: **Phase 1 — Accounting Foundation Design** (documentation only; no custom modules implemented)  
+**Design complete**: Community accounting audit (2026-11-23); flexible departments/projects analytic design (2026-11-25)  
+**Constraint**: Community only; no Enterprise; no paid Accounting subscription; no core patches.  
+**Deprecated**: `asas_account_base` — intentionally deleted; **do not restore** (ADR-010).
 
 ---
 
@@ -10,8 +12,9 @@
 1. Reuse the Community `account` / `analytic` engines.
 2. Avoid duplicate modules that reimplement invoices, payments, or double-entry.
 3. Prefer extending `hr_expense` over a parallel expense engine.
-4. Document every module under `custom_addons/specs/modules/` when code exists.
-5. Mark features `planned` until code exists.
+4. Document every module under `custom_addons/specs/modules/` when code exists (design docs may live at specs root until scaffolded).
+5. Mark features `planned` / `design` until code exists; never mark `implemented` without code under `custom_addons/`.
+6. Do not depend on deprecated `asas_account_base`.
 
 ---
 
@@ -19,23 +22,28 @@
 
 ### Keep (recommended)
 
-| Module | Purpose | Why needed |
-|--------|---------|------------|
-| `asas_account_base` | Company finance foundation: SYP, accountant groups, CoA/tax baseline, journals defaults, naming | Community lacks Syria localization and deliberate accountant unlock |
-| `asas_analytic_accounting` | Department + project analytic plans, distribution rules for four ASAS departments | Standard analytic is generic; ASAS costing standards are custom |
-| `asas_account_reports` | Balance Sheet, P&L, Trial Balance, General Ledger, Aged AR/AP, Partner Ledger (as needed) | Enterprise `account_reports` absent |
-| `asas_employee_advances` | Employee advances / recoveries with GL | Not in Community |
-| `asas_asset_management` | Fixed assets register, depreciation entries | No `account_asset` |
-| `asas_budget_management` | Analytic / departmental budgets vs actuals | Enterprise `account_budget` absent |
-| `asas_payroll_accounting` | Post payroll results to GL with analytics | No Community payroll |
-| `asas_financial_dashboard` | Management KPIs over posted moves | After data + reports exist |
+| Module | Status | Purpose | Why needed |
+|--------|--------|---------|------------|
+| `asas_analytic_accounting` | **design** | Seed Departments plan + starter accounts; optional project→department field; thin defaults/validation | Departments must stay user-editable; [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md) |
+| `asas_account_reports` | planned | Balance Sheet, P&L, Trial Balance, General Ledger, Aged AR/AP, Partner Ledger (as needed) | Enterprise `account_reports` absent |
+| `asas_employee_advances` | planned | Employee advances / recoveries with GL | Not in Community |
+| `asas_asset_management` | planned | Fixed assets register, depreciation entries | No `account_asset` |
+| `asas_budget_management` | planned | Analytic / departmental budgets vs actuals | Enterprise `account_budget` absent |
+| `asas_payroll_accounting` | planned | Post payroll results to GL with analytics | No Community payroll |
+| `asas_financial_dashboard` | planned | Management KPIs over posted moves | After data + reports exist |
+
+### Deprecated (do not build / do not restore)
+
+| Module | Status | Notes |
+|--------|--------|-------|
+| `asas_account_base` | **deprecated** | Intentionally deleted. Gaps it targeted (accountant group UX, CoA/tax packaging) remain **open design topics** for a future differently named approach if needed — not a restore of this module. |
 
 ### Conditional
 
 | Module | Recommendation |
 |--------|----------------|
 | `asas_cash_bank` | **Defer** until Community statement/payment UX is tested. Build only if bank reconciliation UX is insufficient without Enterprise widget. |
-| `asas_expenses` | **Thin or merge into base/advances**. Prefer configure/extend `hr_expense`; create only for ASAS-specific policies (approval matrix, project rules, advance integration). |
+| `asas_expenses` | **Thin**. Prefer configure/extend `hr_expense`; create only for ASAS-specific policies (approval matrix, project rules, advance integration). |
 
 ### Do not create (duplicate)
 
@@ -51,28 +59,22 @@
 ## 3. Technical Dependency Map
 
 ```text
-account ──────────────┐
-analytic ─────────────┼──► asas_account_base
-contacts (partners) ──┤         │
-base (SYP currency) ──┘         │
-                                ├──► asas_analytic_accounting
-                                │         │
-                                │         ├──► asas_account_reports
-                                │         │
-                                │         ├──► asas_cash_bank (optional)
-                                │         │
-hr + hr_expense ────────────────┼──► asas_expenses (optional)
-                                │
-                                ├──► asas_employee_advances
-                                │
-                                ├──► asas_asset_management
-                                │
-                                ├──► asas_budget_management
-                                │
-payroll engine (future) ────────┴──► asas_payroll_accounting
-                                              │
-asas_account_reports + analytics ─────────────┴──► asas_financial_dashboard
+account + analytic + base (USD company, SYP txns)
+        │
+        ├──► asas_analytic_accounting   [design]
+        │         │
+        │         ├──► asas_account_reports      [planned]
+        │         ├──► asas_cash_bank            [planned, optional]
+        │         └──► asas_budget_management    [planned]
+        │
+hr + hr_expense ──► asas_expenses (optional) / asas_employee_advances
+        │
+account ──────────► asas_asset_management / asas_payroll_accounting (later)
+        │
+reports + analytic ──► asas_financial_dashboard (late)
 ```
+
+`project` + `project_account` are **proposed** Community dependencies for project analytic masters — **verify** install and ASAS process fit before implementing `asas_analytic_accounting` (see design § “Project module dependencies to verify”).
 
 ### Standard Community dependencies (install/configure, not develop)
 
@@ -82,22 +84,24 @@ asas_account_reports + analytics ─────────────┴─�
 | `analytic` | Analytic core |
 | `account_payment` | Portal payments (auto with account) |
 | `account_debit_note` | Optional debit notes |
-| `hr` | Employees / departments |
+| `hr` | Employees / HR org departments |
 | `hr_expense` | Expenses |
-| `project` + `project_account` | Project ↔ analytic / profitability hooks |
+| `project` + `project_account` | Project ↔ Project Plan analytic (**verify before implementation**) |
 | `contacts` | Partner UI |
 
 ---
 
 ## 4. Development Order
 
-| Phase | Module | Status | Deliverable |
-|-------|--------|--------|-------------|
-| 0 | Specs / audit | **done** (2026-11-23) | This roadmap + audit docs |
-| 1A | `asas_account_base` | **in_progress / Phase 1A done** | Scaffold, ASAS groups, grant wizard, company/settings markers, chart hooks, tests |
-| 1B | `asas_account_base` (extend) | planned | Syrian/ASAS CoA + taxes (finance-approved); optional SYP activation helpers (no silent overwrite) |
-| 2 | `asas_analytic_accounting` | planned | Plans for Architecture / Construction / IT / Admin; project rules |
-| 3 | `asas_account_reports` | planned | Legal & management statements on Community |
+| Phase | Work | Status | Deliverable |
+|-------|------|--------|-------------|
+| 1 / 0 | Specs knowledge base | **done** (2026-11-16) | `specs/` |
+| 1 / 0a | Accounting core audit | **done** (2026-11-23) | Audit + matrix + early roadmap |
+| 1 / 0b | Analytic departments & projects design | **done** (2026-11-25) | [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md) |
+| 1 | Accounting Foundation Design (overall) | **in progress (docs)** | This phase — **no custom module code** |
+| — | `asas_account_base` | **deprecated** | Do not restore; historical only |
+| 2 | `asas_analytic_accounting` | design → implementation when approved | Seed Departments plan; optional project→department; thin defaults |
+| 3 | `asas_account_reports` | planned | Legal & management statements (incl. dept/project P&L) |
 | 4 | Runtime UX decision | planned | Trial Community bank recon → decide `asas_cash_bank` |
 | 5 | `asas_expenses` (if needed) + `asas_employee_advances` | planned | Expense policy + advances cycle |
 | 6 | `asas_asset_management` | planned | Assets + depreciation moves |
@@ -105,50 +109,39 @@ asas_account_reports + analytics ─────────────┴─�
 | 8 | Payroll scope + `asas_payroll_accounting` | planned | Depends on payroll product decision |
 | 9 | `asas_financial_dashboard` | planned | Executive views |
 
-**Stop after Phase 1A until approval to start Phase 1B (CoA/taxes).**
+**Still in Phase 1.** Do not treat Phase 2+ as started until an implementation task is approved. Analytic design may be implemented later **without** restoring `asas_account_base`.
 
 ---
 
-## 5. Scope of `asas_account_base`
+## 5. Open foundation topics (no deleted-module restore)
 
-### Phase 1A — implemented (2026-11-23)
+Former `asas_account_base` scope that remains **unsolved as design/config**:
 
-1. Module scaffold; depends: `account` only.
-2. ASAS groups (`group_asas_accountant`, `group_asas_accounting_admin`) implying Community accounting groups **without** changing `group_account_manager` implications.
-3. Wizard + Settings/menu entry to grant access per user.
-4. Company/settings localization markers and SYP informational fields (no currency overwrite).
-5. Chart template extension hooks (`_asas_localization_ready`, pending code `asas_sy`).
-6. Automated install/permission tests on disposable DB `asas_account_base_test`.
+| Topic | Status |
+|-------|--------|
+| Deliberate accountant group assignment (`group_account_user`) without changing global manager implications (ADR-007) | Open — Community config / future design; not mitigated by deleted module |
+| Syrian / ASAS CoA + taxes | Open — finance approval required (ADR-003) |
+| USD company currency + SYP activation on the live DB | Policy accepted (ADR-008); **runtime UNVERIFIED** |
+| Localization readiness markers / chart hooks | Not present (module deprecated) |
 
-### Phase 1B — planned (awaiting approval)
-
-1. Finance-approved Syrian / ASAS CoA + tax/fiscal position data.
-2. Optional guided SYP activation (explicit action; never silent overwrite of existing company currency).
-3. Journal/account defaults only if required after CoA load (still no automatic move posting).
-
-### Out of scope for `asas_account_base`
-
-- Full financial statement pack → `asas_account_reports`
-- Bank recon widget → optional `asas_cash_bank`
-- Assets, budgets, payroll, advances
-- Enterprise module stubs or paid connectors
-- Modifying `addons/account` source
-
-### Open decisions before Phase 1B
+### Open decisions
 
 | Decision | Options | Status |
 |----------|---------|--------|
 | CoA design | Full Syrian statutory chart vs ASAS management chart vs start from `generic_coa` and customize | **open** |
 | Tax regime | Syrian VAT/taxes as of go-live | **open** |
-| Whether analytic plans live in base or dedicated module | Split recommended | proposed: split |
+| Analytic plans ownership | Dedicated `asas_analytic_accounting` | **accepted** (ADR-009) |
 | Multi-company | Single company first | proposed |
+| Company currency | USD books vs SYP books | **accepted** USD + SYP txns (ADR-008) |
+| Analytic open decisions D2–D7 (D1 currency accepted) | See design §10 | pending where not yet confirmed |
+| Use of Odoo `project` app for costing masters | Use `project.project` vs analytic-only projects | **must verify** before Phase 2 implementation |
 
 ---
 
 ## 6. Success Criteria (later phases)
 
-- Finance users can post misc entries, invoices, bills, payments in SYP.
-- Analytic distribution available on invoices, bills, expenses, misc entries.
+- Finance users can post misc entries, invoices, bills, payments in **USD and SYP** (company currency USD).
+- Analytic distribution available on invoices, bills, expenses, misc entries for **dynamic** departments and projects.
 - Management can run BS / P&L / TB / GL / Aged without Enterprise.
 - Advances and assets post into the same CoA.
 - Specs stay updated with each module.
@@ -159,5 +152,6 @@ asas_account_reports + analytics ─────────────┴─�
 
 - [ACCOUNTING_CORE_AUDIT.md](ACCOUNTING_CORE_AUDIT.md)
 - [ACCOUNTING_FEATURE_MATRIX.md](ACCOUNTING_FEATURE_MATRIX.md)
+- [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md)
 - [MODULE_REGISTRY.md](MODULE_REGISTRY.md)
 - [DECISIONS.md](DECISIONS.md)

@@ -6,11 +6,49 @@ Format: newest first.
 
 ---
 
+## 2026-11-25
+
+### Specs consistency review — Phase 1 foundation design
+
+- **What**: Documentation-only consistency pass after analytic design. Corrected false claims that `asas_account_base` is implemented/installed; marked it **deprecated / do not restore** (ADR-010). Aligned module statuses (`design` / `planned` / `deprecated`). Reframed roadmap around **Phase 1 — Accounting Foundation Design** (no custom modules implemented). Ensured USD company + SYP transaction currency wording. Preserved analytic design; added `project` app verification notes (KI-012). Updated root `custom_addons/README.md`.
+- **Why**: Specs must match the empty custom-module tree and confirmed product decisions.
+- **Affected files**:
+  - `custom_addons/README.md`
+  - `custom_addons/specs/README.md`, `PROJECT_OVERVIEW.md`, `ARCHITECTURE.md`, `MODULE_REGISTRY.md`
+  - `custom_addons/specs/ACCOUNTING_ROADMAP.md`, `ACCOUNTING_CORE_AUDIT.md`, `ACCOUNTING_FEATURE_MATRIX.md`
+  - `custom_addons/specs/BUSINESS_WORKFLOWS.md`, `DATA_MODELS.md`, `KNOWN_ISSUES.md`, `DECISIONS.md`
+  - `custom_addons/specs/ANALYTIC_ACCOUNTING_DESIGN.md` (status/dependency clarifications only)
+  - `custom_addons/specs/modules/asas_account_base.md`, `modules/README.md`
+  - `custom_addons/specs/CHANGELOG.md`
+- **Affected workflows**: WF-ACC-005 ownership note; WF-ANA-002 project verification
+- **Compatibility**: documentation-only; no code, DB, or Odoo config changes; no module restore; no commit
+
+### Analytic accounting design — flexible departments & projects (design only)
+
+- **What**: Documented proposed department/project analytic architecture for ASAS Ventures. Departments = dynamic `account.analytic.account` records under a **Departments** root plan (create/rename/archive without code). Projects = native `project.project` + Project Plan analytics, with optional responsible department (custom field planned). Documented native allocation patterns for revenue, direct cost, and shared overhead; separated Community capabilities from custom work for `asas_analytic_accounting`. Adopted **USD company currency** with **SYP** (and other) transaction currencies (ADR-008). No modules created, no installs, no DB changes, `asas_account_base` not recreated.
+- **Why**: Provide an agreed design before Phase 2 implementation; correct prior “four fixed departments in code” framing and SYP-as-company-currency assumption.
+- **Affected files**:
+  - `custom_addons/specs/ANALYTIC_ACCOUNTING_DESIGN.md` (new)
+  - `custom_addons/specs/README.md`
+  - `custom_addons/specs/PROJECT_OVERVIEW.md`
+  - `custom_addons/specs/ARCHITECTURE.md`
+  - `custom_addons/specs/MODULE_REGISTRY.md`
+  - `custom_addons/specs/BUSINESS_WORKFLOWS.md`
+  - `custom_addons/specs/DATA_MODELS.md`
+  - `custom_addons/specs/DECISIONS.md` (ADR-008, ADR-009)
+  - `custom_addons/specs/ACCOUNTING_ROADMAP.md`
+  - `custom_addons/specs/KNOWN_ISSUES.md`
+  - `custom_addons/specs/CHANGELOG.md`
+- **Affected workflows**: WF-PROJ-001, WF-ACC-003, WF-HR-003; new WF-ANA-001..006 (documented in design + workflows)
+- **Compatibility**: documentation-only; no impact on running Odoo databases
+
+---
+
 ## 2026-11-23
 
-### asas_account_base Phase 1A (TASK 02)
+### asas_account_base Phase 1A (TASK 02) — historical; later deleted
 
-- **What**: Implemented installable `custom_addons/asas_account_base` — foundation only: company/settings markers, ASAS accountant groups, grant-access wizard, chart template hooks, automated tests. No CoA/taxes, no move posting, no currency overwrite. Did not change global `group_account_manager` implications (ADR-007).
+- **What**: Briefly implemented installable `custom_addons/asas_account_base` — foundation only: company/settings markers, ASAS accountant groups, grant-access wizard, chart template hooks, automated tests. No CoA/taxes, no move posting, no currency overwrite. Did not change global `group_account_manager` implications (ADR-007). **Superseded**: module intentionally deleted 2026-11-24 (`8c83f20`); status **deprecated / do not restore** (ADR-010). This changelog entry is retained as history only.
 - **Why**: Provide a safe Community foundation and deliberate accountant access path before localization content.
 - **Affected files**:
   - `custom_addons/asas_account_base/**` (new module)

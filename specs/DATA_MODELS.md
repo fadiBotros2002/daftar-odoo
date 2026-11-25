@@ -10,25 +10,34 @@ Standard Odoo models appear only when customized or central to a documented work
 |--------|---------|
 | New | Model defined in a custom module (`_name`) |
 | Inherit | Extension of a standard/custom model (`_inherit`) |
-| Status | `planned` / `in_progress` / `implemented` |
+| Status | `planned` / `design` / `in_progress` / `implemented` / `deprecated` |
 
 ## Custom Models
 
 | Model (`_name`) | Module | Kind | Purpose | Status |
 |-----------------|--------|------|---------|--------|
-| `asas.grant.accounting.access.wizard` | `asas_account_base` | New (transient) | Grant ASAS accountant groups to users | implemented |
+| *(none in tree)* | — | — | No custom models implemented | — |
+| `asas.grant.accounting.access.wizard` | `asas_account_base` | New (transient) | Historical only | **deprecated** (module deleted) |
 
 ## Inherited / Extended Models
 
 | Model | Module | Key fields / methods added | Status |
 |-------|--------|----------------------------|--------|
-| `res.company` | `asas_account_base` | `asas_localization_state`, `asas_accounting_notes`, `asas_target_currency_code`, `asas_is_syp_company_currency` | implemented |
-| `res.config.settings` | `asas_account_base` | related ASAS fields; `asas_localization_ready`; `action_asas_open_grant_accounting_access` | implemented |
-| `account.chart.template` | `asas_account_base` | `_asas_localization_ready()`, `_asas_get_pending_localization_code()` | implemented |
+| `res.company` / `res.config.settings` / `account.chart.template` | `asas_account_base` | Historical localization/currency markers & hooks | **deprecated** (do not restore) |
+| `project.project` | `asas_analytic_accounting` | optional responsible department → Departments-plan `account.analytic.account` | **design** (depends on verifying `project` app — KI-012) |
 
 ## Relationship Map
 
-No custom relationships yet.
+```text
+project.project ──account_id──► account.analytic.account (Project Plan)
+project.project ──asas_department_analytic_id (planned)──► account.analytic.account (Departments Plan)
+
+account.move.line ──analytic_distribution──► account.analytic.line
+      (on post)              ├── account_id (project plan column)
+                             └── x_plan{N}_id (departments plan column)
+```
+
+No custom relationships implemented in code yet. Design: [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md).
 
 When models exist, document:
 
@@ -49,10 +58,13 @@ Source-verified 2026-11-23. Full detail: [ACCOUNTING_CORE_AUDIT.md](ACCOUNTING_C
 | `account.partial.reconcile` / `account.full.reconcile` | `account` | Reconciliation |
 | `account.tax` | `account` | Taxes |
 | `account.bank.statement` / `.line` | `account` | Bank/cash transactions |
-| `account.analytic.account` / `.line` / `.plan` | `analytic` | Analytic costing |
-| `hr.expense` | `hr_expense` | Employee expenses → moves |
-| `hr.department` / `hr.employee` | `hr` | Org structure |
-| `project.project` (`account_id`) | `project` | Project ↔ analytic |
+| `account.analytic.plan` | `analytic` | Costing dimensions (Project Plan + planned Departments plan) |
+| `account.analytic.account` | `analytic` | Department and project cost centers (`active` = archive) |
+| `account.analytic.line` | `analytic` | Posted analytic items (company currency = USD) |
+| `account.analytic.distribution.model` | `analytic` (+ `account` criteria) | Prefill distribution rules |
+| `hr.expense` | `hr_expense` | Employee expenses → moves (`analytic.mixin`) |
+| `hr.department` / `hr.employee` | `hr` | HR org only — **not** the analytic department master |
+| `project.project` (`account_id`) | `project` | Project ↔ Project Plan analytic |
 
 ## Update Rule
 

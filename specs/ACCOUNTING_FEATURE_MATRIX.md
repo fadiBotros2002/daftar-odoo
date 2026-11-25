@@ -25,7 +25,7 @@
 | 5 | Customer & Vendor Payments | Yes | Yes | Journals, payment methods | Optional | `account`, `account_payment` | `account.payment`, `account.payment.register` | `group_account_invoice` | Payment receipt PDF | Online portal payments via `account_payment` |
 | 6 | Receivables & Payables | Yes | Partial | Partner accounts | Aged reports custom | `account` | Receivable/payable account types; `reconcile()` | Invoice + user groups | Aged AR/AP **ENT** | Engine yes; aged statement UI missing |
 | 7 | Cash & Bank Journals | Yes | Yes | Create journals/accounts | Optional cash UX | `account` | `account.journal` types `cash`/`bank`/`credit` | Basic/user/manager | Bank statement PDF; Cashflow Analysis | Credit card journal type present |
-| 8 | Multi-Currency | Yes | Yes | Activate SYP + rates | Optional rate feed | `base`, `account` | `res.currency`, move/line currency fields, FX accounts | `group_multi_currency` auto | None specific | SYP exists inactive; live rates = ENT upgrade flag |
+| 8 | Multi-Currency | Yes | Yes | Activate USD company + SYP (txns) + rates | Optional rate feed | `base`, `account` | `res.currency`, move/line currency fields, FX accounts | `group_multi_currency` auto | None specific | USD/SYP exist inactive; company currency = USD (ADR-008); live rates = ENT upgrade flag |
 | 9 | Taxes | Yes | Yes | Tax setup / fiscal country | Syria tax rules custom | `account` | `account.tax`, repartition, fiscal positions | Manager configure | Generic Tax Report data | Full tax closing UX may need CUSTOM |
 | 10 | Analytic Accounting | Yes | Yes if group enabled | Enable analytic + plans | ASAS plans/rules | `analytic`, `account` | `account.analytic.*`, `analytic_distribution` | `group_analytic_accounting` | Analytic Report | Project `account_id` links analytic |
 | 11 | Financial Reporting | Partial | Partial | Report activation | **Yes** for legal pack | `account` (engine + limited reports); `account_reports` **ENT** | `account.report` model; invoice/cashflow pivots | Readonly/invoice | Invoice Analysis, Cashflow, Analytic; **no** BS/P&L/GL/TB | Largest Community gap |
@@ -33,7 +33,7 @@
 | 13 | Fixed Assets | No | No | — | **Yes** | — (no `account_asset*`) | — | — | — | Greenfield `asas_asset_management` |
 | 14 | Employee Advances | No | No | — | **Yes** | Not in `hr_expense` | — | — | — | Distinct from expenses |
 | 15 | Payroll Accounting | No | No | — | **Yes** | No `hr_payroll*` | — | — | — | Needs payroll + GL bridge |
-| 16 | Dept & Project Costing | Partial | Partial | Analytic + projects | **Yes** for ASAS standards | `analytic`, `hr`, `project`, `project_account`, `hr_expense` | `hr.department`, `project.project.account_id`, analytic lines | Analytic + project groups | Analytic Report; project profitability snippets | Four-department structure custom |
+| 16 | Dept & Project Costing | Partial | Partial | Analytic plans + projects | Thin custom (seed + optional project→dept) | `analytic`, `project`, `project_account`, `hr_expense` (+ planned `asas_analytic_accounting`) | Departments plan accounts; `project.account_id`; distribution | Analytic + project groups | Analytic Items pivot; later structured P&L | Flexible depts via analytic accounts (ADR-009); not `hr.department` |
 
 ---
 
@@ -48,7 +48,7 @@
 | Expenses | `addons/hr_expense/` |
 | HR dept/employee | `addons/hr/models/hr_department.py`, `hr_employee.py` |
 | Project analytic | `addons/project/models/project_project.py` |
-| SYP | `odoo/addons/base/data/res_currency_data.xml` (`base.SYP`) |
+| USD / SYP | `odoo/addons/base/data/res_currency_data.xml` (`base.USD`, `base.SYP`) — company currency policy USD (ADR-008) |
 | Bank recon ENT note | `addons/account/tests/test_account_payment.py` (~line 394) |
 | Report ENT refs | `addons/account/models/account_journal_dashboard.py` |
 
@@ -58,7 +58,7 @@
 
 | Feature # | Prefer existing | Proposed custom |
 |-----------|-----------------|-----------------|
-| 1–2, 8–9 config | `account` | `asas_account_base` |
+| 1–2, 8–9 config | `account` | *(open — former `asas_account_base` deprecated; do not restore)* |
 | 10, 16 | `analytic`, `project` | `asas_analytic_accounting` |
 | 6 reports, 11 | `account.report` engine | `asas_account_reports` |
 | 7, 12 UX | `account` journals/statements | `asas_cash_bank` (only if UX gap accepted) |

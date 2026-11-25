@@ -57,33 +57,35 @@ asas_budget_management            (planned)
 asas_asset_management             (planned)
 asas_employee_advances            (planned)
 asas_account_reports              (planned)
-asas_analytic_accounting          (planned)
-asas_account_base                 (Phase 1A implemented; 1B CoA planned)
+asas_analytic_accounting          (design — not implemented)
+asas_account_base                 (deprecated — do not restore)
 ─────────────────────────────────────────────────
-account / analytic / hr_expense / project_account
+account / analytic / hr_expense / project / project_account
 ```
 
 Rules specific to accounting:
 
 1. Never reimplement double-entry; inherit `account.move` / lines / payments.
 2. Financial statements that Enterprise ships in `account_reports` are custom Community reports.
-3. Accountant UI access: assign ASAS groups / grant wizard; do **not** change global `group_account_manager` implications (ADR-007).
+3. Do **not** change global `group_account_manager` implications (ADR-007). Accountant unlock remains an open foundation topic (no deleted-module restore).
 4. `custom_addons` is on `addons_path` (updated 2026-11-23 in `odoo20.conf`).
-5. Full audit: [ACCOUNTING_CORE_AUDIT.md](ACCOUNTING_CORE_AUDIT.md). Spec: [modules/asas_account_base.md](modules/asas_account_base.md).
+5. Departments/projects costing: two analytic plans (Project Plan + Departments); see [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md) (ADR-009) — **preserve this design**.
+6. Full audit: [ACCOUNTING_CORE_AUDIT.md](ACCOUNTING_CORE_AUDIT.md). Deprecated module note: [modules/asas_account_base.md](modules/asas_account_base.md).
 
 ## Cross-Cutting Concerns (planned)
 
 | Concern | Approach | Status |
 |---------|----------|--------|
 | Multi-company | Follow standard Odoo company rules unless decided otherwise | planned |
-| Company currency | SYP (`base.SYP`) | accepted (ADR-004) |
-| Analytic / project costing | Align four departments + projects with analytic plans | planned (`asas_analytic_accounting`) |
-| Localization (Syria) | Hooks in `asas_account_base`; CoA/taxes in Phase 1B (no `l10n_sy`) | Phase 1A hooks done; CoA planned (ADR-003) |
+| Company currency | USD company; SYP (and others) on transactions | accepted (ADR-008; supersedes ADR-004) |
+| Analytic / project costing | Departments plan (dynamic analytic accounts) + Project Plan; optional project→department field | **design** (ADR-009); module not implemented |
+| Localization (Syria) | CoA/taxes still planned (no `l10n_sy`); packaging approach TBD without `asas_account_base` | planned (ADR-003) |
 | External integrations | Document per module when introduced | none yet |
 
 ## Related Documents
 
 - Module inventory: [MODULE_REGISTRY.md](MODULE_REGISTRY.md)
 - Accounting roadmap: [ACCOUNTING_ROADMAP.md](ACCOUNTING_ROADMAP.md)
+- Analytic design: [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md)
 - Decisions: [DECISIONS.md](DECISIONS.md)
 - Data models: [DATA_MODELS.md](DATA_MODELS.md)

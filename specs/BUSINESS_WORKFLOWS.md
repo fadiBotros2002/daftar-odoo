@@ -14,7 +14,7 @@ No custom workflows are implemented yet. Accounting workflows below reflect **Co
 
 | ID | Workflow | Actors | Status | Owning modules |
 |----|----------|--------|--------|----------------|
-| WF-PROJ-001 | Create engagement/project and analytic structure | PM, Finance | planned | `project`, `asas_analytic_accounting` (planned) |
+| WF-PROJ-001 | Create engagement/project and analytic structure (optional responsible department) | PM, Finance | planned | `project`, `asas_analytic_accounting` (planned) |
 | WF-PROJ-002 | Plan tasks/phases and assign resources | PM, Team leads | planned | `project` |
 | WF-PROJ-003 | Timesheet / progress capture | Employees, PM | planned | TBD |
 | WF-PROJ-004 | Project costing vs budget | PM, Finance | planned | analytic + `asas_budget_management` (planned) |
@@ -35,9 +35,9 @@ Community engine: `account` (+ `analytic`, `hr_expense`). Custom modules: see [A
 |----|----------|--------|--------|----------------|
 | WF-ACC-001 | Vendor bill from PO / project cost | Accounting | planned (Community models exist) | `account`, later purchase links |
 | WF-ACC-002 | Customer invoicing from project/SO | Accounting, Sales/PM | planned (Community models exist) | `account` |
-| WF-ACC-003 | Analytic distribution for multi-domain jobs | Accounting, PM | planned | `analytic`, `asas_analytic_accounting` |
+| WF-ACC-003 | Analytic distribution for multi-domain jobs (dept ± project) | Accounting, PM | planned | `analytic`, `asas_analytic_accounting` |
 | WF-ACC-004 | Register customer/vendor payment and reconcile | Accounting | planned (Community models exist) | `account` (`account.payment`, `account.payment.register`) |
-| WF-ACC-005 | Miscellaneous journal entry | Accounting | planned (group-gated in Community) | `account`, `asas_account_base` (group policy) |
+| WF-ACC-005 | Miscellaneous journal entry | Accounting | planned (group-gated in Community) | `account` (accountant group assignment still open — KI-005) |
 | WF-ACC-006 | Bank/cash statement matching | Accounting | planned (partial Community; widget ENT) | `account`, optional `asas_cash_bank` |
 | WF-ACC-007 | Period financial statements (BS/P&L/TB/GL/Aged) | Finance management | planned (custom required) | `asas_account_reports` |
 | WF-ACC-008 | Employee expense reimbursement | Employee, Manager, Accounting | planned (Community `hr_expense`) | `hr_expense`, optional `asas_expenses` |
@@ -66,13 +66,26 @@ Community engine: `account` (+ `analytic`, `hr_expense`). Custom modules: see [A
 - **Modules / models**: `hr.expense`, `account.move`
 - **Evidence**: `addons/hr_expense/models/hr_expense.py`
 
+## Domain: Analytic Costing (Departments & Projects)
+
+Design reference: [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md). Mostly **native** Community analytic; custom only where noted.
+
+| ID | Workflow | Actors | Status | Owning modules |
+|----|----------|--------|--------|----------------|
+| WF-ANA-001 | Maintain departments as analytic accounts (create/rename/archive) | Finance | planned (native) | `analytic` (+ optional seed in `asas_analytic_accounting`) |
+| WF-ANA-002 | Create project with optional responsible department | PM, Finance | planned | `project` + custom field (**design**; verify `project` app — KI-012) |
+| WF-ANA-003 | Post revenue with project/department distribution | Accounting | planned (native) | `account`, `analytic` |
+| WF-ANA-004 | Post direct cost with analytics | Accounting | planned (native) | `account`, `hr_expense`, `analytic` |
+| WF-ANA-005 | Allocate shared/overhead costs (split, reclass, or distribution model) | Accounting | planned (native first) | `account`, `analytic` |
+| WF-ANA-006 | Review performance by department/project | Finance, management | planned | analytic pivot; later reports modules |
+
 ## Domain: HR
 
 | ID | Workflow | Actors | Status | Owning modules |
 |----|----------|--------|--------|----------------|
 | WF-HR-001 | Employee on project assignment | HR, PM | planned | `hr`, `project` |
 | WF-HR-002 | Attendance / leave affecting delivery capacity | HR, Employees | planned | TBD |
-| WF-HR-003 | Department structure (four ASAS departments) | HR, Finance | planned | `hr.department`, analytic plans |
+| WF-HR-003 | HR org departments (separate from analytic costing departments) | HR | planned | `hr.department` (optional future sync to analytic — see design decision D2) |
 
 ## Template for New Workflow Entries
 

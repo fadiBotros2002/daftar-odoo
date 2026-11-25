@@ -2,7 +2,9 @@
 
 **Audit date**: 2026-11-23  
 **Scope**: Source-code inspection of local Odoo 20 Community (`addons/`), no runtime install, no journal posting, no database mutation.  
-**Company context**: ASAS Ventures (Syria), currency SYP, four departments (architecture, construction, IT, administration).  
+**Company context (audit-time wording)**: ASAS Ventures (Syria); audit text originally assumed SYP company currency and four fixed departments.  
+**Superseding policy (2026-11-25)**: company currency **USD** with **SYP** transactions (ADR-008); departments/projects are **flexible** analytic dimensions ([ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md), ADR-009). Recommendations below that say “configure SYP as company currency” or “four departments in code” are **historical audit notes** — follow current ADRs.  
+**`asas_account_base`**: mentioned in audit recommendations as a proposed first module; later briefly coded then **intentionally deleted** — **do not restore** (ADR-010).  
 **Method**: Manifests, models, views, security, reports, and cross-module references. Items not executed against a live UI/DB are marked **UNVERIFIED**.
 
 ---
@@ -157,7 +159,7 @@ Source: `addons/account/security/account_security.xml`
 | `group_account_user` | Show Full Accounting Features | `group_account_basic` + `group_account_readonly` | Technical; required for many accountant buttons |
 | `group_account_manager` | Administrator | `group_account_invoice` only | Yes |
 
-**Implication for ASAS**: Assigning only Administrator (`group_account_manager`) does **not** imply `group_account_user` / `group_account_readonly`. Journal Entry menu (`menu_finance_entries`) requires `group_account_readonly`. Custom `asas_account_base` should configure intended accountant access explicitly.
+**Implication for ASAS**: Assigning only Administrator (`group_account_manager`) does **not** imply `group_account_user` / `group_account_readonly`. Journal Entry menu (`menu_finance_entries`) requires `group_account_readonly`. Accountant access must be configured deliberately (ADR-007). Former proposal to do this via `asas_account_base` is obsolete — that module is **deprecated / do not restore** (ADR-010); approach remains an open foundation topic (KI-005).
 
 ACLs: `addons/account/security/ir.access.csv` — invoicing users get CRUD on `account.move` / payments; chart/tax/journal config CRUD mostly on manager; bank statement CRUD on `group_account_basic`.
 
@@ -311,11 +313,12 @@ Custom `asas_account_reports` recommended to implement legal/management statemen
 ## 9. Implications for Custom Development
 
 1. Reuse Community `account` + `analytic` engines; do not reimplement double-entry.
-2. First custom module must configure company (SYP), unlock accountant groups, and provide ASAS CoA/tax baseline.
+2. ~~First custom module must configure company (SYP), unlock accountant groups, and provide ASAS CoA/tax baseline.~~ **Update (2026-11-25):** company currency is **USD** with **SYP** transactions (ADR-008); accountant unlock and CoA/tax remain open foundation topics; do **not** restore deprecated `asas_account_base` (ADR-010). Current Phase 1 is design-only.
 3. Financial statements and aged reports are the largest Community gap for a “complete internal accounting system.”
 4. Assets, budgets, employee advances, and payroll accounting are greenfield custom modules.
 5. Prefer extending `hr_expense` over inventing a parallel expense engine.
 6. Never modify Odoo core; all work under `custom_addons/`.
+7. Flexible department/project costing design: [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md) (preserve).
 
 ---
 

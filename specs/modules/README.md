@@ -2,11 +2,17 @@
 
 One file per custom module: `<technical_module_name>.md`.
 
-Active module specs:
+Module specs:
 
-- [asas_account_base.md](asas_account_base.md) — Phase 1A implemented
+- [asas_account_base.md](asas_account_base.md) — **deprecated**; intentionally deleted; **do not restore**
 
-Other planned modules: [../MODULE_REGISTRY.md](../MODULE_REGISTRY.md), [../ACCOUNTING_ROADMAP.md](../ACCOUNTING_ROADMAP.md).
+Design docs (no module folder yet):
+
+- [../ANALYTIC_ACCOUNTING_DESIGN.md](../ANALYTIC_ACCOUNTING_DESIGN.md) — `asas_analytic_accounting` status **design**
+
+Other modules: [../MODULE_REGISTRY.md](../MODULE_REGISTRY.md), [../ACCOUNTING_ROADMAP.md](../ACCOUNTING_ROADMAP.md).
+
+Phase: **Phase 1 — Accounting Foundation Design**. No custom modules are `implemented`.
 
 Use this template when creating a new module spec.
 
@@ -20,7 +26,7 @@ Use this template when creating a new module spec.
 - **Technical name**:
 - **Display name**:
 - **Business purpose**:
-- **Current status**: planned | in_progress | implemented | deprecated
+- **Current status**: planned | design | in_progress | implemented | deprecated
 - **Version**:
 - **Dependencies** (`depends`):
 - **Related modules**:
@@ -57,7 +63,7 @@ Use this template when creating a new module spec.
 - **Important methods and fields**:
 - **Related file paths**:
 - **Dependencies**:
-- **Status**: planned | in_progress | implemented | deprecated
+- **Status**: planned | design | in_progress | implemented | deprecated
 
 ## E. Change History
 

@@ -7,11 +7,15 @@ Bugs, limitations, risks, and tech debt affecting the custom ERP.
 | KI-001 | medium | runtime config | `odoo20.conf` `addons_path` now includes `custom_addons` (2026-11-23). Confirm other environments mirror this. | mitigated | ARCHITECTURE.md, odoo20.conf |
 | KI-002 | low | repo hygiene | Local `odoo20.conf` / `odoo20_asas_test.conf` and `venv/` are untracked/local; do not commit secrets (`admin_passwd`, DB credentials). | open | — |
 | KI-003 | high | accounting Community gap | Legal financial statements (BS, P&L, GL, Trial Balance, Aged AR/AP) are not shipped; Enterprise `account_reports` absent. | open | ACCOUNTING_CORE_AUDIT.md, asas_account_reports |
-| KI-004 | high | localization | No `l10n_sy*` chart/tax pack. Phase 1A hooks exist; production CoA/tax content not yet designed (Phase 1B). | open | ADR-003, asas_account_base |
-| KI-005 | medium | accounting access | Standard manager still does not imply account_user (by design, ADR-007). Mitigated via ASAS groups + grant wizard. Runtime menu visibility in UI UNVERIFIED. | mitigated (code) / UI UNVERIFIED | asas_account_base |
+| KI-004 | high | localization | No `l10n_sy*` chart/tax pack. Production CoA/tax content not designed. Former localization hooks lived only in deleted `asas_account_base` — **not present**. | open | ADR-003, ADR-010 |
+| KI-005 | medium | accounting access | Standard manager does not imply `group_account_user` (ADR-007). **No custom mitigation in tree** (grant wizard was part of deleted module). Runtime menu visibility UNVERIFIED. | open | ADR-007, ADR-010 |
 | KI-006 | medium | bank recon UX | Bank reconciliation widget is Enterprise; Community has models/API only. Usability without custom UX UNVERIFIED. | open | ACCOUNTING_FEATURE_MATRIX.md #12 |
-| KI-007 | medium | missing domains | Fixed assets, budgets, employee advances, payroll accounting absent from Community — require custom modules. | open | ACCOUNTING_ROADMAP.md |
+| KI-007 | medium | missing domains | Fixed assets, budgets, employee advances, payroll accounting absent from Community — require custom modules (all still planned). | open | ACCOUNTING_ROADMAP.md |
 | KI-008 | low | Windows/Postgres | Creating disposable DBs via Odoo can fail with mismatched LC_COLLATE/LC_CTYPE; create DB explicitly matching `odoo_20` collation first. | open | odoo20_asas_test.conf |
+| KI-009 | high | custom_addons tree | `asas_account_base` intentionally deleted (`8c83f20`). Specs must not claim it is implemented. **Do not restore** (ADR-010). Consistency pass 2026-11-25. | mitigated (docs) | MODULE_REGISTRY.md, ADR-010 |
+| KI-010 | medium | currency policy | Policy is USD company currency + SYP transactions (ADR-008). Runtime company currency on DB `odoo_20` still **UNVERIFIED**. | open | ADR-008 |
+| KI-011 | medium | analytic UX | Community Analytic Items pivot is not a management P&L by department/project. Structured reports remain planned. | open | ANALYTIC_ACCOUNTING_DESIGN.md, asas_account_reports |
+| KI-012 | medium | `project` dependency | Analytic design assumes `project.project` + Project Plan analytic (+ optional `project_account`). Whether ASAS will run the Project app (vs analytic-only “projects”) must be verified before implementing `asas_analytic_accounting`. | open | ANALYTIC_ACCOUNTING_DESIGN.md |
 
 ## Severity Guide
 

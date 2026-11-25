@@ -7,7 +7,7 @@ It documents business scenarios, architecture, modules, data models, workflows, 
 ## How Agents and Developers Must Use This
 
 1. **Before development**: read this README, then `PROJECT_OVERVIEW.md`, `ARCHITECTURE.md`, `MODULE_REGISTRY.md`, and the relevant `modules/<module_name>.md`.
-2. **For accounting work**: also read `ACCOUNTING_CORE_AUDIT.md`, `ACCOUNTING_FEATURE_MATRIX.md`, and `ACCOUNTING_ROADMAP.md`.
+2. **For accounting work**: also read `ACCOUNTING_CORE_AUDIT.md`, `ACCOUNTING_FEATURE_MATRIX.md`, `ACCOUNTING_ROADMAP.md`, and `ANALYTIC_ACCOUNTING_DESIGN.md`.
 3. **Verify against code**: treat current code under `custom_addons/` as the authority if docs and code disagree; fix the docs.
 4. **After every code change**: update the affected specs automatically — do not wait for a documentation request.
 
@@ -26,6 +26,7 @@ It documents business scenarios, architecture, modules, data models, workflows, 
 | [ACCOUNTING_CORE_AUDIT.md](ACCOUNTING_CORE_AUDIT.md) | Source audit of Community accounting |
 | [ACCOUNTING_FEATURE_MATRIX.md](ACCOUNTING_FEATURE_MATRIX.md) | Feature-by-feature Community vs custom matrix |
 | [ACCOUNTING_ROADMAP.md](ACCOUNTING_ROADMAP.md) | Custom accounting module plan and order |
+| [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md) | Departments & project analytic design (flexible plans) |
 | [modules/](modules/) | Per-module specifications |
 
 ## Status Legend
@@ -33,15 +34,18 @@ It documents business scenarios, architecture, modules, data models, workflows, 
 | Status | Meaning |
 |--------|---------|
 | `planned` | Agreed intent; not implemented in code |
+| `design` | Design documented; no installable module folder |
 | `in_progress` | Partial implementation exists |
 | `implemented` | Present and reflected in code |
-| `deprecated` | Still present or documented, but should not be extended |
+| `deprecated` | Removed or must not be extended/restored |
 
 ## Current Snapshot
 
+- **Phase**: **Phase 1 — Accounting Foundation Design** (documentation only; no custom modules implemented)
 - **Odoo version**: 20 Community
-- **Company**: ASAS Ventures (Syria); target currency SYP
-- **Custom modules**: `asas_account_base` Phase 1A (`in_progress`); others planned
+- **Company**: ASAS Ventures (Syria); company currency **USD**; **SYP** for transactions (ADR-008)
+- **Custom modules**: none installable; `asas_account_base` **deprecated / intentionally deleted — do not restore**; `asas_analytic_accounting` = **design** only
 - **Addons root**: `custom_addons/` (on `addons_path`)
-- **Accounting audit**: completed 2026-11-23; Phase 1A tests on disposable DB passed
+- **Accounting audit**: completed 2026-11-23
+- **Analytic design**: completed 2026-11-25 ([ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md)) — preserve
 - **Specs initialized**: 2026-11-16

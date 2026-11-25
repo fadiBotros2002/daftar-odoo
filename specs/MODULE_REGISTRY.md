@@ -4,22 +4,29 @@ Inventory of all **custom** Odoo modules under `custom_addons/`.
 
 Standard Odoo modules are not listed here unless customized via a dedicated custom module.
 
+## Current reality (2026-11-25)
+
+- **No custom module folders are installable** in this tree.
+- Project phase: **Phase 1 — Accounting Foundation Design** (docs only).
+- `asas_account_base` was **intentionally deleted** and **must not be restored**.
+- `asas_analytic_accounting` has a completed **design** document only.
+
 ## Registry
 
 | Technical name | Display name | Status | Version | Depends on | Spec |
 |----------------|--------------|--------|---------|------------|------|
-| `asas_account_base` | ASAS Accounting Base | in_progress (Phase 1A) | 1.0.0 | `account` | [modules/asas_account_base.md](modules/asas_account_base.md) |
-| `asas_analytic_accounting` | ASAS Analytic Accounting | planned | — | `asas_account_base`, `analytic`, `project` (proposed) | roadmap |
-| `asas_account_reports` | ASAS Accounting Reports | planned | — | `asas_account_base` (proposed) | roadmap |
-| `asas_cash_bank` | ASAS Cash & Bank | planned (conditional) | — | `asas_account_base` | roadmap — defer until UX trial |
-| `asas_expenses` | ASAS Expenses | planned (optional/thin) | — | `hr_expense`, `asas_account_base` | roadmap |
-| `asas_employee_advances` | ASAS Employee Advances | planned | — | `asas_account_base`, `hr` | roadmap |
-| `asas_payroll_accounting` | ASAS Payroll Accounting | planned | — | `asas_account_base` + future payroll | roadmap |
-| `asas_asset_management` | ASAS Asset Management | planned | — | `asas_account_base` | roadmap |
+| `asas_account_base` | ASAS Accounting Base | **deprecated** (intentionally deleted; do not restore) | — | — | [modules/asas_account_base.md](modules/asas_account_base.md) |
+| `asas_analytic_accounting` | ASAS Analytic Accounting | **design** | — | `analytic`, `account`, `project` (proposed) | [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md) |
+| `asas_account_reports` | ASAS Accounting Reports | planned | — | `account`, `analytic` (proposed) | roadmap |
+| `asas_cash_bank` | ASAS Cash & Bank | planned (conditional) | — | `account` | roadmap — defer until UX trial |
+| `asas_expenses` | ASAS Expenses | planned (optional/thin) | — | `hr_expense`, `account` | roadmap |
+| `asas_employee_advances` | ASAS Employee Advances | planned | — | `account`, `hr` | roadmap |
+| `asas_payroll_accounting` | ASAS Payroll Accounting | planned | — | `account` + future payroll | roadmap |
+| `asas_asset_management` | ASAS Asset Management | planned | — | `account` | roadmap |
 | `asas_budget_management` | ASAS Budget Management | planned | — | `asas_analytic_accounting` | roadmap |
 | `asas_financial_dashboard` | ASAS Financial Dashboard | planned | — | reports + analytic | roadmap |
 
-`asas_account_base` is installable under `custom_addons/asas_account_base/` (Phase 1A). Other rows remain **planned**.
+Do **not** list `asas_account_base` as a dependency of new modules.
 
 ## Standard Community Modules Relied On (not custom)
 
@@ -29,23 +36,26 @@ Standard Odoo modules are not listed here unless customized via a dedicated cust
 | `analytic` | Analytic plans/accounts/lines |
 | `account_payment` | Portal / provider payments bridge |
 | `contacts` | Partner directory UI |
-| `hr` | Employees, departments |
+| `hr` | Employees, HR departments (org only; not analytic costing masters) |
 | `hr_expense` | Employee expenses → accounting |
-| `project` / `project_account` | Project ↔ analytic / profitability hooks |
+| `project` / `project_account` | Project masters ↔ Project Plan analytic (**verify install/use before analytic implementation** — see [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md) § dependencies) |
 
 ## How to Register a Module
 
 When a custom module is created or significantly changed:
 
-1. Add/update a row in the table above (status → `in_progress` / `implemented`).
-2. Create or update `modules/<technical_name>.md`.
+1. Add/update a row in the table above (`planned` → `design` → `in_progress` → `implemented`, or `deprecated`).
+2. Create or update `modules/<technical_name>.md` (except pure design docs may live at specs root until scaffolded).
 3. Update `CHANGELOG.md`.
 4. Update `DATA_MODELS.md` / `BUSINESS_WORKFLOWS.md` if applicable.
 5. Ensure `__manifest__.py` name/version/depends match the registry.
 
 ## Status Values
 
-- `planned` — module folder or design exists; not installable/complete
-- `in_progress` — installable but incomplete
-- `implemented` — production-intended feature set present in code
-- `deprecated` — do not use for new work
+| Status | Meaning |
+|--------|---------|
+| `planned` | Agreed intent; not implemented in code |
+| `design` | Architecture/workflows documented; **no** installable module folder |
+| `in_progress` | Installable but incomplete |
+| `implemented` | Production-intended feature set present in code |
+| `deprecated` | Removed or must not be extended/restored |

@@ -4,16 +4,55 @@ Architecture and product decisions (lightweight ADR style). Newest first.
 
 ---
 
+## ADR-010 — Do not restore `asas_account_base`; Phase 1 is design-only
+
+| Field | Value |
+|-------|-------|
+| **Date** | 2026-11-25 |
+| **Status** | accepted |
+| **Context** | `asas_account_base` was briefly implemented then intentionally deleted (`8c83f20`). Specs had drifted to claim it was still implemented. The project is in **Phase 1 — Accounting Foundation Design**. |
+| **Decision** | Keep `asas_account_base` **deprecated**. **Do not restore** it. Do not mark any custom accounting module as `implemented` until code exists under `custom_addons/`. Foundation work continues as documentation/design (audit, analytic design, ADRs). Future modules must not depend on `asas_account_base`. |
+| **Alternatives considered** | Restore Phase 1A from git; keep status `planned` implying rebuild |
+| **Consequences** | Registry/roadmap/module spec updated; accountant-access and CoA gaps remain open design topics without that module |
+
+---
+
+## ADR-009 — Flexible analytic departments and projects
+
+| Field | Value |
+|-------|-------|
+| **Date** | 2026-11-25 |
+| **Status** | accepted (design); implementation planned |
+| **Context** | ASAS needs costing by department and project, but departments must change without code. Community provides analytic plans/accounts, distribution on moves, and project→Project Plan analytic links. `hr.department` has no analytic link. |
+| **Decision** | Use two root analytic plans: native **Project Plan** for projects, and a **Departments** plan whose analytic accounts are the department masters (create/rename/archive via UI). Optional project→department link is a thin custom field on `project.project` in planned `asas_analytic_accounting`. Prefer native distribution for shared costs before building an allocation engine. Do not hardcode department names in Python. |
+| **Alternatives considered** | Hardcoded four departments in code; use `hr.department` as costing entity; custom `asas.department` model parallel to analytic |
+| **Consequences** | Phase 2 module is mostly seed data + optional project field + UX/validation; structured dept/project P&L still may need `asas_account_reports`. Full design: [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md). |
+
+---
+
+## ADR-008 — Company currency USD; SYP for transactions
+
+| Field | Value |
+|-------|-------|
+| **Date** | 2026-11-25 |
+| **Status** | accepted (supersedes ADR-004) |
+| **Context** | Earlier ADR-004 targeted SYP as company currency. Finance direction for the internal accounting system is USD books with local SYP operational transactions. |
+| **Decision** | Set `res.company.currency_id` to **USD**. Activate **SYP** (and other currencies as needed) for document currencies. Analytic line amounts remain in company currency (USD) via standard conversion. FX rate source remains open (manual vs future feed). |
+| **Alternatives considered** | SYP company currency (ADR-004); USD reporting only with SYP books |
+| **Consequences** | Overview/roadmap/currency wording use USD company + SYP transactions. `asas_account_base` is deprecated and must not be restored (ADR-010); currency setup is configuration / future modules, not that deleted module. |
+
+---
+
 ## ADR-006 — Custom accounting module set (post Community audit)
 
 | Field | Value |
 |-------|-------|
 | **Date** | 2026-11-23 |
-| **Status** | accepted (Phase 1A started 2026-11-23) |
+| **Status** | accepted (amended 2026-11-25 by ADR-010) |
 | **Context** | Audit showed Community has the accounting engine but lacks Syria CoA, legal statement pack, assets, budgets, advances, payroll GL, and Enterprise bank recon widget. |
-| **Decision** | Proceed with planned custom modules ordered in `ACCOUNTING_ROADMAP.md`: start with `asas_account_base` (Phase 1A foundation first), then analytic, then reports; treat `asas_cash_bank` and `asas_expenses` as conditional/thin; do not reimplement invoices/payments/double-entry. |
-| **Alternatives considered** | Install Enterprise Accounting; buy third-party accounting suite; build one monolithic finance module |
-| **Consequences** | Phase 1A code exists; Phase 1B CoA/tax still blocked on finance approval |
+| **Decision** | Proceed with planned custom modules ordered in `ACCOUNTING_ROADMAP.md`; treat `asas_cash_bank` and `asas_expenses` as conditional/thin; do not reimplement invoices/payments/double-entry. Original “start with `asas_account_base`” path is **superseded**: that module is deprecated and must not be restored. Current Phase 1 focuses on **foundation design** (including analytic design); next implementation candidates follow the roadmap without depending on `asas_account_base`. |
+| **Alternatives considered** | Install Enterprise Accounting; buy third-party accounting suite; build one monolithic finance module; restore deleted base module |
+| **Consequences** | No custom module code in tree; CoA/tax and accountant UX remain open; analytic design ready for later implementation approval |
 
 ---
 
@@ -48,11 +87,11 @@ Architecture and product decisions (lightweight ADR style). Newest first.
 | Field | Value |
 |-------|-------|
 | **Date** | 2026-11-23 |
-| **Status** | accepted |
+| **Status** | superseded by ADR-008 (2026-11-25) |
 | **Context** | ASAS Ventures operates in Syria; books should be in Syrian pounds. |
 | **Decision** | Target company currency is SYP. Use Odoo `base.SYP` (activate and set on company during setup). Multi-currency remains available for foreign transactions. |
 | **Alternatives considered** | USD books with SYP reporting only |
-| **Consequences** | `asas_account_base` must include currency setup; FX rates policy still open (manual vs custom feed; Community has no live rates module) |
+| **Consequences** | Superseded: company currency is now USD with SYP transactions (ADR-008). |
 
 ---
 
@@ -63,7 +102,7 @@ Architecture and product decisions (lightweight ADR style). Newest first.
 | **Date** | 2026-11-23 |
 | **Status** | accepted |
 | **Context** | Source audit found no `l10n_sy*` module. Neighbor charts (e.g. Lebanon) are not Syrian statutory packages. |
-| **Decision** | Treat Syrian / ASAS chart of accounts and taxes as custom data (likely inside or loaded by `asas_account_base`). Do not assume `generic_coa` alone is sufficient for production without finance review. |
+| **Decision** | Treat Syrian / ASAS chart of accounts and taxes as custom data under `custom_addons/` (packaging module TBD — **not** via restoring deprecated `asas_account_base`). Do not assume `generic_coa` alone is sufficient for production without finance review. |
 | **Alternatives considered** | Adopt Lebanon chart as-is; stay on generic CoA indefinitely |
 | **Consequences** | Finance must approve CoA/tax design before Phase 1 data freeze |
 

@@ -11,7 +11,7 @@ Custom ERP for **ASAS Ventures**, a Syrian company spanning:
 | IT services & software development | Service projects, tickets/tasks, billing, retainers |
 | Administration / shared operations | Accounting, purchasing, inventory, HR, project management |
 
-**Target company currency**: SYP (Syrian pound). Currency master exists in Odoo base data (`base.SYP`) but is inactive by default until configured.
+**Company currency**: **USD**. **SYP** (and other currencies) used on transactions. Both `base.USD` and `base.SYP` exist in Odoo base data and are inactive until activated/configured (ADR-008).
 
 ## Product Goals
 
@@ -38,7 +38,11 @@ Custom ERP for **ASAS Ventures**, a Syrian company spanning:
 - Undocumented one-off database hacks
 - Third-party accounting addons (unless later approved in `DECISIONS.md`)
 
-## Runtime Baseline (as of 2026-11-23)
+## Current phase
+
+**Phase 1 — Accounting Foundation Design** (documentation only). No custom accounting modules are implemented. `asas_account_base` is **deprecated** and must **not** be restored (ADR-010).
+
+## Runtime Baseline (as of 2026-11-25)
 
 | Item | Value |
 |------|-------|
@@ -46,8 +50,9 @@ Custom ERP for **ASAS Ventures**, a Syrian company spanning:
 | Database name (local conf) | `odoo_20` |
 | Standard addons paths | `odoo/addons`, `addons` |
 | Custom addons path | `custom_addons` (included in `odoo20.conf` addons_path as of 2026-11-23) |
-| Custom modules | `asas_account_base` Phase 1A (installable); not installed on company DB `odoo_20` by this task |
-| Accounting audit | Source audit complete; Phase 1A tested on disposable DB `asas_account_base_test` |
+| Custom modules | **None** installable under `custom_addons/` |
+| Accounting audit | Source audit complete (2026-11-23) |
+| Analytic design | Flexible departments/projects design documented 2026-11-25 (preserve) |
 
 ## Accounting Snapshot (from audit)
 
@@ -60,18 +65,20 @@ Custom ERP for **ASAS Ventures**, a Syrian company spanning:
 | Syria CoA localization | Not present |
 | Fixed assets / budgets / payroll | Not present |
 
-Details: [ACCOUNTING_CORE_AUDIT.md](ACCOUNTING_CORE_AUDIT.md), [ACCOUNTING_ROADMAP.md](ACCOUNTING_ROADMAP.md).
+Details: [ACCOUNTING_CORE_AUDIT.md](ACCOUNTING_CORE_AUDIT.md), [ACCOUNTING_ROADMAP.md](ACCOUNTING_ROADMAP.md), [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md).
 
 ## High-Level Roadmap
 
 1. ~~Bootstrap specs knowledge base~~ (done 2026-11-16).
 2. ~~Accounting core source audit~~ (done 2026-11-23).
-3. ~~`asas_account_base` Phase 1A~~ (done 2026-11-23).
-4. **Awaiting approval**: Phase 1B CoA/taxes for `asas_account_base`.
-5. Analytic costing for four departments + projects.
+3. ~~Flexible departments & project analytic design~~ (done 2026-11-25).
+4. **Phase 1 (current)**: finish foundation design consistency; open decisions (CoA, taxes, `project` app fit, accountant access approach).
+5. **Later (not started)**: implement `asas_analytic_accounting` from the preserved design when approved.
 6. Community financial reports pack.
 7. Advances, assets, budgets, payroll accounting, dashboard (ordered in accounting roadmap).
 8. Purchase/inventory adaptations for site and project material flows.
 9. HR processes tied to project delivery and timesheets.
+
+`asas_account_base` is **out of roadmap** (deprecated / do not restore).
 
 Update this section when roadmap items move to `implemented` status with real modules.
