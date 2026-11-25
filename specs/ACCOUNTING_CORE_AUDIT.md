@@ -88,7 +88,7 @@ Enabled via Settings boolean `group_analytic_accounting` (`addons/analytic/model
 | `account_debit_note` | `addons/account_debit_note/` | Debit notes |
 | `account_check_printing` | `addons/account_check_printing/` | Check printing |
 | `account_edi*` | `addons/account_edi*` | EDI / UBL / Peppol client pieces |
-| `project_account` | `addons/project_account/` | Project profitability sections from bills/costs |
+| `project_account` | `addons/project_account/` | Auto-install bridge: Analytic Items action on project + partner search context. Manifest mentions profitability sections, but **Community code does not implement** a profitability pack (verified 2026-11-25). |
 
 ### 2.7 Confirmed absent from this Community tree
 

@@ -47,5 +47,5 @@ It documents business scenarios, architecture, modules, data models, workflows, 
 - **Custom modules**: none installable; `asas_account_base` **deprecated / intentionally deleted — do not restore**; `asas_analytic_accounting` = **design** only
 - **Addons root**: `custom_addons/` (on `addons_path`)
 - **Accounting audit**: completed 2026-11-23
-- **Analytic design**: completed 2026-11-25 ([ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md)) — preserve
+- **Analytic design**: completed 2026-11-25 ([ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md)); `project`/`project_account` source verification amended same day (native dept column; thinner custom scope)
 - **Specs initialized**: 2026-11-16

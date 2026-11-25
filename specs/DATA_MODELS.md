@@ -24,13 +24,13 @@ Standard Odoo models appear only when customized or central to a documented work
 | Model | Module | Key fields / methods added | Status |
 |-------|--------|----------------------------|--------|
 | `res.company` / `res.config.settings` / `account.chart.template` | `asas_account_base` | Historical localization/currency markers & hooks | **deprecated** (do not restore) |
-| `project.project` | `asas_analytic_accounting` | optional responsible department → Departments-plan `account.analytic.account` | **design** (depends on verifying `project` app — KI-012) |
+| `project.project` | Community `project` (+ planned thin `asas_analytic_accounting`) | Native `account_id` (Project Plan) + native `x_plan{id}_id` for Departments once that plan exists; custom inherit only if auto-create / validation / UX needed | **native capable**; custom **design** optional (KI-012) |
 
 ## Relationship Map
 
 ```text
 project.project ──account_id──► account.analytic.account (Project Plan)
-project.project ──asas_department_analytic_id (planned)──► account.analytic.account (Departments Plan)
+project.project ──x_plan{N}_id (native, after Departments plan)──► account.analytic.account (Departments Plan)
 
 account.move.line ──analytic_distribution──► account.analytic.line
       (on post)              ├── account_id (project plan column)
@@ -64,7 +64,8 @@ Source-verified 2026-11-23. Full detail: [ACCOUNTING_CORE_AUDIT.md](ACCOUNTING_C
 | `account.analytic.distribution.model` | `analytic` (+ `account` criteria) | Prefill distribution rules |
 | `hr.expense` | `hr_expense` | Employee expenses → moves (`analytic.mixin`) |
 | `hr.department` / `hr.employee` | `hr` | HR org only — **not** the analytic department master |
-| `project.project` (`account_id`) | `project` | Project ↔ Project Plan analytic |
+| `project.project` (`account_id` + other plan columns via mixin) | `project` | Project ↔ Project Plan analytic; optional Departments column when plan exists |
+| `project_account` helpers | `project_account` | Analytic Items action on project (Community; not a P&L pack) |
 
 ## Update Rule
 

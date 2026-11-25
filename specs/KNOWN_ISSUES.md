@@ -15,7 +15,8 @@ Bugs, limitations, risks, and tech debt affecting the custom ERP.
 | KI-009 | high | custom_addons tree | `asas_account_base` intentionally deleted (`8c83f20`). Specs must not claim it is implemented. **Do not restore** (ADR-010). Consistency pass 2026-11-25. | mitigated (docs) | MODULE_REGISTRY.md, ADR-010 |
 | KI-010 | medium | currency policy | Policy is USD company currency + SYP transactions (ADR-008). Runtime company currency on DB `odoo_20` still **UNVERIFIED**. | open | ADR-008 |
 | KI-011 | medium | analytic UX | Community Analytic Items pivot is not a management P&L by department/project. Structured reports remain planned. | open | ANALYTIC_ACCOUNTING_DESIGN.md, asas_account_reports |
-| KI-012 | medium | `project` dependency | Analytic design assumes `project.project` + Project Plan analytic (+ optional `project_account`). Whether ASAS will run the Project app (vs analytic-only “projects”) must be verified before implementing `asas_analytic_accounting`. | open | ANALYTIC_ACCOUNTING_DESIGN.md |
+| KI-012 | medium | `project` dependency | Analytic design is **source-compatible** with Community `project` + `project_account` (native dept column via plan mixin; Analytic Items action). Whether ASAS will **run** the Project app (vs analytic-only “projects”) remains a stakeholder/runtime decision before implementing `asas_analytic_accounting`. | open | ANALYTIC_ACCOUNTING_DESIGN.md |
+| KI-013 | low | `project_account` docs drift | Community `project_account` manifest/description mentions profitability sections; implemented code only adds Analytic Items + partner context. Specs corrected 2026-11-25; ignore Enterprise-sounding marketing in that manifest. | mitigated (docs) | ACCOUNTING_CORE_AUDIT.md |
 
 ## Severity Guide
 

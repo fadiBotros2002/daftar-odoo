@@ -33,7 +33,7 @@
 | 13 | Fixed Assets | No | No | — | **Yes** | — (no `account_asset*`) | — | — | — | Greenfield `asas_asset_management` |
 | 14 | Employee Advances | No | No | — | **Yes** | Not in `hr_expense` | — | — | — | Distinct from expenses |
 | 15 | Payroll Accounting | No | No | — | **Yes** | No `hr_payroll*` | — | — | — | Needs payroll + GL bridge |
-| 16 | Dept & Project Costing | Partial | Partial | Analytic plans + projects | Thin custom (seed + optional project→dept) | `analytic`, `project`, `project_account`, `hr_expense` (+ planned `asas_analytic_accounting`) | Departments plan accounts; `project.account_id`; distribution | Analytic + project groups | Analytic Items pivot; later structured P&L | Flexible depts via analytic accounts (ADR-009); not `hr.department` |
+| 16 | Dept & Project Costing | Partial | Partial | Analytic plans + projects; native project→dept plan column | Thin custom (seed ± auto-create/validation; structured P&L later) | `analytic`, `project`, `project_account`, `hr_expense` (+ planned `asas_analytic_accounting`) | Departments plan accounts; `project.account_id` + `x_plan{id}_id`; distribution | Analytic + project groups | Analytic Items pivot; later structured P&L | Flexible depts via analytic accounts (ADR-009); project dept link native via mixin; not `hr.department` |
 
 ---
 

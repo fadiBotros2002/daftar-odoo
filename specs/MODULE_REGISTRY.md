@@ -38,7 +38,7 @@ Do **not** list `asas_account_base` as a dependency of new modules.
 | `contacts` | Partner directory UI |
 | `hr` | Employees, HR departments (org only; not analytic costing masters) |
 | `hr_expense` | Employee expenses → accounting |
-| `project` / `project_account` | Project masters ↔ Project Plan analytic (**verify install/use before analytic implementation** — see [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md) § dependencies) |
+| `project` / `project_account` | Project masters ↔ Project Plan analytic; Departments plan column native on project; Analytic Items bridge (**source OK; verify ASAS uses Project app — KI-012**) |
 
 ## How to Register a Module
 

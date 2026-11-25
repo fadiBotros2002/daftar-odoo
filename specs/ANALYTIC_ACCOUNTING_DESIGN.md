@@ -15,7 +15,7 @@ Related: [ACCOUNTING_ROADMAP.md](ACCOUNTING_ROADMAP.md), [ACCOUNTING_CORE_AUDIT.
 2. Represent **projects** as user-managed records with an **optional responsible department**.
 3. Allocate **revenues**, **expenses**, and **shared/overhead costs** to departments and/or projects using Odoo’s native analytic engine.
 4. Keep company **base currency = USD**, with **SYP** (and other) currencies available on transactions.
-5. Clearly separate **native Community capabilities** from **custom development** required later (planned module: `asas_analytic_accounting`).
+5. Clearly separate **native Community capabilities** from **custom development** required later (planned module: `asas_analytic_accounting` — mostly seed/config; department-on-project is native).
 
 ### Non-goals (this design)
 
@@ -28,7 +28,7 @@ Related: [ACCOUNTING_ROADMAP.md](ACCOUNTING_ROADMAP.md), [ACCOUNTING_CORE_AUDIT.
 
 ## 2. Source-Verified Community Baseline
 
-Evidence from Odoo 20 Community source under `addons/analytic`, `addons/account`, `addons/project`, `addons/hr` (reviewed 2026-11-25).
+Evidence from Odoo 20 Community source under `addons/analytic`, `addons/account`, `addons/project`, `addons/project_account`, `addons/hr` (and related auto bridges `sale_project` / `project_purchase` for distribution defaults). Deep `project` / `project_account` verification: 2026-11-25.
 
 ### 2.1 Core analytic models
 
@@ -55,11 +55,17 @@ Evidence from Odoo 20 Community source under `addons/analytic`, `addons/account`
 
 `account` extends applicability `business_domain` with `invoice` and `bill` (base analytic only has `general`).
 
-### 2.4 Projects
+### 2.4 Projects (`project` + `project_account`) — verified 2026-11-25
 
-- `project.project.account_id` → `account.analytic.account` on the **Project Plan**.
-- Creating a project can auto-create a matching analytic account (`_create_analytic_account`).
-- `project_account` (auto-install with `account` + `project`) adds an **Analytic Items** action filtered by the project’s analytic account — not a full P&L pack.
+| Fact | Evidence |
+|------|----------|
+| `project` depends on `analytic` (Community app) | `addons/project/__manifest__.py` |
+| `project.project` inherits `analytic.plan.fields.mixin` | `addons/project/models/project_project.py` |
+| Project Plan link | Explicit `account_id` → `account.analytic.account` (Project Plan column) |
+| Other plans on the project | Post-init `_sync_plan_column('project.project')` creates `x_plan{id}_id` for every root plan; form view patches them next to `account_id` |
+| Combined distribution helper | Mixin `_get_analytic_distribution()` returns `{ "proj[,dept…]": 100 }` from all set plan fields |
+| Analytic account auto-create | **Not** on every project create in base `project`. Method `_create_analytic_account()` exists; `hr_timesheet` calls it when `allow_timesheets` is enabled. Users can also set/create `account_id` manually on the project form. |
+| `project_account` | `auto_install` when both `account` and `project` are installed. **Community code only**: embedded **Analytic Items** action (`action_open_analytic_items` domain on `account_id`) + customer search context on partner fields. Manifest text about profitability sections is **not** implemented in this Community tree. |
 
 ### 2.5 HR departments
 
@@ -134,22 +140,25 @@ Optional later: soft link `hr.department` ↔ department analytic account (custo
 
 ### 3.3 Projects and optional responsible department
 
-| Concern | Native | Proposed ASAS rule |
-|---------|--------|--------------------|
+| Concern | Native (verified) | Proposed ASAS rule |
+|---------|-------------------|--------------------|
 | Project master | `project.project` | Users create/rename/archive projects in Project app |
-| Project costing ID | `project.account_id` on Project Plan | Always maintain a 1:1 (or shared) analytic account for costing |
-| Responsible department | **Not native** | Optional Many2one on `project.project` → Departments-plan analytic account (custom field in `asas_analytic_accounting`) |
+| Project costing ID | `project.account_id` on Project Plan | Always maintain a 1:1 (or shared) analytic account for costing (manual or via timesheets / helpers) |
+| Responsible department | **Native** once Departments root plan exists: dynamic `x_plan{id}_id` on `project.project` via `analytic.plan.fields.mixin` + `_sync_plan_column` — **no core patch, no custom field required** | Optionally set that Departments-plan field on the project form; leave empty when none |
 
-Behavior when responsible department is set (custom, planned):
+Behavior when responsible department is set (**native**):
 
-1. Store `asas_department_analytic_id` (name TBD) on the project.
-2. Prefer defaulting invoice/bill/expense analytic distribution to **both** project analytic + department analytic (100% on each plan).
+1. Set the Departments-plan column on `project.project` (UI label = plan name).
+2. Documents that call `project._get_analytic_distribution()` (notably SO/PO lines via Community `sale_project` / `project_purchase`) default to **both** project + department analytics at 100% each plan.
 3. Allow override per line (split across departments, or project-only when applicability permits).
+4. Manual invoices/bills/misc without a project-linked SO/PO still need distribution set by user or distribution model.
 
 Behavior when responsible department is empty:
 
-- Project plan may still be filled from `project.account_id`.
+- Project plan may still be filled from `account_id`.
 - Department plan left empty unless manually set or filled by a distribution model — subject to applicability (optional vs mandatory).
+
+**Custom field note (revised):** A dedicated `asas_department_analytic_id` is **optional UX polish** (stable technical name, help text, domain, validation) — **not** required for feasibility. Prefer the native plan column unless product naming/validation needs exceed stock behavior.
 
 ### 3.4 Currency policy (aligned with ADR-008)
 
@@ -232,20 +241,23 @@ Prefer these **native** patterns before building allocation engines:
 | Optional / mandatory / unavailable applicability | Per plan × domain |
 | Analytic Items pivot/graph | Community |
 | Multi-currency USD books + SYP documents | Activate currencies; set company currency USD |
-| Project Analytic Items smart button | Via `project_account` |
+| Project Analytic Items embedded action | Via `project_account` (filter on project `account_id`) |
+| Optional project → department on project form | Native `x_plan{id}_id` after Departments plan exists |
+| Default SO/PO analytic from project (+ all set plan fields) | `sale_project` / `project_purchase` call `_get_analytic_distribution()` |
 
 ### 5.2 Custom development (planned `asas_analytic_accounting`)
 
-| Feature | Why custom |
-|---------|------------|
-| Seed Departments plan + starter department accounts (data XML) | Consistency across DBs; still editable afterward |
-| Optional `project` → responsible department analytic field | Not in Community `project.project` |
-| Default distribution helper (project + department together) | UX; reduces missing department on project work |
-| Policies / views tailored to ASAS (menus, naming, help) | Product polish |
-| Validation rules beyond standard applicability (e.g. “if project set, department required”) | Stronger than stock rules |
-| Management reports: P&L / margin by department, by project, dept×project | Community pivot is raw analytic lines; finance wants structured statements |
-| Automated shared-cost allocation engine (drivers, schedules) | Only if Pattern A–C prove insufficient |
-| Optional sync with `hr.department` | Only if approved |
+| Feature | Why custom | Priority |
+|---------|------------|----------|
+| Seed Departments plan + starter department accounts (data XML) | Consistency across DBs; still editable afterward | High (config convenience) |
+| ASAS labels / help / domain on project department column | Optional polish; native field already works | Low |
+| Auto-create Project Plan analytic when project is created without timesheets | Base `project` does not always auto-create `account_id` | Medium if ASAS does not use `hr_timesheet` |
+| Validation rules beyond standard applicability (e.g. “if project set, department required”) | Stronger than stock rules | Medium after pilot |
+| Management reports: P&L / margin by department, by project, dept×project | Community pivot is raw analytic lines | High (often via `asas_account_reports`) |
+| Automated shared-cost allocation engine (drivers, schedules) | Only if Pattern A–C prove insufficient | Later |
+| Optional sync with `hr.department` | Only if approved | Later |
+
+**No longer required for MVP:** inventing a parallel Many2one for responsible department, or a custom distribution helper that only concatenates project + department (already native on the mixin).
 
 ### 5.3 Explicitly out of scope for analytic module
 
@@ -273,13 +285,13 @@ Prefer these **native** patterns before building allocation engines:
 
 ### WF-ANA-002 — Create project with optional department
 
-- **Status**: planned (project native; department link custom)
+- **Status**: planned (fully native once Departments plan exists; optional custom seed/auto-create)
 - **Actors**: PM, Finance
 - **Steps**:
   1. Create `project.project`.
-  2. Confirm / create Project Plan analytic account (`account_id`).
-  3. Optionally set responsible department analytic account (custom field when implemented; until then note department in description or use distribution models).
-- **Expected**: Project appears as costing dimension; department default available when set.
+  2. Confirm / create Project Plan analytic account (`account_id`) — manual, or auto via `hr_timesheet` when timesheets are allowed, or via a thin custom helper if desired.
+  3. Optionally set the Departments-plan field on the project form (native `x_plan{id}_id`).
+- **Expected**: Project appears as costing dimension; when department is set, linked SO/PO lines can default both plans via `_get_analytic_distribution()`.
 
 ### WF-ANA-003 — Post revenue with analytics
 
@@ -360,26 +372,27 @@ Limits: sign conventions follow analytic amount rules; not a statutory P&L; mult
 
 | Layer | Content |
 |-------|---------|
-| Depends (proposed) | `analytic`, `account`, and **`project` if Project-app masters are approved** (optional `hr` only if sync approved). **Must not** depend on deprecated `asas_account_base`. |
+| Depends (proposed) | `analytic`, `account`, and **`project` if Project-app masters are approved** (optional `hr` only if sync approved; optional `hr_timesheet` if relying on its auto-create). **Must not** depend on deprecated `asas_account_base`. |
 | Data | Departments plan + sample accounts (noupdate-friendly) |
-| Models | Inherit `project.project` (responsible department) **if** `project` is in scope; optional helpers on distribution |
+| Models | Prefer **no** new department Many2one; optionally inherit `project.project` only for auto-create `account_id`, validation, or UX labels |
 | Security | Reuse analytic / project groups; add ASAS groups only if needed |
 | Reports | Thin enhancements or defer structured P&L to `asas_account_reports` |
-| Tests | Plan presence; archive department; project with/without department; distribution defaults |
+| Tests | Plan presence; archive department; project with/without department column; SO/PO distribution defaults |
 
 Status: **design** (not implemented). No files under `custom_addons/asas_analytic_accounting/`.
 
 ### Project module dependencies to verify (before implementation)
 
-The design currently assumes Community **`project`** (and typically auto-installed **`project_account`** when `account` is present). Verify with stakeholders and a runtime check on the target DB before coding:
+Source review confirms Community **`project`** + auto-install **`project_account`** are compatible with this design **without core patches**. Stakeholder/runtime checks remain:
 
-| Check | Why it matters |
-|-------|----------------|
-| Will ASAS use the **Project** app for engagements/jobs? | If no, responsible-department field and auto Project Plan accounts need an analytic-only alternative |
-| Is `project` (and `project_account`) installed / planned on `odoo_20`? | Manifest `depends` and menus |
-| Is Project Plan ICP `analytic.project_plan` intact? | Required for project analytic column `account_id` |
-| Are PMs willing to maintain `project.project` records? | Otherwise department+project costing may be analytic accounts only |
-| License/process fit for construction vs IT service projects | May need project types/stages later — out of Phase 1 |
+| Check | Why it matters | Source status |
+|-------|----------------|---------------|
+| Will ASAS use the **Project** app for engagements/jobs? | If no, use analytic-only “projects” under Project Plan | **Open** (KI-012 / D8) |
+| Is `project` (and `project_account`) installed on `odoo_20`? | Menus and Analytic Items action | Runtime UNVERIFIED (this task: source only) |
+| Is Project Plan ICP `analytic.project_plan` intact? | Required for project analytic column `account_id` | Seeded in `analytic` data |
+| Are PMs willing to maintain `project.project` records? | Otherwise department+project costing may be analytic accounts only | **Open** |
+| Will SO/PO project links be used? | Native default of project+department distribution depends on `sale_project` / `project_purchase` | Process decision |
+| License/process fit for construction vs IT service projects | May need project types/stages later — out of Phase 1 | Later |
 
 Tracked as **KI-012**.
 
@@ -391,12 +404,13 @@ Tracked as **KI-012**.
 |----|-------|---------|----------------|
 | D1 | Company currency | USD books + SYP txns vs SYP books | **Accepted** — USD books + SYP txns (ADR-008) |
 | D2 | Department master | Analytic accounts vs `hr.department` vs custom model | **Accepted** — analytic accounts on Departments plan (ADR-009) |
-| D3 | Project↔department | Custom optional field vs convention-only (manual distribution) | Recommended: custom optional field when module is implemented |
+| D3 | Project↔department | Native Departments-plan column on `project.project` vs custom Many2one vs convention-only | **Revised recommendation**: use **native** plan column; custom field only if UX/validation needs exceed stock |
 | D4 | Department applicability | Mandatory on invoice/bill from day 1 vs pilot optional | Recommended: pilot **optional**, then mandatory |
 | D5 | Shared-cost engine | Native A–C only vs build allocation wizard | Recommended: start native; revisit after 1–2 close cycles |
 | D6 | Base-module dependency | Depend on / restore `asas_account_base` vs standalone | **Accepted** — standalone; **do not restore** base (ADR-010) |
 | D7 | Report ownership | Analytic pivots only vs early custom dept/project P&L | Recommended: pivots first; structured P&L with reports module |
-| D8 | Odoo `project` app | Use `project.project` masters vs analytic-only projects | **Open — must verify** (KI-012) |
+| D8 | Odoo `project` app | Use `project.project` masters vs analytic-only projects | **Open — must verify** (KI-012); source proves feasibility if yes |
+| D9 | Project analytic auto-create | Rely on manual / `hr_timesheet` vs thin custom on create | Recommended: decide with D8; custom only if Project used without timesheets |
 
 ---
 
@@ -415,3 +429,4 @@ Tracked as **KI-012**.
 |------|--------|
 | 2026-11-25 | Initial design from Community source review; flexible departments/projects; USD/SYP policy |
 | 2026-11-25 | Consistency review: status `design`; no restore of `asas_account_base`; project-app verification checklist (KI-012); D1/D2/D6 marked accepted |
+| 2026-11-25 | **Project/project_account source verification**: responsible department is native via plan mixin on `project.project`; `project_account` = Analytic Items only (no Community profitability pack); project analytic auto-create not universal; custom scope reduced (D3 revised, D9 added) |

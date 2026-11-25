@@ -74,7 +74,7 @@ account ──────────► asas_asset_management / asas_payroll_a
 reports + analytic ──► asas_financial_dashboard (late)
 ```
 
-`project` + `project_account` are **proposed** Community dependencies for project analytic masters — **verify** install and ASAS process fit before implementing `asas_analytic_accounting` (see design § “Project module dependencies to verify”).
+`project` + `project_account` are **source-verified compatible** Community dependencies for project analytic masters (native Project Plan link + Departments plan column on `project.project`; Analytic Items via `project_account`). Still **verify** ASAS will use the Project app and runtime install on `odoo_20` (KI-012) before implementing `asas_analytic_accounting`.
 
 ### Standard Community dependencies (install/configure, not develop)
 
@@ -86,7 +86,7 @@ reports + analytic ──► asas_financial_dashboard (late)
 | `account_debit_note` | Optional debit notes |
 | `hr` | Employees / HR org departments |
 | `hr_expense` | Expenses |
-| `project` + `project_account` | Project ↔ Project Plan analytic (**verify before implementation**) |
+| `project` + `project_account` | Project ↔ Project Plan analytic + native other-plan columns; Analytic Items (**process/runtime verify — KI-012**) |
 | `contacts` | Partner UI |
 
 ---
@@ -100,7 +100,7 @@ reports + analytic ──► asas_financial_dashboard (late)
 | 1 / 0b | Analytic departments & projects design | **done** (2026-11-25) | [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md) |
 | 1 | Accounting Foundation Design (overall) | **in progress (docs)** | This phase — **no custom module code** |
 | — | `asas_account_base` | **deprecated** | Do not restore; historical only |
-| 2 | `asas_analytic_accounting` | design → implementation when approved | Seed Departments plan; optional project→department; thin defaults |
+| 2 | `asas_analytic_accounting` | design → implementation when approved | Seed Departments plan; optional auto-create/validation/UX; prefer native project→dept column |
 | 3 | `asas_account_reports` | planned | Legal & management statements (incl. dept/project P&L) |
 | 4 | Runtime UX decision | planned | Trial Community bank recon → decide `asas_cash_bank` |
 | 5 | `asas_expenses` (if needed) + `asas_employee_advances` | planned | Expense policy + advances cycle |

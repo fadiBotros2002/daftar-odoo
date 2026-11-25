@@ -8,6 +8,20 @@ Format: newest first.
 
 ## 2026-11-25
 
+### Project / project_account source verification (analytic design correction)
+
+- **What**: Source-reviewed Community `project` and `project_account` against `ANALYTIC_ACCOUNTING_DESIGN.md`. Confirmed architecture is feasible **without core patches**. Corrected overstated custom needs: optional responsible department is **native** via `analytic.plan.fields.mixin` / `x_plan{id}_id` once a Departments plan exists; `_get_analytic_distribution()` already combines project + department for SO/PO helpers. Clarified `project_account` Community code = Analytic Items + partner context only (no profitability pack). Clarified project analytic auto-create is not universal (mainly `hr_timesheet` / manual). Revised D3; added D9; ADR-009 amended.
+- **Why**: Avoid building a redundant custom department Many2one; keep Phase 2 scope honest before implementation.
+- **Affected files**:
+  - `custom_addons/specs/ANALYTIC_ACCOUNTING_DESIGN.md`
+  - `custom_addons/specs/DECISIONS.md` (ADR-009)
+  - `custom_addons/specs/DATA_MODELS.md`, `BUSINESS_WORKFLOWS.md`
+  - `custom_addons/specs/ACCOUNTING_CORE_AUDIT.md`, `ACCOUNTING_FEATURE_MATRIX.md`, `ACCOUNTING_ROADMAP.md`
+  - `custom_addons/specs/MODULE_REGISTRY.md`, `KNOWN_ISSUES.md` (KI-012/KI-013)
+  - `custom_addons/specs/CHANGELOG.md`
+- **Affected workflows**: WF-PROJ-001, WF-ANA-002
+- **Compatibility**: documentation-only; no installs, no DB changes, no `asas_account_base` restore, no commit/push
+
 ### Specs consistency review — Phase 1 foundation design
 
 - **What**: Documentation-only consistency pass after analytic design. Corrected false claims that `asas_account_base` is implemented/installed; marked it **deprecated / do not restore** (ADR-010). Aligned module statuses (`design` / `planned` / `deprecated`). Reframed roadmap around **Phase 1 — Accounting Foundation Design** (no custom modules implemented). Ensured USD company + SYP transaction currency wording. Preserved analytic design; added `project` app verification notes (KI-012). Updated root `custom_addons/README.md`.

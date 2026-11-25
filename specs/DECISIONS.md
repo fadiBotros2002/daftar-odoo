@@ -22,11 +22,11 @@ Architecture and product decisions (lightweight ADR style). Newest first.
 | Field | Value |
 |-------|-------|
 | **Date** | 2026-11-25 |
-| **Status** | accepted (design); implementation planned |
-| **Context** | ASAS needs costing by department and project, but departments must change without code. Community provides analytic plans/accounts, distribution on moves, and project→Project Plan analytic links. `hr.department` has no analytic link. |
-| **Decision** | Use two root analytic plans: native **Project Plan** for projects, and a **Departments** plan whose analytic accounts are the department masters (create/rename/archive via UI). Optional project→department link is a thin custom field on `project.project` in planned `asas_analytic_accounting`. Prefer native distribution for shared costs before building an allocation engine. Do not hardcode department names in Python. |
-| **Alternatives considered** | Hardcoded four departments in code; use `hr.department` as costing entity; custom `asas.department` model parallel to analytic |
-| **Consequences** | Phase 2 module is mostly seed data + optional project field + UX/validation; structured dept/project P&L still may need `asas_account_reports`. Full design: [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md). |
+| **Status** | accepted (design); amended 2026-11-25 after `project` / `project_account` source verification |
+| **Context** | ASAS needs costing by department and project, but departments must change without code. Community provides analytic plans/accounts, distribution on moves, and project→Project Plan analytic links. `hr.department` has no analytic link. Source review showed `project.project` inherits `analytic.plan.fields.mixin`, so other root plans (e.g. Departments) already appear as optional columns on the project — no custom Many2one required. |
+| **Decision** | Use two root analytic plans: native **Project Plan** for projects, and a **Departments** plan whose analytic accounts are the department masters (create/rename/archive via UI). Optional project→department link uses the **native** Departments-plan field on `project.project` (not a parallel custom field unless UX/validation needs exceed stock). Prefer native distribution for shared costs before building an allocation engine. Do not hardcode department names in Python. Do not patch Odoo core. |
+| **Alternatives considered** | Hardcoded four departments in code; use `hr.department` as costing entity; custom `asas.department` model parallel to analytic; custom `asas_department_analytic_id` Many2one |
+| **Consequences** | Phase 2 `asas_analytic_accounting` shrinks toward seed data + optional auto-create/validation/UX; structured dept/project P&L still may need `asas_account_reports`. Full design: [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md). |
 
 ---
 

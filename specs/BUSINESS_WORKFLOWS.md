@@ -14,7 +14,7 @@ No custom workflows are implemented yet. Accounting workflows below reflect **Co
 
 | ID | Workflow | Actors | Status | Owning modules |
 |----|----------|--------|--------|----------------|
-| WF-PROJ-001 | Create engagement/project and analytic structure (optional responsible department) | PM, Finance | planned | `project`, `asas_analytic_accounting` (planned) |
+| WF-PROJ-001 | Create engagement/project and analytic structure (optional responsible department) | PM, Finance | planned | `project` (+ optional seed/`asas_analytic_accounting`; department via native plan column) |
 | WF-PROJ-002 | Plan tasks/phases and assign resources | PM, Team leads | planned | `project` |
 | WF-PROJ-003 | Timesheet / progress capture | Employees, PM | planned | TBD |
 | WF-PROJ-004 | Project costing vs budget | PM, Finance | planned | analytic + `asas_budget_management` (planned) |
@@ -73,7 +73,7 @@ Design reference: [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md)
 | ID | Workflow | Actors | Status | Owning modules |
 |----|----------|--------|--------|----------------|
 | WF-ANA-001 | Maintain departments as analytic accounts (create/rename/archive) | Finance | planned (native) | `analytic` (+ optional seed in `asas_analytic_accounting`) |
-| WF-ANA-002 | Create project with optional responsible department | PM, Finance | planned | `project` + custom field (**design**; verify `project` app — KI-012) |
+| WF-ANA-002 | Create project with optional responsible department | PM, Finance | planned (native department column; verify `project` app — KI-012) | `project` (+ optional `asas_analytic_accounting` seed/auto-create) |
 | WF-ANA-003 | Post revenue with project/department distribution | Accounting | planned (native) | `account`, `analytic` |
 | WF-ANA-004 | Post direct cost with analytics | Accounting | planned (native) | `account`, `hr_expense`, `analytic` |
 | WF-ANA-005 | Allocate shared/overhead costs (split, reclass, or distribution model) | Accounting | planned (native first) | `account`, `analytic` |
