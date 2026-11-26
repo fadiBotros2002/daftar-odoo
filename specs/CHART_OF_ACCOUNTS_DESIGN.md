@@ -536,7 +536,7 @@ Fiscal country on company is currently generic/`base.us` from `generic_coa` — 
 | C-PAY-1 | Payroll statutory accounts | 222000 / 222100 exist as liabilities | Contribution bases/rates undefined |
 | C-FA-1 | Depreciation | Asset + accum. dep. + 619000 | Methods/lives/residual undefined |
 | C-REV-1 | Construction revenue recognition | 412000 + optional 114000/519000 | IFRS/local % completion vs invoice TBD |
-| C-INV-1 | Inventory | 113xxx optional | Whether ASAS needs stock valuation TBD |
+| C-INV-1 | Inventory | Working codes **110100/110200** (preserve); ideal 113xxx = C-NUM-1 only | Keep & configure when stock go-live approved (ADR-015); not “archive by default” |
 | C-LEGAL-1 | Statutory CoA vs management CoA | This doc = **management/internal** proposal | Legal chart mapping for Syrian filings TBD |
 | C-AR-1 | Arabic statutory captions | Proposed Arabic UI names | Official Arabic account titles for filings TBD |
 
@@ -566,24 +566,26 @@ Fiscal country on company is currently generic/`base.us` from `generic_coa` — 
 
 ## 12. Alignment checklist
 
-| Requirement | Covered |
-|-------------|---------|
-| Cash & bank | **101404** USD, **101200** SYP bank, **101510** cash; clearing **101401–403/701** |
-| AR / AP | **121000** / **211000** |
-| Employee advances & settlements | **111500** / **214000–214100** |
-| Supplier advances & customer prepayments | **112000** / **212000** |
-| Inventory, WIP, project assets | 113xxx / 114xxx |
-| Fixed assets & accum. dep. | 151xxx / 152xxx / 619000 |
-| Taxes & statutory liabilities | 115xxx / 231xxx / 222xxx (REVIEW) |
-| Payroll liabilities | 221000–222100 |
-| Capital & RE | 301000–309999 |
-| AE / Construction / IT revenue | 411000–413000 |
-| Direct materials, labor, subcontractors | 511000–513000 |
-| Admin & operating expenses | 611000–618000 |
-| FX gains & losses | 710000 / 720000 |
-| No per-dept/project GL | Enforced in principles §1 / §7 |
-| Workflows link | Columns + §8 |
-| `asas_account_base` | Not used / not restored |
+**Working design = Preserve + Add** (existing codes + NEW free codes). Ideal renumber bands appear only under **C-NUM-1** (migration-only) and must not be treated as the live working chart.
+
+| Requirement | Working coverage (Preserve + Add) | Migrate-only ideal (C-NUM-1) |
+|-------------|-----------------------------------|------------------------------|
+| Cash & bank | **101404** USD, **101200** SYP bank, **101510** cash; clearing **101401–403/701** | Optional liquidity renumber map in §4.10 |
+| AR / AP | **121000** / **211000** | Optional → 111000 / keep AP |
+| Employee advances & settlements | **111500** / **214000–214100** | — |
+| Supplier advances & customer prepayments | **112000** / **212000** | — |
+| Inventory, WIP | **110100** / **110200** / **110500** | Ideal 113xxx / 114xxx only if C-NUM-1 |
+| Fixed assets & accum. dep. | **151xxx** / **152xxx** / **619000** (+ NEW **451000/619100/619200**) | — |
+| Taxes & statutory liabilities | Existing 131/132/251/252 + proposed REVIEW accounts | Ideal 115xxx / 231xxx if C-NUM-1 |
+| Payroll liabilities | **230000** / **230100** / **230200** (preserve) | Ideal 221xxx only if C-NUM-1 |
+| Capital & RE | **301000** / **302000** / **999998** / **999999** | Do not move RE onto 302000 |
+| AE / Construction / IT revenue | NEW **411000–413000** | — |
+| Direct materials, labor, subcontractors | NEW **511000–513000** (+ **512000** Pay-Split) | — |
+| Admin & operating expenses | Preserve **611000** / **612000** / **630000** + NEW as needed | Do not swap rent/salary onto wrong codes |
+| FX gains & losses | Preserve **441000** / **641000** | Ideal 710000 / 720000 only if C-NUM-1 |
+| No per-dept/project GL | Enforced in principles §1 / §7 | — |
+| Workflows link | Columns + §8; shorthand in BUSINESS_WORKFLOWS | — |
+| `asas_account_base` | Not used / not restored | — |
 
 ---
 
@@ -597,3 +599,4 @@ Fiscal country on company is currently generic/`base.us` from `generic_coa` — 
 | 2026-11-26 | Asset design cross-link: proposed NEW free PPE P&L accounts **451000** (disposal gain), **619100** (disposal/write-off loss), **619200** (impairment loss); open FA-GL-NEW. Still **NOT finance-approved**. See [ASSET_MANAGEMENT_DESIGN.md](ASSET_MANAGEMENT_DESIGN.md). |
 | 2026-11-26 | Inventory/project costing design cross-link: C-INV-1 lean → keep **110100/110200** on stock go-live; NEW **511500** scrap/adjustment; WIP **110500/519000** gated on C-REV-1. Still **NOT finance-approved**. See [INVENTORY_AND_PROJECT_COSTING_DESIGN.md](INVENTORY_AND_PROJECT_COSTING_DESIGN.md), ADR-015. |
 | 2026-11-26 | Payroll design cross-link: preserve **230000/230100/230200/630000**; use NEW **512000/612100** for Pay-Split / benefits; statutory REVIEW unchanged — rates not invented. Still **NOT finance-approved**. See [PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md](PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md), ADR-016. |
+| 2026-11-26 | **Final spec audit correction**: §10 C-INV-1 wording aligned with §11/ADR-015 (keep inventory accounts on stock go-live). §12 alignment checklist split into **working Preserve+Add** vs **C-NUM-1 migrate-only** columns (avoid treating 113xxx/221xxx/710000 as live working codes). Still **NOT finance-approved**. |

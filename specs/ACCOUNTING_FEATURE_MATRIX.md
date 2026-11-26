@@ -80,7 +80,11 @@
 
 ## UNVERIFIED Items
 
-- Whether local DB already has `account` installed and a chart loaded.
-- Exact admin menu tree after first login without custom group grants.
-- Practical usability of Community bank statement forms without Enterprise widget.
+**Verified (do not restate as unknown):** `account` + `analytic` installed on `odoo_20` with **50** `account.account` rows from `generic_coa` (KI-015 / CoA live inventory 2026-11-26). Policy USD company currency remains **runtime UNVERIFIED** (KI-010).
+
+Still UNVERIFIED at UI/runtime:
+
+- Exact admin menu tree after first login without custom group grants (KI-005).
+- Practical usability of Community bank statement forms without Enterprise widget (KI-006).
 - Completeness of Generic Tax Report interactive UI without `account_reports`.
+- Install state of `sale` on `odoo_20` (needed for native customer DP pilot).

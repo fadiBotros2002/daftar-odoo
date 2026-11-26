@@ -8,8 +8,9 @@ It documents business scenarios, architecture, modules, data models, workflows, 
 
 1. **Before development**: read this README, then `PROJECT_OVERVIEW.md`, `ARCHITECTURE.md`, `MODULE_REGISTRY.md`, and the relevant `modules/<module_name>.md`.
 2. **For accounting work**: also read `ACCOUNTING_CORE_AUDIT.md`, `ACCOUNTING_FEATURE_MATRIX.md`, `ACCOUNTING_ROADMAP.md`, `ANALYTIC_ACCOUNTING_DESIGN.md`, `BUSINESS_WORKFLOWS.md`, `CHART_OF_ACCOUNTS_DESIGN.md`, `ADVANCES_AND_PREPAYMENTS_DESIGN.md`, `ASSET_MANAGEMENT_DESIGN.md`, `INVENTORY_AND_PROJECT_COSTING_DESIGN.md`, `PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md`, `BUDGET_MANAGEMENT_DESIGN.md`, `FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md`, and `SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md`.
-3. **Verify against code**: treat current code under `custom_addons/` as the authority if docs and code disagree; fix the docs.
-4. **After every code change**: update the affected specs automatically — do not wait for a documentation request.
+3. **Before implementation**: read `FINAL_SPEC_AUDIT.md`, `DECISION_AND_BLOCKER_REGISTER.md`, `IMPLEMENTATION_BLUEPRINT.md`, and `END_TO_END_TEST_PLAN.md`.
+4. **Verify against code**: treat current code under `custom_addons/` as the authority if docs and code disagree; fix the docs.
+5. **After every code change**: update the affected specs automatically — do not wait for a documentation request.
 
 ## Document Index
 
@@ -35,6 +36,10 @@ It documents business scenarios, architecture, modules, data models, workflows, 
 | [BUDGET_MANAGEMENT_DESIGN.md](BUDGET_MANAGEMENT_DESIGN.md) | Budgets & financial controls (not finance/legal-approved) |
 | [FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md](FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md) | Financial statements & dashboards (not finance/legal-approved) |
 | [SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md](SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md) | Roles, SoD, approvals, audit controls (not finance/legal/HR/IT-security-approved) |
+| [FINAL_SPEC_AUDIT.md](FINAL_SPEC_AUDIT.md) | Cross-specification quality audit (2026-11-26); not production approval |
+| [DECISION_AND_BLOCKER_REGISTER.md](DECISION_AND_BLOCKER_REGISTER.md) | Consolidated open decisions & blockers |
+| [IMPLEMENTATION_BLUEPRINT.md](IMPLEMENTATION_BLUEPRINT.md) | Phased implementation roadmap (design only — not executed) |
+| [END_TO_END_TEST_PLAN.md](END_TO_END_TEST_PLAN.md) | Cross-module test matrix & sample lifecycle UAT |
 | [modules/](modules/) | Per-module specifications |
 
 ## Status Legend
@@ -49,7 +54,7 @@ It documents business scenarios, architecture, modules, data models, workflows, 
 
 ## Current Snapshot
 
-- **Phase**: **Phase 1 — Accounting Foundation Design** (documentation only; no custom modules implemented)
+- **Phase**: **Phase 1 — Accounting Foundation Design** (documentation only; no custom modules implemented). Final cross-spec audit & implementation blueprint completed 2026-11-26 — **not** finance/legal-approved; **not** production-ready.
 - **Odoo version**: 20 Community
 - **Company**: ASAS Ventures (Syria); company currency **USD**; **SYP** for transactions (ADR-008)
 - **Custom modules**: none installable; `asas_account_base` **deprecated / intentionally deleted — do not restore**; designs only: `asas_security_access`, `asas_analytic_accounting`, `asas_employee_advances`, `asas_asset_management`, `asas_project_costing` (thin/deferred), `asas_payroll_accounting`, `asas_budget_management`, `asas_account_reports`
@@ -65,4 +70,5 @@ It documents business scenarios, architecture, modules, data models, workflows, 
 - **Budget management & financial controls**: design proposal 2026-11-26 ([BUDGET_MANAGEMENT_DESIGN.md](BUDGET_MANAGEMENT_DESIGN.md)); ADR-017; Enterprise `account_budget` **absent**; **not finance/legal-approved**
 - **Financial reports & management dashboards**: design proposal 2026-11-26 ([FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md](FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md)); ADR-018; Enterprise `account_reports` **absent**; **not finance/legal-approved**
 - **Security, permissions & audit**: design proposal 2026-11-26 ([SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md](SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md)); ADR-019; thin `asas_security_access`; **not finance/legal/HR/IT-security-approved**
+- **Final cross-spec audit & blueprint**: 2026-11-26 — [FINAL_SPEC_AUDIT.md](FINAL_SPEC_AUDIT.md), [DECISION_AND_BLOCKER_REGISTER.md](DECISION_AND_BLOCKER_REGISTER.md), [IMPLEMENTATION_BLUEPRINT.md](IMPLEMENTATION_BLUEPRINT.md), [END_TO_END_TEST_PLAN.md](END_TO_END_TEST_PLAN.md)
 - **Specs initialized**: 2026-11-16

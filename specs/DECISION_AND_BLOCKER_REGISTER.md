@@ -1,0 +1,341 @@
+# Decision and Blocker Register — ASAS Ventures Accounting
+
+**Status**: living register — **documentation audit 2026-11-26**  
+**Scope**: Collects open decisions from ADRs, known issues, and domain designs.  
+**Rules**: Do **not** mark unresolved items approved. Do **not** invent Syrian legal/tax rates. Do **not** restore `asas_account_base`.
+
+**Related**: [FINAL_SPEC_AUDIT.md](FINAL_SPEC_AUDIT.md), [IMPLEMENTATION_BLUEPRINT.md](IMPLEMENTATION_BLUEPRINT.md), [DECISIONS.md](DECISIONS.md), [KNOWN_ISSUES.md](KNOWN_ISSUES.md)
+
+---
+
+## 1. Classification legend
+
+| Class | Meaning | Who decides |
+|-------|---------|-------------|
+| **TECH** | Resolvable by Odoo 20 Community source inspection / runtime verify | Technical |
+| **PRODUCT** | Product/process choice for ASAS operations | Management / Finance ops |
+| **FINANCE** | Accounting policy / CoA / recognition / presentation | Finance / Controller / Accountant |
+| **LEGAL** | Syrian tax, employment, statutory filings | Local professional (lawyer / tax adviser) |
+| **HR** | Employment / payroll policy & confidentiality | HR + Legal + Finance |
+
+| Approval status | Meaning |
+|-----------------|---------|
+| `accepted` | Formally decided (ADR or explicit sign-off) |
+| `proposed` | Working recommendation documented; **not** approved |
+| `open` | No working recommendation, or recommendation pending owner |
+| `superseded` | Replaced by later ADR |
+
+| Blocking phase | Blueprint phase that cannot complete without this decision |
+|----------------|-----------------------------------------------------------|
+| P0 | Environment / foundation |
+| P1 | CoA & journals |
+| P2 | Security & access |
+| P3 | Analytic / projects |
+| P4 | Core AR/AP/bank pilot |
+| P5 | Advances |
+| P6 | Assets |
+| P7 | Inventory & project costing |
+| P8 | Payroll |
+| P9 | Budgets |
+| P10 | Reports & dashboards |
+| GO | Go-live / production approval |
+
+---
+
+## 2. Accepted ADRs (not reopened)
+
+| ID | Title | Status | Notes |
+|----|-------|--------|-------|
+| ADR-001 | Specs knowledge base | accepted | Specs under `custom_addons/specs/` |
+| ADR-002 | Custom code only under `custom_addons/` | accepted | No core patches |
+| ADR-003 | No Syria localization in Community tree | accepted | Custom CoA/tax; no `l10n_sy*` |
+| ADR-004 | Company currency SYP | **superseded** by ADR-008 | Historical |
+| ADR-005 | Reuse Community engine; no Enterprise | accepted | |
+| ADR-006 | Custom accounting module set | accepted (amended ADR-010) | No `asas_account_base` dependency |
+| ADR-007 | Do not globally imply `group_account_user` | accepted | |
+| ADR-008 | Company currency USD; SYP transactions | accepted | Runtime still UNVERIFIED (KI-010) |
+| ADR-009 | Flexible analytic departments & projects | accepted (design) | Module not coded |
+| ADR-010 | Do not restore `asas_account_base` | accepted | Permanent |
+
+---
+
+## 3. Proposed ADRs (design documented — not policy-approved)
+
+| ID | Domain | Owner | Blocking | Status |
+|----|--------|-------|----------|--------|
+| ADR-011 | Core accounting workflows | Finance | P4 | proposed |
+| ADR-012 | Management CoA from `generic_coa` | Finance / Legal | P1 / GO | proposed — **not finance-approved** |
+| ADR-013 | Advances & prepayments | Finance / Legal / HR | P5 | proposed |
+| ADR-014 | Fixed assets & depreciation | Finance / Legal | P6 | proposed |
+| ADR-015 | Inventory & project costing | Finance | P7 | proposed |
+| ADR-016 | Payroll & employee accounting | Finance / Legal / HR | P8 | proposed |
+| ADR-017 | Budget management | Finance / Legal | P9 | proposed |
+| ADR-018 | Financial reports & dashboards | Finance / Legal | P10 | proposed |
+| ADR-019 | Security, permissions & audit | Finance / Legal / HR / IT | P2 | proposed |
+
+---
+
+## 4. Master decision register
+
+### 4.1 Chart of Accounts & localization
+
+| Stable ID | Description | Options | Working recommendation | Owner | Class | Risk | Blocks | Approval |
+|-----------|-------------|---------|------------------------|-------|-------|------|--------|----------|
+| ADR-012 | Adopt management CoA design | Accept / edit / reject | Accept as management baseline pending Syrian accountant | Finance | FINANCE | High — wrong chart | P1 | proposed |
+| C-NUM-1 | Full renumber vs preserve+add | Preserve+add / staged / full | **Preserve + Add** | Finance | FINANCE | Medium — migration risk | P1 | proposed |
+| C-TAX-1 | Tax regime & rates | Accountant-defined | Placeholder accounts only; no rates invented | Legal + Finance | LEGAL | High — compliance | P1 / GO | open |
+| C-TAX-2 | Fiscal country / positions | Replace US generic / neighbor proxy | Replace US assumption; **no** blind `l10n_*` | Legal + Finance | LEGAL | High | P1 / GO | open |
+| C-PAY-1 | Payroll statutory GL labels | Keep 230xxx REVIEW / redefine | Labels TBD; rates undefined | Legal + Finance | LEGAL | High | P8 / GO | open |
+| C-FA-1 | Asset classes & dep policy shell | Four classes / simplify | Four classes; lives = FA-LIFE-1 | Finance | FINANCE | Medium | P6 | proposed |
+| C-REV-1 | Construction revenue recognition | Invoice / WIP / % completion | **Invoice-based pilot**; reserve 110500/519000 | Finance | FINANCE | High — revenue timing | P7 / P10 | proposed |
+| C-INV-1 | Keep inventory GL active | Keep / archive | **Keep & configure** on stock go-live | Finance | FINANCE | Medium | P7 | proposed |
+| C-LEGAL-1 | Statutory vs management CoA | Dual map / management-only | Management first; statutory map later | Legal + Finance | LEGAL | High | GO | open |
+| C-AR-1 | Arabic statutory captions | UI Arabic / filing Arabic | UI proposed; filing TBD | Legal | LEGAL | Low–Med | GO | open |
+| C-EMP-1 | Create 111500 when CoA approved | Create / wait for module | **Create when CoA approved** | Finance | FINANCE | Medium | P5 | proposed |
+| C-OH-1 | Overhead clearing 619500 | Use / skip | **Skip** pilot (align W-OH-1) | Finance | FINANCE | Low | P4 | proposed |
+| C-OWN-1 | Owner's current account | Keep / archive | Management review | Management | PRODUCT | Medium | P1 | open |
+| C-POS-1 | PoS receivable 101300 | Archive / keep | **Archive** | Finance | FINANCE | Low | P1 | proposed |
+| C-PACK-1 | CoA packaging module name | Manual / new data module | Manual first; **never** `asas_account_base` | Technical | TECH | Low | P1 | proposed |
+| INV-SCRAP-1 | Scrap expense account | NEW 511500 / reuse 514000 | Prefer **511500** | Finance | FINANCE | Low | P7 | proposed |
+| FA-GL-NEW | NEW 451000 / 619100 / 619200 | Accept / alternate | Accept if free at cutover | Finance | FINANCE | Medium | P6 | proposed |
+| KI-004 | No `l10n_sy*` | — | Custom CoA/tax required | Finance / Legal | LEGAL | High | P1 / GO | open |
+
+### 4.2 Currency & FX
+
+| Stable ID | Description | Options | Working recommendation | Owner | Class | Risk | Blocks | Approval |
+|-----------|-------------|---------|------------------------|-------|-------|------|--------|----------|
+| ADR-008 | USD books + SYP txns | — | Accepted policy | Finance | FINANCE | — | — | accepted |
+| KI-010 | Runtime company currency on `odoo_20` | Verify USD / correct | Verify before posting pilot | Technical | TECH | High if wrong | P0 / P4 | open (UNVERIFIED) |
+| W-FX-1 | Analytic on FX gain/loss | Blank / Admin-Shared / project | Blank or Admin/Shared — **not** project | Finance | FINANCE | Medium — costing distortion | P4 | proposed |
+| SEC-FX-1 | FX rate change approval | Manager+SOP / dual approve | Manager + chatter | Finance | FINANCE | Medium | P2 / P4 | proposed |
+| BUD-FX-1 | Budget entry rate | Entry date / period avg | Open | Finance | FINANCE | Medium | P9 | open |
+| BUD-FX-PO-1 | Open PO commitment FX | Freeze at confirm / revalue | Open | Finance | FINANCE | Medium | P9 | open |
+| PAY-CUR-1 | Contract wage currency | USD / SYP / dual | Finance+HR | Finance + HR | HR | High | P8 | open |
+
+### 4.3 Workflows, approvals & period control
+
+| Stable ID | Description | Options | Working recommendation | Owner | Class | Risk | Blocks | Approval |
+|-----------|-------------|---------|------------------------|-------|-------|------|--------|----------|
+| ADR-011 | Native-first core workflows | Accept / edit | Accept design | Finance | PRODUCT | Medium | P4 | proposed |
+| W-APPR-1 | Document approval matrix | Chatter-only / formal before post | Chatter+SOP for core AR/AP; formal SoD for advances/payroll/budget/disposal | Finance | FINANCE | High — SoD | P2 / P4 | proposed |
+| W-OH-1 | Overhead reclass GL | Same expense + analytic / clearing accts | Same expense + analytic for pilot | Finance | FINANCE | Low | P4 | proposed |
+| W-LOCK-1 | Period lock ownership | Accountant / Controller | **Controller** owns locks | Finance | FINANCE | High — close integrity | P2 / P4 | proposed (lean accepted in security design) |
+| SEC-APPR-1 | Dual-control before post | SOP / custom matrix | Pilot SOP+`review_state`; matrix for high-risk docs | Finance | FINANCE | High | P2 | proposed |
+| SEC-THRESH-1 | USD approval thresholds | Finance sets numbers | Placeholders only until set | Finance | FINANCE | High | P2 / GO | open |
+| SEC-LOCK-UI-1 | Lock wizard vs Settings | Custom thin UI / Settings-only | Custom wizard in `asas_security_access` | Technical + Finance | PRODUCT | Medium | P2 | proposed |
+| SEC-MOD-1 | Build thin security module | Build / SOP-only | **Build thin** | Management + Technical | PRODUCT | Medium | P2 | proposed |
+
+### 4.4 Analytic / departments / projects
+
+| Stable ID | Description | Options | Working recommendation | Owner | Class | Risk | Blocks | Approval |
+|-----------|-------------|---------|------------------------|-------|-------|------|--------|----------|
+| ADR-009 | Two plans: Project + Departments | — | Accepted design | Finance | PRODUCT | — | P3 | accepted (design) |
+| D3 | Project↔department link | Native plan column / custom M2O | **Native** plan column | Technical | TECH | Low | P3 | proposed (revised) |
+| D4 | Department applicability | Optional pilot / mandatory day 1 | Optional → then mandatory | Finance | FINANCE | Medium | P3 / P4 | proposed |
+| D5 | Shared-cost engine | Native A–C / custom drivers | Native first; revisit after 1–2 closes | Finance | PRODUCT | Medium | P4 | proposed |
+| D7 | Report ownership | Pivots only / early custom P&L | Pivots first; structured with reports | Finance | PRODUCT | Medium | P10 | proposed |
+| D8 | Use Odoo `project` app | Install & use / analytic-only | **Must decide**; native bridges need Project (KI-012) | Management | PRODUCT | High | P3 / P7 | open |
+| D9 | Project analytic auto-create | Manual/timesheets / thin custom | Decide with D8 | Technical | TECH | Low | P3 | open |
+| KI-012 | Project/stock/purchase uninstalled | Install / defer | Install before inventory/project costing | Technical + Mgmt | TECH | High | P3 / P7 | open |
+
+### 4.5 Advances & prepayments
+
+| Stable ID | Description | Options | Working recommendation | Owner | Class | Risk | Blocks | Approval |
+|-----------|-------------|---------|------------------------|-------|-------|------|--------|----------|
+| ADR-013 | Advances design | Accept / edit / reject | Working design | Finance | FINANCE | Medium | P5 | proposed |
+| ADV-GL-1 | Share 111500 salary+expense | Shared+type / split GL | **Shared 111500** | Finance | FINANCE | Low | P5 | proposed |
+| ADV-TYPE-111500 | Receivable vs current asset type | receivable / current | Keep receivable; confirm | Finance | FINANCE | Low | P5 | proposed |
+| ADV-SUP-1 | Supplier advances path | 112000 / AP debit only | **112000** | Finance | FINANCE | Medium | P5 | proposed |
+| ADV-CUST-1 | DP account = 212000 | Yes / other | **Yes** (avoid income) | Finance | FINANCE | High — income misstatement | P4 / P5 | proposed |
+| ADV-PAY-1 | Payroll deduction automation | After payroll / manual JE | Manual until payroll module | Technical | PRODUCT | Medium | P5 / P8 | proposed |
+| ADV-LEGAL-1 | Syrian deduction limits & consent | Lawyer/HR review | **Mandatory before go-live** | Legal + HR | LEGAL | High | P5 / P8 / GO | open |
+| ADV-TAX-1 | Taxable benefit on advances | Accountant review | Open — do not invent | Legal + Finance | LEGAL | High | GO | open |
+| ADV-INT-1 | Interest on advances | None / charge | **None** for pilot | Finance | FINANCE | Low | P5 | proposed |
+| ADV-APPR-1 | Advance approval thresholds | Chatter / custom states | Align W-APPR-1; custom states in module | Finance | FINANCE | Medium | P5 | proposed |
+| ADV-TERM-1 | Leaver with open advance | Final settle / legal | Policy with HR | HR + Legal | HR | High | P5 / GO | open |
+| KI-016 | Advances policy unapproved | — | Block employee advances go-live | Finance / Legal | FINANCE | Medium | P5 | open |
+
+### 4.6 Fixed assets
+
+| Stable ID | Description | Options | Working recommendation | Owner | Class | Risk | Blocks | Approval |
+|-----------|-------------|---------|------------------------|-------|-------|------|--------|----------|
+| ADR-014 | Asset management design | Accept / edit / reject | Working design | Finance | FINANCE | Medium | P6 | proposed |
+| FA-LIFE-1 | Useful lives & residuals | Adviser-defined | **Mandatory before go-live** | Finance + Legal | LEGAL | High | P6 / GO | open |
+| FA-CAP-1 | Capitalization threshold USD | Policy amount / none | Finance sets | Finance | FINANCE | Medium | P6 | open |
+| FA-METH-1 | Depreciation methods | Linear / linear+DB | **Linear only** pilot | Finance | FINANCE | Low | P6 | proposed |
+| FA-FREQ-1 | Dep frequency | Monthly / Q / annual | **Monthly** | Finance | FINANCE | Low | P6 | proposed |
+| FA-ANA-1 | Analytic on depreciation | Mandatory / optional / project | Optional→recommended Dept | Finance | FINANCE | Low | P6 | proposed |
+| FA-REV-1 | Revaluation model | Cost / revaluation | **Cost only** pilot | Finance | FINANCE | Medium | P6 | proposed |
+| FA-IMP-1 | Impairment policy | Annual / ad hoc | Annual indicator; local rules TBD | Finance + Legal | LEGAL | Medium | P6 | open |
+| FA-IMP-2 | Impairment presentation | Credit accum / separate contra | Credit accum. dep. pilot | Finance | FINANCE | Medium | P6 | proposed |
+| FA-TAX-1 | Tax dep / capital allowances | Syrian adviser | Open — no rates | Legal | LEGAL | High | GO | open |
+| FA-TAXBOOK-1 | Separate tax book | No / yes later | **No** pilot | Finance | FINANCE | Low | P6 | proposed |
+| FA-COMP-1 | Component accounting | Rare / systematic | Rare | Finance | FINANCE | Low | P6 | proposed |
+| FA-POST-1 | JE per asset vs batch | Per asset / consolidated | **Per asset** pilot | Finance | FINANCE | Low | P6 | proposed |
+| FA-AUTO-1 | Auto-post vs draft review | Auto / draft | **Draft then Controller** first 3 months | Finance | FINANCE | Medium | P6 | proposed |
+| FA-DOC-1 | Attachments on disposal | Yes / no | **Yes** | Finance | FINANCE | Low | P6 | proposed |
+| FA-OPEN-1 | Opening balances | Per-asset / aggregated | Per-asset | Finance | FINANCE | Medium | P6 | proposed |
+| KI-017 | Assets policy unapproved | — | Block asset go-live | Finance / Legal | FINANCE | Medium | P6 | open |
+
+### 4.7 Inventory & project costing
+
+| Stable ID | Description | Options | Working recommendation | Owner | Class | Risk | Blocks | Approval |
+|-----------|-------------|---------|------------------------|-------|-------|------|--------|----------|
+| ADR-015 | Inventory/project costing design | Accept / edit / reject | Working design; native-first | Finance | FINANCE | High | P7 | proposed |
+| INV-VAL-1 | Periodic vs perpetual | Periodic / perpetual | Finance chooses; both documented | Finance | FINANCE | High — BS inventory | P7 | open |
+| INV-COST-1 | Cost method | AVCO / FIFO / standard | **AVCO** for site materials | Finance | FINANCE | Medium | P7 | proposed |
+| INV-AS-1 | Anglo-Saxon | On / off | Accountant with INV-VAL-1 | Finance | FINANCE | Medium | P7 | open |
+| INV-ANA-1 | Analytic before GL (periodic) | Accept / force perpetual | Document in training | Finance | FINANCE | Medium — double-count risk | P7 | proposed |
+| INV-LAND-1 | Landed costs | Install / defer | **Defer** | Management | PRODUCT | Low | P7 | proposed |
+| INV-MRP-1 | Manufacturing | Out / enable | **Out of pilot** | Management | PRODUCT | Low | — | proposed |
+| INV-ADJ-1 | Adjustment approval threshold | Policy amount | Finance sets | Finance | FINANCE | Medium | P7 | open |
+| PC-MOD-1 | Build `asas_project_costing` | After pilot / now | **After native pilot** | Technical + Finance | PRODUCT | Medium | P7 | proposed |
+| PC-LAB-1 | Labor GL timing | Analytic only / Pay-Split | Analytic until payroll; then Pay-Split | Finance | FINANCE | High — double expense | P7 / P8 | proposed |
+| KI-018 | Inventory policy unapproved | — | Block stock go-live | Finance | FINANCE | Medium | P7 | open |
+
+### 4.8 Payroll
+
+| Stable ID | Description | Options | Working recommendation | Owner | Class | Risk | Blocks | Approval |
+|-----------|-------------|---------|------------------------|-------|-------|------|--------|----------|
+| ADR-016 | Payroll accounting design | Accept / edit / reject | Working design; no Enterprise payroll | Finance + HR | FINANCE | High | P8 | proposed |
+| PAY-PROD-1 | Calc product | Full custom / import+GL / hybrid | **Hybrid** | Management + Technical | PRODUCT | High | P8 | proposed |
+| PAY-ALL-1 | Allowances account | 612100 / all 630000 | Split when material | Finance | FINANCE | Low | P8 | proposed |
+| PAY-ER-1 | Employer cost account | 630000 / 612100 | Accountant | Finance | FINANCE | Medium | P8 | open |
+| PAY-ER-ALLOC-1 | Employer project split | Follow wage / admin only | Admin only pilot | Finance | FINANCE | Low | P8 | proposed |
+| PAY-TS-1 | Role of hourly_cost | Allocation key / = GL | **Allocation key only** | Finance | FINANCE | High — double count | P8 | proposed |
+| PAY-TS-2 | Missing timesheets | Block / default admin | Default admin + exception list | Finance + HR | PRODUCT | Medium | P8 | proposed |
+| PAY-JE-1 | Move grain | Batch / per employee | Batch + analytic per employee | Finance | FINANCE | Low | P8 | proposed |
+| PAY-ACCR-1 | Unapproved at lock | Force post / misc / delay lock | Force post preferred | Finance | FINANCE | High | P8 | proposed |
+| PAY-DED-GL-1 | Other deductions GL | Net only / NEW 230300 | Recoveries→111500; statutory 230100 | Finance | FINANCE | Medium | P8 | proposed |
+| PAY-NET-1 | Negative net | No / yes with approval | **No** pilot | Finance + HR | HR | Medium | P8 | proposed |
+| PAY-TERM-1 | Termination / leave accrual | Lawyer+HR+accountant | **Mandatory before go-live** | Legal + HR | LEGAL | High | P8 / GO | open |
+| PAY-BANK-1 | Bank file format | Manual / CSV | Treasury | Management | PRODUCT | Low | P8 | open |
+| KI-019 | HR apps uninstalled + policy open | Install HR / defer payroll | Install before payroll pilot | Technical + HR | TECH | High | P8 | open |
+
+### 4.9 Budgets
+
+| Stable ID | Description | Options | Working recommendation | Owner | Class | Risk | Blocks | Approval |
+|-----------|-------------|---------|------------------------|-------|-------|------|--------|----------|
+| ADR-017 | Budget design | Accept / edit / reject | Custom `asas_budget_management`; no ENT | Finance | FINANCE | Medium | P9 | proposed |
+| BUD-HIER-1 | Company envelope hierarchy | Forced parent-child / soft rollup | Open | Finance | FINANCE | Medium | P9 | open |
+| BUD-PERIOD-1 | Control date basis | Acct / document / delivery | Open | Finance | FINANCE | Medium | P9 | open |
+| BUD-DEPTH-1 | Sub-lines / WBS | Header+lines / nested | Open | Finance | PRODUCT | Low | P9 | open |
+| BUD-RES-1 | Reserved amounts V | Off / RFQ / explicit | Open | Finance | FINANCE | Medium | P9 | open |
+| BUD-CTRL-1 | Warn vs block matrix | Matrix TBD | Finance | Finance | FINANCE | High | P9 | open |
+| BUD-APPR-1 | Amount thresholds | Finance sets | Open | Finance | FINANCE | Medium | P9 | open |
+| BUD-REV-CTRL-1 | Controls under revision | Keep B / freeze spend | Open | Finance | FINANCE | Medium | P9 | open |
+| BUD-ACT-DATE-1 | Actual cut-off | Move date / period lock | Open | Finance | FINANCE | Medium | P9 | open |
+| BUD-ACT-STK-1 | Path 1 actual source | Issue AAL / COR AML | Open — anti double-count | Finance | FINANCE | High | P9 | open |
+| BUD-ACT-TS-1 | Timesheet money in Actuals | Exclude / include estimate | **Exclude** default | Finance | FINANCE | High | P9 | proposed |
+| BUD-CAT-MAP-1 | Category mapping | GL / product / both | Open | Finance | FINANCE | Medium | P9 | open |
+| BUD-FAC-1 | ETC method | Manual / % complete | Open | Finance | FINANCE | Low | P9 | open |
+| BUD-DEP-1 | Depreciation in budgets | Exclude / memo | Open | Finance | FINANCE | Low | P9 | open |
+| BUD-ROLLOVER-1 | Year rollover wizard | Yes / no | Open | Technical | PRODUCT | Low | P9 | open |
+| BUD-OCA-1 | OCA vs ASAS-native | OCA base / ASAS-native | **ASAS-native** | Technical | TECH | Medium | P9 | proposed |
+| BUD-INSTALL-1 | Purchase/project prerequisite | Block until KI-012 | Block Phase 9 until install | Technical | TECH | High | P9 | open |
+| KI-020 | Budget policy unapproved | — | Block budget go-live | Finance | FINANCE | Medium | P9 | open |
+
+### 4.10 Reports & cash flow
+
+| Stable ID | Description | Options | Working recommendation | Owner | Class | Risk | Blocks | Approval |
+|-----------|-------------|---------|------------------------|-------|-------|------|--------|----------|
+| ADR-018 | Reports & dashboards design | Accept / edit / reject | Custom `asas_account_reports`; no ENT | Finance | FINANCE | High | P10 | proposed |
+| RPT-ENGINE-1 | Definition store | ASAS models / extend `account.report` | **ASAS models + AML engine** | Technical | TECH | Medium | P10 | proposed |
+| RPT-CF-1 | CFS method | Indirect / Direct / both | **Indirect pilot** | Finance | FINANCE | High | P10 | proposed |
+| RPT-CF-TAG-1 | Generic cash-flow tags | Retag / ignore | Open with CoA | Finance | FINANCE | High — wrong CFS | P10 | open |
+| RPT-CF-LEGAL-1 | Statutory CFS format | Adviser | Open | Legal | LEGAL | High | GO | open |
+| RPT-TAX-1 | Tax report pack | Custom / defer | Open | Legal + Finance | LEGAL | High | GO | open |
+| RPT-SIGN-1 | Presentation signs | Confirm conventions | Open | Finance | FINANCE | Medium | P10 | open |
+| RPT-COMP-1 | Comparatives default | Prior year / period / both | Open | Finance | FINANCE | Low | P10 | open |
+| RPT-AGE-1 | Aging buckets | 30/60/90+ / other | Open | Finance | FINANCE | Low | P10 | open |
+| RPT-CLOSE-1 | Year-end → 999998/999999 | Procedure & timing | Open | Finance | FINANCE | High — equity | P10 / GO | open |
+| RPT-MC-1 | Multi-company | Single / multi | **Single** first | Management | PRODUCT | Low | P10 | proposed |
+| RPT-DASH-CACHE-1 | Dashboard caching | Live / snapshot | **Live** | Technical | TECH | Low | P10 | proposed |
+| RPT-LOCALE-1 | AR/EN labels | Dual / EN only | Open | Management | PRODUCT | Low | P10 | open |
+| KI-003 | No Enterprise legal statements | Custom pack | Design exists; not coded | Technical | TECH | High | P10 | open |
+| KI-021 | Reports policy unapproved | — | Block production statements | Finance / Legal | FINANCE | High | P10 / GO | open |
+
+### 4.11 Security & audit
+
+| Stable ID | Description | Options | Working recommendation | Owner | Class | Risk | Blocks | Approval |
+|-----------|-------------|---------|------------------------|-------|-------|------|--------|----------|
+| ADR-019 | Security design | Accept / edit / reject | Native-first + thin `asas_security_access` | IT + Finance | PRODUCT | High | P2 | proposed |
+| SEC-AUDIT-1 | Legal weight of audit trail/hash | Adviser opinion | **Do not claim tamper-proof** | Legal | LEGAL | High | GO | open |
+| SEC-EVT-1 | Structured audit events | Extra model / chatter | Chatter first | Technical | TECH | Low | P2 | proposed |
+| SEC-JRNL-1 | Journal-level record rules | Yes / No | **No** single-company pilot | Technical | TECH | Low | P2 | proposed |
+| SEC-DUP-1 | Duplicate bill detection | Native / custom | Verify runtime then decide | Technical | TECH | Medium | P4 | open |
+| SEC-DUAL-1 | Controller also posting | Dual-hat / pure oversight | Dual-hat OK small team + Auditor | Management | PRODUCT | Medium | P2 | proposed |
+| SEC-CFO-1 | Separate CFO role | Separate / Controller=CFO | Controller until scale | Management | PRODUCT | Low | P2 | proposed |
+| SEC-ADMIN-1 | Production Settings access | Named admins only | 1–2 System Admins | IT | PRODUCT | High | P0 / GO | proposed |
+| KI-005 | Accountant access path | Manual grants / role packs | Design via ADR-019; not coded | Technical | TECH | High | P2 / P4 | open |
+| KI-022 | Security policy unapproved | — | Block production SoD claims | IT / Finance | PRODUCT | Medium | P2 / GO | open |
+
+### 4.12 Runtime / environment known issues (blockers)
+
+| Stable ID | Description | Options | Working recommendation | Owner | Class | Risk | Blocks | Approval |
+|-----------|-------------|---------|------------------------|-------|-------|------|--------|----------|
+| KI-001 | `addons_path` includes `custom_addons` | Mirror all envs | Confirm other envs | Technical | TECH | Medium | P0 | mitigated locally |
+| KI-002 | Conf/secrets untracked | Keep local | Do not commit secrets | Technical | TECH | High if leaked | — | open (hygiene) |
+| KI-006 | Bank recon widget ENT | Trial Community UX / custom | Trial before `asas_cash_bank` | Finance + Technical | PRODUCT | Medium | P4 | open |
+| KI-008 | Windows/Postgres collation | Explicit DB create | Match `odoo_20` collation | Technical | TECH | Medium | P0 | open |
+| KI-009 | `asas_account_base` deleted | Do not restore | **Accepted** ADR-010 | Technical | TECH | — | — | mitigated (docs) |
+| KI-011 | Analytic pivot ≠ mgmt P&L | Custom reports | ADR-018 | Finance | FINANCE | Medium | P10 | open |
+| KI-013 | `project_account` marketing drift | Ignore ENT wording | Docs corrected | Technical | TECH | Low | — | mitigated |
+| KI-014 | Workflow pilot blockers | Resolve P1–P5 prereqs | CoA, currency, access, project | Finance + Technical | PRODUCT | High | P4 | open |
+| KI-015 | CoA design not finance-approved | Approve / edit | Inventory verified ≠ approved | Finance | FINANCE | High | P1 / GO | open |
+
+---
+
+## 5. Decision class summary (counts approximate)
+
+| Class | Approximate open/proposed count | Typical blocker |
+|-------|----------------------------------|-----------------|
+| FINANCE | ~70 | CoA, valuation, recognition, budgets, reports |
+| LEGAL | ~15 | Tax, payroll statutory, deduction limits, audit weight |
+| PRODUCT / Management | ~20 | Project app, module build vs SOP, multi-company |
+| TECH | ~15 | Runtime verify, installs, engine choices |
+| HR | ~8 | Wage currency, termination, confidentiality |
+
+---
+
+## 6. Highest-risk unresolved blockers (must clear before production)
+
+1. **KI-004 / C-TAX-*** — Syrian tax & fiscal localization undefined.  
+2. **ADR-012 / KI-015** — CoA not finance-approved (50-account inventory verified only).  
+3. **C-REV-1** — Construction revenue / WIP method.  
+4. **ADV-LEGAL-1 / PAY-TERM-1 / PAY statutory** — Employment law & payroll compliance.  
+5. **INV-VAL-1 / INV-COST-1** — Inventory valuation method.  
+6. **FA-LIFE-1 / FA-TAX-1** — Asset lives & tax depreciation.  
+7. **RPT-CF-*** / **RPT-CLOSE-1** — Cash flow & equity close procedures.  
+8. **SEC-THRESH-1 / SEC-AUDIT-1** — Approval thresholds & audit legal weight.  
+9. **KI-010** — Runtime USD company currency UNVERIFIED.  
+10. **KI-012 / D8 / KI-019** — Project/stock/HR apps uninstalled on `odoo_20`.
+
+---
+
+## 7. Technical decisions resolved by source inspection (2026-11-26 audit)
+
+| Claim | Result | Evidence |
+|-------|--------|----------|
+| No Enterprise `account_reports` | Confirmed absent | No module folder |
+| No `account_budget` (upsell only) | Confirmed | `widget="upgrade_boolean"` |
+| No `account_asset` | Confirmed absent | Hooks only in CE |
+| No `hr_payroll*` | Confirmed absent | — |
+| No separate `hr_contract`; wage on `hr.version` | Confirmed | `addons/hr/models/hr_version.py` |
+| No `stock.valuation.layer`; move/`product.value` | Confirmed | `stock_account` |
+| `project.project` inherits analytic plan mixin | Confirmed | `project_project.py` |
+| `group_account_manager` ↛ `group_account_user` | Confirmed | `account_security.xml` |
+| No `l10n_sy*` | Confirmed | — |
+| Cash-flow tags exist on generic CoA | Confirmed (unreliable for ASAS CFS without remapping) | `account` data + template |
+| Types `asset_fixed` / `expense_depreciation` | Confirmed | `account_account.py` |
+| No installable custom modules under `custom_addons/` | Confirmed | Only `specs/` |
+
+These are **not** finance approvals.
+
+---
+
+## 8. Document history
+
+| Date | Change |
+|------|--------|
+| 2026-11-26 | Initial consolidated Decision and Blocker Register from Phase 1 specs audit. Documentation only; no decisions newly approved. |

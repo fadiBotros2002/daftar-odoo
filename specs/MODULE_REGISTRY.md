@@ -4,7 +4,7 @@ Inventory of all **custom** Odoo modules under `custom_addons/`.
 
 Standard Odoo modules are not listed here unless customized via a dedicated custom module.
 
-## Current reality (2026-11-25)
+## Current reality (2026-11-26)
 
 - **No custom module folders are installable** in this tree.
 - Project phase: **Phase 1 — Accounting Foundation Design** (docs only).
@@ -20,7 +20,7 @@ Standard Odoo modules are not listed here unless customized via a dedicated cust
 |----------------|--------------|--------|---------|------------|------|
 | `asas_account_base` | ASAS Accounting Base | **deprecated** (intentionally deleted; do not restore) | — | — | [modules/asas_account_base.md](modules/asas_account_base.md) |
 | `asas_security_access` | ASAS Security, Permissions & Audit Access | **design** | — | `base`, `account` (proposed) | [SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md](SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md), [modules/asas_security_access.md](modules/asas_security_access.md), ADR-019 |
-| `asas_analytic_accounting` | ASAS Analytic Accounting | **design** | — | `analytic`, `account`, `project` (proposed) | [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md) |
+| `asas_analytic_accounting` | ASAS Analytic Accounting | **design** | — | `analytic`, `account`, `project` (proposed) | [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md), [modules/asas_analytic_accounting.md](modules/asas_analytic_accounting.md) |
 | `asas_account_reports` | ASAS Accounting Reports | **design** | — | `account`, `analytic` (proposed; soft purchase/project/stock/budget/…) | [FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md](FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md), [modules/asas_account_reports.md](modules/asas_account_reports.md), ADR-018 |
 | `asas_cash_bank` | ASAS Cash & Bank | planned (conditional) | — | `account` | roadmap — defer until UX trial |
 | `asas_expenses` | ASAS Expenses | planned (optional/thin) | — | `hr_expense`, `account` | roadmap |

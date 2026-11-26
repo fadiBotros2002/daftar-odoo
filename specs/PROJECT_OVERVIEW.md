@@ -91,11 +91,12 @@ Details: [ACCOUNTING_CORE_AUDIT.md](ACCOUNTING_CORE_AUDIT.md), [ACCOUNTING_ROADM
 9. ~~Payroll & employee accounting design~~ (done 2026-11-26; awaiting finance/legal/HR approval).
 10. ~~Budget management & financial controls design~~ (done 2026-11-26; awaiting finance/legal approval).
 11. ~~Financial reports & management dashboards design~~ (done 2026-11-26; awaiting finance/legal approval).
-12. **Phase 1 (current)**: CoA/tax approval, advances/assets/inventory/payroll/budget/reports policy sign-off, `project`+`stock`+HR install decisions, accountant access, workflow sign-offs.
-13. **Later (not started)**: implement `asas_analytic_accounting` from the preserved design when approved.
-14. Implement Community financial reports pack (`asas_account_reports`) when approved.
-15. Native stock/purchase/project pilot, then thin `asas_project_costing` if needed; advances, assets, budgets, payroll, dashboard (roadmap order).
-16. HR processes tied to project delivery and timesheets.
+12. ~~Final cross-specification audit & implementation blueprint~~ (done 2026-11-26; docs only — **not** production approval).
+13. **Phase 1 (current)**: CoA/tax approval, advances/assets/inventory/payroll/budget/reports/security policy sign-offs, `project`+`stock`+HR install decisions, accountant access, workflow sign-offs — see [IMPLEMENTATION_BLUEPRINT.md](IMPLEMENTATION_BLUEPRINT.md) and [DECISION_AND_BLOCKER_REGISTER.md](DECISION_AND_BLOCKER_REGISTER.md).
+14. **Later (not started)**: implement `asas_analytic_accounting` from the preserved design when approved.
+15. Implement Community financial reports pack (`asas_account_reports`) when approved.
+16. Native stock/purchase/project pilot, then thin `asas_project_costing` if needed; advances, assets, budgets, payroll, dashboard (blueprint P5–P11).
+17. HR processes tied to project delivery and timesheets.
 
 `asas_account_base` is **out of roadmap** (deprecated / do not restore).
 

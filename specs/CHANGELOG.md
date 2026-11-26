@@ -8,6 +8,18 @@ Format: newest first.
 
 ## 2026-11-26
 
+### Final cross-specification audit & implementation blueprint (documentation only)
+
+- **What**: Completed Phase 1 cross-spec quality audit across all specs under `custom_addons/specs/`. Produced inventory of **30** Markdown specs; consistency/accounting-integrity/native-vs-custom review; consolidated decision/blocker register; ordered implementation blueprint (P0–P12, not executed); cross-module E2E test plan with sample procurement→close lifecycle. Source-reverified Community gaps (`account_reports`, `account_budget`, `account_asset`, `hr_payroll*`, no SVL, wage on `hr.version`, manager↛account_user, no `l10n_sy*`). Justified doc corrections: feature-matrix UNVERIFIED staleness; CoA §10 C-INV-1 + §12 working vs migrate-only split; added `modules/asas_analytic_accounting.md` stub. New KI-023. Policies remain **not** finance/legal-approved; system **not** production-ready; `asas_account_base` not restored. No modules/DB/code/installs/commits.
+- **Why**: Gate Phase 1 design before any implementation; surface contradictions and blockers without inventing finance/legal choices.
+- **Affected files**:
+  - `FINAL_SPEC_AUDIT.md`, `DECISION_AND_BLOCKER_REGISTER.md`, `IMPLEMENTATION_BLUEPRINT.md`, `END_TO_END_TEST_PLAN.md` (new)
+  - `modules/asas_analytic_accounting.md` (new stub)
+  - `ACCOUNTING_FEATURE_MATRIX.md`, `CHART_OF_ACCOUNTS_DESIGN.md` (corrections)
+  - `README.md`, `modules/README.md`, `MODULE_REGISTRY.md`, `PROJECT_OVERVIEW.md`, `ACCOUNTING_ROADMAP.md`, `KNOWN_ISSUES.md` (KI-023), `CHANGELOG.md`
+- **Affected workflows**: Cross-cutting; blueprint maps WF-* to phases P0–P12
+- **Compatibility**: documentation-only
+
 ### Security, permissions & audit controls design (documentation only)
 
 - **What**: Designed ASAS Ventures security on Odoo 20 Community: twelve business roles (System Admin through Internal Auditor); role–permission matrices for native accounting and designed custom modules; SoD conflict matrix (technical vs workflow vs policy); configurable approval matrix placeholders; period lock ownership; audit/chatter/hash controls with explicit **non**-claim of legal tamper-proof status; confidentiality (wage, own advances, project/dept scope); access test cases T-SEC-01..16. Source-verified native groups/`ir.access`/locks/`review_state`/restrictive audit; gaps: no maker-checker ACL on post, no Closing Lock Dates UI, no Enterprise Approvals/Studio/auditlog; `group_account_manager` ≠ full accountant (ADR-007). Proposed thin `asas_security_access` (role packs/matrix/lock UI) — **not** a security-engine rebuild; **do not** restore `asas_account_base`. ADR-019 proposed. Policies **not** finance/legal/HR/IT-security-approved. No modules/DB/code.
