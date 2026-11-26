@@ -48,4 +48,5 @@ It documents business scenarios, architecture, modules, data models, workflows, 
 - **Addons root**: `custom_addons/` (on `addons_path`)
 - **Accounting audit**: completed 2026-11-23
 - **Analytic design**: completed 2026-11-25 ([ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md)); `project`/`project_account` source verification amended same day (native dept column; thinner custom scope)
+- **Core accounting workflows**: designed 2026-11-26 ([BUSINESS_WORKFLOWS.md](BUSINESS_WORKFLOWS.md) WF-ACC-001..017); ADR-011 proposed
 - **Specs initialized**: 2026-11-16

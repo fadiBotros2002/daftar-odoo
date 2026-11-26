@@ -2,11 +2,55 @@
 
 Cross-module business processes for the custom ERP.
 
-Document end-to-end flows here. Module-specific detail belongs in `modules/<module_name>.md`.
+Document end-to-end flows here. Module-specific detail belongs in `modules/<module_name>.md`. Analytic allocation patterns: [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md). Community baseline: [ACCOUNTING_FEATURE_MATRIX.md](ACCOUNTING_FEATURE_MATRIX.md), [ACCOUNTING_CORE_AUDIT.md](ACCOUNTING_CORE_AUDIT.md).
 
 ## Status
 
-No custom workflows are implemented yet. Accounting workflows below reflect **Community capabilities** (source-verified 2026-11-23) plus **planned** ASAS customizations. Runtime end-to-end tests: **UNVERIFIED**.
+No custom workflows are implemented yet. Accounting workflows below reflect **Community capabilities** (source-verified 2026-11-23 / 2026-11-25) plus **planned** ASAS customizations. Core accounting workflow design completed **2026-11-26** (documentation only). Runtime end-to-end tests: **UNVERIFIED**.
+
+**Preserved decisions:** ADR-005 (Community engine), ADR-008 (USD company / SYP txns), ADR-009 (flexible analytic depts/projects), ADR-010 (do not restore `asas_account_base`).
+
+### Document conventions
+
+| Label | Meaning |
+|-------|---------|
+| **Native** | Available in Odoo 20 Community with configuration only |
+| **Custom** | Requires a planned ASAS module (not implemented) |
+| **ENT** | Enterprise-only — do not assume available |
+| Illustrative amounts | Example journal lines for training; not live postings |
+
+### Shared actor glossary (Accounting)
+
+| Actor | Typical Odoo groups / role | Notes |
+|-------|----------------------------|-------|
+| Requestor / Employee | Employee portal or backend user | Creates expenses, requests reimbursements |
+| Team Approver / Manager | Expense approver / project manager | Approves employee spends; not always a GL poster |
+| Accountant | `group_account_invoice` (+ ideally `group_account_user`) | Drafts/posts invoices, bills, payments; reconciles |
+| Accounting Admin | `group_account_manager` | CoA, journals, taxes, currencies, analytic plans |
+| Finance Controller | Management + readonly accounting | Reviews period close, analytic pivots, exceptions |
+| Cashier / Treasury | Invoice or basic accounting | Cash/bank payments and receipts (company policy) |
+| PM | Project user | Maintains projects / optional responsible department |
+
+Accountant menu visibility for full journal entries depends on `group_account_user` / `group_account_readonly` (KI-005, ADR-007).
+
+### Illustrative CoA shorthand (pending finance CoA approval — ADR-003)
+
+| Code label | Typical type | Use in examples |
+|------------|--------------|-----------------|
+| 1100 AR | Receivable | Customer invoices |
+| 1200 Bank USD | Bank | USD bank journal |
+| 1210 Bank SYP | Bank | SYP bank journal |
+| 1220 Cash SYP | Cash | Petty cash |
+| 1300 Liquidity Transfer | Current asset | Internal transfer suspense (`transfer_account_id`) |
+| 2100 AP | Payable | Vendor bills |
+| 2150 Employee Payable | Payable | Expense reimbursement owed to employee |
+| 4000 Revenue | Income | Customer invoices |
+| 5000 Project / Direct Cost | Expense | Direct project costs |
+| 5100 Shared Overhead | Expense | Rent, utilities before/during allocation |
+| 6100 FX Gain | Income | `income_currency_exchange_account_id` |
+| 6200 FX Loss | Expense | `expense_currency_exchange_account_id` |
+
+Exact codes/names are **open** until Syrian/ASAS CoA is approved. Examples use USD books; SYP document amounts convert at the rate on the move date.
 
 ---
 
@@ -27,48 +71,409 @@ No custom workflows are implemented yet. Accounting workflows below reflect **Co
 | WF-INV-001 | Receive materials to stock or project location | Warehouse, Site | planned | TBD |
 | WF-INV-002 | Issue materials to project / job | Warehouse, Site | planned | TBD |
 
+---
+
 ## Domain: Accounting
 
-Community engine: `account` (+ `analytic`, `hr_expense`). Custom modules: see [ACCOUNTING_ROADMAP.md](ACCOUNTING_ROADMAP.md).
+Community engine: `account` (+ `analytic`, `hr_expense`). Custom modules: see [ACCOUNTING_ROADMAP.md](ACCOUNTING_ROADMAP.md).  
+Lifecycle control points for all posting flows: **WF-ACC-017**.
 
 | ID | Workflow | Actors | Status | Owning modules |
 |----|----------|--------|--------|----------------|
-| WF-ACC-001 | Vendor bill from PO / project cost | Accounting | planned (Community models exist) | `account`, later purchase links |
-| WF-ACC-002 | Customer invoicing from project/SO | Accounting, Sales/PM | planned (Community models exist) | `account` |
+| WF-ACC-001 | Vendor bill (PO / project cost) — see detail below | Accounting, Purchase | planned (Community) | `account`, later purchase links |
+| WF-ACC-002 | Customer invoice — see detail below | Accounting, Sales/PM | planned (Community) | `account` |
 | WF-ACC-003 | Analytic distribution for multi-domain jobs (dept ± project) | Accounting, PM | planned | `analytic`, `asas_analytic_accounting` |
-| WF-ACC-004 | Register customer/vendor payment and reconcile | Accounting | planned (Community models exist) | `account` (`account.payment`, `account.payment.register`) |
-| WF-ACC-005 | Miscellaneous journal entry | Accounting | planned (group-gated in Community) | `account` (accountant group assignment still open — KI-005) |
+| WF-ACC-004 | Register customer/vendor payment and reconcile | Accounting | planned (Community) | `account` (`account.payment`, `account.payment.register`) |
+| WF-ACC-005 | Miscellaneous journal entry | Accounting | planned (group-gated) | `account` (accountant group assignment open — KI-005) |
 | WF-ACC-006 | Bank/cash statement matching | Accounting | planned (partial Community; widget ENT) | `account`, optional `asas_cash_bank` |
-| WF-ACC-007 | Period financial statements (BS/P&L/TB/GL/Aged) | Finance management | planned (custom required) | `asas_account_reports` |
-| WF-ACC-008 | Employee expense reimbursement | Employee, Manager, Accounting | planned (Community `hr_expense`) | `hr_expense`, optional `asas_expenses` |
-| WF-ACC-009 | Employee advance issue & recovery | HR, Accounting | planned (custom required) | `asas_employee_advances` |
-| WF-ACC-010 | Asset capitalization & depreciation | Accounting | planned (custom required) | `asas_asset_management` |
-| WF-ACC-011 | Payroll posting to GL | HR, Accounting | planned (custom required) | `asas_payroll_accounting` |
+| WF-ACC-007 | Period financial statements (BS/P&L/TB/GL/Aged) | Finance management | planned (**custom**) | `asas_account_reports` |
+| WF-ACC-008 | Employee expense reimbursement — see detail below | Employee, Manager, Accounting | planned (Community `hr_expense`) | `hr_expense`, optional `asas_expenses` |
+| WF-ACC-009 | Employee advance issue & recovery | HR, Accounting | planned (**custom**) | `asas_employee_advances` |
+| WF-ACC-010 | Asset capitalization & depreciation | Accounting | planned (**custom**) | `asas_asset_management` |
+| WF-ACC-011 | Payroll posting to GL | HR, Accounting | planned (**custom**) | `asas_payroll_accounting` |
+| WF-ACC-012 | Customer credit notes & receipts (paired with WF-ACC-002) | Accounting | planned (Community) | `account` |
+| WF-ACC-013 | Vendor refunds & payments (paired with WF-ACC-001) | Accounting | planned (Community) | `account` |
+| WF-ACC-014 | Direct project expenses (vendor + company-paid) | Accounting, PM, Employee | planned (Community) | `account`, `hr_expense`, `analytic` |
+| WF-ACC-015 | Cash/bank receipts, payments & internal transfers | Accounting, Treasury | planned (Community) | `account` |
+| WF-ACC-016 | USD/SYP multi-currency & exchange differences | Accounting Admin, Accountant | planned (Community config) | `account`, `base` |
+| WF-ACC-017 | Draft → review → post → reconcile → report | All finance actors | planned (mixed) | `account` + planned reports |
 
-### WF-ACC-002 — Customer Invoice (Community baseline)
+---
 
-- **Status**: planned (standard models exist; company config pending)
-- **Actors**: Accounting, Sales/PM
-- **Preconditions**: CoA loaded; sale journal; partner; products/accounts
-- **Steps**: 1. Create `account.move` `out_invoice`. 2. Confirm/post. 3. Register payment via `account.payment.register`. 4. Reconcile AR lines.
-- **Expected results**: Posted receivable and income lines; payment reconciled
-- **Exceptions**: Credit notes (`out_refund`); partial payments
-- **Modules / models**: `account.move`, `account.payment`, `account.partial.reconcile`
-- **Spec links**: [ACCOUNTING_FEATURE_MATRIX.md](ACCOUNTING_FEATURE_MATRIX.md) #3–#6
+### WF-ACC-002 / WF-ACC-012 — Customer invoices, credit notes, and receipts
 
-### WF-ACC-008 — Employee Expense (Community baseline)
+- **Status**: planned (native Community; company CoA/config pending)
+- **Business intent**: Bill customers for design, construction, or IT work; reverse or reduce with credit notes; record cash/bank receipts and clear AR.
+- **Actors & approvals**:
+  | Step | Actor | Approval |
+  |------|-------|--------|
+  | Draft invoice / credit note | Accountant (or Sales with invoice rights) | Create `account.move` |
+  | Commercial review (optional ASAS policy) | PM / Sales lead | Confirm amounts, project, currency |
+  | Post | Accountant | `action_post` |
+  | Receipt / payment | Accountant or Treasury | `account.payment.register` or inbound payment |
+  | Exception / write-off | Accounting Admin | Partial reconcile write-off account |
+- **Native models / capabilities**:
+  - `account.move` with `move_type` = `out_invoice`, `out_refund`, optional `out_receipt`
+  - Sale journal; partner receivable; product/income accounts; taxes if configured
+  - `account.payment` / `account.payment.register`; `account.partial.reconcile` / `account.full.reconcile`
+  - `analytic_distribution` on invoice lines → `account.analytic.line` on post
+  - Invoice PDF, Invoice Analysis pivot (not statutory P&L)
+- **Required GL & analytic**:
+  - GL: AR (1100), Revenue (4000), optional tax payable/receivable; Bank/Cash on receipt
+  - Analytic: Project Plan ± Departments on **income lines** (Pattern per [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md) §4.1). AR/liquidity lines normally have **no** analytic.
+- **Illustrative journal entries** (company currency USD; invoice in USD):
 
-- **Status**: planned (standard `hr_expense` exists)
-- **Actors**: Employee, Team Approver, Accounting
-- **Preconditions**: `hr_expense` installed; employee linked; expense products/accounts
-- **Steps**: 1. Draft expense. 2. Submit. 3. Approve. 4. Accountant posts (`_create_move`). 5. Pay/reconcile.
-- **Expected results**: Posted move linked to expense; optional analytic distribution
-- **Modules / models**: `hr.expense`, `account.move`
-- **Evidence**: `addons/hr_expense/models/hr_expense.py`
+  | # | Event | Debit | Credit | Analytic |
+  |---|-------|-------|--------|----------|
+  | 1 | Post invoice $10,000 for Project Alpha / Architecture | AR 10,000 | Revenue 10,000 | Revenue: `{PROJ_Alpha,DEPT_Arch}: 100` |
+  | 2 | Receive $10,000 on Bank USD | Bank USD 10,000 | AR 10,000 | — |
+  | 3 | Credit note $1,000 (defect / scope cut) | Revenue 1,000 | AR 1,000 | Same distribution as original (user copies) |
+  | 4 | SYP invoice 15,000,000 SYP @ 15,000 SYP/USD → $1,000 books | AR 1,000 | Revenue 1,000 | Project ± Dept on revenue; analytic **USD** |
+
+- **Exception cases & controls**:
+  - Partial payments / multiple receipts against one invoice — native reconcile
+  - Overpayment → residual on AR/credit; refund or leave open credit
+  - Wrong analytic after post → reverse/credit note or misc correction (locked posted lines)
+  - Draft invoices must not appear in Analytic Items until posted
+  - Credit note without matching original distribution → management P&L distortion (process control)
+- **Custom required**:
+  - Statutory aged AR, partner ledger presentation → `asas_account_reports`
+  - Mandatory multi-step commercial approval matrix beyond Community chatter → optional later policy module
+  - Auto-copy analytic from project on manual invoices without SO → thin helper / distribution model (or train users)
+- **Native vs custom**: Invoice/credit/receipt/payment/reconcile = **Native**. Legal aged AR & structured P&L = **Custom**. Enterprise Accounting dashboard aged widgets = **ENT** (absent).
+- **Preconditions**: CoA loaded; sale journal; partners; products/accounts; currencies (ADR-008); analytic plans if costing required.
+- **Spec links**: Matrix #3–#6, #8, #10, #16; WF-ANA-003; WF-ACC-016; WF-ACC-017
+
+---
+
+### WF-ACC-001 / WF-ACC-013 — Vendor bills, refunds, and payments
+
+- **Status**: planned (native Community; PO link when purchase apps adopted)
+- **Business intent**: Record supplier costs (materials, subcontractors, services); handle vendor credit notes/refunds; pay and clear AP.
+- **Actors & approvals**:
+  | Step | Actor | Action |
+  |------|-------|--------|
+  | Draft bill | Accountant / Purchase | `in_invoice` |
+  | 3-way / commercial check (policy) | Purchase / PM | Match PO/receipt or project cost acceptance |
+  | Post | Accountant | `action_post` |
+  | Payment | Accountant / Treasury | Outbound `account.payment` |
+  | Vendor refund | Accountant | `in_refund` and/or inbound payment from vendor |
+- **Native models / capabilities**:
+  - `account.move` `in_invoice` / `in_refund` / optional `in_receipt`
+  - Purchase journal; partner payable; expense/asset accounts
+  - Payments + reconcile; optional `account_debit_note` for debit notes
+  - Analytic on bill expense lines; distribution models by vendor/category
+- **Required GL & analytic**:
+  - GL: AP (2100), expense/asset (5000/…), Bank/Cash on payment, taxes if any
+  - Analytic: Project ± Department on **cost lines** (WF-ANA-004). AP/bank usually without analytic.
+- **Illustrative journal entries**:
+
+  | # | Event | Debit | Credit | Analytic |
+  |---|-------|-------|--------|----------|
+  | 1 | Bill $2,500 materials Project Alpha / Construction | Direct Cost 2,500 | AP 2,500 | Cost: `{PROJ_Alpha,DEPT_Constr}: 100` |
+  | 2 | Pay $2,500 from Bank USD | AP 2,500 | Bank USD 2,500 | — |
+  | 3 | Vendor credit $200 | AP 200 | Direct Cost 200 | Reverse same analytic |
+  | 4 | SYP bill 7,500,000 SYP @ 15,000 → $500 books | Direct Cost 500 | AP 500 | Project ± Dept; analytic USD |
+
+- **Exception cases & controls**:
+  - Bill without project when applicability mandatory → blocked until distribution set
+  - Duplicate vendor reference → use bill reference uniqueness / process check
+  - Partial payment / payment difference → write-off or leave residual
+  - Refund before credit note → temporary vendor debit; clear with `in_refund` or payment matching
+  - Capital vs expense misclassification → assets module later (WF-ACC-010); until then manual GL choice
+- **Custom required**:
+  - Aged AP / statutory payables reporting → `asas_account_reports`
+  - Strict PO 3-way match enforcement UI → depends on purchase process modules (not yet scoped)
+  - Employee advances mistaken as vendor bills → separate `asas_employee_advances` (do not abuse AP)
+- **Native vs custom**: Bills/refunds/payments = **Native**. Aged AP pack = **Custom**.
+- **Spec links**: Matrix #4–#6; WF-ANA-004; WF-ACC-016; WF-ACC-017
+
+---
+
+### WF-ACC-008 / WF-ACC-014 — Direct project expenses and reimbursements
+
+- **Status**: planned (native `hr_expense` + vendor bills; advances = custom)
+- **Business intent**: Capture project-direct costs paid by company (vendor/company card) or by employee (reimbursement), tagged to project and/or department.
+- **Actors & approvals**:
+  | Step | Actor | Action |
+  |------|-------|--------|
+  | Create expense | Employee | `hr.expense` draft |
+  | Submit | Employee | Submit |
+  | Approve | Team Approver / Manager | Approve or refuse |
+  | Post accounting | Accountant | `_create_move` / post |
+  | Reimburse (own_account) | Accountant / Treasury | Pay employee payable |
+  | Company card (`company_account`) | Accountant | Expense posts against company journal; no employee payable |
+  | Vendor-direct project cost | Accountant | Prefer WF-ACC-001 bill with analytic |
+- **Native models / capabilities**:
+  - `hr.expense` with `payment_mode`: `own_account` (employee) vs `company_account` (company card)
+  - Expense products → expense accounts; `analytic.mixin` / distribution widget
+  - Posted `account.move`; payment/reconcile for employee reimbursements
+  - Vendor bills for supplier-invoiced project costs (preferred when vendor invoice exists)
+- **Required GL & analytic**:
+  - GL: Expense (5000), Employee Payable (2150) or Bank/Cash (company card), later clear payable on reimbursement
+  - Analytic: Project ± Department on expense lines (mandatory after pilot if D4 accepted)
+- **Illustrative journal entries**:
+
+  | # | Event | Debit | Credit | Analytic |
+  |---|-------|-------|--------|----------|
+  | 1 | Employee paid $80 taxi for Project Alpha / IT (own_account) — post | Direct Cost 80 | Employee Payable 80 | `{PROJ_Alpha,DEPT_IT}: 100` |
+  | 2 | Reimburse employee from Cash SYP (converted) | Employee Payable 80 | Cash/Bank 80 | — |
+  | 3 | Company card $120 software for Project Beta / IT | Direct Cost 120 | Bank/Card journal 120 | `{PROJ_Beta,DEPT_IT}: 100` |
+  | 4 | Vendor bill for site materials (prefer bill workflow) | see WF-ACC-001 | | Project + Construction |
+
+- **Exception cases & controls**:
+  - Expense without analytic when policy requires project → refuse or block (applicability / future validation)
+  - Mixed personal + company spend on one receipt → split lines or refuse
+  - Duplicate claim vs vendor bill → process control (no native hard stop across models)
+  - Advances / cash floats → **not** covered by `hr_expense`; use planned WF-ACC-009
+  - SYP receipt with USD books → enter expense currency + rate; analytic amount in USD
+- **Custom required**:
+  - ASAS approval matrix / project-mandatory rules beyond stock → optional `asas_expenses`
+  - Employee advances & recovery → `asas_employee_advances` (**required** for that scenario)
+  - Structured project expense report → later reports / dashboard
+- **Native vs custom**: Reimbursable & company-card expenses = **Native**. Advances = **Custom**. Parallel expense engine = **Do not build**.
+- **Spec links**: Matrix #14–#16; design §4.2; WF-ANA-004; WF-ACC-009
+
+---
+
+### WF-ACC-004 / WF-ACC-006 / WF-ACC-015 — Cash and bank payments, receipts, and internal transfers
+
+- **Status**: planned (native journals/payments/statements; recon widget = ENT)
+- **Business intent**: Move liquidity for customer receipts, vendor/employee payments, and transfers between cash/bank journals (USD ↔ SYP or bank ↔ cash).
+- **Actors & approvals**:
+  | Step | Actor | Action |
+  |------|-------|--------|
+  | Configure journals & outstanding accounts | Accounting Admin | Bank/cash journals, payment methods, `transfer_account_id` |
+  | Customer receipt / vendor payment | Accountant / Treasury | Payment linked to invoice/bill or standalone |
+  | Internal transfer | Accountant / Treasury | Internal transfer payment (paired) or misc entry via liquidity transfer account |
+  | Statement encode & match | Accountant | `account.bank.statement` / lines; manual reconcile |
+  | Period review | Finance Controller | Unreconciled liquidity, suspense, transfers in transit |
+- **Native models / capabilities**:
+  - `account.journal` types `bank`, `cash`, `credit`
+  - `account.payment` (inbound/outbound; internal transfer pairing)
+  - Company `transfer_account_id` for liquidity in transit
+  - `account.bank.statement` / `account.bank.statement.line`; `account.reconcile.model`
+  - `account.move.line.reconcile()` API
+  - **Not native UI**: Enterprise bank reconciliation widget (KI-006)
+- **Required GL & analytic**:
+  - GL: Bank USD, Bank SYP, Cash SYP, Liquidity Transfer (1300), counterpart AR/AP/expense/income
+  - Analytic: usually **none** on pure liquidity lines; if posting fees/charges on the same payment, put analytic on fee expense line
+- **Illustrative journal entries**:
+
+  | # | Event | Debit | Credit | Notes |
+  |---|-------|-------|--------|-------|
+  | 1 | Customer receipt $5,000 Bank USD | Bank USD 5,000 | AR 5,000 | Reconcile AR |
+  | 2 | Vendor payment $1,200 Bank USD | AP 1,200 | Bank USD 1,200 | Reconcile AP |
+  | 3 | Internal transfer Bank USD → Cash SYP (books USD) | Liquidity Transfer 500 | Bank USD 500 | Outbound leg |
+  | 4 | Receive leg in Cash SYP journal | Cash SYP 500 | Liquidity Transfer 500 | Clear transfer; FX if currencies differ — WF-ACC-016 |
+  | 5 | Bank fee $15 on USD account | Bank Fee Expense 15 | Bank USD 15 | Optional dept analytic on fee |
+
+- **Exception cases & controls**:
+  - Transfer stuck on Liquidity Transfer → second leg missing or mis-dated
+  - Duplicate payment vs statement line → reconcile carefully; undo reconciliation if needed
+  - Cash shortage / overage → misc entry with approval + optional Admin dept analytic
+  - Paying from wrong currency journal → FX noise; correct journal + rate
+  - Community statement UX may be slow for high volume → pilot before building `asas_cash_bank`
+- **Custom required**:
+  - Bank recon widget / assisted matching UX → `asas_cash_bank` **only if** pilot fails (roadmap conditional)
+  - Cashflow statutory report pack → partly Community Cashflow Analysis; full treasury pack TBD
+- **Native vs custom**: Payments, transfers, statements, manual reconcile = **Native**. Enterprise recon widget = **ENT**. Custom cash UX = **Conditional**.
+- **Spec links**: Matrix #5, #7, #12; KI-006; WF-ACC-016; WF-ACC-017
+
+---
+
+### WF-ACC-003 / WF-ANA-003 / WF-ANA-004 — Allocation of revenue and direct costs to projects and departments
+
+- **Status**: planned (native analytic distribution; seed/validation optional custom)
+- **Business intent**: Every material revenue and direct cost lands on flexible Project and/or Department analytic accounts so management can review performance without changing code when org/projects change.
+- **Actors & approvals**:
+  | Step | Actor | Action |
+  |------|-------|--------|
+  | Maintain departments / projects | Finance / PM | WF-ANA-001, WF-ANA-002 |
+  | Set distribution on documents | Accountant (or defaults from SO/PO/project) | `analytic_distribution` |
+  | Enforce completeness | Accounting Admin | Plan applicability optional → mandatory after pilot (D4) |
+  | Review | Finance Controller / PM | Analytic Items pivot |
+- **Native models / capabilities**:
+  - `account.analytic.plan` / `account.analytic.account` / `account.analytic.line`
+  - `analytic_distribution` on move lines, expenses; `_create_analytic_lines()` on post
+  - `account.analytic.distribution.model`; `account.analytic.applicability`
+  - `project.project` `account_id` + native Departments column `x_plan{id}_id`
+  - SO/PO defaults via `sale_project` / `project_purchase` `_get_analytic_distribution()` when those apps used
+- **Required GL & analytic**:
+  - GL unchanged (revenue/expense accounts as usual)
+  - Analytic keys: Project Plan column `account_id`; Departments `x_plan{N}_id`
+  - Typical direct job: `{PROJ_ID,DEPT_ID}: 100`
+  - Split revenue 60/40 depts, no project: `{DEPT_A: 60, DEPT_B: 40}`
+- **Illustrative journal entries** (GL same as invoice/bill; analytic shown):
+
+  | # | Event | GL | Analytic slices |
+  |---|-------|----|-----------------|
+  | 1 | Invoice $10,000 Project Alpha / Architecture | Dr AR / Cr Revenue 10,000 | Revenue line `{Alpha,Arch}: 100` |
+  | 2 | Bill $2,500 Project Alpha / Construction | Dr Cost / Cr AP 2,500 | Cost `{Alpha,Constr}: 100` |
+  | 3 | Retainer $6,000 split Arch 60 / IT 40 | Dr AR / Cr Revenue 6,000 | `{Arch}: 60`, `{IT}: 40` |
+  | 4 | Cost split one project two depts | Dr Cost 1,000 / Cr AP | `{P,Arch}: 50`, `{P,IT}: 50` |
+
+- **Exception cases & controls**:
+  - Posted without analytic → missing from dept/project pivots; use credit note / reverse & repost or misc reclass
+  - Project without `account_id` → cannot tag Project Plan until analytic created (manual / timesheets / future thin custom — D9)
+  - `project` app not used → analytic-only “projects” under Project Plan (KI-012 / D8)
+  - Department renamed/archived → archive (`active=False`); do not delete accounts with history
+- **Custom required**:
+  - Seed Departments plan + starter accounts → `asas_analytic_accounting` (convenience)
+  - Auto-create project analytic without timesheets → optional thin custom (D9)
+  - Structured management P&L by dept/project → `asas_account_reports` (KI-011)
+  - “If project set, department required” beyond stock applicability → optional validation
+- **Native vs custom**: Allocation engine = **Native**. Seed/UX/validation = **Thin custom**. Management P&L = **Custom reports**.
+- **Spec links**: ANALYTIC_ACCOUNTING_DESIGN.md §3–§5; ADR-009; WF-ANA-001..004
+
+---
+
+### WF-ANA-005 — Shared overhead allocation across departments
+
+- **Status**: planned (native Patterns A–C first; driver engine later / approval D5)
+- **Business intent**: Spread rent, utilities, admin salaries, shared software, etc. across departments (rarely projects) without hardcoding department lists.
+- **Actors & approvals**:
+  | Step | Actor | Action |
+  |------|-------|--------|
+  | Choose allocation key for the period | Finance Controller | e.g. 40/35/25 headcount or fixed % |
+  | Book original cost | Accountant | Bill or misc to Shared/Admin or split immediately |
+  | Allocate (if not split at entry) | Accountant | Misc journal reclass (Pattern B) |
+  | Review | Finance Controller | Analytic pivot by department; memo of key used |
+- **Native patterns** (prefer in order):
+
+  | Pattern | Mechanism | When |
+  |---------|-----------|------|
+  | **A. Split at entry** | Bill/misc line distribution % across department analytics | Split known at booking |
+  | **B. Shared then reclass** | Post to Administration/Shared dept; month-end misc redistributes | Keys arrive later |
+  | **C. Distribution model** | Prefill by vendor/category/account prefix | Repeatable defaults (e.g. ISP → IT 100%) |
+  | **D. Applicability** | Mandatory department on bill/general | Forces capture; does not compute keys |
+
+- **Required GL & analytic**:
+  - GL: Overhead expense (5100) — often **same** expense account before/after analytic reclass; or clearing account if finance prefers explicit reclass accounts (open CoA choice)
+  - Analytic: source Shared/Admin; targets Architecture, Construction, IT, …
+  - Projects usually **omitted** on pure overhead unless a project-specific shared charge
+- **Illustrative journal entries** (Pattern B — rent $3,000):
+
+  | # | Event | Debit | Credit | Analytic |
+  |---|-------|-------|--------|----------|
+  | 1 | Post landlord bill | Overhead 3,000 | AP 3,000 | `{DEPT_Shared}: 100` |
+  | 2 | Month-end allocate 40/35/25 Arch/Constr/IT | Overhead 3,000 | Overhead 3,000 | Cr reverse Shared 100%; Dr `{Arch}:40,{Constr}:35,{IT}:25` *(via balanced misc lines / distribution)* |
+
+  Pattern A alternative: single bill line distributions `{Arch:40, Constr:35, IT:25}` — no second entry.
+
+- **Exception cases & controls**:
+  - Percentages ≠ 100% on mandatory plan → Odoo validation error
+  - Changing keys mid-year without documentation → audit risk; store key in entry memo/attachment
+  - Allocating onto projects by accident → pollutes job margin; prefer department-only for corporate overhead
+  - Closed period → cannot post; use next open period with clear dating policy (open decision)
+- **Custom required**:
+  - Automatic headcount/revenue/m² drivers, scheduled cascading allocation → custom engine (**only if** D5 approves after 1–2 close cycles)
+  - Allocation worksheet UI → custom (not in Community)
+- **Native vs custom**: Patterns A–C = **Native**. Driver-based allocation wizard = **Custom / later**.
+- **Spec links**: ANALYTIC_ACCOUNTING_DESIGN.md §4.3; D5; WF-ANA-006
+
+---
+
+### WF-ACC-016 — USD / SYP multi-currency handling and exchange differences
+
+- **Status**: planned (native multi-currency; rate feed optional later; runtime company currency UNVERIFIED — KI-010)
+- **Business intent**: Keep statutory/management books in **USD** (ADR-008) while allowing invoices, bills, expenses, and cash in **SYP** (and other currencies); recognize FX gains/losses on payment/reconcile when rates move.
+- **Actors & approvals**:
+  | Step | Actor | Action |
+  |------|-------|--------|
+  | Set company currency USD; activate SYP | Accounting Admin | `res.company.currency_id`, activate `base.SYP` |
+  | Maintain FX rates | Accounting Admin | Manual `res.currency.rate` (live feed = ENT flag / future custom) |
+  | Post multi-currency documents | Accountant | Document currency + rate date |
+  | Pay / reconcile | Accountant | System creates exchange difference moves when USD balances diverge |
+  | Review FX accounts | Finance Controller | FX gain/loss for period |
+- **Native models / capabilities**:
+  - `res.currency`, `res.currency.rate`; `group_multi_currency` when >1 active currency
+  - Move/line `currency_id`, `amount_currency`, company `balance`
+  - Company `income_currency_exchange_account_id` / `expense_currency_exchange_account_id`
+  - Exchange difference moves on reconcile / payment register when rates differ
+  - Analytic amounts always in **company currency (USD)**
+  - Live automatic rates: Enterprise upgrade flag — **not** assumed
+- **Required GL & analytic**:
+  - GL: AR/AP/Bank in multicurrency; FX Gain (6100); FX Loss (6200); correctly configured bank journals per currency
+  - Analytic: generally **do not** put FX gain/loss on projects unless policy says otherwise (recommend Admin/Shared or blank — **open decision W-FX-1**)
+- **Illustrative journal entries**:
+
+  | # | Event | Debit | Credit | Notes |
+  |---|-------|-------|--------|-------|
+  | 1 | Invoice 15,000,000 SYP @ 15,000 = $1,000 | AR 1,000 | Revenue 1,000 | `amount_currency` 15,000,000 SYP; analytic USD on revenue |
+  | 2 | Later receipt when rate 15,300 SYP/USD (same 15,000,000 SYP ≈ $980.39) | Bank 980.39 | AR 980.39 | Partial story simplified |
+  | 3 | FX loss on reconcile (illustrative $19.61) | FX Loss 19.61 | AR 19.61 | Exact split follows Odoo exchange move; amounts illustrative |
+  | 4 | Opposite rate move | AR / Bank as generated | FX Gain | Income exchange account |
+
+  *Note:* Real Odoo exchange difference entries follow reconcile algorithms (see Community tests); train accountants on system-generated exchange moves rather than hand-posting FX when using standard payment register.
+
+- **Exception cases & controls**:
+  - Missing FX gain/loss accounts → payment/reconcile may fail or mis-post
+  - Stale rates → silent misstatement; require periodic rate update SOP
+  - Mixing company-currency payment against foreign invoice incorrectly → unexpected residuals
+  - Internal transfer USD bank ↔ SYP cash → transfer account + possible FX on legs
+  - Changing company currency after go-live → **forbidden** without migration project
+- **Custom required**:
+  - Automated official FX feed → future custom or external import (not Community live rates)
+  - SYP presentation of analytic/management P&L → optional later (design §7.2 low priority)
+  - CoA packaging for FX accounts in ASAS chart → open with ADR-003
+- **Native vs custom**: Multi-currency documents + exchange on reconcile = **Native**. Live rate service = **ENT / custom**. SYP management presentation = **Optional custom**.
+- **Spec links**: ADR-008; Matrix #8; KI-010; analytic design §3.4
+
+---
+
+### WF-ACC-017 — Draft, review, post, reconcile, and reporting
+
+- **Status**: planned (native lifecycle for moves/payments; statutory reports = custom)
+- **Business intent**: One control spine for all accounting workflows: nothing hits GL/analytic pivots until posted; nothing is “closed” until reconciled where applicable; period reporting uses Community pivots short-term and ASAS statements when built.
+- **Actors & approvals** (generic gate model — detailed matrix open decision W-APPR-1):
+
+  | Gate | Draft | Review | Post | Reconcile | Report |
+  |------|-------|--------|------|-----------|--------|
+  | Invoice / bill | Accountant | Optional PM/Purchase | Accountant | AR/AP via payment | Invoice Analysis; later Aged |
+  | Payment | Treasury/Accountant | Dual control optional | Accountant | Match invoice/bill/statement | Payment receipt PDF |
+  | Expense | Employee | Manager | Accountant | Pay employee if needed | Analytic / expense lists |
+  | Misc / allocation | Accountant | Controller (overhead) | Accountant (`group_account_user`) | N/A or transfer clear | Analytic pivot |
+  | Bank statement | Accountant | — | Statement lines → moves | Match payments/fees | Statement PDF; Cashflow Analysis |
+  | Period close | — | Controller checklist | Lock dates (native) | Clear suspense/transfer | BS/P&L/TB/GL (**custom**) |
+
+- **Native models / capabilities**:
+  - Move states: draft → posted; reset to draft / cancel per ACL and period lock
+  - `action_post`, payment register, `reconcile()`, bank statement flows
+  - Lock dates / fiscal periods (company settings)
+  - Community reports: Invoice Analysis, Analytic Items, Cashflow Analysis, PDFs
+  - **Missing**: Balance Sheet, P&L, Trial Balance, General Ledger, Aged AR/AP as Enterprise pack (KI-003)
+- **Required GL & analytic**:
+  - All workflows above; reporting reads posted `account.move.line` + `account.analytic.line`
+  - Draft documents excluded from legal and analytic actuals
+- **Illustrative period sequence** (amounts symbolic):
+
+  | Day | Step | Example |
+  |-----|------|---------|
+  | 1–28 | Draft & post operational docs | Invoices, bills, expenses, payments |
+  | 28 | Review unposted drafts | List draft moves / expenses |
+  | 28 | Overhead allocation Pattern B | Misc $3,000 rent split |
+  | 29 | Reconcile AR/AP/bank | Clear open items; FX moves auto |
+  | 30 | Analytic review | Pivot by dept/project |
+  | 30 | Statutory pack | **Blocked** until `asas_account_reports` — interim: export journal items / trial from tools |
+
+- **Exception cases & controls**:
+  - Posting without `group_account_user` where misc required → KI-005
+  - Reconcile in closed period → blocked by lock dates
+  - Reporting off draft data → invalid; enforce posted-only SOP
+  - Enterprise dashboard links to Aged/P&L silently absent → do not treat as available
+- **Custom required**:
+  - `asas_account_reports` for BS/P&L/TB/GL/Aged
+  - Accountant access grant approach (not restoring `asas_account_base`) — open foundation topic
+  - Optional approval workflow engine if dual control mandated beyond chatter
+- **Native vs custom**: Draft/post/pay/reconcile/lock = **Native**. Legal & aged statement pack = **Custom**. Enterprise report menus = **ENT**.
+- **Spec links**: KI-003, KI-005, KI-006; WF-ACC-001..016; roadmap Phase 3 reports
+
+---
 
 ## Domain: Analytic Costing (Departments & Projects)
 
-Design reference: [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md). Mostly **native** Community analytic; custom only where noted.
+Design reference: [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md). Mostly **native** Community analytic; custom only where noted. Detailed posting examples for revenue, direct cost, and overhead are in WF-ACC-003 / WF-ANA-005 above.
 
 | ID | Workflow | Actors | Status | Owning modules |
 |----|----------|--------|--------|----------------|
@@ -79,13 +484,77 @@ Design reference: [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md)
 | WF-ANA-005 | Allocate shared/overhead costs (split, reclass, or distribution model) | Accounting | planned (native first) | `account`, `analytic` |
 | WF-ANA-006 | Review performance by department/project | Finance, management | planned | analytic pivot; later reports modules |
 
+### WF-ANA-001 — Maintain departments (dynamic)
+
+- **Status**: planned (native-capable; optional seed via custom data)
+- **Actors**: Accounting Admin / Finance
+- **Preconditions**: Analytic Accounting enabled; Departments root plan exists
+- **Steps**: 1. Open Analytic Plans / Accounts. 2. Create department analytic under Departments plan. 3. Rename as needed. 4. Archive via `active=False` (do not delete if lines exist).
+- **Expected results**: Org changes without module upgrade
+- **Exceptions**: Delete with history → forbidden; use archive
+- **Modules / models**: `account.analytic.plan`, `account.analytic.account`
+- **Spec links**: ANALYTIC_ACCOUNTING_DESIGN.md §6; ADR-009
+
+### WF-ANA-002 — Create project with optional department
+
+- **Status**: planned (native once Departments plan exists; optional custom seed/auto-create)
+- **Actors**: PM, Finance
+- **Preconditions**: `project` installed (KI-012); Project Plan ICP intact
+- **Steps**: 1. Create `project.project`. 2. Ensure Project Plan analytic (`account_id`) — manual, `hr_timesheet`, or future thin helper. 3. Optionally set Departments-plan field on project.
+- **Expected results**: Costing dimension ready; SO/PO can default both plans when helpers installed
+- **Exceptions**: Project app not used → analytic-only projects (D8)
+- **Modules / models**: `project.project`, `account.analytic.account`
+- **Spec links**: design §3.3; D8/D9; KI-012
+
+### WF-ANA-003 / WF-ANA-004 / WF-ANA-005 / WF-ANA-006
+
+See expanded accounting sections WF-ACC-003, WF-ANA-005, and design §6. WF-ANA-006 remains: Analytic Items pivot short-term; structured P&L via `asas_account_reports` medium-term.
+
+---
+
 ## Domain: HR
 
 | ID | Workflow | Actors | Status | Owning modules |
 |----|----------|--------|--------|----------------|
 | WF-HR-001 | Employee on project assignment | HR, PM | planned | `hr`, `project` |
 | WF-HR-002 | Attendance / leave affecting delivery capacity | HR, Employees | planned | TBD |
-| WF-HR-003 | HR org departments (separate from analytic costing departments) | HR | planned | `hr.department` (optional future sync to analytic — see design decision D2) |
+| WF-HR-003 | HR org departments (separate from analytic costing departments) | HR | planned | `hr.department` (optional future sync to analytic — design decision D2) |
+
+---
+
+## Prerequisites checklist (before runtime pilot of these workflows)
+
+| # | Prerequisite | Status |
+|---|--------------|--------|
+| P1 | Company currency **USD**; **SYP** activated; FX rates SOP | Policy accepted; runtime UNVERIFIED (KI-010) |
+| P2 | CoA + taxes approved and loaded | Open (ADR-003, KI-004) |
+| P3 | Sale/purchase/bank/cash/general journals; payment methods; transfer + FX accounts | Config pending |
+| P4 | Analytic Accounting enabled; Project Plan intact; Departments plan + starter accounts | Design ready; not configured in this task |
+| P5 | Accountant access path (`group_account_user`) without forbidden global imply | Open (KI-005, ADR-007/010) |
+| P6 | Decide use of Odoo `project` (+ install `project` / `project_account` on `odoo_20`) | Open (KI-012); **not currently installed** per project decision |
+| P7 | Install/configure `hr_expense` if reimbursements in scope for pilot | Process decision |
+| P8 | Dual-control / approval matrix policy (W-APPR-1) | Open |
+| P9 | Shared-cost method for first close (A vs B) and whether driver engine needed (D5) | Recommended: native A/B first |
+| P10 | Do **not** restore `asas_account_base` | Accepted (ADR-010) |
+
+---
+
+## Decisions requiring approval (workflow design)
+
+| ID | Topic | Options | Recommendation |
+|----|-------|---------|----------------|
+| W-APPR-1 | Document approval matrix | Chatter-only vs formal multi-level approve before post | Start chatter + role SOP; custom approve only if audit demands |
+| W-FX-1 | Analytic on FX gain/loss | Blank vs Admin/Shared department | Blank or Admin/Shared — **not** project |
+| W-OH-1 | Overhead reclass GL | Same expense account + analytic only vs dedicated allocation clearing accounts | Same expense + analytic for pilot (simpler) |
+| W-LOCK-1 | Period lock ownership | Accountant vs Controller-only lock dates | Controller owns lock; Accountant posts within open period |
+| D4 | Department applicability | Optional pilot vs mandatory day 1 | Pilot optional → then mandatory (from analytic design) |
+| D5 | Shared-cost engine | Native A–C vs custom drivers | Native first (from analytic design) |
+| D8 | Use `project` app | Install & use vs analytic-only projects | **Must decide** before Phase 2 (KI-012) |
+| D9 | Project analytic auto-create | Manual / timesheets vs thin custom | Decide with D8 |
+
+Preserved accepted ADRs are **not** reopened: ADR-005, ADR-008, ADR-009, ADR-010.
+
+---
 
 ## Template for New Workflow Entries
 
@@ -98,5 +567,6 @@ Design reference: [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md)
 - **Expected results**: …
 - **Exceptions**: …
 - **Modules / models**: …
+- **Native vs custom**: …
 - **Spec links**: …
 ```

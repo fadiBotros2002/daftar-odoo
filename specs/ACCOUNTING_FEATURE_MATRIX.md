@@ -1,6 +1,7 @@
 # Accounting Feature Matrix — Odoo 20 Community
 
-**Date**: 2026-11-23  
+**Date**: 2026-11-23 (workflow cross-links updated 2026-11-26)  
+**Workflow design**: Detailed AR/AP/expense/bank/analytic/FX/lifecycle processes in [BUSINESS_WORKFLOWS.md](BUSINESS_WORKFLOWS.md).  
 **Legend**:
 
 | Label | Meaning |

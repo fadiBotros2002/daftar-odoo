@@ -6,6 +6,25 @@ Format: newest first.
 
 ---
 
+## 2026-11-26
+
+### Core accounting workflows design (documentation only)
+
+- **What**: Designed and documented ASAS Ventures core accounting workflows on Odoo 20 Community: customer invoices/credit notes/receipts; vendor bills/refunds/payments; direct project expenses & reimbursements; cash/bank payments/receipts/internal transfers; revenue & direct-cost analytic allocation; shared overhead allocation; USD/SYP multi-currency & exchange differences; draft→review→post→reconcile→report lifecycle. Each workflow specifies actors/approvals, Community models, GL/analytic needs, illustrative journal entries, exceptions/controls, and native vs custom split. Preserved ADR-005/008/009/010; did not restore `asas_account_base`; no modules, installs, DB changes, or commits.
+- **Why**: Complete Phase 1 foundation design so finance can approve process before any custom code.
+- **Affected files**:
+  - `custom_addons/specs/BUSINESS_WORKFLOWS.md` (primary)
+  - `custom_addons/specs/ANALYTIC_ACCOUNTING_DESIGN.md` (cross-links / history)
+  - `custom_addons/specs/ACCOUNTING_ROADMAP.md`
+  - `custom_addons/specs/DECISIONS.md` (ADR-011 proposed workflow decisions)
+  - `custom_addons/specs/README.md`
+  - `custom_addons/specs/KNOWN_ISSUES.md` (KI-014)
+  - `custom_addons/specs/CHANGELOG.md`
+- **Affected workflows**: WF-ACC-001..017, WF-ANA-001..006 (detail expanded)
+- **Compatibility**: documentation-only; no Odoo core/module/DB changes
+
+---
+
 ## 2026-11-25
 
 ### Project / project_account source verification (analytic design correction)

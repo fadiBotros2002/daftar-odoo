@@ -1,7 +1,7 @@
 # Accounting Roadmap — ASAS Ventures (Odoo 20 Community)
 
 **Current phase**: **Phase 1 — Accounting Foundation Design** (documentation only; no custom modules implemented)  
-**Design complete**: Community accounting audit (2026-11-23); flexible departments/projects analytic design (2026-11-25)  
+**Design complete**: Community accounting audit (2026-11-23); flexible departments/projects analytic design (2026-11-25); **core accounting workflows** (2026-11-26)  
 **Constraint**: Community only; no Enterprise; no paid Accounting subscription; no core patches.  
 **Deprecated**: `asas_account_base` — intentionally deleted; **do not restore** (ADR-010).
 
@@ -98,7 +98,8 @@ reports + analytic ──► asas_financial_dashboard (late)
 | 1 / 0 | Specs knowledge base | **done** (2026-11-16) | `specs/` |
 | 1 / 0a | Accounting core audit | **done** (2026-11-23) | Audit + matrix + early roadmap |
 | 1 / 0b | Analytic departments & projects design | **done** (2026-11-25) | [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md) |
-| 1 | Accounting Foundation Design (overall) | **in progress (docs)** | This phase — **no custom module code** |
+| 1 / 0c | Core accounting workflows design | **done** (2026-11-26) | [BUSINESS_WORKFLOWS.md](BUSINESS_WORKFLOWS.md) WF-ACC-001..017 detail |
+| 1 | Accounting Foundation Design (overall) | **in progress (docs)** | Remaining: CoA/tax approval, access path, project-app decision, runtime config — **no custom module code** |
 | — | `asas_account_base` | **deprecated** | Do not restore; historical only |
 | 2 | `asas_analytic_accounting` | design → implementation when approved | Seed Departments plan; optional auto-create/validation/UX; prefer native project→dept column |
 | 3 | `asas_account_reports` | planned | Legal & management statements (incl. dept/project P&L) |
@@ -133,8 +134,9 @@ Former `asas_account_base` scope that remains **unsolved as design/config**:
 | Analytic plans ownership | Dedicated `asas_analytic_accounting` | **accepted** (ADR-009) |
 | Multi-company | Single company first | proposed |
 | Company currency | USD books vs SYP books | **accepted** USD + SYP txns (ADR-008) |
-| Analytic open decisions D2–D7 (D1 currency accepted) | See design §10 | pending where not yet confirmed |
-| Use of Odoo `project` app for costing masters | Use `project.project` vs analytic-only projects | **must verify** before Phase 2 implementation |
+| Analytic open decisions D4/D5/D7–D9 (D1/D2/D3/D6 settled) | See design §10 | pending where not yet confirmed |
+| Use of Odoo `project` app for costing masters | Use `project.project` vs analytic-only projects | **must verify** before Phase 2 implementation (`project`/`project_account` not currently on `odoo_20`) |
+| Workflow approvals / FX analytic / overhead GL (W-APPR-1, W-FX-1, W-OH-1, W-LOCK-1) | See [BUSINESS_WORKFLOWS.md](BUSINESS_WORKFLOWS.md) + ADR-011 | **proposed** |
 
 ---
 
@@ -153,5 +155,6 @@ Former `asas_account_base` scope that remains **unsolved as design/config**:
 - [ACCOUNTING_CORE_AUDIT.md](ACCOUNTING_CORE_AUDIT.md)
 - [ACCOUNTING_FEATURE_MATRIX.md](ACCOUNTING_FEATURE_MATRIX.md)
 - [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md)
+- [BUSINESS_WORKFLOWS.md](BUSINESS_WORKFLOWS.md) (core AR/AP/expense/liquidity/FX/lifecycle design)
 - [MODULE_REGISTRY.md](MODULE_REGISTRY.md)
 - [DECISIONS.md](DECISIONS.md)

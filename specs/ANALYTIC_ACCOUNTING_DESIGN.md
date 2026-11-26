@@ -5,7 +5,7 @@
 **Scope**: Flexible department and project costing for ASAS Ventures on Odoo 20 Community  
 **Constraint**: Community only; no Enterprise; no core patches; no module implementation in this document’s task
 
-Related: [ACCOUNTING_ROADMAP.md](ACCOUNTING_ROADMAP.md), [ACCOUNTING_CORE_AUDIT.md](ACCOUNTING_CORE_AUDIT.md), [ACCOUNTING_FEATURE_MATRIX.md](ACCOUNTING_FEATURE_MATRIX.md), [DECISIONS.md](DECISIONS.md) (ADR-008 currency, ADR-009 analytic plans)
+Related: [ACCOUNTING_ROADMAP.md](ACCOUNTING_ROADMAP.md), [ACCOUNTING_CORE_AUDIT.md](ACCOUNTING_CORE_AUDIT.md), [ACCOUNTING_FEATURE_MATRIX.md](ACCOUNTING_FEATURE_MATRIX.md), [DECISIONS.md](DECISIONS.md) (ADR-008 currency, ADR-009 analytic plans), [BUSINESS_WORKFLOWS.md](BUSINESS_WORKFLOWS.md) (WF-ACC-003, WF-ANA-005, WF-ACC-016/017 — detailed journal examples 2026-11-26)
 
 ---
 
@@ -298,14 +298,14 @@ Prefer these **native** patterns before building allocation engines:
 - **Status**: planned (native)
 - **Actors**: Accounting
 - **Steps**: Customer invoice → set analytic distribution (project ± department) → confirm/post → analytic lines created in USD.
-- **Links**: WF-ACC-002
+- **Links**: WF-ACC-002, WF-ACC-003 (expanded journal examples in [BUSINESS_WORKFLOWS.md](BUSINESS_WORKFLOWS.md))
 
 ### WF-ANA-004 — Post direct cost with analytics
 
 - **Status**: planned (native)
 - **Actors**: Accounting, Purchase
 - **Steps**: Vendor bill or expense → distribution → post.
-- **Links**: WF-ACC-001, WF-ACC-008
+- **Links**: WF-ACC-001, WF-ACC-008, WF-ACC-014; WF-ACC-003
 
 ### WF-ANA-005 — Allocate shared cost
 
@@ -313,12 +313,14 @@ Prefer these **native** patterns before building allocation engines:
 - **Actors**: Accounting
 - **Steps**: Choose Pattern A (split on entry), B (reclass misc entry), or C (distribution model). Document chosen key in memo.
 - **Escalation**: If monthly driver-based allocation becomes mandatory → scope custom engine (approval required).
+- **Detail**: Full actors, GL, illustrative entries, and controls in [BUSINESS_WORKFLOWS.md](BUSINESS_WORKFLOWS.md) § WF-ANA-005
 
 ### WF-ANA-006 — Review department / project performance
 
 - **Status**: planned (native pivot short-term; custom reports medium-term)
 - **Actors**: Finance, management
 - **Steps**: Analytic Items → pivot by Departments plan column and/or Project `account_id`, filter dates; later replace with ASAS management reports.
+- **Links**: WF-ACC-017 reporting gate
 
 ---
 
@@ -430,3 +432,4 @@ Tracked as **KI-012**.
 | 2026-11-25 | Initial design from Community source review; flexible departments/projects; USD/SYP policy |
 | 2026-11-25 | Consistency review: status `design`; no restore of `asas_account_base`; project-app verification checklist (KI-012); D1/D2/D6 marked accepted |
 | 2026-11-25 | **Project/project_account source verification**: responsible department is native via plan mixin on `project.project`; `project_account` = Analytic Items only (no Community profitability pack); project analytic auto-create not universal; custom scope reduced (D3 revised, D9 added) |
+| 2026-11-26 | Cross-linked to core accounting workflow design in `BUSINESS_WORKFLOWS.md` (revenue/cost/overhead/FX/lifecycle journal examples). Architecture decisions unchanged. |

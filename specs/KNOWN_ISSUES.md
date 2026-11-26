@@ -17,6 +17,7 @@ Bugs, limitations, risks, and tech debt affecting the custom ERP.
 | KI-011 | medium | analytic UX | Community Analytic Items pivot is not a management P&L by department/project. Structured reports remain planned. | open | ANALYTIC_ACCOUNTING_DESIGN.md, asas_account_reports |
 | KI-012 | medium | `project` dependency | Analytic design is **source-compatible** with Community `project` + `project_account` (native dept column via plan mixin; Analytic Items action). Whether ASAS will **run** the Project app (vs analytic-only “projects”) remains a stakeholder/runtime decision before implementing `asas_analytic_accounting`. | open | ANALYTIC_ACCOUNTING_DESIGN.md |
 | KI-013 | low | `project_account` docs drift | Community `project_account` manifest/description mentions profitability sections; implemented code only adds Analytic Items + partner context. Specs corrected 2026-11-25; ignore Enterprise-sounding marketing in that manifest. | mitigated (docs) | ACCOUNTING_CORE_AUDIT.md |
+| KI-014 | medium | workflow pilot blockers | Core accounting workflows are designed (2026-11-26) but cannot be piloted end-to-end until CoA/tax (KI-004), USD/SYP runtime (KI-010), accountant access (KI-005), and project-app decision/install (KI-012) are resolved. Runtime posting still UNVERIFIED. | open | BUSINESS_WORKFLOWS.md, ADR-011 |
 
 ## Severity Guide
 

@@ -4,6 +4,19 @@ Architecture and product decisions (lightweight ADR style). Newest first.
 
 ---
 
+## ADR-011 — Core accounting workflows on Community native first
+
+| Field | Value |
+|-------|-------|
+| **Date** | 2026-11-26 |
+| **Status** | proposed (design documented; awaiting finance approval of open workflow decisions) |
+| **Context** | Phase 1 requires end-to-end process design for AR, AP, expenses, liquidity, analytic allocation, overhead, FX, and period controls before custom modules. Community already provides moves, payments, reconcile, analytic distribution, expenses, and multi-currency; Enterprise report/recon widgets and advances/assets/payroll are absent. |
+| **Decision** | Document and operate core accounting workflows primarily on **native** Community `account` / `analytic` / `hr_expense` (and optional `project` / `project_account` when D8 accepts). Do not reimplement invoices, bills, payments, or double-entry. Defer custom work to known gaps: `asas_account_reports`, conditional `asas_cash_bank`, thin `asas_expenses`, `asas_employee_advances`, and thin `asas_analytic_accounting` seed/validation. Preserve ADR-008/009/010. Open subprocess choices W-APPR-1, W-FX-1, W-OH-1, W-LOCK-1 remain for finance sign-off ([BUSINESS_WORKFLOWS.md](BUSINESS_WORKFLOWS.md)). |
+| **Alternatives considered** | Build parallel AR/AP engines; assume Enterprise Accounting features; restore `asas_account_base` for process packaging |
+| **Consequences** | Specs hold detailed workflow IDs WF-ACC-001..017; implementation stays blocked on CoA/tax, accountant access, currency runtime, and project-app decisions; no custom code in this ADR’s task |
+
+---
+
 ## ADR-010 — Do not restore `asas_account_base`; Phase 1 is design-only
 
 | Field | Value |
