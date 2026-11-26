@@ -80,7 +80,12 @@ Codes are a **management CoA proposal** pending finance/Syrian accountant approv
 | WF-PROJ-001 | Create engagement/project and analytic structure (optional responsible department) | PM, Finance | planned | `project` (+ optional seed/`asas_analytic_accounting`; department via native plan column) |
 | WF-PROJ-002 | Plan tasks/phases and assign resources | PM, Team leads | planned | `project` |
 | WF-PROJ-003 | Timesheet / progress capture | Employees, PM | design (native `hr_timesheet` when installed) | `hr_timesheet`, `project` |
-| WF-PROJ-004 | Project costing vs budget / margin — see detail below | PM, Finance | design (mixed) | analytic + optional `asas_project_costing` + `asas_budget_management` |
+| WF-PROJ-004 | Project costing vs budget / margin — see detail below | PM, Finance | design (mixed) | analytic + optional `asas_project_costing` + `asas_budget_management` (ADR-017) |
+| WF-BUD-001 | Create & activate company/dept/project budget | Owner, Controller | design (**custom**) | `asas_budget_management` |
+| WF-BUD-002 | Budget revision (original / current approved) | Owner, Controller | design (**custom**) | `asas_budget_management` |
+| WF-BUD-003 | Controlled spend (PO / bill / expense checks) | Purchase, Accounting, PM | design (**custom**) | `asas_budget_management` + native docs |
+| WF-BUD-004 | Period-end budget reconciliation & close | Controller, Accounting | design (**custom**) | `asas_budget_management` |
+| WF-BUD-005 | Over-budget exception approval | Requestor, Owner, Controller | design (**custom**) | `asas_budget_management` |
 | WF-PROJ-005 | WIP capitalize & release (optional; C-REV-1) | Controller, Accounting | design (policy-gated) | native JE ± thin `asas_project_costing` |
 
 ## Domain: Purchasing & Inventory
@@ -712,7 +717,39 @@ See expanded accounting sections WF-ACC-003, WF-ANA-005, and design §6. WF-ANA-
 - **Cost inputs**: Materials (issue AAL or bill), labor (timesheet AAL; GL later), subcon/expenses (bills), overhead (WF-ANA-005).
 - **Commitments**: Open PO (no GL). **Actuals**: posted docs + analytic lines.
 - **Reports**: Analytic Items native; structured cost sheet/margin → optional `asas_project_costing`; budget → `asas_budget_management`.
-- **Spec links**: Inventory design §4, §9; KI-013
+- **Spec links**: Inventory design §4, §9; KI-013; [BUDGET_MANAGEMENT_DESIGN.md](BUDGET_MANAGEMENT_DESIGN.md)
+
+### WF-BUD-001 — Create & activate budget
+
+- **Status**: design (**custom** `asas_budget_management`)
+- **Flow**: draft → submit → approve (sets **original**) → activate (**current approved** controls; **no** `account.move`).
+- **Scopes**: company annual, department, project; operating and/or capital lines.
+- **Spec links**: Budget design §3; ADR-017; KI-020
+
+### WF-BUD-002 — Budget revision
+
+- **Status**: design (**custom**)
+- **Flow**: revision pack → approve → update current; keep original; full audit trail.
+- **Spec links**: Budget design §3.4, §3.7
+
+### WF-BUD-003 — Controlled spend
+
+- **Status**: design (**custom** hooks on native PO/bill/expense)
+- **Checks**: \(Avail = B - A - C - R - V\) in USD; warn or block per config.
+- **Anti double-count**: Path 1 issue vs Path 2 bill; payments never in \(A\).
+- **Spec links**: Budget design §4–5
+
+### WF-BUD-004 — Period close & reconciliation
+
+- **Status**: design (**custom**)
+- **Flow**: freeze revisions → reconcile budget \(A\) vs qualifying AAL/AML → close + variance/FAC snapshot.
+- **Spec links**: Budget design §3.7, §8
+
+### WF-BUD-005 — Over-budget exception
+
+- **Status**: design (**custom**)
+- **Flow**: block → exception request → SoD approve → document may proceed within ceiling; immutable log.
+- **Spec links**: Budget design §5
 
 ### WF-PROJ-005 — WIP capitalize & release (optional)
 

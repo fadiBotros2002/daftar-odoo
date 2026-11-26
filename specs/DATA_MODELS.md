@@ -29,6 +29,12 @@ Standard Odoo models appear only when customized or central to a documented work
 | `asas.payroll.run` | `asas_payroll_accounting` | New (proposed) | Payroll batch / approval / move link | **design** (not coded) |
 | `asas.payroll.run.line` | `asas_payroll_accounting` | New (proposed) | Per-employee earnings/deductions/net/allocation | **design** (not coded) |
 | `asas.payroll.structure` (+ lines) | `asas_payroll_accounting` | New (proposed) | ASAS management salary components (not Enterprise rules) | **design** (not coded) |
+| `asas.budget` | `asas_budget_management` | New (proposed) | Budget header (scope, period, state, original/current) | **design** (not coded) |
+| `asas.budget.line` | `asas_budget_management` | New (proposed) | Budget lines + computed A/C/R/V/Avail | **design** (not coded) |
+| `asas.budget.revision` (+ lines) | `asas_budget_management` | New (proposed) | Revision packs / audit | **design** (not coded) |
+| `asas.budget.category` | `asas_budget_management` | New (proposed) | Opex/capex categories ↔ GL domain | **design** (not coded) |
+| `asas.budget.exception` | `asas_budget_management` | New (proposed) | Over-budget exception approvals | **design** (not coded) |
+| `asas.budget.reservation` | `asas_budget_management` | New (proposed, optional) | Soft reserved amounts \(V\) | **design** (not coded) |
 | `asas.grant.accounting.access.wizard` | `asas_account_base` | New (transient) | Historical only | **deprecated** (module deleted) |
 
 ## Inherited / Extended Models
@@ -40,6 +46,7 @@ Standard Odoo models appear only when customized or central to a documented work
 | `hr.expense` | planned thin inherit in `asas_employee_advances` | Optional `asas_advance_id` link for expense-advance settlement | **design** |
 | `hr.employee` / `hr.version` | planned thin inherit in `asas_payroll_accounting` | Optional default structure link; **reuse** native `wage` (no duplicate) | **design** |
 | `account.move` | planned thin inherit in `asas_payroll_accounting` | `asas_payroll_run_id` traceability | **design** |
+| `purchase.order` / POL / `account.move` / optional `hr.expense` / `project.project` | planned thin inherit in `asas_budget_management` | Confirm/post budget checks; project smart button | **design** |
 
 ## Relationship Map
 
@@ -60,12 +67,16 @@ asas.asset.category (design) ──► account.account (gross / accum / expense)
 asas.asset (design) ──► asas.asset.category / hr.employee / account.move
 asas.asset.depreciation.line (design) ──► asas.asset / account.move
 
+asas.budget (design) ──► asas.budget.line / revision / exception
+asas.budget.line (design) ──reads──► account.analytic.line / purchase.order.line / account.move.line
+  (no account.move created on budget approve/activate)
+
 purchase.order (native) ──project_id──► project.project
 stock.picking (native) ──project_id──► project.project
 stock.move (native) ──analytic_account_line_ids──► account.analytic.line  (when analytic_costs)
 ```
 
-No custom relationships implemented in code yet. Designs: [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md), [ADVANCES_AND_PREPAYMENTS_DESIGN.md](ADVANCES_AND_PREPAYMENTS_DESIGN.md), [ASSET_MANAGEMENT_DESIGN.md](ASSET_MANAGEMENT_DESIGN.md), [INVENTORY_AND_PROJECT_COSTING_DESIGN.md](INVENTORY_AND_PROJECT_COSTING_DESIGN.md), [PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md](PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md).
+No custom relationships implemented in code yet. Designs: [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md), [ADVANCES_AND_PREPAYMENTS_DESIGN.md](ADVANCES_AND_PREPAYMENTS_DESIGN.md), [ASSET_MANAGEMENT_DESIGN.md](ASSET_MANAGEMENT_DESIGN.md), [INVENTORY_AND_PROJECT_COSTING_DESIGN.md](INVENTORY_AND_PROJECT_COSTING_DESIGN.md), [PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md](PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md), [BUDGET_MANAGEMENT_DESIGN.md](BUDGET_MANAGEMENT_DESIGN.md).
 
 When models exist, document:
 

@@ -4,6 +4,19 @@ Architecture and product decisions (lightweight ADR style). Newest first.
 
 ---
 
+## ADR-017 — Budget management & financial controls design (Community custom; no Enterprise budget)
+
+| Field | Value |
+|-------|-------|
+| **Date** | 2026-11-26 |
+| **Status** | proposed (design documented; **not** finance/legal-approved) |
+| **Context** | ASAS needs company/department/project operating and capital budgets, revisions, commitment vs actual vs available, and warn/block spend controls with exceptions. Odoo 20 Community has **no** `account_budget` module (settings upsell only); analytic actuals, PO open qty/amounts, and project `allocated_hours` exist but are not monetary budgets or encumbrance. On `odoo_20`, `account`/`analytic` installed; purchase/project/stock/HR often **uninstalled** (KI-012/KI-019). CoA and analytic designs exist but are unapproved/unimplemented. |
+| **Decision** | Adopt [BUDGET_MANAGEMENT_DESIGN.md](BUDGET_MANAGEMENT_DESIGN.md): (1) **Custom** `asas_budget_management` for budget headers/lines, revisions, reservations (optional), exceptions, and control config; (2) **Native** sources for \(A\) (posted AML/AAL), \(C\)/\(R\) (POL qty ordered/received/invoiced), never payments; (3) budgets **never** post GL on approve/activate; (4) anti double-count Path 1/2 aligned with ADR-015; (5) ASAS-native design preferred over Enterprise/`account_budget_oca` unless BUD-OCA-1 reverses; (6) do not restore `asas_account_base`. Open BUD-* items remain for finance. |
+| **Alternatives considered** | Spreadsheet-only budgets; Enterprise Accounting Budget; adopt OCA `account_budget_oca` as base; encumbrance GL postings on PO confirm |
+| **Consequences** | Roadmap Phase 7b becomes design-complete; implementation blocked on CoA, analytic seed, purchase/project install, BUD-* sign-off; matrix budgets row remains CUSTOM; policies remain unapproved |
+
+---
+
 ## ADR-016 — Payroll & employee accounting design (Community custom; no Enterprise payroll)
 
 | Field | Value |

@@ -10,6 +10,7 @@ Standard Odoo modules are not listed here unless customized via a dedicated cust
 - Project phase: **Phase 1 — Accounting Foundation Design** (docs only).
 - `asas_account_base` was **intentionally deleted** and **must not be restored**.
 - `asas_analytic_accounting` has a completed **design** document only.
+- `asas_budget_management` has a completed **design** document only (2026-11-26); Enterprise `account_budget` absent.
 
 ## Registry
 
@@ -24,7 +25,7 @@ Standard Odoo modules are not listed here unless customized via a dedicated cust
 | `asas_payroll_accounting` | ASAS Payroll Accounting | **design** | — | `account`, `analytic`, `hr` (+ optional `hr_timesheet`; advances bridge) | [PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md](PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md), [modules/asas_payroll_accounting.md](modules/asas_payroll_accounting.md), ADR-016 |
 | `asas_asset_management` | ASAS Asset Management | **design** | — | `account`, `analytic`, `mail` (+ optional `hr`) | [ASSET_MANAGEMENT_DESIGN.md](ASSET_MANAGEMENT_DESIGN.md), [modules/asas_asset_management.md](modules/asas_asset_management.md), ADR-014 |
 | `asas_project_costing` | ASAS Project Costing | **design** (thin; after native pilot) | — | `account`, `analytic`, `project` (+ optional stock/purchase bridges) | [INVENTORY_AND_PROJECT_COSTING_DESIGN.md](INVENTORY_AND_PROJECT_COSTING_DESIGN.md), [modules/asas_project_costing.md](modules/asas_project_costing.md), ADR-015 |
-| `asas_budget_management` | ASAS Budget Management | planned | — | `asas_analytic_accounting` | roadmap |
+| `asas_budget_management` | ASAS Budget Management | **design** | — | `account`, `analytic`, `mail` (+ soft purchase/project/expense; analytic seed recommended) | [BUDGET_MANAGEMENT_DESIGN.md](BUDGET_MANAGEMENT_DESIGN.md), [modules/asas_budget_management.md](modules/asas_budget_management.md), ADR-017 |
 | `asas_financial_dashboard` | ASAS Financial Dashboard | planned | — | reports + analytic | roadmap |
 
 Do **not** list `asas_account_base` as a dependency of new modules.

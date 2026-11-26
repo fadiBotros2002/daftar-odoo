@@ -249,7 +249,7 @@
 |---------|--------|-----|
 | Purchase commitment | Open PO lines (qty/price not yet billed) | **No** (native PO) |
 | Actual cost | Posted bills, valued issues, timesheets, expenses | Yes / analytic yes |
-| Budget | Planned amounts per project/analytic | Custom `asas_budget_management` (ENT `account_budget` absent) |
+| Budget | Planned amounts per project/analytic | Custom `asas_budget_management` (ENT `account_budget` absent) — [BUDGET_MANAGEMENT_DESIGN.md](BUDGET_MANAGEMENT_DESIGN.md), ADR-017 |
 
 ### 4.4 WIP, advances, billing, margin
 

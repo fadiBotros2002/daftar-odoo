@@ -53,7 +53,7 @@ Until the first custom module is installed, document any conf change in `CHANGEL
 ```text
 asas_financial_dashboard          (planned, late)
 asas_payroll_accounting           (design — not implemented)
-asas_budget_management            (planned)
+asas_budget_management            (design — not implemented)
 asas_asset_management             (design — not implemented)
 asas_project_costing              (design — thin; after native stock/project pilot)
 asas_employee_advances            (design — not implemented)

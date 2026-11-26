@@ -1,7 +1,7 @@
 # Accounting Feature Matrix — Odoo 20 Community
 
-**Date**: 2026-11-23 (updated 2026-11-26: advances, assets, inventory/project costing, payroll designs)  
-**Workflow design**: [BUSINESS_WORKFLOWS.md](BUSINESS_WORKFLOWS.md). Advances: [ADVANCES_AND_PREPAYMENTS_DESIGN.md](ADVANCES_AND_PREPAYMENTS_DESIGN.md). Assets: [ASSET_MANAGEMENT_DESIGN.md](ASSET_MANAGEMENT_DESIGN.md). Inventory/project costing: [INVENTORY_AND_PROJECT_COSTING_DESIGN.md](INVENTORY_AND_PROJECT_COSTING_DESIGN.md). Payroll: [PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md](PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md).  
+**Date**: 2026-11-23 (updated 2026-11-26: advances, assets, inventory/project costing, payroll, **budget** designs)  
+**Workflow design**: [BUSINESS_WORKFLOWS.md](BUSINESS_WORKFLOWS.md). Advances: [ADVANCES_AND_PREPAYMENTS_DESIGN.md](ADVANCES_AND_PREPAYMENTS_DESIGN.md). Assets: [ASSET_MANAGEMENT_DESIGN.md](ASSET_MANAGEMENT_DESIGN.md). Inventory/project costing: [INVENTORY_AND_PROJECT_COSTING_DESIGN.md](INVENTORY_AND_PROJECT_COSTING_DESIGN.md). Payroll: [PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md](PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md). Budgets: [BUDGET_MANAGEMENT_DESIGN.md](BUDGET_MANAGEMENT_DESIGN.md).  
 **Legend**:
 
 | Label | Meaning |
@@ -15,7 +15,7 @@
 
 ---
 
-## Matrix (18 features)
+## Matrix (19 features)
 
 | # | Feature | SOURCE | UI | CONFIG | CUSTOM | Module(s) | Key models / methods | Permissions | Reports | Gap / notes |
 |---|---------|--------|----|--------|--------|-----------|----------------------|-------------|---------|-------------|
@@ -37,6 +37,7 @@
 | 16 | Dept & Project Costing | Partial | Partial | Analytic plans + projects; native project→dept plan column | Thin custom (seed ± auto-create/validation; structured P&L later) | `analytic`, `project`, `project_account`, `hr_expense` (+ planned `asas_analytic_accounting`) | Departments plan accounts; `project.account_id` + `x_plan{id}_id`; distribution | Analytic + project groups | Analytic Items pivot; later structured P&L | Flexible depts via analytic accounts (ADR-009); project dept link native via mixin; not `hr.department` |
 | 17 | Inventory / WMS Valuation | Yes | Yes (when installed) | Warehouses, categories, cost method, periodic/perpetual | Thin SOP + optional landed costs; **not** a custom valuation engine | `stock`, `stock_account` (+ `purchase_stock`) | `stock.move` values / `product.value`; no `stock.valuation.layer` in Odoo 20 | Stock groups | Inventory value; GL reconcile to **110100** | **Source yes; uninstalled** on `odoo_20` (2026-11-26). ADR-015 |
 | 18 | Project Material & Cost Sheet | Partial | Partial | Install project+stock bridges; `analytic_costs` on issue types | **Yes** thin margin/WIP helpers after pilot | `project_purchase`, `project_stock`, `project_stock_account`, `hr_timesheet` (+ `asas_project_costing`) | Picking `project_id`; AAL from move value; PO analytic | Project + stock groups | Cost sheet / margin **custom**; Analytic Items native | Material analytic **not** automatic without `analytic_costs`. KI-013 profitability gap. ADR-015 |
+| 19 | Budget Management & Controls | No (upsell hook only) | No (Enterprise upgrade dialog) | Analytic plans + purchase/project for live controls | **Yes** | `asas_budget_management` (**design**); Enterprise `account_budget` **absent** | Proposed `asas.budget*` + reads POL/AML/AAL; no GL on approve | Custom budget groups + SoD | Budget vs actual / commitment / exceptions (custom) | ADR-017; commitments ≠ encumbrance GL; payments excluded from actuals |
 
 ---
 
@@ -70,7 +71,7 @@
 | 15 | Native `hr` masters + timesheet analytic only | `asas_payroll_accounting` ([PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md](PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md)) |
 | 13 | — | `asas_asset_management` ([ASSET_MANAGEMENT_DESIGN.md](ASSET_MANAGEMENT_DESIGN.md)) |
 | 17–18 | `stock*`, `purchase*`, `project_*` bridges | Thin `asas_project_costing` after native pilot ([INVENTORY_AND_PROJECT_COSTING_DESIGN.md](INVENTORY_AND_PROJECT_COSTING_DESIGN.md)) |
-| Budgets | ENT `account_budget` absent | `asas_budget_management` |
+| 19 Budgets | ENT `account_budget` absent; native actuals/PO amounts only | `asas_budget_management` ([BUDGET_MANAGEMENT_DESIGN.md](BUDGET_MANAGEMENT_DESIGN.md)) |
 | Exec KPIs | — | `asas_financial_dashboard` (late) |
 
 ---

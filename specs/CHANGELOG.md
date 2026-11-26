@@ -8,6 +8,20 @@ Format: newest first.
 
 ## 2026-11-26
 
+### Budget management & financial controls design (documentation only)
+
+- **What**: Designed ASAS Ventures budgeting and financial controls on Odoo 20 Community: company/department/project operating and capital budgets; periods/revisions; original vs current approved; states draft→submit→approve→activate→revise→close; multi-currency inputs with USD control totals; formulas for Actual / Commitment / Received-not-billed / Reserved / Available / Variance / FAC with anti double-counting across PO→receipt→bill→payment→analytic; warn/block controls, exceptions, SoD, access rules; budgets never post GL. Source-verified **no** `account_budget` (Enterprise upsell only). Proposed `asas_budget_management`. ADR-017 proposed. Policies **not** finance/legal-approved. No modules/DB/code; `asas_account_base` not restored.
+- **Why**: Close Phase 1 gap for budgets before implementation; keep Community-native actuals/PO sources and avoid Enterprise Budget assumptions.
+- **Affected files**:
+  - `custom_addons/specs/BUDGET_MANAGEMENT_DESIGN.md` (new)
+  - `custom_addons/specs/modules/asas_budget_management.md` (new)
+  - `BUSINESS_WORKFLOWS.md` (WF-BUD-001..005; WF-PROJ-004 link), `DECISIONS.md` (ADR-017), `ACCOUNTING_ROADMAP.md`
+  - `MODULE_REGISTRY.md`, `DATA_MODELS.md`, `ACCOUNTING_FEATURE_MATRIX.md` (#19)
+  - `KNOWN_ISSUES.md` (KI-007/KI-020), `README.md`, `modules/README.md`, `ARCHITECTURE.md`, `PROJECT_OVERVIEW.md`
+  - `CHANGELOG.md`
+- **Affected workflows**: WF-BUD-001..005; cross-links WF-PROJ-004, WF-PUR-001, WF-ACC-001/008/011
+- **Compatibility**: documentation-only
+
 ### Payroll & employee accounting design (documentation only)
 
 - **What**: Designed ASAS Ventures payroll and employee accounting on Odoo 20 Community: employee master/confidential wage (`hr.version`; **no** separate `hr_contract`), salary structure components, monthly cycle (inputs→calc→approve→GL post→pay→reconcile), settlements (advances/reimbursements/termination), and project labor dual-layer (timesheet analytic ≠ GL). Source-verified **no** `hr_payroll*`; HR/timesheet/expense apps **uninstalled** on `odoo_20`. Ten illustrative USD journals mapped to EXISTING **230000/230100/230200/630000** + NEW **512000/612100/111500/214xxx**. Proposed `asas_payroll_accounting` with calc/posting separation and Pay-Split anti-duplication. ADR-016 proposed. Policies **not** finance/legal/HR-approved. No modules/DB/code; `asas_account_base` not restored.
