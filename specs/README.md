@@ -7,7 +7,7 @@ It documents business scenarios, architecture, modules, data models, workflows, 
 ## How Agents and Developers Must Use This
 
 1. **Before development**: read this README, then `PROJECT_OVERVIEW.md`, `ARCHITECTURE.md`, `MODULE_REGISTRY.md`, and the relevant `modules/<module_name>.md`.
-2. **For accounting work**: also read `ACCOUNTING_CORE_AUDIT.md`, `ACCOUNTING_FEATURE_MATRIX.md`, `ACCOUNTING_ROADMAP.md`, and `ANALYTIC_ACCOUNTING_DESIGN.md`.
+2. **For accounting work**: also read `ACCOUNTING_CORE_AUDIT.md`, `ACCOUNTING_FEATURE_MATRIX.md`, `ACCOUNTING_ROADMAP.md`, `ANALYTIC_ACCOUNTING_DESIGN.md`, `BUSINESS_WORKFLOWS.md`, and `CHART_OF_ACCOUNTS_DESIGN.md`.
 3. **Verify against code**: treat current code under `custom_addons/` as the authority if docs and code disagree; fix the docs.
 4. **After every code change**: update the affected specs automatically — do not wait for a documentation request.
 
@@ -27,6 +27,7 @@ It documents business scenarios, architecture, modules, data models, workflows, 
 | [ACCOUNTING_FEATURE_MATRIX.md](ACCOUNTING_FEATURE_MATRIX.md) | Feature-by-feature Community vs custom matrix |
 | [ACCOUNTING_ROADMAP.md](ACCOUNTING_ROADMAP.md) | Custom accounting module plan and order |
 | [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md) | Departments & project analytic design (flexible plans) |
+| [CHART_OF_ACCOUNTS_DESIGN.md](CHART_OF_ACCOUNTS_DESIGN.md) | Proposed ASAS management CoA (not finance-approved) |
 | [modules/](modules/) | Per-module specifications |
 
 ## Status Legend
@@ -49,4 +50,5 @@ It documents business scenarios, architecture, modules, data models, workflows, 
 - **Accounting audit**: completed 2026-11-23
 - **Analytic design**: completed 2026-11-25 ([ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md)); `project`/`project_account` source verification amended same day (native dept column; thinner custom scope)
 - **Core accounting workflows**: designed 2026-11-26 ([BUSINESS_WORKFLOWS.md](BUSINESS_WORKFLOWS.md) WF-ACC-001..017); ADR-011 proposed
+- **Chart of Accounts**: design proposal 2026-11-26 ([CHART_OF_ACCOUNTS_DESIGN.md](CHART_OF_ACCOUNTS_DESIGN.md)); ADR-012 proposed; **not finance-approved**
 - **Specs initialized**: 2026-11-16

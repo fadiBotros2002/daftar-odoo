@@ -19,7 +19,7 @@
 
 | # | Feature | SOURCE | UI | CONFIG | CUSTOM | Module(s) | Key models / methods | Permissions | Reports | Gap / notes |
 |---|---------|--------|----|--------|--------|-----------|----------------------|-------------|---------|-------------|
-| 1 | Chart of Accounts | Yes | Yes (config menus) | Yes (load template) | **Yes** for Syria/ASAS CoA | `account` | `account.account`, `account.chart.template.try_loading` | Manager CRUD; user read | None legal | No `l10n_sy*`; use custom CoA or adapted generic |
+| 1 | Chart of Accounts | Yes | Yes (config menus) | Yes (load template) | **Yes** for Syria/ASAS CoA packaging later | `account` | `account.account`, `account.chart.template.try_loading` | Manager CRUD; user read | None legal | No `l10n_sy*`; `odoo_20` on `generic_coa` (50 accts); ASAS management CoA **designed** 2026-11-26 — not finance-approved ([CHART_OF_ACCOUNTS_DESIGN.md](CHART_OF_ACCOUNTS_DESIGN.md)) |
 | 2 | General Journal Entries | Yes | Yes if `group_account_readonly` | Journals + groups | Unlock groups in base | `account` | `account.move` (`move_type=entry`), `action_post` | Readonly/user for menus; invoice ACL has move CRUD | Journal entry list | Default Community privilege path hides accountant menus |
 | 3 | Customer Invoices | Yes | Yes | CoA, journals, taxes, products | Optional ASAS fields | `account` | `account.move` `out_invoice`/`out_refund` | `group_account_invoice` | Invoice PDF; Invoice Analysis | Solid Community coverage |
 | 4 | Vendor Bills | Yes | Yes | Same | Optional | `account` | `in_invoice`/`in_refund` | `group_account_invoice` | Invoice PDF; Invoice Analysis | Debit notes via optional `account_debit_note` |

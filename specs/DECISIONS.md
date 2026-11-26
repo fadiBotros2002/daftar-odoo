@@ -4,6 +4,19 @@ Architecture and product decisions (lightweight ADR style). Newest first.
 
 ---
 
+## ADR-012 — ASAS management Chart of Accounts design (from generic_coa)
+
+| Field | Value |
+|-------|-------|
+| **Date** | 2026-11-26 |
+| **Status** | proposed (design documented; **not finance-approved**) |
+| **Context** | `odoo_20` has 50 GL accounts from Community `generic_coa` and zero moves. `generic_coa` is US-oriented and too coarse for ASAS lines (architecture, construction, IT). ADR-003 forbids assuming Syrian legal compliance from generic/neighbor charts. Departments/projects must stay analytic (ADR-009). |
+| **Decision** | Adopt [CHART_OF_ACCOUNTS_DESIGN.md](CHART_OF_ACCOUNTS_DESIGN.md) as the **working management CoA proposal**: map/keep useful generic accounts, archive placeholders (e.g. PoS AR), add ASAS revenue/direct-cost/liquidity/advance/asset accounts, renumber to a 6-digit ASAS scheme while the DB has no moves. Tax, payroll statutory, depreciation lives, and construction recognition remain for a qualified Syrian accountant. Package later under a new data module name if needed — **do not restore** `asas_account_base`. |
+| **Alternatives considered** | Keep generic codes add-only; adopt `l10n_lb`/`l10n_jo` as Syrian proxy; encode departments in GL |
+| **Consequences** | Implementation blocked on finance approval (C-* decisions); no DB changes in this ADR’s task; KI-004 remains open until approved content is loaded |
+
+---
+
 ## ADR-011 — Core accounting workflows on Community native first
 
 | Field | Value |

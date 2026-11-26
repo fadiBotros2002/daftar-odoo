@@ -8,6 +8,18 @@ Format: newest first.
 
 ## 2026-11-26
 
+### Chart of Accounts design — ASAS management CoA (documentation only)
+
+- **What**: Designed proposed ASAS Ventures Chart of Accounts from the existing `generic_coa` inventory on `odoo_20` (50 accounts, zero moves — reconstructed from Community template + liquidity/utility accounts). Classified each existing account KEEP/REVIEW/RENAME/RECLASSIFY/ARCHIVE; proposed full bilingual CoA (cash/bank, AR/AP, advances, inventory/WIP, fixed assets & accum. dep., tax/payroll placeholders, capital, AE/construction/IT revenue, direct costs, opex, FX). Separated GL from analytic dimensions. Flagged Syrian tax/payroll/depreciation/legal assumptions for accountant approval. **Not finance-approved.** No DB/module/core changes; `asas_account_base` not restored.
+- **Why**: ADR-003 requires an explicit CoA design before production; workflows need real account targets.
+- **Affected files**:
+  - `custom_addons/specs/CHART_OF_ACCOUNTS_DESIGN.md` (new)
+  - `custom_addons/specs/DECISIONS.md` (ADR-012 proposed)
+  - `custom_addons/specs/ACCOUNTING_ROADMAP.md`, `README.md`, `KNOWN_ISSUES.md`, `BUSINESS_WORKFLOWS.md`
+  - `custom_addons/specs/CHANGELOG.md`
+- **Affected workflows**: WF-ACC-* account shorthand aligned to proposed codes
+- **Compatibility**: documentation-only
+
 ### Core accounting workflows design (documentation only)
 
 - **What**: Designed and documented ASAS Ventures core accounting workflows on Odoo 20 Community: customer invoices/credit notes/receipts; vendor bills/refunds/payments; direct project expenses & reimbursements; cash/bank payments/receipts/internal transfers; revenue & direct-cost analytic allocation; shared overhead allocation; USD/SYP multi-currency & exchange differences; draft→review→post→reconcile→report lifecycle. Each workflow specifies actors/approvals, Community models, GL/analytic needs, illustrative journal entries, exceptions/controls, and native vs custom split. Preserved ADR-005/008/009/010; did not restore `asas_account_base`; no modules, installs, DB changes, or commits.

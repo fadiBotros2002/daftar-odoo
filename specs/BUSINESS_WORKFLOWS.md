@@ -33,24 +33,26 @@ No custom workflows are implemented yet. Accounting workflows below reflect **Co
 
 Accountant menu visibility for full journal entries depends on `group_account_user` / `group_account_readonly` (KI-005, ADR-007).
 
-### Illustrative CoA shorthand (pending finance CoA approval — ADR-003)
+### Illustrative CoA shorthand (design proposal — **not finance-approved**)
 
-| Code label | Typical type | Use in examples |
-|------------|--------------|-----------------|
-| 1100 AR | Receivable | Customer invoices |
-| 1200 Bank USD | Bank | USD bank journal |
-| 1210 Bank SYP | Bank | SYP bank journal |
-| 1220 Cash SYP | Cash | Petty cash |
-| 1300 Liquidity Transfer | Current asset | Internal transfer suspense (`transfer_account_id`) |
-| 2100 AP | Payable | Vendor bills |
-| 2150 Employee Payable | Payable | Expense reimbursement owed to employee |
-| 4000 Revenue | Income | Customer invoices |
-| 5000 Project / Direct Cost | Expense | Direct project costs |
-| 5100 Shared Overhead | Expense | Rent, utilities before/during allocation |
-| 6100 FX Gain | Income | `income_currency_exchange_account_id` |
-| 6200 FX Loss | Expense | `expense_currency_exchange_account_id` |
+Full design: [CHART_OF_ACCOUNTS_DESIGN.md](CHART_OF_ACCOUNTS_DESIGN.md) (ADR-012). Shorthand used in workflow examples:
 
-Exact codes/names are **open** until Syrian/ASAS CoA is approved. Examples use USD books; SYP document amounts convert at the rate on the move date.
+| Code | Name | Typical type | Use in examples |
+|------|------|--------------|-----------------|
+| 111000 | Trade Receivables | Receivable | Customer invoices |
+| 101100 | Bank — USD Operating | Bank | USD bank journal |
+| 101200 | Bank — SYP Operating | Bank | SYP bank journal |
+| 101300 | Cash — SYP Petty Cash | Cash | Petty cash |
+| 101800 | Liquidity Transfer | Current asset | Internal transfer suspense |
+| 211000 | Trade Payables | Payable | Vendor bills |
+| 212000 | Employee Payables — Expenses | Payable | Expense reimbursement |
+| 411000–413000 | Line revenues (AE / Construction / IT) | Income | Customer invoices |
+| 511000–514000 | Direct project costs | Cost of revenue | Materials, labor, subcon, other |
+| 611000 | Rent & Occupancy | Expense | Shared overhead |
+| 710000 | FX Gain | Income | Exchange difference |
+| 720000 | FX Loss | Expense | Exchange difference |
+
+Codes are a **management CoA proposal** pending finance/Syrian accountant approval. Examples use USD books; SYP document amounts convert at the rate on the move date.
 
 ---
 

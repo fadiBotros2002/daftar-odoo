@@ -54,6 +54,7 @@ Custom ERP for **ASAS Ventures**, a Syrian company spanning:
 | Accounting audit | Source audit complete (2026-11-23) |
 | Analytic design | Flexible departments/projects design documented 2026-11-25 (preserve) |
 | Core accounting workflows | Designed 2026-11-26 in [BUSINESS_WORKFLOWS.md](BUSINESS_WORKFLOWS.md) |
+| Chart of Accounts | Design proposal 2026-11-26 in [CHART_OF_ACCOUNTS_DESIGN.md](CHART_OF_ACCOUNTS_DESIGN.md); **not finance-approved** |
 
 ## Accounting Snapshot (from audit)
 
@@ -66,7 +67,7 @@ Custom ERP for **ASAS Ventures**, a Syrian company spanning:
 | Syria CoA localization | Not present |
 | Fixed assets / budgets / payroll | Not present |
 
-Details: [ACCOUNTING_CORE_AUDIT.md](ACCOUNTING_CORE_AUDIT.md), [ACCOUNTING_ROADMAP.md](ACCOUNTING_ROADMAP.md), [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md), [BUSINESS_WORKFLOWS.md](BUSINESS_WORKFLOWS.md).
+Details: [ACCOUNTING_CORE_AUDIT.md](ACCOUNTING_CORE_AUDIT.md), [ACCOUNTING_ROADMAP.md](ACCOUNTING_ROADMAP.md), [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md), [BUSINESS_WORKFLOWS.md](BUSINESS_WORKFLOWS.md), [CHART_OF_ACCOUNTS_DESIGN.md](CHART_OF_ACCOUNTS_DESIGN.md).
 
 ## High-Level Roadmap
 
@@ -74,12 +75,13 @@ Details: [ACCOUNTING_CORE_AUDIT.md](ACCOUNTING_CORE_AUDIT.md), [ACCOUNTING_ROADM
 2. ~~Accounting core source audit~~ (done 2026-11-23).
 3. ~~Flexible departments & project analytic design~~ (done 2026-11-25).
 4. ~~Core accounting workflows design~~ (done 2026-11-26).
-5. **Phase 1 (current)**: open decisions (CoA, taxes, `project` app fit, accountant access approach, workflow sign-offs W-APPR-1 / W-FX-1 / W-OH-1 / W-LOCK-1).
-6. **Later (not started)**: implement `asas_analytic_accounting` from the preserved design when approved.
-7. Community financial reports pack.
-8. Advances, assets, budgets, payroll accounting, dashboard (ordered in accounting roadmap).
-9. Purchase/inventory adaptations for site and project material flows.
-10. HR processes tied to project delivery and timesheets.
+5. ~~Chart of Accounts design proposal~~ (done 2026-11-26; **awaiting finance approval**).
+6. **Phase 1 (current)**: CoA/tax approval, `project` app fit, accountant access approach, workflow sign-offs W-APPR-1 / W-FX-1 / W-OH-1 / W-LOCK-1.
+7. **Later (not started)**: implement `asas_analytic_accounting` from the preserved design when approved.
+8. Community financial reports pack.
+9. Advances, assets, budgets, payroll accounting, dashboard (ordered in accounting roadmap).
+10. Purchase/inventory adaptations for site and project material flows.
+11. HR processes tied to project delivery and timesheets.
 
 `asas_account_base` is **out of roadmap** (deprecated / do not restore).
 

@@ -1,7 +1,7 @@
 # Accounting Roadmap — ASAS Ventures (Odoo 20 Community)
 
 **Current phase**: **Phase 1 — Accounting Foundation Design** (documentation only; no custom modules implemented)  
-**Design complete**: Community accounting audit (2026-11-23); flexible departments/projects analytic design (2026-11-25); **core accounting workflows** (2026-11-26)  
+**Design complete**: Community accounting audit (2026-11-23); flexible departments/projects analytic design (2026-11-25); **core accounting workflows** (2026-11-26); **CoA design proposal** (2026-11-26, not finance-approved)  
 **Constraint**: Community only; no Enterprise; no paid Accounting subscription; no core patches.  
 **Deprecated**: `asas_account_base` — intentionally deleted; **do not restore** (ADR-010).
 
@@ -99,7 +99,8 @@ reports + analytic ──► asas_financial_dashboard (late)
 | 1 / 0a | Accounting core audit | **done** (2026-11-23) | Audit + matrix + early roadmap |
 | 1 / 0b | Analytic departments & projects design | **done** (2026-11-25) | [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md) |
 | 1 / 0c | Core accounting workflows design | **done** (2026-11-26) | [BUSINESS_WORKFLOWS.md](BUSINESS_WORKFLOWS.md) WF-ACC-001..017 detail |
-| 1 | Accounting Foundation Design (overall) | **in progress (docs)** | Remaining: CoA/tax approval, access path, project-app decision, runtime config — **no custom module code** |
+| 1 / 0d | Chart of Accounts design | **done (proposal)** (2026-11-26) | [CHART_OF_ACCOUNTS_DESIGN.md](CHART_OF_ACCOUNTS_DESIGN.md) — **awaiting finance approval** |
+| 1 | Accounting Foundation Design (overall) | **in progress (docs)** | Remaining: CoA/tax **approval**, access path, project-app decision, runtime config — **no custom module code** |
 | — | `asas_account_base` | **deprecated** | Do not restore; historical only |
 | 2 | `asas_analytic_accounting` | design → implementation when approved | Seed Departments plan; optional auto-create/validation/UX; prefer native project→dept column |
 | 3 | `asas_account_reports` | planned | Legal & management statements (incl. dept/project P&L) |
@@ -121,7 +122,7 @@ Former `asas_account_base` scope that remains **unsolved as design/config**:
 | Topic | Status |
 |-------|--------|
 | Deliberate accountant group assignment (`group_account_user`) without changing global manager implications (ADR-007) | Open — Community config / future design; not mitigated by deleted module |
-| Syrian / ASAS CoA + taxes | Open — finance approval required (ADR-003) |
+| Syrian / ASAS CoA + taxes | CoA **design proposed** 2026-11-26 ([CHART_OF_ACCOUNTS_DESIGN.md](CHART_OF_ACCOUNTS_DESIGN.md), ADR-012); **not finance-approved**; taxes still open (ADR-003) |
 | USD company currency + SYP activation on the live DB | Policy accepted (ADR-008); **runtime UNVERIFIED** |
 | Localization readiness markers / chart hooks | Not present (module deprecated) |
 
@@ -129,7 +130,7 @@ Former `asas_account_base` scope that remains **unsolved as design/config**:
 
 | Decision | Options | Status |
 |----------|---------|--------|
-| CoA design | Full Syrian statutory chart vs ASAS management chart vs start from `generic_coa` and customize | **open** |
+| CoA design | Full Syrian statutory chart vs ASAS management chart vs start from `generic_coa` and customize | **proposed**: ASAS management chart mapped from `generic_coa` (ADR-012); statutory mapping still open |
 | Tax regime | Syrian VAT/taxes as of go-live | **open** |
 | Analytic plans ownership | Dedicated `asas_analytic_accounting` | **accepted** (ADR-009) |
 | Multi-company | Single company first | proposed |
@@ -156,5 +157,6 @@ Former `asas_account_base` scope that remains **unsolved as design/config**:
 - [ACCOUNTING_FEATURE_MATRIX.md](ACCOUNTING_FEATURE_MATRIX.md)
 - [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md)
 - [BUSINESS_WORKFLOWS.md](BUSINESS_WORKFLOWS.md) (core AR/AP/expense/liquidity/FX/lifecycle design)
+- [CHART_OF_ACCOUNTS_DESIGN.md](CHART_OF_ACCOUNTS_DESIGN.md) (proposed management CoA)
 - [MODULE_REGISTRY.md](MODULE_REGISTRY.md)
 - [DECISIONS.md](DECISIONS.md)
