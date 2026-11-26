@@ -39,18 +39,19 @@ Full design: [CHART_OF_ACCOUNTS_DESIGN.md](CHART_OF_ACCOUNTS_DESIGN.md) (ADR-012
 
 | Code | Name | Typical type | Use in examples |
 |------|------|--------------|-----------------|
-| 111000 | Trade Receivables | Receivable | Customer invoices |
-| 101100 | Bank — USD Operating | Bank | USD bank journal |
-| 101200 | Bank — SYP Operating | Bank | SYP bank journal |
-| 101300 | Cash — SYP Petty Cash | Cash | Petty cash |
-| 101800 | Liquidity Transfer | Current asset | Internal transfer suspense |
+| 121000 | Trade Receivables | Receivable | Customer invoices (preserve existing code) |
+| 101404 | Bank — USD Operating | Bank | USD bank journal (rename of existing Bank) |
+| 101200 | Bank — SYP Operating | Bank | SYP bank journal (NEW free code) |
+| 101510 | Cash — SYP Petty Cash | Cash | Petty cash (**not** 101300 PoS AR) |
+| 101701 | Liquidity Transfer | Current asset | Internal transfer suspense |
 | 211000 | Trade Payables | Payable | Vendor bills |
-| 212000 | Employee Payables — Expenses | Payable | Expense reimbursement |
+| 214000 | Employee Payables — Expenses | Payable | Expense reimbursement (**not** 212000 deferred revenue) |
+| 212000 | Customer Prepayments / Deferred Revenue | Current liability | Customer advances |
 | 411000–413000 | Line revenues (AE / Construction / IT) | Income | Customer invoices |
 | 511000–514000 | Direct project costs | Cost of revenue | Materials, labor, subcon, other |
-| 611000 | Rent & Occupancy | Expense | Shared overhead |
-| 710000 | FX Gain | Income | Exchange difference |
-| 720000 | FX Loss | Expense | Exchange difference |
+| 612000 | Rent & Occupancy | Expense | Shared overhead (preserve rent code) |
+| 441000 | FX Gain | Income | Exchange difference |
+| 641000 | FX Loss | Expense | Exchange difference |
 
 Codes are a **management CoA proposal** pending finance/Syrian accountant approval. Examples use USD books; SYP document amounts convert at the rate on the move date.
 

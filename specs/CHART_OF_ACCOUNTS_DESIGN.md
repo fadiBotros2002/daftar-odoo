@@ -1,25 +1,32 @@
 # Chart of Accounts Design — ASAS Ventures
 
 **Status**: `design` proposal — **NOT finance-approved**  
-**Date**: 2026-11-26  
+**Date**: 2026-11-26 (QA / conflict resolution same day)  
 **Scope**: Documentation only. No database changes, no modules, no migrations, no restore of `asas_account_base`.  
 **Company**: ASAS Ventures (Syria)  
 **Books currency**: USD (ADR-008); SYP for transactions  
 **Engine**: Odoo 20 Community `account` + `analytic`  
-**Related**: [BUSINESS_WORKFLOWS.md](BUSINESS_WORKFLOWS.md), [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md), [DECISIONS.md](DECISIONS.md) (ADR-003, ADR-008, ADR-009, ADR-010, ADR-011), [ACCOUNTING_ROADMAP.md](ACCOUNTING_ROADMAP.md)
+**Related**: [BUSINESS_WORKFLOWS.md](BUSINESS_WORKFLOWS.md), [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md), [DECISIONS.md](DECISIONS.md) (ADR-003, ADR-008, ADR-009, ADR-010, ADR-011, ADR-012), [ACCOUNTING_ROADMAP.md](ACCOUNTING_ROADMAP.md)
+
+### Validation note (important)
+
+This QA pass compares the **proposed** CoA to the **documented 50-account inventory** in §2 (project-confirmed count; reconstructed from Community `generic_coa` + liquidity/utility accounts during the 2026-11-26 design task).
+
+**This is not a fresh live-database validation.** A direct `odoo_20` export was attempted earlier and did not complete (DB auth hang). Do **not** treat §2 codes as re-verified against PostgreSQL until a read-only export is attached to this spec.
 
 ---
 
 ## 1. Design principles
 
 1. **One GL chart for the company**; **departments and projects are analytic dimensions**, not separate GL accounts (ADR-009).
-2. **Reuse / reshape** the existing `generic_coa` load on `odoo_20` rather than inventing a parallel account model. Zero `account.move` records make renumber/rename/archive safe **after** finance approval.
-3. **Do not treat `generic_coa` as Syrian statutory compliance** (ADR-003). This design is an **ASAS management CoA** ready for a qualified Syrian accountant to adapt for legal filing.
-4. Prefer **native** Odoo `account.account` configuration (codes, types, reconcile flags, company defaults, journals). Custom modules only for packaging/localization data later — **not** via restoring `asas_account_base` (ADR-010).
-5. Split revenue and direct costs by **business line / cost nature** enough for P&L clarity; use analytics for dept/project detail.
-6. Keep **liquidity journals** explicit for USD bank, SYP bank, and SYP cash (multi-currency — ADR-008).
-7. Arabic names are **proposed UI labels** for bilingual finance users; legal Arabic statutory captions remain for accountant confirmation.
-8. Account codes must remain **unique**; proposed codes avoid colliding with kept existing codes where those codes are retained.
+2. **Preserve existing account codes** unless a future renumbering migration is **explicitly approved** (C-NUM-1). Zero moves make migration *possible*, not *automatic*.
+3. **NEW accounts must use free codes** that do not collide with any code in the documented inventory.
+4. **Do not treat `generic_coa` as Syrian statutory compliance** (ADR-003). This design is an **ASAS management CoA** ready for a qualified Syrian accountant to adapt for legal filing.
+5. Prefer **native** Odoo `account.account` configuration. Custom packaging later must **not** restore `asas_account_base` (ADR-010).
+6. Split revenue and direct costs by **business line / cost nature**; use analytics for dept/project detail.
+7. Keep **liquidity journals** explicit for USD bank, SYP bank, and SYP cash (ADR-008).
+8. Arabic names are **proposed UI labels**; legal Arabic statutory captions need accountant confirmation.
+9. Distinguish **exact code collision** (illegal if both active) from **optional renumber target** (migration-only).
 
 ### Native vs custom
 
@@ -74,65 +81,116 @@ Liquidity/utility codes below follow Community generation (`prefix.ljust(digits-
 | Code (expected) | English name (as loaded) | `account_type` | Classification | Proposed ASAS fate | Notes |
 |-----------------|--------------------------|----------------|----------------|--------------------|-------|
 | 101000 | Current Assets | `asset_current` | ARCHIVE | Archive after go-live mapping | Generic placeholder; ASAS uses specific asset accounts |
-| 101401 | Bank Suspense Account | `asset_current` | KEEP | Map → 101900 Bank Suspense | Needed for bank statement flow |
-| 101402 | Outstanding Receipts | `asset_current` | KEEP | Map → 101910 | Payment clearing |
-| 101403 | Outstanding Payments | `asset_current` | KEEP | Map → 101920 | Payment clearing |
-| 101404 | Bank | `asset_cash` | RENAME | Split → 101100 Bank USD + 101200 Bank SYP | One generic bank insufficient for USD/SYP |
-| 101701 | Funds in Transit | `asset_current` | KEEP / RENAME | Map → 101800 Liquidity Transfer | Company `transfer_account_id` |
+| 101401 | Bank Suspense Account | `asset_current` | KEEP / RENAME | **Preserve 101401** | MIGRATE-ONLY → 101900 |
+| 101402 | Outstanding Receipts | `asset_current` | KEEP / RENAME | **Preserve 101402** | MIGRATE-ONLY → 101910 |
+| 101403 | Outstanding Payments | `asset_current` | KEEP / RENAME | **Preserve 101403** | MIGRATE-ONLY → 101920 |
+| 101404 | Bank | `asset_cash` | RENAME | **Preserve 101404** as Bank USD; **ADD** 101200 Bank SYP | Do not require 101100 |
+| 101701 | Funds in Transit | `asset_current` | KEEP / RENAME | **Preserve 101701** | MIGRATE-ONLY → 101800 |
 | 110100 | Inventory Valuation | `asset_current` | REVIEW | Map → 113000 if inventory used | Construction/IT may need stock later |
 | 110200 | Inventory Variation | `asset_current` | REVIEW | Map → 113100 or archive | Depends on inventory decision |
 | 110400 | Cost of Production | `asset_current` | REVIEW | Map → 114100 or archive | Manufacturing-oriented |
 | 110500 | Work in Progress | `asset_current` | KEEP / RENAME | Map → 114000 Project WIP | Useful for construction/contracts |
-| 121000 | Accounts Receivable | `asset_receivable` | KEEP / RENAME | Map → 111000 Trade Receivables | Core AR (WF-ACC-002) |
-| 121200 | Accrued Income | `asset_current` | KEEP | Map → 111200 Accrued Revenue | Cut-off |
-| 122000 | Owner's Current Account | `asset_receivable` | REVIEW | Map → 111900 or archive | Related-party policy needed |
-| 131000 | Tax Paid | `asset_current` | REVIEW | Map → 115000 Input Tax / recoverable | Syrian tax names TBD — **no rates invented** |
-| 132000 | Tax Receivable | `asset_receivable` | REVIEW | Map → 115100 Tax Receivable | Statutory confirmation |
-| 141000 | Prepaid Expenses | `asset_prepayments` | KEEP | Map → 116000 Prepaid Expenses | |
-| 151000 | Fixed Assets | `asset_fixed` | RENAME / split | Expand → 151xxx asset classes + 152xxx accum. dep. | Single bucket too coarse |
-| 191000 | Non-current assets | `asset_non_current` | KEEP | Map → 159000 Other Non-current Assets | |
+| 121000 | Accounts Receivable | `asset_receivable` | KEEP / RENAME | **Preserve**; rename Trade Receivables | MIGRATE-ONLY → 111000 |
+| 121200 | Accrued Income | `asset_current` | KEEP / RENAME | **Preserve**; rename Accrued Revenue | MIGRATE-ONLY → 111200 |
+| 122000 | Owner's Current Account | `asset_receivable` | REVIEW | **Preserve** or archive; rename Related Party Receivables | Related-party policy |
+| 131000 | Tax Paid | `asset_current` | REVIEW | **Preserve**; rename Recoverable Input Tax | Syrian tax names TBD — **no rates invented** |
+| 132000 | Tax Receivable | `asset_receivable` | REVIEW | **Preserve** | Statutory confirmation |
+| 141000 | Prepaid Expenses | `asset_prepayments` | KEEP / RENAME | **Preserve** | MIGRATE-ONLY → 116000 |
+| 151000 | Fixed Assets | `asset_fixed` | RENAME / split | Keep residual; **ADD** 1511xx / 152xxx on free codes | Single bucket too coarse |
+| 191000 | Non-current assets | `asset_non_current` | KEEP / RENAME | **Preserve** | MIGRATE-ONLY → 159000 |
 | 201000 | Current Liabilities | `liability_current` | ARCHIVE | Archive | Placeholder |
-| 201100 | Credit Card | `liability_credit_card` | REVIEW | Map → 101300 or 211500 | Keep if company cards used (WF-ACC-014) |
-| 211000 | Accounts Payable | `liability_payable` | KEEP / RENAME | Map → 211000 Trade Payables | Core AP (WF-ACC-001) |
-| 211100 | Accrued Expenses | `liability_current` | KEEP | Map → 211200 Accrued Expenses | |
-| 212000 | Deferred Revenue | `liability_current` | KEEP / RENAME | Map → 213000 Customer Prepayments / Deferred Revenue | WF customer advances |
-| 230000 | Salary Payable | `liability_current` | KEEP | Map → 221000 Salaries Payable | Payroll GL later |
-| 230100 | Employee Payroll Taxes | `liability_current` | REVIEW | Map → 222000 | Syrian social/tax labels TBD |
-| 230200 | Employer Payroll Taxes | `liability_current` | REVIEW | Map → 222100 | Syrian employer contributions TBD |
-| 251000 | Tax Received | `liability_current` | REVIEW | Map → 231000 Output Tax / collected | Statutory |
-| 252000 | Tax Payable | `liability_payable` | REVIEW | Map → 231100 Taxes Payable | Statutory |
-| 291000 | Non-current Liabilities | `liability_non_current` | KEEP | Map → 291000 Long-term Liabilities | |
-| 301000 | Capital | `equity` | KEEP / RENAME | Map → 301000 Share Capital | Legal capital confirmation |
-| 302000 | Dividends | `equity` | KEEP | Map → 303000 Dividends | |
+| 201100 | Credit Card | `liability_credit_card` | REVIEW | **Preserve code**; rename Credit Cards Payable | Do **not** map to 101300 (PoS AR). Optional migration → 211500 only if C-NUM-1 |
+| 211000 | Accounts Payable | `liability_payable` | KEEP / RENAME | **Preserve 211000**; rename Trade Payables | Core AP (WF-ACC-001) |
+| 211100 | Accrued Expenses | `liability_current` | KEEP / RENAME | **Preserve 211100** | Optional migration → 211200 only if C-NUM-1 |
+| 212000 | Deferred Revenue | `liability_current` | KEEP / RENAME | **Preserve 212000**; rename Customer Prepayments / Deferred Revenue | Must **not** reuse for employee payables |
+| 230000 | Salary Payable | `liability_current` | KEEP / RENAME | **Preserve**; rename Salaries Payable | MIGRATE-ONLY → 221000 |
+| 230100 | Employee Payroll Taxes | `liability_current` | REVIEW | **Preserve** | Syrian social/tax labels TBD |
+| 230200 | Employer Payroll Taxes | `liability_current` | REVIEW | **Preserve** | Syrian employer contributions TBD |
+| 251000 | Tax Received | `liability_current` | REVIEW | **Preserve**; rename Output / Collected Tax | Statutory |
+| 252000 | Tax Payable | `liability_payable` | REVIEW | **Preserve** | Type REVIEW |
+| 291000 | Non-current Liabilities | `liability_non_current` | KEEP / RENAME | **Preserve** | |
+| 301000 | Capital | `equity` | KEEP / RENAME | **Preserve**; rename Share Capital | Legal capital confirmation |
+| 302000 | Dividends | `equity` | KEEP / RENAME | **Preserve** | Do not overwrite with Retained Earnings |
 | 400000 | Product Sales | `income` | RENAME / split | Replace with 41xxxx line revenues | Too generic for ASAS lines |
-| 441000 | Foreign Exchange Gain | `income` | KEEP | Map → 710000 FX Gain | WF-ACC-016; company default |
-| 442000 | Cash Difference Gain | `income` | KEEP | Map → 711000 Cash Difference Gain | |
-| 443000 | Cash Discount Gain | `income` | KEEP | Map → 712000 Early Payment Discount Gain | |
-| 450000 | Other Income | `income_other` | KEEP | Map → 790000 Other Income | |
+| 441000 | Foreign Exchange Gain | `income` | KEEP / RENAME | **Preserve** | WF-ACC-016; MIGRATE-ONLY → 710000 |
+| 442000 | Cash Difference Gain | `income` | KEEP / RENAME | **Preserve** | |
+| 443000 | Cash Discount Gain | `income` | KEEP / RENAME | **Preserve** | |
+| 450000 | Other Income | `income_other` | KEEP / RENAME | **Preserve** | MIGRATE-ONLY → 790000 |
 | 500000 | Cost of Goods Sold | `expense_direct_cost` | RENAME / split | Replace with 51xxxx direct costs | Materials/labor/subcon |
 | 600000 | Expenses | `expense` | RENAME / split | Replace with 61xxxx opex | Too coarse |
 | 611000 | Purchase of Equipments | `expense` | RECLASSIFY | Prefer capitalize to 151xxx; keep 618000 only for expensed tools | Capex vs expense policy |
-| 612000 | Rent | `expense` | KEEP / RENAME | Map → 611000 Rent & Occupancy | Tag “investing” in generic is misleading for ASAS P&L |
-| 620000 | Bank Fees | `expense` | KEEP | Map → 617000 Bank Charges | WF-ACC-015 |
-| 630000 | Salary Expenses | `expense` | KEEP / split | Map → 612000 Salaries & Wages (+ optional 612100 benefits) | Analytic for dept |
-| 641000 | Foreign Exchange Loss | `expense` | KEEP | Map → 720000 FX Loss | Company default |
-| 642000 | Cash Difference Loss | `expense` | KEEP | Map → 721000 Cash Difference Loss | |
-| 643000 | Cash Discount Loss | `expense` | KEEP | Map → 722000 Early Payment Discount Loss | |
-| 961000 | RD Expenses | `expense` | REVIEW | Map → 616000 R&D / Innovation or archive | May not apply |
-| 962000 | Sales Expenses | `expense` | KEEP / RENAME | Map → 615000 Selling & Business Development | |
-| 101300 | Accounts Receivable (PoS) | `asset_receivable` | ARCHIVE | Archive | No PoS in scope |
-| 999998 | Accumulated Retained Earnings | `equity_retained` | KEEP | Map → 302000 Retained Earnings | System closing |
-| 999999 | Profit or Loss Appropriation | `equity_unaffected` | KEEP | Map → 309999 Current Year Earnings | Odoo year-end |
+| 612000 | Rent | `expense` | KEEP / RENAME | **Preserve**; rename Rent & Occupancy | Do not map onto 611000 |
+| 620000 | Bank Fees | `expense` | KEEP / RENAME | **Preserve**; rename Bank Charges | MIGRATE-ONLY → 617000 |
+| 630000 | Salary Expenses | `expense` | KEEP / split | **Preserve**; rename Salaries & Wages; ADD 612100 benefits | Do not map onto 612000 |
+| 641000 | Foreign Exchange Loss | `expense` | KEEP / RENAME | **Preserve** | MIGRATE-ONLY → 720000 |
+| 642000 | Cash Difference Loss | `expense` | KEEP / RENAME | **Preserve** | |
+| 643000 | Cash Discount Loss | `expense` | KEEP / RENAME | **Preserve** | |
+| 961000 | RD Expenses | `expense` | REVIEW | **Preserve** or archive | May not apply |
+| 962000 | Sales Expenses | `expense` | KEEP / RENAME | **Preserve**; rename Selling & BD | MIGRATE-ONLY → 615000 |
+| 101300 | Accounts Receivable (PoS) | `asset_receivable` | ARCHIVE | **Preserve code until archived**; do not reuse for cash | No PoS in scope |
+| 999998 | Accumulated Retained Earnings | `equity_retained` | KEEP | **Preserve 999998** | Do **not** move to 302000 while Dividends occupies 302000 |
+| 999999 | Profit or Loss Appropriation | `equity_unaffected` | KEEP | **Preserve 999999** | Optional migration → 309999 only if C-NUM-1 |
 
 ### 2.4 Classification summary
 
 | Classification | Count (approx.) | Action before first posting |
 |----------------|-----------------|-----------------------------|
-| KEEP (incl. rename/map) | ~28 | Retain concept; apply ASAS code/name |
+| KEEP (incl. in-place rename) | ~28 | Retain **existing codes**; improve names |
 | REVIEW | ~12 | Accountant sign-off (tax, payroll, inventory, owner account, R&D) |
-| RENAME / split | ~8 | Covered in proposed chart |
+| RENAME / split | ~8 | Rename in place; add NEW sibling accounts on free codes |
 | RECLASSIFY | ~1–2 | Capex vs expense; rent cash-flow tag |
 | ARCHIVE candidates | ~3–5 | Current Assets placeholder, Current Liabilities placeholder, PoS AR, unused production accounts |
+
+### 2.5 QA — conflicts found and resolutions (2026-11-26)
+
+Inventory basis: **documented §2.3 list** (not a fresh DB dump).
+
+#### A. Exact code collisions (proposed NEW/repurpose vs existing different purpose)
+
+| Existing code | Existing purpose | Conflicting proposal | Resolution (working design) |
+|---------------|------------------|----------------------|-------------------------------|
+| **101300** | Accounts Receivable (PoS) `asset_receivable` | Cash — SYP Petty Cash `asset_cash` | **Cash → 101510** (free; aligns with cash prefix `1015`). Keep 101300 as PoS AR until ARCHIVE approved |
+| **212000** | Deferred Revenue `liability_current` | Employee Payables — Expenses `liability_payable` | **Employee payables → 214000 / 214100**. Keep **212000** as customer prepayments / deferred revenue (rename in place) |
+| **302000** | Dividends `equity` | Retained Earnings target from 999998 | **Do not** place RE on 302000 while Dividends exists. Keep RE **999998**, Dividends **302000** until C-NUM-1 |
+| **611000** | Purchase of Equipments `expense` | Rent & Occupancy (via map from 612000) | **Rent stays 612000** (rename in place). Do not move rent onto 611000 |
+| **612000** | Rent `expense` | Salaries & Wages (via map from 630000) | **Salaries stay 630000** (rename in place). Do not move salaries onto 612000 |
+
+#### B. Overlapping reserved ranges / convention bugs
+
+| Range / rule | Problem | Resolution |
+|--------------|---------|------------|
+| Convention `212xxx` = employee payables | Conflicts with live **212000** deferred revenue | Convention revised: **212xxx** = deferred revenue / customer prepayments; **214xxx** = employee payables |
+| Convention `101xxx` cash at 101300 | Collides with PoS AR | Cash uses **10151x**; avoid 101300 until archived and code freed |
+| Credit Card “map → 101300” note | Would collide with PoS AR and wrong type | Removed; preserve **201100** |
+
+#### C. Duplicate account purposes (same intent, two codes)
+
+| Purpose | Conflict | Resolution |
+|---------|----------|------------|
+| Deferred revenue / customer prepayments | Existing 212000 + proposed 213000 | Use **212000 only** until migration; 213000 reserved as *optional* C-NUM-1 target, not a second live account |
+| Bank USD | Existing 101404 + proposed 101100 | **Preserve 101404** as Bank — USD (rename). 101100 optional *additional* USD bank only if needed (free code) |
+| Liquidity clearing | Existing 101401/402/403/701 + proposed 101900/910/920/800 | **Preserve existing codes**; renumber targets are migration-only |
+| FX gain/loss | Existing 441000/641000 + proposed 710000/720000 | **Preserve 441000/641000** as company defaults until C-NUM-1 |
+
+#### D. Questionable `account_type` / tags (policy — not code collisions)
+
+| Code | Issue | Flag |
+|------|-------|------|
+| 101300 | Receivable dedicated to PoS while ASAS has no PoS | ARCHIVE candidate; type itself is valid |
+| 141000 | Prepaid Expenses uses tag `account_tag_wcap_deferred_revenue` in template | Tag intent questionable — finance REVIEW |
+| 612000 / 611000 / 961000 / 962000 | Generic “investing” cash-flow tags on operating expenses | RECLASSIFY tags after finance review |
+| 152xxx Accum. Dep. | Proposed as `asset_fixed` (contra) — Community has no separate contra type | Acceptable Odoo pattern; confirm presentation with accountant |
+| 252000 Tax Payable | `liability_payable` vs `liability_current` | Statutory REVIEW (C-TAX-1) |
+| 111500 Employee Advances | `asset_receivable` | Acceptable; confirm vs `asset_current` with finance |
+| 114000 WIP | `asset_current` | OK if used; recognition method C-REV-1 |
+
+#### E. What is *not* a collision
+
+| Item | Why |
+|------|-----|
+| Rename 211000 → “Trade Payables” | Same code, same AP purpose |
+| NEW 411000–413000, 511000–514000, 111500, 112000, 1511xx, 1521xx, 214000 | Codes free vs documented inventory |
+| Optional C-NUM-1 map 121000→111000 | Future renumbering **requires approval**; not applied in working design |
 
 ---
 
@@ -141,67 +199,50 @@ Liquidity/utility codes below follow Community generation (`prefix.ljust(digits-
 ```text
 1xxxxx  Assets
   101xxx  Cash, banks, clearing, transfers
-  111xxx  Receivables, employee receivables
+            — avoid 101300 while PoS AR exists
+            — prefer 10151x for cash (company cash prefix 1015)
+  111xxx  Receivables, employee receivables   [optional migration targets]
   112xxx  Advances to suppliers
-  113xxx  Inventory
-  114xxx  Project WIP / contract assets
-  115xxx  Tax assets
-  116xxx  Prepayments
-  151xxx  Gross fixed assets
-  152xxx  Accumulated depreciation (contra)
+  113–116 Inventory / WIP / tax / prepayments [optional migration]
+  151xxx  Gross fixed assets (NEW splits)
+  152xxx  Accumulated depreciation (NEW)
   159xxx  Other non-current assets
 
 2xxxxx  Liabilities
-  211xxx  Trade & other payables
-  212xxx  Employee payables / settlements
-  213xxx  Customer prepayments / deferred revenue
-  221xxx  Payroll liabilities
-  231xxx  Tax liabilities
+  211xxx  Trade & other payables (211000/211100 preserved)
+  212xxx  Customer prepayments / deferred revenue  ← matches existing 212000
+  214xxx  Employee payables / settlements         ← NEW (was wrongly 212xxx)
+  221xxx / 230xxx  Payroll (preserve 230xxx until migration)
+  231xxx / 25xxxx  Tax liabilities (preserve until migration)
   291xxx  Non-current liabilities
 
-3xxxxx  Equity
-  301xxx  Capital
-  302xxx  Retained earnings
-  303xxx  Dividends / distributions
-  309999  Current year earnings (system)
+3xxxxx  Equity — preserve 301000 / 302000 / 999998 / 999999 until C-NUM-1
 
-4xxxxx  Operating revenue (by line)
-  411xxx  Engineering & architecture
-  412xxx  Construction contracts
-  413xxx  IT & software services
-  419xxx  Other operating revenue
-
-5xxxxx  Direct costs / cost of revenue
-  511xxx  Direct materials
-  512xxx  Direct labor
-  513xxx  Subcontractors
-  514xxx  Other direct project costs
-  519xxx  WIP / COGS clearing (if needed)
-
-6xxxxx  Operating expenses (overhead & admin)
-  611–619  Facilities, payroll opex, professional, selling, bank, etc.
-
-7xxxxx  Financial & other results
-  71xxxx  Gains (FX, cash diff, discounts)
-  72xxxx  Losses (FX, cash diff, discounts)
-  79xxxx  Other income / other expense
+4xxxxx  Operating revenue (NEW line accounts; keep 400000 until products remapped)
+5xxxxx  Direct costs (NEW; keep 500000 until remapped)
+6xxxxx  Operating expenses — preserve 611000/612000/620000/630000 meanings;
+        add free codes for new opex (611100, 612100, 613000, 614000, 618000, 619000…)
+7xxxxx  Optional FX renumber band (migration-only); working FX stays 441000/641000
 ```
 
-- Codes are **6 digits** to match Community `generic_coa` normalization and avoid collisions during transition.
+- Codes are **6 digits**.
 - **Do not** encode department or project in the GL code.
-- Leave gaps (e.g. `101110`, `101120`) for additional bank accounts without renumbering.
+- **Working design** = preserve existing + add free codes. **Ideal ASAS band** (111000, 710000, …) = C-NUM-1 only.
 
 ---
 
 ## 4. Proposed Chart of Accounts (full)
 
+**Working rule:** codes below are the **conflict-free working design** (preserve existing + free NEW codes). Ideal renumber targets (e.g. 111000, 710000) appear only in §4.10 / C-NUM-1.
+
 **Legend — Existing vs proposed**
 
 | Status | Meaning |
 |--------|---------|
-| EXISTING-MAP | Concept exists on `generic_coa`; remap code/name |
-| NEW | Required for ASAS; not in current chart |
-| SYSTEM | Required by Odoo closing / defaults |
+| EXISTING-RENAME | Keep **same code**; improve English/Arabic name only |
+| NEW | Add account on a **free** code (no collision with §2.3) |
+| SYSTEM | Required by Odoo closing / defaults — preserve code |
+| MIGRATE-ONLY | Desired future code after approved renumbering — **not** created while old code live |
 
 **Analytic**: `Yes` = normally require Project and/or Department distribution on posting (see applicability D4). `No` = usually blank. `Optional` = case-by-case.
 
@@ -209,31 +250,33 @@ Liquidity/utility codes below follow Community generation (`prefix.ljust(digits-
 
 | Code | English | Arabic | Type | Purpose | Status | Workflows | Analytic | Assumptions |
 |------|---------|--------|------|---------|--------|-----------|----------|-------------|
-| 101100 | Bank — USD Operating | بنك — دولار تشغيلي | `asset_cash` | Main USD bank journal | NEW (split from Bank) | WF-ACC-015, 004 | No | Actual bank name/IBAN at config |
-| 101200 | Bank — SYP Operating | بنك — ليرة سورية تشغيلي | `asset_cash` | SYP bank journal | NEW | WF-ACC-015, 016 | No | |
-| 101300 | Cash — SYP Petty Cash | صندوق نقدي — ل.س | `asset_cash` | Petty cash | NEW | WF-ACC-015 | No | Custodian policy |
-| 101800 | Liquidity Transfer | تحويلات سيولة قيد التنفيذ | `asset_current` | Internal transfers (`transfer_account_id`) | EXISTING-MAP (101701) | WF-ACC-015 | No | Reconcile = True |
-| 101900 | Bank Suspense | حساب وسيط بنكي | `asset_current` | Statement suspense | EXISTING-MAP (101401) | WF-ACC-006 | No | |
-| 101910 | Outstanding Receipts | مقبوضات معلّقة | `asset_current` | Inbound payment clearing | EXISTING-MAP (101402) | WF-ACC-004 | No | Reconcile = True |
-| 101920 | Outstanding Payments | مدفوعات معلّقة | `asset_current` | Outbound payment clearing | EXISTING-MAP (101403) | WF-ACC-004 | No | Reconcile = True |
+| 101404 | Bank — USD Operating | بنك — دولار تشغيلي | `asset_cash` | Main USD bank journal | EXISTING-RENAME (was Bank) | WF-ACC-015, 004 | No | Preserve code; confirm IBAN |
+| 101200 | Bank — SYP Operating | بنك — ليرة سورية تشغيلي | `asset_cash` | SYP bank journal | NEW (free) | WF-ACC-015, 016 | No | |
+| 101510 | Cash — SYP Petty Cash | صندوق نقدي — ل.س | `asset_cash` | Petty cash | NEW (free) | WF-ACC-015 | No | **Not 101300** (PoS AR) |
+| 101701 | Liquidity Transfer / Funds in Transit | تحويلات سيولة قيد التنفيذ | `asset_current` | Internal transfers | EXISTING-RENAME | WF-ACC-015 | No | Reconcile = True; company `transfer_account_id` |
+| 101401 | Bank Suspense | حساب وسيط بنكي | `asset_current` | Statement suspense | EXISTING-RENAME | WF-ACC-006 | No | |
+| 101402 | Outstanding Receipts | مقبوضات معلّقة | `asset_current` | Inbound payment clearing | EXISTING-RENAME | WF-ACC-004 | No | Reconcile = True |
+| 101403 | Outstanding Payments | مدفوعات معلّقة | `asset_current` | Outbound payment clearing | EXISTING-RENAME | WF-ACC-004 | No | Reconcile = True |
+| 101300 | Accounts Receivable (PoS) | ذمم نقاط البيع | `asset_receivable` | Legacy PoS AR | ARCHIVE candidate | — | No | Do not reuse for cash |
+| 101100 | Bank — USD (additional) | بنك دولار إضافي | `asset_cash` | Optional second USD bank | NEW optional (free) | WF-ACC-015 | No | Only if needed beyond 101404 |
 
 ### 4.2 Receivables, advances, prepayments (assets)
 
 | Code | English | Arabic | Type | Purpose | Status | Workflows | Analytic | Assumptions |
 |------|---------|--------|------|---------|--------|-----------|----------|-------------|
-| 111000 | Trade Receivables | ذمم العملاء | `asset_receivable` | Customer AR | EXISTING-MAP (121000) | WF-ACC-002 | No | Partner receivable default |
-| 111200 | Accrued Revenue | إيرادات مستحقة | `asset_current` | Revenue earned not invoiced | EXISTING-MAP (121200) | WF-ACC-017 | Optional | Cut-off policy |
-| 111500 | Employee Advances | سلف الموظفين | `asset_receivable` | Cash advances to employees | NEW | WF-ACC-009 | Optional | Custom module later; GL ready |
-| 111600 | Employee Receivables — Other | ذمم موظفين أخرى | `asset_receivable` | Other employee dues | NEW | WF-ACC-008 | No | |
-| 111900 | Related Party Receivables | ذمم أطراف ذات علاقة | `asset_receivable` | Owners/affiliates | EXISTING-MAP (122000) REVIEW | — | No | Policy approval |
-| 112000 | Advances to Suppliers | دفعات مقدمة للموردين | `asset_prepayments` | Vendor prepayments | NEW | WF-ACC-001/013 | Optional | |
-| 113000 | Inventory | المخزون | `asset_current` | Stock valuation | EXISTING-MAP (110100) REVIEW | WF-INV-* | Optional | Only if inventory app used |
-| 113100 | Inventory Variation | تغيّر المخزون | `asset_current` | Contra/variation | EXISTING-MAP (110200) REVIEW | | No | |
-| 114000 | Project Work in Progress | أعمال تحت التنفيذ — مشاريع | `asset_current` | Contract/project WIP | EXISTING-MAP (110500) | WF-PROJ-004 | Yes (project) | Recognition method TBD |
-| 114100 | Production / WIP Overhead Clearing | تكاليف إنتاج وسيطة | `asset_current` | Optional manufacturing clearing | EXISTING-MAP (110400) REVIEW | | Optional | Archive if unused |
-| 115000 | Recoverable Input Tax | ضريبة قابلة للاسترداد | `asset_current` | Input/recoverable tax | EXISTING-MAP (131000) REVIEW | Tax setup | No | **Syrian accountant** |
-| 115100 | Tax Receivable | ضرائب مستحقة على الغير | `asset_receivable` | Tax receivable | EXISTING-MAP (132000) REVIEW | | No | **Syrian accountant** |
-| 116000 | Prepaid Expenses | مصاريف مدفوعة مقدماً | `asset_prepayments` | Rent/insurance prepaid | EXISTING-MAP (141000) | WF-ANA-005 | Optional | |
+| 121000 | Trade Receivables | ذمم العملاء | `asset_receivable` | Customer AR | EXISTING-RENAME | WF-ACC-002 | No | Partner receivable default; MIGRATE-ONLY → 111000 |
+| 121200 | Accrued Revenue | إيرادات مستحقة | `asset_current` | Revenue earned not invoiced | EXISTING-RENAME | WF-ACC-017 | Optional | MIGRATE-ONLY → 111200 |
+| 111500 | Employee Advances | سلف الموظفين | `asset_receivable` | Cash advances to employees | NEW (free) | WF-ACC-009 | Optional | Custom module later; GL ready |
+| 111600 | Employee Receivables — Other | ذمم موظفين أخرى | `asset_receivable` | Other employee dues | NEW (free) | WF-ACC-008 | No | |
+| 122000 | Related Party Receivables | ذمم أطراف ذات علاقة | `asset_receivable` | Owners/affiliates | EXISTING-RENAME REVIEW | — | No | Was Owner's Current Account |
+| 112000 | Advances to Suppliers | دفعات مقدمة للموردين | `asset_prepayments` | Vendor prepayments | NEW (free) | WF-ACC-001/013 | Optional | |
+| 110100 | Inventory | المخزون | `asset_current` | Stock valuation | EXISTING-RENAME REVIEW | WF-INV-* | Optional | MIGRATE-ONLY → 113000 |
+| 110200 | Inventory Variation | تغيّر المخزون | `asset_current` | Contra/variation | EXISTING-RENAME REVIEW | | No | |
+| 110500 | Project Work in Progress | أعمال تحت التنفيذ — مشاريع | `asset_current` | Contract/project WIP | EXISTING-RENAME | WF-PROJ-004 | Yes (project) | Recognition method TBD |
+| 110400 | Production / WIP Overhead Clearing | تكاليف إنتاج وسيطة | `asset_current` | Optional manufacturing clearing | EXISTING-RENAME REVIEW | | Optional | Archive if unused |
+| 131000 | Recoverable Input Tax | ضريبة قابلة للاسترداد | `asset_current` | Input/recoverable tax | EXISTING-RENAME REVIEW | Tax setup | No | **Syrian accountant** |
+| 132000 | Tax Receivable | ضرائب مدينة / مستحقة على الغير | `asset_receivable` | Tax receivable | EXISTING-RENAME REVIEW | | No | **Syrian accountant** |
+| 141000 | Prepaid Expenses | مصاريف مدفوعة مقدماً | `asset_prepayments` | Rent/insurance prepaid | EXISTING-RENAME | WF-ANA-005 | Optional | Tag REVIEW |
 
 ### 4.3 Fixed assets
 
@@ -243,12 +286,12 @@ Liquidity/utility codes below follow Community generation (`prefix.ljust(digits-
 | 151200 | Office Equipment & Computers | أجهزة مكتبية وحواسيب | `asset_fixed` | IT hardware | NEW | WF-ACC-010 | Optional | |
 | 151300 | Vehicles | وسائل نقل | `asset_fixed` | Company vehicles | NEW | WF-ACC-010 | Optional | |
 | 151400 | Tools & Site Equipment | معدات وأدوات موقع | `asset_fixed` | Construction tools | NEW | WF-ACC-010 | Optional | |
-| 151900 | Other Fixed Assets | أصول ثابتة أخرى | `asset_fixed` | Catch-all | EXISTING-MAP residual | | Optional | |
-| 152100 | Accum. Dep. — Furniture | مجمع اهتلاك — أثاث | `asset_fixed` | Contra | NEW | WF-ACC-010 | No | Negative asset presentation |
-| 152200 | Accum. Dep. — Equipment | مجمع اهتلاك — أجهزة | `asset_fixed` | Contra | NEW | WF-ACC-010 | No | |
-| 152300 | Accum. Dep. — Vehicles | مجمع اهتلاك — مركبات | `asset_fixed` | Contra | NEW | WF-ACC-010 | No | |
-| 152400 | Accum. Dep. — Tools & Site | مجمع اهتلاك — معدات موقع | `asset_fixed` | Contra | NEW | WF-ACC-010 | No | |
-| 159000 | Other Non-current Assets | أصول غير متداولة أخرى | `asset_non_current` | Deposits, long-term | EXISTING-MAP (191000) | | No | |
+| 151000 | Other / Unclassified Fixed Assets | أصول ثابتة أخرى / غير مصنّفة | `asset_fixed` | Residual / catch-all until split complete | EXISTING-RENAME | | Optional | Prefer NEW 1511xx classes |
+| 152100 | Accum. Dep. — Furniture | مجمع اهتلاك — أثاث | `asset_fixed` | Contra | NEW (free) | WF-ACC-010 | No | Type REVIEW |
+| 152200 | Accum. Dep. — Equipment | مجمع اهتلاك — أجهزة | `asset_fixed` | Contra | NEW (free) | WF-ACC-010 | No | |
+| 152300 | Accum. Dep. — Vehicles | مجمع اهتلاك — مركبات | `asset_fixed` | Contra | NEW (free) | WF-ACC-010 | No | |
+| 152400 | Accum. Dep. — Tools & Site | مجمع اهتلاك — معدات موقع | `asset_fixed` | Contra | NEW (free) | WF-ACC-010 | No | |
+| 191000 | Other Non-current Assets | أصول غير متداولة أخرى | `asset_non_current` | Deposits, long-term | EXISTING-RENAME | | No | MIGRATE-ONLY → 159000 |
 
 *Depreciation posting automation = custom `asas_asset_management`; accounts are native.*
 
@@ -256,22 +299,22 @@ Liquidity/utility codes below follow Community generation (`prefix.ljust(digits-
 
 | Code | English | Arabic | Type | Purpose | Status | Workflows | Analytic | Assumptions |
 |------|---------|--------|------|---------|--------|-----------|----------|-------------|
-| 211000 | Trade Payables | ذمم الموردين | `liability_payable` | Vendor AP | EXISTING-MAP (211000) | WF-ACC-001 | No | Partner payable default |
-| 211200 | Accrued Expenses | مصاريف مستحقة | `liability_current` | Accruals | EXISTING-MAP (211100) | WF-ACC-017 | Optional | |
-| 211500 | Credit Cards Payable | بطاقات ائتمان مستحقة | `liability_credit_card` | Company cards | EXISTING-MAP (201100) REVIEW | WF-ACC-014 | No | |
-| 212000 | Employee Payables — Expenses | مستحقات موظفين — نفقات | `liability_payable` | Expense reimbursements | NEW | WF-ACC-008 | No | |
-| 212100 | Employee Payables — Settlements | مستحقات موظفين — تسويات | `liability_payable` | Final settlements | NEW | WF-ACC-009 | No | |
-| 213000 | Customer Prepayments / Deferred Revenue | دفعات مقدمة من العملاء / إيراد مؤجل | `liability_current` | Advances & deferrals | EXISTING-MAP (212000) | WF-ACC-002 | Optional | Recognition policy |
-| 221000 | Salaries Payable | رواتب مستحقة الدفع | `liability_current` | Net pay | EXISTING-MAP (230000) | WF-ACC-011 | No | |
-| 222000 | Employee Statutory Deductions Payable | اقتطاعات موظفين مستحقة | `liability_current` | Employee-side statutory | EXISTING-MAP (230100) REVIEW | WF-ACC-011 | No | **Syrian labels/rates TBD** |
-| 222100 | Employer Statutory Contributions Payable | مساهمات صاحب العمل مستحقة | `liability_current` | Employer-side statutory | EXISTING-MAP (230200) REVIEW | WF-ACC-011 | No | **Syrian accountant** |
-| 231000 | Output / Collected Tax | ضريبة محصّلة | `liability_current` | Tax on sales | EXISTING-MAP (251000) REVIEW | Invoicing | No | **Do not invent rates** |
-| 231100 | Taxes Payable | ضرائب مستحقة الدفع | `liability_payable` | Tax authority payable | EXISTING-MAP (252000) REVIEW | | No | |
-| 291000 | Long-term Liabilities | التزامات طويلة الأجل | `liability_non_current` | Loans etc. | EXISTING-MAP (291000) | | No | |
-| 301000 | Share Capital | رأس المال | `equity` | Capital | EXISTING-MAP (301000) | | No | Legal capital amount |
-| 302000 | Retained Earnings | أرباح محتجزة | `equity_retained` | Prior years | EXISTING-MAP (999998) | Closing | No | |
-| 303000 | Dividends | توزيعات أرباح | `equity` | Distributions | EXISTING-MAP (302000) | | No | |
-| 309999 | Current Year Earnings | نتيجة السنة الجارية | `equity_unaffected` | Odoo P&L close | EXISTING-MAP (999999) SYSTEM | | No | Do not post manually |
+| 211000 | Trade Payables | ذمم الموردين | `liability_payable` | Vendor AP | EXISTING-RENAME | WF-ACC-001 | No | Partner payable default |
+| 211100 | Accrued Expenses | مصاريف مستحقة | `liability_current` | Accruals | EXISTING-RENAME | WF-ACC-017 | Optional | MIGRATE-ONLY → 211200 |
+| 201100 | Credit Cards Payable | بطاقات ائتمان مستحقة | `liability_credit_card` | Company cards | EXISTING-RENAME REVIEW | WF-ACC-014 | No | Not 101300 |
+| 214000 | Employee Payables — Expenses | مستحقات موظفين — نفقات | `liability_payable` | Expense reimbursements | NEW (free) | WF-ACC-008 | No | **Was wrongly 212000** |
+| 214100 | Employee Payables — Settlements | مستحقات موظفين — تسويات | `liability_payable` | Final settlements | NEW (free) | WF-ACC-009 | No | **Was wrongly 212100** |
+| 212000 | Customer Prepayments / Deferred Revenue | دفعات مقدمة من العملاء / إيراد مؤجل | `liability_current` | Advances & deferrals | EXISTING-RENAME | WF-ACC-002 | Optional | Preserve; MIGRATE-ONLY → 213000 |
+| 230000 | Salaries Payable | رواتب مستحقة الدفع | `liability_current` | Net pay | EXISTING-RENAME | WF-ACC-011 | No | MIGRATE-ONLY → 221000 |
+| 230100 | Employee Statutory Deductions Payable | اقتطاعات موظفين مستحقة | `liability_current` | Employee-side statutory | EXISTING-RENAME REVIEW | WF-ACC-011 | No | **Syrian labels/rates TBD** |
+| 230200 | Employer Statutory Contributions Payable | مساهمات صاحب العمل مستحقة | `liability_current` | Employer-side statutory | EXISTING-RENAME REVIEW | WF-ACC-011 | No | **Syrian accountant** |
+| 251000 | Output / Collected Tax | ضريبة محصّلة | `liability_current` | Tax on sales | EXISTING-RENAME REVIEW | Invoicing | No | **Do not invent rates** |
+| 252000 | Taxes Payable | ضرائب مستحقة الدفع | `liability_payable` | Tax authority payable | EXISTING-RENAME REVIEW | | No | Type REVIEW |
+| 291000 | Long-term Liabilities | التزامات طويلة الأجل | `liability_non_current` | Loans etc. | EXISTING-RENAME | | No | |
+| 301000 | Share Capital | رأس المال | `equity` | Capital | EXISTING-RENAME | | No | Legal capital amount |
+| 999998 | Retained Earnings | أرباح محتجزة | `equity_retained` | Prior years | SYSTEM / EXISTING-RENAME | Closing | No | Do **not** use 302000 |
+| 302000 | Dividends | توزيعات أرباح | `equity` | Distributions | EXISTING-RENAME | | No | |
+| 999999 | Current Year Earnings | نتيجة السنة الجارية | `equity_unaffected` | Odoo P&L close | SYSTEM | | No | Do not post manually |
 
 ### 4.5 Revenue
 
@@ -281,7 +324,7 @@ Liquidity/utility codes below follow Community generation (`prefix.ljust(digits-
 | 412000 | Construction Contract Revenue | إيرادات عقود المقاولات | `income` | Construction billing | NEW | WF-ACC-002 | **Yes** | % of completion vs invoice — **open** |
 | 413000 | IT & Software Services Revenue | إيرادات خدمات تكنولوجيا المعلومات | `income` | IT/software | NEW | WF-ACC-002 | **Yes** | |
 | 419000 | Other Operating Revenue | إيرادات تشغيلية أخرى | `income` | Misc operating | NEW | | Optional | |
-| 790000 | Other Income | إيرادات أخرى | `income_other` | Non-operating | EXISTING-MAP (450000) | | No | |
+| 450000 | Other Income | إيرادات أخرى | `income_other` | Non-operating | EXISTING-RENAME | | No | MIGRATE-ONLY → 790000 |
 
 ### 4.6 Direct project costs
 
@@ -297,29 +340,30 @@ Liquidity/utility codes below follow Community generation (`prefix.ljust(digits-
 
 | Code | English | Arabic | Type | Purpose | Status | Workflows | Analytic | Assumptions |
 |------|---------|--------|------|---------|--------|-----------|----------|-------------|
-| 611000 | Rent & Occupancy | إيجارات وإشغال | `expense` | Rent, utilities occupancy | EXISTING-MAP (612000) | WF-ANA-005 | **Yes** (dept) | Overhead Pattern A/B |
-| 611100 | Utilities | خدمات (كهرباء/ماء/اتصالات) | `expense` | Utilities/comms | NEW | WF-ANA-005 | **Yes** (dept) | |
-| 612000 | Salaries & Wages — Operating | رواتب وأجور — تشغيلية | `expense` | Admin/ops payroll expense | EXISTING-MAP (630000) | WF-ACC-011 | **Yes** (dept) | vs 512000 direct labor |
-| 612100 | Employee Benefits | مزايا موظفين | `expense` | Benefits/allowances | NEW | | **Yes** (dept) | |
-| 613000 | Professional Fees | أتعاب مهنية | `expense` | Legal, audit, consulting | NEW | | Optional | |
-| 614000 | Office & Administrative | مصاريف مكتبية وإدارية | `expense` | Office supplies, admin | NEW (from 600000) | | **Yes** (dept) | |
-| 615000 | Selling & Business Development | مصاريف بيع وتطوير أعمال | `expense` | Sales costs | EXISTING-MAP (962000) | | Optional | |
-| 616000 | Research & Innovation | بحث وابتكار | `expense` | R&D | EXISTING-MAP (961000) REVIEW | | Optional | Archive if unused |
-| 617000 | Bank Charges | عمولات مصرفية | `expense` | Bank fees | EXISTING-MAP (620000) | WF-ACC-015 | Optional | W-FX-1 style: rarely project |
-| 618000 | Tools & Minor Equipment Expensed | أدوات ومعدات صغيرة مصروفة | `expense` | Below capitalization threshold | EXISTING-MAP (611000) RECLASSIFY | | Optional | Threshold TBD |
-| 619000 | Depreciation Expense | مصروف الاهتلاك | `expense_depreciation` | Periodic depreciation | NEW | WF-ACC-010 | Optional | |
-| 619500 | Shared Overhead Clearing | وسيط تكاليف مشتركة | `expense` | Optional Pattern B clearing | NEW / W-OH-1 | WF-ANA-005 | **Yes** | Prefer same expense + analytic if W-OH-1 accepts simpler path |
+| 612000 | Rent & Occupancy | إيجارات وإشغال | `expense` | Rent, utilities occupancy | EXISTING-RENAME | WF-ANA-005 | **Yes** (dept) | Do **not** move to 611000 |
+| 611100 | Utilities | خدمات (كهرباء/ماء/اتصالات) | `expense` | Utilities/comms | NEW (free) | WF-ANA-005 | **Yes** (dept) | |
+| 630000 | Salaries & Wages — Operating | رواتب وأجور — تشغيلية | `expense` | Admin/ops payroll expense | EXISTING-RENAME | WF-ACC-011 | **Yes** (dept) | Do **not** move to 612000 |
+| 612100 | Employee Benefits | مزايا موظفين | `expense` | Benefits/allowances | NEW (free) | | **Yes** (dept) | |
+| 613000 | Professional Fees | أتعاب مهنية | `expense` | Legal, audit, consulting | NEW (free) | | Optional | |
+| 614000 | Office & Administrative | مصاريف مكتبية وإدارية | `expense` | Office supplies, admin | NEW (free; complements 600000) | | **Yes** (dept) | Keep or archive generic 600000 after remap |
+| 962000 | Selling & Business Development | مصاريف بيع وتطوير أعمال | `expense` | Sales costs | EXISTING-RENAME | | Optional | MIGRATE-ONLY → 615000 |
+| 961000 | Research & Innovation | بحث وابتكار | `expense` | R&D | EXISTING-RENAME REVIEW | | Optional | Archive if unused |
+| 620000 | Bank Charges | عمولات مصرفية | `expense` | Bank fees | EXISTING-RENAME | WF-ACC-015 | Optional | MIGRATE-ONLY → 617000 |
+| 611000 | Tools & Minor Equipment Expensed | أدوات ومعدات صغيرة مصروفة | `expense` | Below capitalization threshold | EXISTING-RENAME RECLASSIFY | | Optional | Was Purchase of Equipments |
+| 618000 | Tools Expensed (alternate NEW) | أدوات مصروفة (بديل) | `expense` | Use only if 611000 kept for capex policy | NEW optional | | Optional | Prefer reclassify 611000 |
+| 619000 | Depreciation Expense | مصروف الاهتلاك | `expense_depreciation` | Periodic depreciation | NEW (free) | WF-ACC-010 | Optional | |
+| 619500 | Shared Overhead Clearing | وسيط تكاليف مشتركة | `expense` | Optional Pattern B clearing | NEW (free) / W-OH-1 | WF-ANA-005 | **Yes** | Prefer same expense + analytic |
 
 ### 4.8 Foreign exchange & cash differences
 
 | Code | English | Arabic | Type | Purpose | Status | Workflows | Analytic | Assumptions |
 |------|---------|--------|------|---------|--------|-----------|----------|-------------|
-| 710000 | Foreign Exchange Gain | أرباح فروقات صرف | `income` | FX gain | EXISTING-MAP (441000) | WF-ACC-016 | No (or Admin) | Company `income_currency_exchange_account_id` |
-| 711000 | Cash Difference Gain | أرباح فروقات صندوق | `income` | Cash count gain | EXISTING-MAP (442000) | WF-ACC-015 | No | |
-| 712000 | Early Payment Discount Gain | أرباح خصم تعجيل دفع | `income` | Payment discount gain | EXISTING-MAP (443000) | WF-ACC-004 | No | |
-| 720000 | Foreign Exchange Loss | خسائر فروقات صرف | `expense` | FX loss | EXISTING-MAP (641000) | WF-ACC-016 | No (or Admin) | Company `expense_currency_exchange_account_id` |
-| 721000 | Cash Difference Loss | خسائر فروقات صندوق | `expense` | Cash count loss | EXISTING-MAP (642000) | | No | |
-| 722000 | Early Payment Discount Loss | خسائر خصم تعجيل دفع | `expense` | Payment discount loss | EXISTING-MAP (643000) | | No | |
+| 441000 | Foreign Exchange Gain | أرباح فروقات صرف | `income` | FX gain | EXISTING-RENAME | WF-ACC-016 | No (or Admin) | Company default; MIGRATE-ONLY → 710000 |
+| 442000 | Cash Difference Gain | أرباح فروقات صندوق | `income` | Cash count gain | EXISTING-RENAME | WF-ACC-015 | No | |
+| 443000 | Early Payment Discount Gain | أرباح خصم تعجيل دفع | `income` | Payment discount gain | EXISTING-RENAME | WF-ACC-004 | No | |
+| 641000 | Foreign Exchange Loss | خسائر فروقات صرف | `expense` | FX loss | EXISTING-RENAME | WF-ACC-016 | No (or Admin) | Company default; MIGRATE-ONLY → 720000 |
+| 642000 | Cash Difference Loss | خسائر فروقات صندوق | `expense` | Cash count loss | EXISTING-RENAME | | No | |
+| 643000 | Early Payment Discount Loss | خسائر خصم تعجيل دفع | `expense` | Payment discount loss | EXISTING-RENAME | | No | |
 
 ### 4.9 Account count (proposed)
 
@@ -335,33 +379,49 @@ Liquidity/utility codes below follow Community generation (`prefix.ljust(digits-
 | FX & differences | 6 |
 | **Proposed operating set** | **~75** |
 
-Plus any ARCHIVE retained inactive during transition. Final count depends on REVIEW outcomes (inventory, tax split, R&D, owner account).
+Plus ARCHIVE candidates retained inactive. Final count depends on REVIEW outcomes.
+
+### 4.10 Optional renumber map (C-NUM-1 only — not working design)
+
+| Keep (today) | Ideal ASAS code after approved migration | Notes |
+|--------------|------------------------------------------|-------|
+| 121000 | 111000 | Trade receivables |
+| 121200 | 111200 | Accrued revenue |
+| 212000 | 213000 | Deferred revenue (only after 214xxx already holds employee payables) |
+| 101701 | 101800 | Liquidity transfer |
+| 101401–101403 | 101900–101920 | Suspense / outstanding |
+| 441000 / 641000 | 710000 / 720000 | FX gain / loss |
+| 999998 / 999999 | 302000 / 309999 | **Blocked** until Dividends leaves 302000 (e.g. Dividends → 303000 first) |
+| 630000 / 612000 / 620000 | 612000 / 611000 / 617000 | **Blocked** as previously drafted — requires careful staged remap to avoid the collisions in §2.5 |
+
+Do **not** create ideal codes while old codes remain active for a different purpose.
 
 ---
 
 ## 5. Required default-account configuration (native)
 
-After finance approval, configure on `res.company` / journals (**native**; no custom code):
+After finance approval, configure on `res.company` / journals (**native**; no custom code). Defaults use **working (preserved) codes**:
 
-| Company / journal field | Proposed account |
-|-------------------------|------------------|
-| `receivable_account_id` | 111000 Trade Receivables |
-| `payable_account_id` | 211000 Trade Payables |
-| `income_account_id` | 419000 Other Operating Revenue *(or force users to pick 411–413 on products)* |
-| `expense_account_id` | 614000 Office & Administrative |
-| `income_currency_exchange_account_id` | 710000 |
-| `expense_currency_exchange_account_id` | 720000 |
-| `transfer_account_id` | 101800 |
-| `default_cash_difference_income_account_id` | 711000 |
-| `default_cash_difference_expense_account_id` | 721000 |
-| Early payment discount gain/loss | 712000 / 722000 |
-| Deferred expense (prepayments) | 116000 |
-| Bank journal USD `default_account_id` | 101100 |
-| Bank journal SYP `default_account_id` | 101200 |
-| Cash journal SYP `default_account_id` | 101300 |
-| Suspense / outstanding on bank journals | 101900 / 101910 / 101920 |
-| Product income accounts | 411000 / 412000 / 413000 by product category |
-| Expense products (`hr_expense`) | 514000 or 614000 by policy |
+| Company / journal field | Working account (conflict-free) |
+|-------------------------|----------------------------------|
+| `receivable_account_id` | **121000** Trade Receivables |
+| `payable_account_id` | **211000** Trade Payables |
+| `income_account_id` | **419000** Other Operating Revenue *(or force 411–413 on products)* |
+| `expense_account_id` | **614000** Office & Administrative *(or keep 600000 until products remapped)* |
+| `income_currency_exchange_account_id` | **441000** |
+| `expense_currency_exchange_account_id` | **641000** |
+| `transfer_account_id` | **101701** |
+| `default_cash_difference_income_account_id` | **442000** |
+| `default_cash_difference_expense_account_id` | **642000** |
+| Early payment discount gain/loss | **443000** / **643000** |
+| Deferred expense (prepayments) | **141000** |
+| Bank journal USD `default_account_id` | **101404** |
+| Bank journal SYP `default_account_id` | **101200** (NEW) |
+| Cash journal SYP `default_account_id` | **101510** (NEW) |
+| Suspense / outstanding on bank journals | **101401** / **101402** / **101403** |
+| Product income accounts | **411000** / **412000** / **413000** by product category |
+| Expense products (`hr_expense`) | **514000** or **614000** by policy |
+| Employee expense payable (policy) | **214000** |
 
 Fiscal country on company is currently generic/`base.us` from `generic_coa` — **must be reviewed** for Syria (open decision C-TAX-1). Do not load Lebanese/Jordanian charts as “Syrian” without approval (ADR-003).
 
@@ -401,7 +461,7 @@ Fiscal country on company is currently generic/`base.us` from `generic_coa` — 
 
 | Account | Dr | Cr | Analytic |
 |---------|----|----|----------|
-| 111000 Trade Receivables | 10,000 | | — |
+| 121000 Trade Receivables | 10,000 | | — |
 | 411000 Engineering & Architecture Revenue | | 10,000 | Project + Architecture dept |
 
 ### 8.2 Vendor bill — construction materials (SYP → USD books)
@@ -416,14 +476,14 @@ Fiscal country on company is currently generic/`base.us` from `generic_coa` — 
 | Account | Dr | Cr | Analytic |
 |---------|----|----|----------|
 | 514000 Other Direct Project Costs | 80 | | Project + IT |
-| 212000 Employee Payables — Expenses | | 80 | — |
-| Then pay: Dr 212000 / Cr 101300 Cash SYP | | | |
+| 214000 Employee Payables — Expenses | | 80 | — |
+| Then pay: Dr 214000 / Cr 101510 Cash SYP | | | |
 
 ### 8.4 Shared rent allocation (Pattern A)
 
 | Account | Dr | Cr | Analytic |
 |---------|----|----|----------|
-| 611000 Rent & Occupancy | 3,000 | | Arch 40% / Constr 35% / IT 25% |
+| 612000 Rent & Occupancy | 3,000 | | Arch 40% / Constr 35% / IT 25% |
 | 211000 Trade Payables | | 3,000 | — |
 
 ### 8.5 FX loss on SYP receivable collection (illustrative)
@@ -431,10 +491,10 @@ Fiscal country on company is currently generic/`base.us` from `generic_coa` — 
 | Account | Dr | Cr | Analytic |
 |---------|----|----|----------|
 | 101200 Bank SYP | 980 | | — |
-| 720000 FX Loss | 20 | | — |
-| 111000 Trade Receivables | | 1,000 | — |
+| 641000 FX Loss | 20 | | — |
+| 121000 Trade Receivables | | 1,000 | — |
 
-*(Exact exchange move shape follows Odoo reconcile; amounts illustrative.)*
+*(Exact exchange move shape follows Odoo reconcile; amounts illustrative. Working FX codes = 441000/641000.)*
 
 ---
 
@@ -478,7 +538,7 @@ Fiscal country on company is currently generic/`base.us` from `generic_coa` — 
 | ID | Decision | Options | Recommendation |
 |----|----------|---------|----------------|
 | **ADR-012** | Adopt this CoA design as working baseline | Accept / accept with edits / reject | Accept as **management** baseline pending Syrian accountant review |
-| C-NUM-1 | Renumber to ASAS 1xxxxx scheme vs keep generic codes | Renumber (zero moves) / keep codes add-only | **Renumber** now while empty |
+| C-NUM-1 | Full renumber to ideal ASAS bands vs preserve codes + add-only | Preserve+add (working) / staged renumber / full renumber | **Preserve + add** until migration explicitly approved; §4.10 is optional |
 | C-TAX-1..2 | Tax accounts & fiscal country | Accountant-defined | Mandatory before go-live |
 | C-REV-1 | Construction recognition | Invoice-based only vs WIP/% completion | Invoice-based for pilot; WIP accounts reserved |
 | C-INV-1 | Inventory accounts active? | Keep / archive | Archive until inventory process starts |
@@ -497,10 +557,10 @@ Fiscal country on company is currently generic/`base.us` from `generic_coa` — 
 
 | Requirement | Covered |
 |-------------|---------|
-| Cash & bank | 101100–101920 |
-| AR / AP | 111000 / 211000 |
-| Employee advances & settlements | 111500 / 212000–212100 |
-| Supplier advances & customer prepayments | 112000 / 213000 |
+| Cash & bank | **101404** USD, **101200** SYP bank, **101510** cash; clearing **101401–403/701** |
+| AR / AP | **121000** / **211000** |
+| Employee advances & settlements | **111500** / **214000–214100** |
+| Supplier advances & customer prepayments | **112000** / **212000** |
 | Inventory, WIP, project assets | 113xxx / 114xxx |
 | Fixed assets & accum. dep. | 151xxx / 152xxx / 619000 |
 | Taxes & statutory liabilities | 115xxx / 231xxx / 222xxx (REVIEW) |
@@ -521,3 +581,4 @@ Fiscal country on company is currently generic/`base.us` from `generic_coa` — 
 | Date | Change |
 |------|--------|
 | 2026-11-26 | Initial CoA design from `generic_coa` reconstruction (50 accounts), ASAS proposed chart, mapping, open finance decisions. Documentation only; not finance-approved. |
+| 2026-11-26 | **QA / conflict resolution**: documented exact collisions (101300 cash vs PoS AR; 212000 employee payables vs deferred revenue; 302000 RE vs dividends; 611000/612000 rent/salary swaps); revised working design to preserve existing codes + free NEW codes; separated C-NUM-1 migration map; not a fresh DB validation; still **not finance-approved**. |

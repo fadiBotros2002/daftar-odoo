@@ -8,6 +8,13 @@ Format: newest first.
 
 ## 2026-11-26
 
+### CoA QA — code conflict resolution (documentation only)
+
+- **What**: Validated proposed CoA against the **documented** 50-account inventory (not a fresh `odoo_20` DB export). Fixed hard collisions: `101300` PoS AR vs proposed SYP cash → cash **101510**; `212000` deferred revenue vs employee payables → employee **214000/214100**; blocked RE→`302000` while Dividends lives there; blocked rent/salary swaps onto `611000`/`612000`. Working design now **preserves existing codes** + adds free NEW codes; ideal renumber map is C-NUM-1 only. Still **not finance-approved**.
+- **Why**: Prevent implementing colliding account codes; separate migration from additive design.
+- **Affected files**: `CHART_OF_ACCOUNTS_DESIGN.md`, `BUSINESS_WORKFLOWS.md`, `CHANGELOG.md`
+- **Compatibility**: documentation-only
+
 ### Chart of Accounts design — ASAS management CoA (documentation only)
 
 - **What**: Designed proposed ASAS Ventures Chart of Accounts from the existing `generic_coa` inventory on `odoo_20` (50 accounts, zero moves — reconstructed from Community template + liquidity/utility accounts). Classified each existing account KEEP/REVIEW/RENAME/RECLASSIFY/ARCHIVE; proposed full bilingual CoA (cash/bank, AR/AP, advances, inventory/WIP, fixed assets & accum. dep., tax/payroll placeholders, capital, AE/construction/IT revenue, direct costs, opex, FX). Separated GL from analytic dimensions. Flagged Syrian tax/payroll/depreciation/legal assumptions for accountant approval. **Not finance-approved.** No DB/module/core changes; `asas_account_base` not restored.

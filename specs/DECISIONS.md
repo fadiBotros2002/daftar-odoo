@@ -11,9 +11,9 @@ Architecture and product decisions (lightweight ADR style). Newest first.
 | **Date** | 2026-11-26 |
 | **Status** | proposed (design documented; **not finance-approved**) |
 | **Context** | `odoo_20` has 50 GL accounts from Community `generic_coa` and zero moves. `generic_coa` is US-oriented and too coarse for ASAS lines (architecture, construction, IT). ADR-003 forbids assuming Syrian legal compliance from generic/neighbor charts. Departments/projects must stay analytic (ADR-009). |
-| **Decision** | Adopt [CHART_OF_ACCOUNTS_DESIGN.md](CHART_OF_ACCOUNTS_DESIGN.md) as the **working management CoA proposal**: map/keep useful generic accounts, archive placeholders (e.g. PoS AR), add ASAS revenue/direct-cost/liquidity/advance/asset accounts, renumber to a 6-digit ASAS scheme while the DB has no moves. Tax, payroll statutory, depreciation lives, and construction recognition remain for a qualified Syrian accountant. Package later under a new data module name if needed — **do not restore** `asas_account_base`. |
-| **Alternatives considered** | Keep generic codes add-only; adopt `l10n_lb`/`l10n_jo` as Syrian proxy; encode departments in GL |
-| **Consequences** | Implementation blocked on finance approval (C-* decisions); no DB changes in this ADR’s task; KI-004 remains open until approved content is loaded |
+| **Decision** | Adopt [CHART_OF_ACCOUNTS_DESIGN.md](CHART_OF_ACCOUNTS_DESIGN.md) as the **working management CoA proposal**: **preserve existing account codes** (rename in place), archive placeholders only after impact analysis (e.g. PoS AR `101300`), and add ASAS accounts only on **free** codes. Full renumbering to ideal ASAS bands is optional and requires explicit C-NUM-1 approval (QA 2026-11-26 resolved collisions with cash/employee/RE/rent ranges). Tax, payroll statutory, depreciation lives, and construction recognition remain for a qualified Syrian accountant. Package later under a new data module name if needed — **do not restore** `asas_account_base`. |
+| **Alternatives considered** | Immediate full renumber while empty; adopt `l10n_lb`/`l10n_jo` as Syrian proxy; encode departments in GL |
+| **Consequences** | Working design is preserve+add; renumber map is migration-only; finance approval still required; KI-004 remains open; no DB changes in this ADR’s task |
 
 ---
 
