@@ -1,7 +1,7 @@
 # Accounting Roadmap — ASAS Ventures (Odoo 20 Community)
 
 **Current phase**: **Phase 1 — Accounting Foundation Design** (documentation only; no custom modules implemented)  
-**Design complete**: Community accounting audit (2026-11-23); flexible departments/projects analytic design (2026-11-25); **core accounting workflows** (2026-11-26); **CoA design proposal** (2026-11-26, not finance-approved); **advances & prepayments** (2026-11-26); **fixed assets & depreciation** (2026-11-26); **inventory & project costing** (2026-11-26); **payroll & employee accounting** (2026-11-26, not finance/legal/HR-approved); **budget management & financial controls** (2026-11-26, not finance/legal-approved); **financial reports & management dashboards** (2026-11-26, not finance/legal-approved); **security, permissions & audit controls** (2026-11-26, not finance/legal/HR/IT-security-approved); **final cross-spec audit & blueprint** (2026-11-26, not production approval)  
+**Design complete**: Community accounting audit (2026-11-23); flexible departments/projects analytic design (2026-11-25); **core accounting workflows** (2026-11-26); **CoA design proposal** (2026-11-26, not finance-approved); **advances & prepayments** (2026-11-26); **fixed assets & depreciation** (2026-11-26); **inventory & project costing** (2026-11-26); **payroll & employee accounting** (2026-11-26, not finance/legal/HR-approved); **budget management & financial controls** (2026-11-26, not finance/legal-approved); **financial reports & management dashboards** (2026-11-26, not finance/legal-approved); **security, permissions & audit controls** (2026-11-26, not finance/legal/HR/IT-security-approved); **final cross-spec audit & blueprint** (2026-11-26, not production approval); **opening balances & data migration** (2026-11-26, not finance-approved)  
 **Constraint**: Community only; no Enterprise; no paid Accounting subscription; no core patches.  
 **Deprecated**: `asas_account_base` — intentionally deleted; **do not restore** (ADR-010).
 
@@ -121,7 +121,8 @@ reports + analytic ──► asas_financial_dashboard (late)
 | 1 / 0j | Financial reports & management dashboards design | **done (proposal)** (2026-11-26) | [FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md](FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md) — ADR-018; **not** finance/legal-approved |
 | 1 / 0k | Security, permissions & audit controls design | **done (proposal)** (2026-11-26) | [SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md](SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md) — ADR-019; **not** finance/legal/HR/IT-security-approved |
 | 1 / 0L | Final cross-spec audit & blueprint | **done (docs)** (2026-11-26) | [FINAL_SPEC_AUDIT.md](FINAL_SPEC_AUDIT.md), [DECISION_AND_BLOCKER_REGISTER.md](DECISION_AND_BLOCKER_REGISTER.md), [IMPLEMENTATION_BLUEPRINT.md](IMPLEMENTATION_BLUEPRINT.md), [END_TO_END_TEST_PLAN.md](END_TO_END_TEST_PLAN.md) — **not** production approval |
-| 1 | Accounting Foundation Design (overall) | **in progress (docs)** | Remaining: CoA/tax **approval**, domain policy sign-offs, SEC-* thresholds, access path, project+stock+HR install decisions, runtime config — **no custom module code**; execution order → blueprint P0+ |
+| 1 / 0M | Opening balances & accounting data migration design | **done (proposal)** (2026-11-26) | [OPENING_BALANCES_AND_DATA_MIGRATION_DESIGN.md](OPENING_BALANCES_AND_DATA_MIGRATION_DESIGN.md) — ADR-020; **not** finance-approved; execute at blueprint P12 |
+| 1 | Accounting Foundation Design (overall) | **in progress (docs)** | Remaining: CoA/tax **approval**, domain policy sign-offs, SEC-* thresholds, access path, project+stock+HR install decisions, runtime config, MIG-* cutover decisions — **no custom module code**; execution order → blueprint P0+ |
 | — | `asas_account_base` | **deprecated** | Do not restore; historical only |
 | 1b | `asas_security_access` (thin) | design → early when approved | Role packs / grant UX / approval matrix / optional lock UI — before or with first domain module |
 | 2 | `asas_analytic_accounting` | design → implementation when approved | Seed Departments plan; optional auto-create/validation/UX; prefer native project→dept column |
@@ -169,6 +170,7 @@ Former `asas_account_base` scope that remains **unsolved as design/config**:
 | Budget management & controls (BUD-*, ADR-017) | ASAS-native module vs OCA; warn/block matrix; commitment FX; Path 1 actual source; timesheet money in actuals | **proposed** design; not finance/legal-approved |
 | Financial reports & dashboards (RPT-*, ADR-018) | ASAS statement engine vs extend Community `account.report`; CFS indirect vs direct; tax pack; 999998/999999 close procedure | **proposed** design; not finance/legal-approved |
 | Security, permissions & audit (SEC-*, ADR-019) | Thin `asas_security_access` vs SOP-only; dual-control before post; thresholds; lock UI; audit legal weight | **proposed** design; not finance/legal/HR/IT-security-approved |
+| Opening balances & migration (MIG-*, ADR-020) | Cutover date; BS vs history; AR/AP counterpart; inventory GL source; dry-runs; native vs scripts | **proposed** design; not finance-approved |
 
 ---
 
@@ -185,6 +187,7 @@ Former `asas_account_base` scope that remains **unsolved as design/config**:
 ## Related Documents
 
 - [FINAL_SPEC_AUDIT.md](FINAL_SPEC_AUDIT.md) / [IMPLEMENTATION_BLUEPRINT.md](IMPLEMENTATION_BLUEPRINT.md) / [DECISION_AND_BLOCKER_REGISTER.md](DECISION_AND_BLOCKER_REGISTER.md) / [END_TO_END_TEST_PLAN.md](END_TO_END_TEST_PLAN.md)
+- [OPENING_BALANCES_AND_DATA_MIGRATION_DESIGN.md](OPENING_BALANCES_AND_DATA_MIGRATION_DESIGN.md)
 - [ACCOUNTING_CORE_AUDIT.md](ACCOUNTING_CORE_AUDIT.md)
 - [ACCOUNTING_FEATURE_MATRIX.md](ACCOUNTING_FEATURE_MATRIX.md)
 - [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md)

@@ -72,6 +72,7 @@
 | ADR-017 | Budget management | Finance / Legal | P9 | proposed |
 | ADR-018 | Financial reports & dashboards | Finance / Legal | P10 | proposed |
 | ADR-019 | Security, permissions & audit | Finance / Legal / HR / IT | P2 | proposed |
+| ADR-020 | Opening balances & data migration | Finance / IT | P12 / GO | proposed — **not** finance-approved |
 
 ---
 
@@ -284,6 +285,24 @@
 | KI-014 | Workflow pilot blockers | Resolve P1–P5 prereqs | CoA, currency, access, project | Finance + Technical | PRODUCT | High | P4 | open |
 | KI-015 | CoA design not finance-approved | Approve / edit | Inventory verified ≠ approved | Finance | FINANCE | High | P1 / GO | open |
 
+### 4.13 Opening balances & data migration
+
+| Stable ID | Description | Options | Working recommendation | Owner | Class | Risk | Blocks | Approval |
+|-----------|-------------|---------|------------------------|-------|-------|------|--------|----------|
+| ADR-020 | Opening balances & migration design | Accept / edit / reject | Working design — native-first cutover | Finance + IT | FINANCE | High — BS integrity | P12 / GO | proposed |
+| MIG-DATE-1 | Cutover date \(D\) | Finance calendar | Open until Finance sets | Finance | FINANCE | High | P12 / GO | open |
+| MIG-MODE-1 | BS+subledgers vs full history | BS / history | **BS + open subledgers** | Finance | FINANCE | High | P12 | proposed |
+| MIG-HIST-1 | YTD P&L at cutover | Roll to equity / summary P&L / full detail | Roll **or** summary — not full detail | Finance | FINANCE | High — P&L distortion | P12 | open |
+| MIG-ARAP-1 | Open docs vs summary AR/AP | Docs / summary AML | **Open invoices/bills**; no dual GL | Finance | FINANCE | High — double count | P12 | proposed |
+| MIG-ARAP-2 | Counterpart for open AR/AP docs | Equity/clearing / prior-FY P&L | BS-neutral counterpart preferred | Finance | FINANCE | High | P12 | open |
+| MIG-INV-1 | Inventory GL source at cutover | Quants / opening move / hybrid | Single source aligned INV-VAL-1 | Finance | FINANCE | High | P7 / P12 | open |
+| MIG-FX-1 | Cutover FX rate source | CB / bank / management | Frozen rate table | Finance | FINANCE | Medium | P12 | open |
+| MIG-DUAL-1 | Dual-run length | None / short | Optional short dual-run | Management | PRODUCT | Medium | GO | open |
+| MIG-DRY-1 | Clean UAT dry-runs required | 1 / 2 / 3 | **2** | IT + Finance | TECH | Medium | P12 | proposed |
+| MIG-TOOL-1 | Custom migration module | None / scripts / module | **Native + scripts**; module only if gap proven | Technical | TECH | Low | P12 | proposed |
+| MIG-TAX-1 | Tax on open invoices | Tax lines / gross watermark | Depends C-TAX-* | Legal + Finance | LEGAL | High | P12 / GO | open |
+| KI-024 | Opening TB / migration design was missing | Design now proposed | Execute only behind P12 gates | Finance + IT | FINANCE | High | P12 / GO | open (design done; approval pending) |
+
 ---
 
 ## 5. Decision class summary (counts approximate)
@@ -309,7 +328,8 @@
 7. **RPT-CF-*** / **RPT-CLOSE-1** — Cash flow & equity close procedures.  
 8. **SEC-THRESH-1 / SEC-AUDIT-1** — Approval thresholds & audit legal weight.  
 9. **KI-010** — Runtime USD company currency UNVERIFIED.  
-10. **KI-012 / D8 / KI-019** — Project/stock/HR apps uninstalled on `odoo_20`.
+10. **KI-012 / D8 / KI-019** — Project/stock/HR apps uninstalled on `odoo_20`.  
+11. **ADR-020 / MIG-*** — Opening balances cutover date, YTD P&L treatment, AR/AP counterpart, and inventory GL source undecided; production migration blocked until signed.
 
 ---
 
@@ -329,6 +349,10 @@
 | Cash-flow tags exist on generic CoA | Confirmed (unreliable for ASAS CFS without remapping) | `account` data + template |
 | Types `asset_fixed` / `expense_depreciation` | Confirmed | `account_account.py` |
 | No installable custom modules under `custom_addons/` | Confirmed | Only `specs/` |
+| Native opening move + `opening_debit`/`credit`/`balance` + CoA import precommit | Confirmed | `account_account.py`, `company.py` `_update_opening_move` |
+| Opening bank statements on opening-move post | Confirmed | `account_move._create_opening_balance_bank_statements` |
+| Invoice / misc / AML import templates | Confirmed | `account.move` / `account.move.line` `get_import_templates` |
+| No Enterprise migration cockpit in Community tree | Confirmed | Absent |
 
 These are **not** finance approvals.
 
@@ -338,4 +362,5 @@ These are **not** finance approvals.
 
 | Date | Change |
 |------|--------|
+| 2026-11-26 | Added §4.13 opening balances / migration decisions (ADR-020, MIG-*, KI-024); native opening/import evidence rows. No items newly approved. |
 | 2026-11-26 | Initial consolidated Decision and Blocker Register from Phase 1 specs audit. Documentation only; no decisions newly approved. |

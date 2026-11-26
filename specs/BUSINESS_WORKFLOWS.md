@@ -135,6 +135,19 @@ Lifecycle control points for all posting flows: **WF-ACC-017**.
 | WF-SEC-001 | Role pack grant & access verification | System Admin, Controller | design | `asas_security_access` |
 | WF-SEC-002 | Period lock / unlock & lock exceptions | Finance Controller | design (native engine ± custom UI) | `account` + optional `asas_security_access` |
 | WF-SEC-003 | SoD exception & detective review | Controller, Internal Auditor | design | reports + domain modules |
+| WF-MIG-001..010 | Opening balances & cutover migration — see detail below | Finance, Accountant, IT, Treasurer, Warehouse, HR | design (native-first) | `account`, `base_import`, domain apps as scoped |
+
+---
+
+### WF-MIG-001..010 — Opening balances & data migration cutover
+
+- **Status**: design (documentation only; **not** finance-approved; **not** executed)
+- **Business intent**: Load company opening trial balance and open subledgers at cutover without dual-counting AR/AP/inventory/assets or incorrectly reposting historical P&L.
+- **Actors**: Finance Controller (policy/sign-off), Accountant (templates/import), IT (backup/dry-run), Treasurer (bank), Warehouse (counts), HR (payroll liabilities as scoped).
+- **Preconditions**: Approved/watermarked CoA; KI-010 currency verified; MIG-* decisions for scope; freeze window; UAT dry-runs.
+- **Workflow IDs**: WF-MIG-001 freeze → 002 masters → 003 AR/AP/advances → 004 inventory → 005 assets → 006 payroll/WIP → 007 opening move → 008 bank statements → 009 recon sign-off → 010 rollback.
+- **Native vs custom**: Opening move / CoA & invoice & AML import / bank opening statements / stock quants = **Native**. Asset/advance/payroll registers = domain custom when in scope. **No** default `asas_data_migration` module (MIG-TOOL-1).
+- **Spec links**: [OPENING_BALANCES_AND_DATA_MIGRATION_DESIGN.md](OPENING_BALANCES_AND_DATA_MIGRATION_DESIGN.md); ADR-020; blueprint P12; T-MIG-*; A-MIG-*
 
 ---
 

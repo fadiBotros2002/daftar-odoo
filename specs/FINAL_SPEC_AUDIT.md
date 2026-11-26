@@ -58,6 +58,7 @@ Phase 1 design documentation is substantially complete. Implementation must not 
 | **IMPLEMENTATION_BLUEPRINT.md** | Phased build plan | Cross | Cross | **new** | Gates | Register | Design only | Phase gates |
 | **DECISION_AND_BLOCKER_REGISTER.md** | All open decisions | Cross | Cross | **new** | Full register | ADRs/KI | — | — |
 | **END_TO_END_TEST_PLAN.md** | Cross-module test matrix | Sample lifecycle | Cross | **new** | — | Blueprint | Evidence templates | Full matrix |
+| **OPENING_BALANCES_AND_DATA_MIGRATION_DESIGN.md** | Cutover, opening TB, subledgers, recon | WF-MIG-001..010 | Native + scripts (no module by default) | **design** (2026-11-26) | ADR-020, MIG-* | CoA, currency, domain policies | Was audit gap §6 — now designed; **not** approved | A-MIG-*; T-MIG-* |
 
 ### 2.2 Module specifications (`modules/`)
 
@@ -202,6 +203,7 @@ None material found beyond already-documented gaps. Re-verification 2026-11-26 c
 | Retained earnings / CYE | 999998 / 999999 preserved | Presentation rules designed |
 | Indirect CFS | Explicit maps; not prefix-only | Maps unapproved |
 | USD/SYP FX | Native conversion; gain/loss accounts | Rate SOP open; runtime currency UNVERIFIED |
+| Opening TB / cutover | Native opening move + subledger-first; INT-* / A-MIG-* | Design complete; MIG-* unapproved; no real balances |
 
 **No silent finance policy selections were made during this audit.**
 
@@ -241,7 +243,7 @@ None material found beyond already-documented gaps. Re-verification 2026-11-26 c
 |------|--------|----------|
 | Syrian tax rates, fiscal positions, filing calendar | Placeholder accounts only | **Critical** before GO |
 | CoA packaging module naming & data load procedure | C-PACK-1 open | High |
-| Opening balances / historical trial balance load | Mentioned for assets; company-wide TB open | High before GO |
+| Opening balances / historical trial balance load | **Design proposed** 2026-11-26 ([OPENING_BALANCES_AND_DATA_MIGRATION_DESIGN.md](OPENING_BALANCES_AND_DATA_MIGRATION_DESIGN.md), ADR-020); MIG-* decisions & real balances still open; **not** finance-approved | High before GO (execution) |
 | Bank recon UX acceptance (Community forms) | KI-006 UNVERIFIED | Medium |
 | Detailed credit/debit note & multi-partial FX settlement cookbook | Partial | Medium |
 | Document management / retention policy | Not designed | Medium |
@@ -288,4 +290,5 @@ None material found beyond already-documented gaps. Re-verification 2026-11-26 c
 
 | Date | Change |
 |------|--------|
+| 2026-11-26 | Closing prior gap: opening balances / migration design added (ADR-020); inventory row + §4/§6 updates. Spec count increases; policies still unapproved. Documentation only. |
 | 2026-11-26 | Initial final cross-specification audit; inventory of 30 specs; consistency/accounting/native matrices; corrections AUD-01..05 applied in companion files. Documentation only. |

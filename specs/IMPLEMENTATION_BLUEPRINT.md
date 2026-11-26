@@ -35,8 +35,9 @@
 | P10 | Financial reports | Custom |
 | P11 | Dashboards | Custom late |
 | P12 | Testing, migration, go-live readiness | Cross-cutting |
+| P12a | Opening balances & data migration (design → execute at GO) | Cutover (see [OPENING_BALANCES_AND_DATA_MIGRATION_DESIGN.md](OPENING_BALANCES_AND_DATA_MIGRATION_DESIGN.md)) |
 
-Phases may overlap slightly after gates (e.g. P10 design scaffolding while P4 pilot runs) but **must not** skip hard finance gates for posting production data.
+Phases may overlap slightly after gates (e.g. P10 design scaffolding while P4 pilot runs) but **must not** skip hard finance gates for posting production data. **Production opening-balance load is forbidden** before P1 CoA/currency gates and signed MIG-* decisions.
 
 ---
 
@@ -375,18 +376,23 @@ Phases may overlap slightly after gates (e.g. P10 design scaffolding while P4 pi
 ### Prerequisites
 - Phases in scope for go-live completed  
 - [END_TO_END_TEST_PLAN.md](END_TO_END_TEST_PLAN.md) executed on UAT  
+- [OPENING_BALANCES_AND_DATA_MIGRATION_DESIGN.md](OPENING_BALANCES_AND_DATA_MIGRATION_DESIGN.md) accepted as working design (ADR-020); MIG-DATE-1 / MIG-MODE-1 / MIG-HIST-1 / MIG-ARAP-1 decided for the go-live scope  
 
 ### Work
 1. Full regression + E2E lifecycle.  
-2. Opening balances / cutover rehearsal.  
-3. Period lock drill.  
-4. Security SoD audit.  
-5. Backup + rollback plan.  
-6. Training & SOP pack.  
-7. Production approval checklist (finance, legal, HR, IT).
+2. Opening balances / cutover rehearsal per migration design (WF-MIG-001..010): masters → subledgers → inventory/assets/payroll/WIP (as scoped) → summary opening move excluding dual-loaded controls → post → bank opening statements → recon pack.  
+3. Two clean UAT dry-runs (MIG-DRY-1) before production import.  
+4. Period lock drill.  
+5. Security SoD audit.  
+6. Backup + rollback plan (restore drill on UAT).  
+7. Training & SOP pack.  
+8. Production approval checklist (finance, legal, HR, IT).
 
 ### Completion gate (GO)
 - [ ] All critical tests green with evidence  
+- [ ] Migration acceptance A-MIG-01..15 (or scoped waivers with Controller sign-off)  
+- [ ] Opening TB balanced; AR/AP/advances/bank/inventory/NBV/payroll controls reconcile (in-scope)  
+- [ ] No dual-counted subledger vs opening move  
 - [ ] CoA/tax/legal approvals signed  
 - [ ] Currency, access, locks verified  
 - [ ] No Enterprise dependency  
@@ -433,4 +439,5 @@ P12 wraps go-live
 
 | Date | Change |
 |------|--------|
+| 2026-11-26 | Linked P12 to opening-balances migration design (ADR-020); added dry-run/recon/A-MIG gates. Not executed. |
 | 2026-11-26 | Initial design-only implementation blueprint from final spec audit. Not executed. |

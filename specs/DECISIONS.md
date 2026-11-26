@@ -4,6 +4,19 @@ Architecture and product decisions (lightweight ADR style). Newest first.
 
 ---
 
+## ADR-020 — Opening balances & accounting data migration design (native-first cutover)
+
+| Field | Value |
+|-------|-------|
+| **Date** | 2026-11-26 |
+| **Status** | proposed (design documented; **not** finance/legal-approved) |
+| **Context** | Final spec audit (2026-11-26) found company-wide opening trial balance / migration design missing (only FA-OPEN-1 and CoA packaging notes existed). ASAS will cut over to Odoo 20 Community with USD books and SYP transactions, existing 50-account `generic_coa` (Preserve + Add proposed), and multiple subledgers (AR/AP, banks, advances, inventory, assets, payroll, projects). Community provides opening move (`account_opening_date`, `opening_debit`/`credit`, auto **999999** balancer, opening bank statements) plus `base_import` / invoice / AML / CoA templates; it does **not** provide an Enterprise migration cockpit, asset register import, or payroll engine. |
+| **Decision** | Adopt [OPENING_BALANCES_AND_DATA_MIGRATION_DESIGN.md](OPENING_BALANCES_AND_DATA_MIGRATION_DESIGN.md): (1) Finance-owned cutover date \(D\) with opening move on \(D-1\); (2) default **BS + open subledgers** (MIG-MODE-1) — open invoices/bills for AR/AP, **no dual summary GL**; (3) do not repost full historical P&L unless MIG-HIST-1 explicitly chooses otherwise; (4) native opening fields + import templates first; audited scripts only if needed; **no** new migration module unless MIG-TOOL-1 proves a gap; (5) inventory/asset/payroll/WIP openings follow domain designs and remain policy-gated; (6) INT-* reconciliation pack and A-MIG-* acceptance before unlock; (7) never restore `asas_account_base`. Open MIG-* items remain. |
+| **Alternatives considered** | Summary-only TB without open invoices; full multi-year P&L repost; custom `asas_data_migration` module day one; Enterprise migration apps |
+| **Consequences** | Blueprint P12 gains detailed cutover design; new KI-024; ADR-020/MIG-* enter decision register; production cutover blocked on CoA/currency and domain policy gates; no balances invented; policies remain unapproved |
+
+---
+
 ## ADR-019 — Security, permissions & audit controls design (native-first; thin `asas_security_access`)
 
 | Field | Value |

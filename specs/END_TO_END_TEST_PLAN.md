@@ -142,6 +142,27 @@
 | T-RPT-09 | S | Report role access | Readonly vs manager | ACL |
 | T-CLOSE-01 | E | Period lock after close | Further posts blocked | Lock |
 
+### 2.10 Opening balances & data migration
+
+| ID | Type | Scenario | Acceptance criteria | Evidence |
+|----|------|----------|---------------------|----------|
+| T-MIG-01 | R | Opening TB after load | ΣD = ΣC; matches signed source TB (in-scope) | TB export |
+| T-MIG-02 | N | Dual-load AR: open invoices **and** summary 121000 opening | Detected / blocked by recon (INT-03) | Recon exception |
+| T-MIG-03 | R | Aged AR ↔ 121000; Aged AP ↔ 211000 | Residuals equal controls | Aged + TB |
+| T-MIG-04 | I | Open SYP invoice residual | `amount_currency` + USD balance; rate on evidence table | Move + T-FX |
+| T-MIG-05 | R | Bank/cash opening vs statement “Opening balance” | Liquidity GL matches statement per journal/currency | Statement + GL |
+| T-MIG-06 | R | Inventory valuation ↔ 110100 (if stock in scope) | Difference 0 or Controller-explained | Valuation report |
+| T-MIG-07 | R | Asset register NBV ↔ 151xxx−152xxx (if assets in scope) | Match per FA-OPEN-1 | Register + TB |
+| T-MIG-08 | R | Advances 111500 / 112000 / 212000 listings | Match open docs | Partner/advance listing |
+| T-MIG-09 | R | Payroll liabilities 230xxx (if in scope) | Register = GL | Export |
+| T-MIG-10 | N | Full historical P&L repost when MIG-HIST-1 = BS mode | Must not occur | P&L period check |
+| T-MIG-11 | I | `account_opening_date` = \(D\); opening move date = \(D-1\); posted | Native fields correct | Company + move |
+| T-MIG-12 | A | Two clean UAT dry-runs (MIG-DRY-1) | A-MIG-01..15 pack signed | Sign-off |
+| T-MIG-13 | N | Import opening_balance after opening move posted | Community blocks until draft reset | Error |
+| T-MIG-14 | E | Rollback restore drill on UAT | Pre-import backup restores cleanly | Ops log |
+
+**Spec links:** [OPENING_BALANCES_AND_DATA_MIGRATION_DESIGN.md](OPENING_BALANCES_AND_DATA_MIGRATION_DESIGN.md); ADR-020; A-MIG-01..15; INT-01..14.
+
 ---
 
 ## 3. Sample end-to-end lifecycle (UAT master scenario)
@@ -201,6 +222,9 @@ PM, Purchaser, Warehouse, Accountant, Controller, Treasurer, Sales/PM billing, (
 | N-08 | Post payroll timesheet amount again as misc JE “labor” | Fail recon |
 | N-09 | Dispose asset without attachment (FA-DOC-1) | Blocked |
 | N-10 | Clerk uses Settings / install apps | Denied |
+| N-11 | Dual-load AR/AP opening + open invoices | Fail recon INT-03 |
+| N-12 | Repost closed-year revenue as live P&L at cutover (BS mode) | Fail MIG-HIST-1 |
+| N-13 | Leave unexplained 101402/101403 at GO | Fail INT-13 |
 
 ---
 
@@ -218,15 +242,17 @@ Store under a UAT evidence folder (outside or inside repo per KI-002 — **no se
 - CoA loaded per approved (or watermarked management) chart  
 - Named test users with role packs  
 - Master data: partners, products, journals, analytic plans, one warehouse/project  
+- For migration UAT: signed templates + frozen FX table + MIG-* decisions for scope  
 
 ### Exit (scope complete)
 - All Priority-1 tests pass  
 - Open P1 defects waived only with Controller sign-off  
-- Reconciliation pack attached  
+- Reconciliation pack attached (including T-MIG-* / A-MIG-* when cutover in scope)  
 - Known policy opens listed as watermarks (tax, statutory payroll, etc.)  
 
 ### Production approval (separate)
 - Finance + Legal + HR + IT sign [DECISION_AND_BLOCKER_REGISTER.md](DECISION_AND_BLOCKER_REGISTER.md) critical blockers  
+- Migration recon pack Controller-signed if go-live includes opening balances  
 - Until then: **not production-ready**
 
 ---
@@ -235,4 +261,5 @@ Store under a UAT evidence folder (outside or inside repo per KI-002 — **no se
 
 | Date | Change |
 |------|--------|
+| 2026-11-26 | Added §2.10 migration tests T-MIG-01..14, negative N-11..13, entry/exit links to ADR-020. Not executed. |
 | 2026-11-26 | Initial cross-module E2E test plan and sample lifecycle. Not executed. |

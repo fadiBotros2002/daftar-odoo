@@ -8,6 +8,17 @@ Format: newest first.
 
 ## 2026-11-26
 
+### Opening balances & accounting data migration design (documentation only)
+
+- **What**: Designed ASAS Ventures cutover and opening-balance migration on Odoo 20 Community: cutover date \(D\) / opening move \(D-1\); BS + open-subledger mode; AR/AP by open invoice/bill without dual summary GL; bank/cash by currency; advances/prepayments; inventory quants vs GL; per-asset FA opening; payroll liabilities; RE/CYE (**999998**/**999999**); WIP/project advances; FX rate evidence; INT-* integrity rules; native opening move / CoA & invoice & AML import / opening bank statements vs gaps; templates, import order, dry-run, approvals, rollback, recon pack, A-MIG-* acceptance. Source-verified Community opening APIs. ADR-020 proposed. **No** real ASAS balances assumed; **not** finance-approved; no new migration module by default; `asas_account_base` not restored. No modules/DB/code/imports/commits.
+- **Why**: Close final-audit gap for company-wide opening TB / migration before any go-live execution (blueprint P12).
+- **Affected files**:
+  - `OPENING_BALANCES_AND_DATA_MIGRATION_DESIGN.md` (new)
+  - `DECISIONS.md` (ADR-020), `IMPLEMENTATION_BLUEPRINT.md` (P12), `DECISION_AND_BLOCKER_REGISTER.md` (§4.13), `END_TO_END_TEST_PLAN.md` (T-MIG-*), `FINAL_SPEC_AUDIT.md`
+  - `ACCOUNTING_ROADMAP.md`, `KNOWN_ISSUES.md` (KI-024), `README.md`, `BUSINESS_WORKFLOWS.md` (WF-MIG pointer), `CHANGELOG.md`
+- **Affected workflows**: WF-MIG-001..010; P12 cutover; links to AR/AP/bank/advances/assets/inventory/payroll/reports
+- **Compatibility**: documentation-only
+
 ### Final cross-specification audit & implementation blueprint (documentation only)
 
 - **What**: Completed Phase 1 cross-spec quality audit across all specs under `custom_addons/specs/`. Produced inventory of **30** Markdown specs; consistency/accounting-integrity/native-vs-custom review; consolidated decision/blocker register; ordered implementation blueprint (P0–P12, not executed); cross-module E2E test plan with sample procurement→close lifecycle. Source-reverified Community gaps (`account_reports`, `account_budget`, `account_asset`, `hr_payroll*`, no SVL, wage on `hr.version`, manager↛account_user, no `l10n_sy*`). Justified doc corrections: feature-matrix UNVERIFIED staleness; CoA §10 C-INV-1 + §12 working vs migrate-only split; added `modules/asas_analytic_accounting.md` stub. New KI-023. Policies remain **not** finance/legal-approved; system **not** production-ready; `asas_account_base` not restored. No modules/DB/code/installs/commits.
