@@ -21,7 +21,7 @@ Standard Odoo modules are not listed here unless customized via a dedicated cust
 | `asas_cash_bank` | ASAS Cash & Bank | planned (conditional) | — | `account` | roadmap — defer until UX trial |
 | `asas_expenses` | ASAS Expenses | planned (optional/thin) | — | `hr_expense`, `account` | roadmap |
 | `asas_employee_advances` | ASAS Employee Advances | design | [modules/asas_employee_advances.md](modules/asas_employee_advances.md) | `account`, `hr` (+ `hr_expense` integration) | [ADVANCES_AND_PREPAYMENTS_DESIGN.md](ADVANCES_AND_PREPAYMENTS_DESIGN.md), ADR-013 |
-| `asas_payroll_accounting` | ASAS Payroll Accounting | planned | — | `account` + future payroll | roadmap |
+| `asas_payroll_accounting` | ASAS Payroll Accounting | **design** | — | `account`, `analytic`, `hr` (+ optional `hr_timesheet`; advances bridge) | [PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md](PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md), [modules/asas_payroll_accounting.md](modules/asas_payroll_accounting.md), ADR-016 |
 | `asas_asset_management` | ASAS Asset Management | **design** | — | `account`, `analytic`, `mail` (+ optional `hr`) | [ASSET_MANAGEMENT_DESIGN.md](ASSET_MANAGEMENT_DESIGN.md), [modules/asas_asset_management.md](modules/asas_asset_management.md), ADR-014 |
 | `asas_project_costing` | ASAS Project Costing | **design** (thin; after native pilot) | — | `account`, `analytic`, `project` (+ optional stock/purchase bridges) | [INVENTORY_AND_PROJECT_COSTING_DESIGN.md](INVENTORY_AND_PROJECT_COSTING_DESIGN.md), [modules/asas_project_costing.md](modules/asas_project_costing.md), ADR-015 |
 | `asas_budget_management` | ASAS Budget Management | planned | — | `asas_analytic_accounting` | roadmap |
@@ -37,8 +37,10 @@ Do **not** list `asas_account_base` as a dependency of new modules.
 | `analytic` | Analytic plans/accounts/lines |
 | `account_payment` | Portal / provider payments bridge |
 | `contacts` | Partner directory UI |
-| `hr` | Employees, HR departments (org only; not analytic costing masters) |
-| `hr_expense` | Employee expenses → accounting |
+| `hr` | Employees, `hr.version` wage/contracts (no separate `hr_contract`), HR departments (org only; not analytic costing masters) | **source OK; uninstalled** |
+| `hr_expense` | Employee expenses → accounting | **source OK; uninstalled** |
+| `hr_attendance` / `hr_holidays` / `hr_work_entry` | Attendance / leave / work-entry inputs for payroll | **source OK; uninstalled**; **no** payslip engine |
+| *(no `hr_payroll*`)* | Enterprise/Community payroll package | **absent** from this tree |
 | `project` / `project_account` | Project masters ↔ Project Plan analytic; Departments plan column native on project; Analytic Items bridge (**source OK; uninstalled on `odoo_20` — KI-012**) |
 | `stock` / `stock_account` | Warehouse ops + Odoo 20 valuation (periodic/perpetual; AVCO/FIFO/standard; move values — no SVL) | **source OK; uninstalled** |
 | `purchase` / `purchase_stock` | PO, receipts, bills for stock | **source OK; uninstalled** |

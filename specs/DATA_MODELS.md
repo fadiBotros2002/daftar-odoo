@@ -25,6 +25,10 @@ Standard Odoo models appear only when customized or central to a documented work
 | `asas.asset.event` | `asas_asset_management` | New (proposed, optional) | Transfer / maintenance / disposal log | **design** (not coded) |
 | `asas.asset.location` | `asas_asset_management` | New (proposed, optional) | Physical locations | **design** (not coded) |
 | `asas.project.wip.move` | `asas_project_costing` | New (proposed, optional) | WIP capitalize/release helper (C-REV-1 only) | **design** (not coded; deferred) |
+| `asas.payroll.period` | `asas_payroll_accounting` | New (proposed) | Payroll date range | **design** (not coded) |
+| `asas.payroll.run` | `asas_payroll_accounting` | New (proposed) | Payroll batch / approval / move link | **design** (not coded) |
+| `asas.payroll.run.line` | `asas_payroll_accounting` | New (proposed) | Per-employee earnings/deductions/net/allocation | **design** (not coded) |
+| `asas.payroll.structure` (+ lines) | `asas_payroll_accounting` | New (proposed) | ASAS management salary components (not Enterprise rules) | **design** (not coded) |
 | `asas.grant.accounting.access.wizard` | `asas_account_base` | New (transient) | Historical only | **deprecated** (module deleted) |
 
 ## Inherited / Extended Models
@@ -34,6 +38,8 @@ Standard Odoo models appear only when customized or central to a documented work
 | `res.company` / `res.config.settings` / `account.chart.template` | `asas_account_base` | Historical localization/currency markers & hooks | **deprecated** (do not restore) |
 | `project.project` | Community `project` (+ planned thin `asas_analytic_accounting`) | Native `account_id` (Project Plan) + native `x_plan{id}_id` for Departments once that plan exists; custom inherit only if auto-create / validation / UX needed | **native capable**; custom **design** optional (KI-012) |
 | `hr.expense` | planned thin inherit in `asas_employee_advances` | Optional `asas_advance_id` link for expense-advance settlement | **design** |
+| `hr.employee` / `hr.version` | planned thin inherit in `asas_payroll_accounting` | Optional default structure link; **reuse** native `wage` (no duplicate) | **design** |
+| `account.move` | planned thin inherit in `asas_payroll_accounting` | `asas_payroll_run_id` traceability | **design** |
 
 ## Relationship Map
 
@@ -46,7 +52,8 @@ account.move.line ──analytic_distribution──► account.analytic.line
                              └── x_plan{N}_id (departments plan column)
 
 hr.employee ──work_contact_id──► res.partner
-asas.employee.advance (design) ──► hr.employee / account.payment / hr.expense
+asas.employee.advance (design) ──► hr.employee / account.payment / hr.expense / asas.payroll.run.line
+asas.payroll.run (design) ──► asas.payroll.run.line ──► account.move / hr.employee / hr.version
 sale/purchase down payments (native) ──► account.move (212000 / 112000)
 
 asas.asset.category (design) ──► account.account (gross / accum / expense)
@@ -58,7 +65,7 @@ stock.picking (native) ──project_id──► project.project
 stock.move (native) ──analytic_account_line_ids──► account.analytic.line  (when analytic_costs)
 ```
 
-No custom relationships implemented in code yet. Designs: [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md), [ADVANCES_AND_PREPAYMENTS_DESIGN.md](ADVANCES_AND_PREPAYMENTS_DESIGN.md), [ASSET_MANAGEMENT_DESIGN.md](ASSET_MANAGEMENT_DESIGN.md), [INVENTORY_AND_PROJECT_COSTING_DESIGN.md](INVENTORY_AND_PROJECT_COSTING_DESIGN.md).
+No custom relationships implemented in code yet. Designs: [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md), [ADVANCES_AND_PREPAYMENTS_DESIGN.md](ADVANCES_AND_PREPAYMENTS_DESIGN.md), [ASSET_MANAGEMENT_DESIGN.md](ASSET_MANAGEMENT_DESIGN.md), [INVENTORY_AND_PROJECT_COSTING_DESIGN.md](INVENTORY_AND_PROJECT_COSTING_DESIGN.md), [PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md](PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md).
 
 When models exist, document:
 

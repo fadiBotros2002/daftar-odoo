@@ -1,7 +1,7 @@
 # Accounting Feature Matrix — Odoo 20 Community
 
-**Date**: 2026-11-23 (updated 2026-11-26: advances, assets, inventory/project costing designs)  
-**Workflow design**: [BUSINESS_WORKFLOWS.md](BUSINESS_WORKFLOWS.md). Advances: [ADVANCES_AND_PREPAYMENTS_DESIGN.md](ADVANCES_AND_PREPAYMENTS_DESIGN.md). Assets: [ASSET_MANAGEMENT_DESIGN.md](ASSET_MANAGEMENT_DESIGN.md). Inventory/project costing: [INVENTORY_AND_PROJECT_COSTING_DESIGN.md](INVENTORY_AND_PROJECT_COSTING_DESIGN.md).  
+**Date**: 2026-11-23 (updated 2026-11-26: advances, assets, inventory/project costing, payroll designs)  
+**Workflow design**: [BUSINESS_WORKFLOWS.md](BUSINESS_WORKFLOWS.md). Advances: [ADVANCES_AND_PREPAYMENTS_DESIGN.md](ADVANCES_AND_PREPAYMENTS_DESIGN.md). Assets: [ASSET_MANAGEMENT_DESIGN.md](ASSET_MANAGEMENT_DESIGN.md). Inventory/project costing: [INVENTORY_AND_PROJECT_COSTING_DESIGN.md](INVENTORY_AND_PROJECT_COSTING_DESIGN.md). Payroll: [PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md](PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md).  
 **Legend**:
 
 | Label | Meaning |
@@ -33,7 +33,7 @@
 | 12 | Bank Reconciliation | Partial | Limited | Suspense, reconcile models | Widget/UX if needed | `account` | `account.bank.statement(.line)`, reconcile models, `reconcile()` | Basic for statements | Statement PDF | Widget is ENT (source test comment) |
 | 13 | Fixed Assets | No (types only) | No | CoA **151xxx/152xxx/619000** (+ proposed **451000/619100/619200**) when approved | **Yes** | `asas_asset_management` (**design**) | Proposed `asas.asset*` + native `account.move`; types `asset_fixed` / `expense_depreciation` exist | Custom asset groups + SoD | Register / schedule / NBV (custom); legal BS later reports | **No** `account_asset*` in Community (verified 2026-11-26); see ADR-014 |
 | 14 | Employee Advances | No | No | CoA **111500** when approved | **Yes** | `asas_employee_advances` (design) | Proposed `asas.employee.advance`; settle vs `hr.expense` / repayment / payroll | Custom groups + SoD | Outstanding/overdue | Salary + expense advances; distinct from reimbursements; see ADR-013 |
-| 15 | Payroll Accounting | No | No | — | **Yes** | No `hr_payroll*` | — | — | — | Needs payroll + GL bridge |
+| 15 | Payroll Accounting | No payslip/GL | No | CoA **230000/230100/230200/630000** (+ **512000/612100**) when approved; install `hr` | **Yes** | `asas_payroll_accounting` (**design**); no `hr_payroll*` in tree; `hr_contract` not a separate module (`hr.version`) | Proposed `asas.payroll.*` + native `account.move`; timesheet analytic ≠ GL | Custom payroll groups + HR manager for wage | Register / labor reconcile (custom) | ADR-016; HR apps **uninstalled** on `odoo_20`; statutory rates **not invented** |
 | 16 | Dept & Project Costing | Partial | Partial | Analytic plans + projects; native project→dept plan column | Thin custom (seed ± auto-create/validation; structured P&L later) | `analytic`, `project`, `project_account`, `hr_expense` (+ planned `asas_analytic_accounting`) | Departments plan accounts; `project.account_id` + `x_plan{id}_id`; distribution | Analytic + project groups | Analytic Items pivot; later structured P&L | Flexible depts via analytic accounts (ADR-009); project dept link native via mixin; not `hr.department` |
 | 17 | Inventory / WMS Valuation | Yes | Yes (when installed) | Warehouses, categories, cost method, periodic/perpetual | Thin SOP + optional landed costs; **not** a custom valuation engine | `stock`, `stock_account` (+ `purchase_stock`) | `stock.move` values / `product.value`; no `stock.valuation.layer` in Odoo 20 | Stock groups | Inventory value; GL reconcile to **110100** | **Source yes; uninstalled** on `odoo_20` (2026-11-26). ADR-015 |
 | 18 | Project Material & Cost Sheet | Partial | Partial | Install project+stock bridges; `analytic_costs` on issue types | **Yes** thin margin/WIP helpers after pilot | `project_purchase`, `project_stock`, `project_stock_account`, `hr_timesheet` (+ `asas_project_costing`) | Picking `project_id`; AAL from move value; PO analytic | Project + stock groups | Cost sheet / margin **custom**; Analytic Items native | Material analytic **not** automatic without `analytic_costs`. KI-013 profitability gap. ADR-015 |
@@ -67,7 +67,7 @@
 | 7, 12 UX | `account` journals/statements | `asas_cash_bank` (only if UX gap accepted) |
 | Expenses polish | `hr_expense` | `asas_expenses` (optional / thin) |
 | 14 | — | `asas_employee_advances` |
-| 15 | — | `asas_payroll_accounting` (after payroll scope) |
+| 15 | Native `hr` masters + timesheet analytic only | `asas_payroll_accounting` ([PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md](PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md)) |
 | 13 | — | `asas_asset_management` ([ASSET_MANAGEMENT_DESIGN.md](ASSET_MANAGEMENT_DESIGN.md)) |
 | 17–18 | `stock*`, `purchase*`, `project_*` bridges | Thin `asas_project_costing` after native pilot ([INVENTORY_AND_PROJECT_COSTING_DESIGN.md](INVENTORY_AND_PROJECT_COSTING_DESIGN.md)) |
 | Budgets | ENT `account_budget` absent | `asas_budget_management` |

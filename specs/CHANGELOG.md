@@ -8,6 +8,21 @@ Format: newest first.
 
 ## 2026-11-26
 
+### Payroll & employee accounting design (documentation only)
+
+- **What**: Designed ASAS Ventures payroll and employee accounting on Odoo 20 Community: employee master/confidential wage (`hr.version`; **no** separate `hr_contract`), salary structure components, monthly cycle (inputs→calc→approve→GL post→pay→reconcile), settlements (advances/reimbursements/termination), and project labor dual-layer (timesheet analytic ≠ GL). Source-verified **no** `hr_payroll*`; HR/timesheet/expense apps **uninstalled** on `odoo_20`. Ten illustrative USD journals mapped to EXISTING **230000/230100/230200/630000** + NEW **512000/612100/111500/214xxx**. Proposed `asas_payroll_accounting` with calc/posting separation and Pay-Split anti-duplication. ADR-016 proposed. Policies **not** finance/legal/HR-approved. No modules/DB/code; `asas_account_base` not restored.
+- **Why**: Close Phase 1 gap for payroll before implementation; keep Community-native HR masters and avoid Enterprise payroll assumptions.
+- **Affected files**:
+  - `custom_addons/specs/PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md` (new)
+  - `custom_addons/specs/modules/asas_payroll_accounting.md` (new)
+  - `BUSINESS_WORKFLOWS.md` (WF-ACC-011 detail), `DECISIONS.md` (ADR-016), `ACCOUNTING_ROADMAP.md`
+  - `MODULE_REGISTRY.md`, `DATA_MODELS.md`, `ACCOUNTING_FEATURE_MATRIX.md` (#15)
+  - `KNOWN_ISSUES.md` (KI-007/KI-019), `CHART_OF_ACCOUNTS_DESIGN.md`, `README.md`, `modules/README.md`, `ARCHITECTURE.md`, `PROJECT_OVERVIEW.md`
+  - `ADVANCES_AND_PREPAYMENTS_DESIGN.md`, `INVENTORY_AND_PROJECT_COSTING_DESIGN.md` (cross-links)
+  - `CHANGELOG.md`
+- **Affected workflows**: WF-ACC-011 / 011-ACC / 011-REV; WF-HR-PAY-TERM; cross-links WF-ACC-008/009, WF-PROJ-003/LAB
+- **Compatibility**: documentation-only
+
 ### Inventory management & project cost accounting design (documentation only)
 
 - **What**: Designed ASAS Ventures inventory lifecycle (masters, warehouses, receipts/issues/returns/adjustments/scrap), Odoo 20 Community valuation (periodic/perpetual; AVCO/FIFO/standard; **no** `stock.valuation.layer` — move values), project material Path 1/2 with anti double-costing, project cost categories (materials/labor/subcon/OH), WIP/billing/margin distinctions, and 10 illustrative USD journals mapped to EXISTING **110100/110200/110500** + NEW **511xxx/511500**. Source-verified stock/purchase/project bridges; runtime **uninstalled** on `odoo_20`. Justified thin deferred `asas_project_costing` (margin/WIP helpers only). ADR-015 proposed. Policies **not** finance-approved. No modules/DB/code; `asas_account_base` not restored.

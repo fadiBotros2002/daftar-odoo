@@ -7,7 +7,7 @@ It documents business scenarios, architecture, modules, data models, workflows, 
 ## How Agents and Developers Must Use This
 
 1. **Before development**: read this README, then `PROJECT_OVERVIEW.md`, `ARCHITECTURE.md`, `MODULE_REGISTRY.md`, and the relevant `modules/<module_name>.md`.
-2. **For accounting work**: also read `ACCOUNTING_CORE_AUDIT.md`, `ACCOUNTING_FEATURE_MATRIX.md`, `ACCOUNTING_ROADMAP.md`, `ANALYTIC_ACCOUNTING_DESIGN.md`, `BUSINESS_WORKFLOWS.md`, `CHART_OF_ACCOUNTS_DESIGN.md`, `ADVANCES_AND_PREPAYMENTS_DESIGN.md`, `ASSET_MANAGEMENT_DESIGN.md`, and `INVENTORY_AND_PROJECT_COSTING_DESIGN.md`.
+2. **For accounting work**: also read `ACCOUNTING_CORE_AUDIT.md`, `ACCOUNTING_FEATURE_MATRIX.md`, `ACCOUNTING_ROADMAP.md`, `ANALYTIC_ACCOUNTING_DESIGN.md`, `BUSINESS_WORKFLOWS.md`, `CHART_OF_ACCOUNTS_DESIGN.md`, `ADVANCES_AND_PREPAYMENTS_DESIGN.md`, `ASSET_MANAGEMENT_DESIGN.md`, `INVENTORY_AND_PROJECT_COSTING_DESIGN.md`, and `PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md`.
 3. **Verify against code**: treat current code under `custom_addons/` as the authority if docs and code disagree; fix the docs.
 4. **After every code change**: update the affected specs automatically — do not wait for a documentation request.
 
@@ -31,6 +31,7 @@ It documents business scenarios, architecture, modules, data models, workflows, 
 | [ADVANCES_AND_PREPAYMENTS_DESIGN.md](ADVANCES_AND_PREPAYMENTS_DESIGN.md) | Employee advances + commercial prepayments (not finance/legal-approved) |
 | [ASSET_MANAGEMENT_DESIGN.md](ASSET_MANAGEMENT_DESIGN.md) | Fixed assets register & depreciation (not finance/legal-approved) |
 | [INVENTORY_AND_PROJECT_COSTING_DESIGN.md](INVENTORY_AND_PROJECT_COSTING_DESIGN.md) | Inventory valuation & project cost accounting (not finance/legal-approved) |
+| [PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md](PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md) | Payroll GL, settlements & project labor (not finance/legal/HR-approved) |
 | [modules/](modules/) | Per-module specifications |
 
 ## Status Legend
@@ -48,7 +49,7 @@ It documents business scenarios, architecture, modules, data models, workflows, 
 - **Phase**: **Phase 1 — Accounting Foundation Design** (documentation only; no custom modules implemented)
 - **Odoo version**: 20 Community
 - **Company**: ASAS Ventures (Syria); company currency **USD**; **SYP** for transactions (ADR-008)
-- **Custom modules**: none installable; `asas_account_base` **deprecated / intentionally deleted — do not restore**; designs only: `asas_analytic_accounting`, `asas_employee_advances`, `asas_asset_management`, `asas_project_costing` (thin/deferred)
+- **Custom modules**: none installable; `asas_account_base` **deprecated / intentionally deleted — do not restore**; designs only: `asas_analytic_accounting`, `asas_employee_advances`, `asas_asset_management`, `asas_project_costing` (thin/deferred), `asas_payroll_accounting`
 - **Addons root**: `custom_addons/` (on `addons_path`)
 - **Accounting audit**: completed 2026-11-23
 - **Analytic design**: completed 2026-11-25 ([ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md)); `project`/`project_account` source verification amended same day (native dept column; thinner custom scope)
@@ -57,4 +58,5 @@ It documents business scenarios, architecture, modules, data models, workflows, 
 - **Advances & prepayments**: design proposal 2026-11-26; ADR-013; **not finance/legal-approved**
 - **Fixed assets & depreciation**: design proposal 2026-11-26; ADR-014; **not finance/legal-approved**
 - **Inventory & project costing**: design proposal 2026-11-26 ([INVENTORY_AND_PROJECT_COSTING_DESIGN.md](INVENTORY_AND_PROJECT_COSTING_DESIGN.md)); ADR-015; stock/purchase/project **uninstalled** on `odoo_20`; **not finance/legal-approved**
+- **Payroll & employee accounting**: design proposal 2026-11-26 ([PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md](PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md)); ADR-016; no `hr_payroll*`; HR apps **uninstalled** on `odoo_20`; **not finance/legal/HR-approved**
 - **Specs initialized**: 2026-11-16

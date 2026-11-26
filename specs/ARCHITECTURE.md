@@ -52,7 +52,7 @@ Until the first custom module is installed, document any conf change in `CHANGEL
 
 ```text
 asas_financial_dashboard          (planned, late)
-asas_payroll_accounting           (planned)
+asas_payroll_accounting           (design — not implemented)
 asas_budget_management            (planned)
 asas_asset_management             (design — not implemented)
 asas_project_costing              (design — thin; after native stock/project pilot)
@@ -61,7 +61,8 @@ asas_account_reports              (planned)
 asas_analytic_accounting          (design — not implemented)
 asas_account_base                 (deprecated — do not restore)
 ─────────────────────────────────────────────────
-account / analytic / hr_expense / project / project_account
+account / analytic / hr / hr_expense / hr_timesheet / project / project_account
+(HR/timesheet/project currently uninstalled on odoo_20 — see KI-012 / KI-019)
 ```
 
 Rules specific to accounting:

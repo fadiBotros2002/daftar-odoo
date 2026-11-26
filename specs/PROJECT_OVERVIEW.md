@@ -58,6 +58,7 @@ Custom ERP for **ASAS Ventures**, a Syrian company spanning:
 | Advances & prepayments | Design proposal 2026-11-26; **not finance/legal-approved** |
 | Fixed assets & depreciation | Design proposal 2026-11-26 in [ASSET_MANAGEMENT_DESIGN.md](ASSET_MANAGEMENT_DESIGN.md); **not finance/legal-approved** |
 | Inventory & project costing | Design proposal 2026-11-26 in [INVENTORY_AND_PROJECT_COSTING_DESIGN.md](INVENTORY_AND_PROJECT_COSTING_DESIGN.md); stock/project apps **uninstalled** on `odoo_20`; **not finance/legal-approved** |
+| Payroll & employee accounting | Design proposal 2026-11-26 in [PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md](PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md); no `hr_payroll*`; HR apps **uninstalled**; **not finance/legal/HR-approved** |
 
 ## Accounting Snapshot (from audit)
 

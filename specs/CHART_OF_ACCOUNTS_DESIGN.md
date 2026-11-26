@@ -6,7 +6,7 @@
 **Company**: ASAS Ventures (Syria)  
 **Books currency**: USD (ADR-008); SYP for transactions  
 **Engine**: Odoo 20 Community `account` + `analytic`  
-**Related**: [BUSINESS_WORKFLOWS.md](BUSINESS_WORKFLOWS.md), [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md), [ASSET_MANAGEMENT_DESIGN.md](ASSET_MANAGEMENT_DESIGN.md), [INVENTORY_AND_PROJECT_COSTING_DESIGN.md](INVENTORY_AND_PROJECT_COSTING_DESIGN.md), [DECISIONS.md](DECISIONS.md) (ADR-003, ADR-008, ADR-009, ADR-010, ADR-011, ADR-012, ADR-014, ADR-015), [ACCOUNTING_ROADMAP.md](ACCOUNTING_ROADMAP.md)
+**Related**: [BUSINESS_WORKFLOWS.md](BUSINESS_WORKFLOWS.md), [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md), [ASSET_MANAGEMENT_DESIGN.md](ASSET_MANAGEMENT_DESIGN.md), [INVENTORY_AND_PROJECT_COSTING_DESIGN.md](INVENTORY_AND_PROJECT_COSTING_DESIGN.md), [PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md](PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md), [DECISIONS.md](DECISIONS.md) (ADR-003, ADR-008, ADR-009, ADR-010, ADR-011, ADR-012, ADR-014, ADR-015, ADR-016), [ACCOUNTING_ROADMAP.md](ACCOUNTING_ROADMAP.md)
 
 ### Validation note (important)
 
@@ -309,9 +309,9 @@ Inventory basis: **§2.3 list**, subsequently **re-verified live** on `odoo_20` 
 | 214000 | Employee Payables — Expenses | مستحقات موظفين — نفقات | `liability_payable` | Expense reimbursements | NEW (free) | WF-ACC-008 | No | **Was wrongly 212000** |
 | 214100 | Employee Payables — Settlements | مستحقات موظفين — تسويات | `liability_payable` | Final settlements | NEW (free) | WF-ACC-009 | No | **Was wrongly 212100** |
 | 212000 | Customer Prepayments / Deferred Revenue | دفعات مقدمة من العملاء / إيراد مؤجل | `liability_current` | Advances & deferrals | EXISTING-RENAME | WF-ACC-002 | Optional | Preserve; MIGRATE-ONLY → 213000 |
-| 230000 | Salaries Payable | رواتب مستحقة الدفع | `liability_current` | Net pay | EXISTING-RENAME | WF-ACC-011 | No | MIGRATE-ONLY → 221000 |
-| 230100 | Employee Statutory Deductions Payable | اقتطاعات موظفين مستحقة | `liability_current` | Employee-side statutory | EXISTING-RENAME REVIEW | WF-ACC-011 | No | **Syrian labels/rates TBD** |
-| 230200 | Employer Statutory Contributions Payable | مساهمات صاحب العمل مستحقة | `liability_current` | Employer-side statutory | EXISTING-RENAME REVIEW | WF-ACC-011 | No | **Syrian accountant** |
+| 230000 | Salaries Payable | رواتب مستحقة الدفع | `liability_current` | Net pay | EXISTING-RENAME | WF-ACC-011 | No | MIGRATE-ONLY → 221000; [PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md](PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md) |
+| 230100 | Employee Statutory Deductions Payable | اقتطاعات موظفين مستحقة | `liability_current` | Employee-side statutory | EXISTING-RENAME REVIEW | WF-ACC-011 | No | **Syrian labels/rates TBD** — do not invent |
+| 230200 | Employer Statutory Contributions Payable | مساهمات صاحب العمل مستحقة | `liability_current` | Employer-side statutory | EXISTING-RENAME REVIEW | WF-ACC-011 | No | **Syrian accountant** — ADR-016 |
 | 251000 | Output / Collected Tax | ضريبة محصّلة | `liability_current` | Tax on sales | EXISTING-RENAME REVIEW | Invoicing | No | **Do not invent rates** |
 | 252000 | Taxes Payable | ضرائب مستحقة الدفع | `liability_payable` | Tax authority payable | EXISTING-RENAME REVIEW | | No | Type REVIEW |
 | 291000 | Long-term Liabilities | التزامات طويلة الأجل | `liability_non_current` | Loans etc. | EXISTING-RENAME | | No | |
@@ -337,7 +337,7 @@ Inventory basis: **§2.3 list**, subsequently **re-verified live** on `odoo_20` 
 |------|---------|--------|------|---------|--------|-----------|----------|-------------|
 | 511000 | Direct Project Materials | مواد مباشرة للمشاريع | `expense_direct_cost` | Materials to jobs | NEW (split 500000) | WF-ACC-001, 014, WF-INV-002 | **Yes** | Stock issue or direct bill — [INVENTORY_AND_PROJECT_COSTING_DESIGN.md](INVENTORY_AND_PROJECT_COSTING_DESIGN.md) |
 | 511500 | Inventory Adjustments & Scrap | تسويات وأتلاف مخزون | `expense_direct_cost` | Shrinkage/scrap/adjust | NEW (free) | WF-INV-003 | Optional | INV-SCRAP-1 |
-| 512000 | Direct Project Labor | أجور مباشرة للمشاريع | `expense_direct_cost` | Labor charged to jobs | NEW | WF-ACC-011/014 | **Yes** | Allocation basis TBD; timesheet analytic may precede GL |
+| 512000 | Direct Project Labor | أجور مباشرة للمشاريع | `expense_direct_cost` | Labor charged to jobs | NEW | WF-ACC-011/014 | **Yes** | Pay-Split from payroll (ADR-016); timesheet analytic may precede GL — not a second expense |
 | 513000 | Subcontractor Costs | تكاليف مقاولين من الباطن | `expense_direct_cost` | Subcontracts | NEW | WF-ACC-001 | **Yes** | |
 | 514000 | Other Direct Project Costs | تكاليف مباشرة أخرى | `expense_direct_cost` | Travel, rentals, permits, etc. on jobs | NEW | WF-ACC-008, 014 | **Yes** | |
 | 519000 | WIP / Cost of Revenue Clearing | وسيط تكاليف / تكلفة الإيراد | `expense_direct_cost` | Optional recognition clearing | NEW / REVIEW | Construction | Yes | Only if C-REV-1 uses WIP/% completion |
@@ -348,8 +348,8 @@ Inventory basis: **§2.3 list**, subsequently **re-verified live** on `odoo_20` 
 |------|---------|--------|------|---------|--------|-----------|----------|-------------|
 | 612000 | Rent & Occupancy | إيجارات وإشغال | `expense` | Rent, utilities occupancy | EXISTING-RENAME | WF-ANA-005 | **Yes** (dept) | Do **not** move to 611000 |
 | 611100 | Utilities | خدمات (كهرباء/ماء/اتصالات) | `expense` | Utilities/comms | NEW (free) | WF-ANA-005 | **Yes** (dept) | |
-| 630000 | Salaries & Wages — Operating | رواتب وأجور — تشغيلية | `expense` | Admin/ops payroll expense | EXISTING-RENAME | WF-ACC-011 | **Yes** (dept) | Do **not** move to 612000 |
-| 612100 | Employee Benefits | مزايا موظفين | `expense` | Benefits/allowances | NEW (free) | | **Yes** (dept) | |
+| 630000 | Salaries & Wages — Operating | رواتب وأجور — تشغيلية | `expense` | Admin/ops payroll expense | EXISTING-RENAME | WF-ACC-011 | **Yes** (dept) | Do **not** move to 612000; payroll design ADR-016 |
+| 612100 | Employee Benefits | مزايا موظفين | `expense` | Benefits/allowances | NEW (free) | WF-ACC-011 | **Yes** (dept) | PAY-ALL-1 — split vs fold into 630000 |
 | 613000 | Professional Fees | أتعاب مهنية | `expense` | Legal, audit, consulting | NEW (free) | | Optional | |
 | 614000 | Office & Administrative | مصاريف مكتبية وإدارية | `expense` | Office supplies, admin | NEW (free; complements 600000) | | **Yes** (dept) | Keep or archive generic 600000 after remap |
 | 962000 | Selling & Business Development | مصاريف بيع وتطوير أعمال | `expense` | Sales costs | EXISTING-RENAME | | Optional | MIGRATE-ONLY → 615000 |
@@ -596,3 +596,4 @@ Fiscal country on company is currently generic/`base.us` from `generic_coa` — 
 | 2026-11-26 | **Live inventory verification (read-only):** `odoo_20` `account.account` = 50; codes/names/types match §2.3 (incl. 101300, 101401, 212000, 302000, 611000, 612000, 630000, 999998). Working numbering recommendation remains **Preserve + Add**, pending formal approval. Still **NOT finance-approved**. |
 | 2026-11-26 | Asset design cross-link: proposed NEW free PPE P&L accounts **451000** (disposal gain), **619100** (disposal/write-off loss), **619200** (impairment loss); open FA-GL-NEW. Still **NOT finance-approved**. See [ASSET_MANAGEMENT_DESIGN.md](ASSET_MANAGEMENT_DESIGN.md). |
 | 2026-11-26 | Inventory/project costing design cross-link: C-INV-1 lean → keep **110100/110200** on stock go-live; NEW **511500** scrap/adjustment; WIP **110500/519000** gated on C-REV-1. Still **NOT finance-approved**. See [INVENTORY_AND_PROJECT_COSTING_DESIGN.md](INVENTORY_AND_PROJECT_COSTING_DESIGN.md), ADR-015. |
+| 2026-11-26 | Payroll design cross-link: preserve **230000/230100/230200/630000**; use NEW **512000/612100** for Pay-Split / benefits; statutory REVIEW unchanged — rates not invented. Still **NOT finance-approved**. See [PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md](PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md), ADR-016. |

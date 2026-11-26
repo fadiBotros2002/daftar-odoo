@@ -8,7 +8,7 @@
 - **Current status**: `design` (documented; **no** installable module folder)
 - **Version**: n/a (not scaffolded)
 - **Dependencies** (`depends` proposed): `account`, `hr` (and integration with `hr_expense` for expense-advance settlement)
-- **Related modules**: optional thin `asas_expenses`; later `asas_payroll_accounting` for payslip deductions; commercial supplier/customer advances remain **native** (see design doc)
+- **Related modules**: optional thin `asas_expenses`; `asas_payroll_accounting` (**design**, ADR-016) for automated salary-advance recoveries; commercial supplier/customer advances remain **native** (see design doc)
 - **Do not depend on / restore**: `asas_account_base` (ADR-010)
 
 Full design: [../ADVANCES_AND_PREPAYMENTS_DESIGN.md](../ADVANCES_AND_PREPAYMENTS_DESIGN.md) (ADR-013).

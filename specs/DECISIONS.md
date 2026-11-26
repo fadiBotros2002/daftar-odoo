@@ -4,6 +4,19 @@ Architecture and product decisions (lightweight ADR style). Newest first.
 
 ---
 
+## ADR-016 — Payroll & employee accounting design (Community custom; no Enterprise payroll)
+
+| Field | Value |
+|-------|-------|
+| **Date** | 2026-11-26 |
+| **Status** | proposed (design documented; **not** finance/legal/HR-policy-approved) |
+| **Context** | ASAS needs employee masters, salary structure, monthly payroll GL, settlements (advances/reimbursements/termination), and project labor costing without double expense. Odoo 20 Community provides `hr` (with `hr.version` wage — **no separate `hr_contract` module**), attendance/leave/work entries, `hr_timesheet` analytic labor (`-(hours×hourly_cost)`), and `hr_expense`. **No** `hr_payroll*` / payslips in this Community tree (source + runtime verified 2026-11-26). On `odoo_20`, HR apps are **uninstalled**; `account`/`analytic` installed. CoA already reserves **230000/230100/230200/630000** and NEW **512000/612100/111500/214xxx** (ADR-012/013/015). |
+| **Decision** | Adopt [PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md](PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md): (1) **Native** HR masters, attendance/leave inputs, timesheets, expenses; (2) **Custom** `asas_payroll_accounting` for payroll run calculation/import, approval, and GL posting via native `account.move` (calculation layer separate from posting); (3) recoveries via `asas_employee_advances` (ADR-013); (4) **Pay-Split** (or Pay-Reclass) between **512000** and **630000** so timesheet analytic is not a second GL expense; (5) no Enterprise payroll; do not invent Syrian statutory rates; do not restore `asas_account_base`. Open PAY-* items remain for professionals. |
+| **Alternatives considered** | Manual JE-only payroll forever; Enterprise `hr_payroll`; spreadsheet-only with no GL bridge; posting timesheet analytic amounts as GL payroll; merging advances into payroll module |
+| **Consequences** | Roadmap Phase 8 becomes design-complete; implementation blocked on CoA, HR/timesheet install, statutory/legal sign-off, PAY-PROD-1; matrix #15 remains CUSTOM; policies remain unapproved |
+
+---
+
 ## ADR-015 — Inventory management & project cost accounting design (Community-native first)
 
 | Field | Value |

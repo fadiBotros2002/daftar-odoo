@@ -1,7 +1,7 @@
 # Accounting Roadmap — ASAS Ventures (Odoo 20 Community)
 
 **Current phase**: **Phase 1 — Accounting Foundation Design** (documentation only; no custom modules implemented)  
-**Design complete**: Community accounting audit (2026-11-23); flexible departments/projects analytic design (2026-11-25); **core accounting workflows** (2026-11-26); **CoA design proposal** (2026-11-26, not finance-approved); **advances & prepayments** (2026-11-26); **fixed assets & depreciation** (2026-11-26); **inventory & project costing** (2026-11-26, not finance/legal-approved)  
+**Design complete**: Community accounting audit (2026-11-23); flexible departments/projects analytic design (2026-11-25); **core accounting workflows** (2026-11-26); **CoA design proposal** (2026-11-26, not finance-approved); **advances & prepayments** (2026-11-26); **fixed assets & depreciation** (2026-11-26); **inventory & project costing** (2026-11-26); **payroll & employee accounting** (2026-11-26, not finance/legal/HR-approved)  
 **Constraint**: Community only; no Enterprise; no paid Accounting subscription; no core patches.  
 **Deprecated**: `asas_account_base` — intentionally deleted; **do not restore** (ADR-010).
 
@@ -30,7 +30,7 @@
 | `asas_asset_management` | **design** | Fixed assets register, SL depreciation, disposal/impairment | No `account_asset` — [ASSET_MANAGEMENT_DESIGN.md](ASSET_MANAGEMENT_DESIGN.md), ADR-014 |
 | `asas_project_costing` | **design** (thin; after native pilot) | Project cost sheet / margin; optional WIP helpers; analytic_costs defaults | Native stock/project bridges first — [INVENTORY_AND_PROJECT_COSTING_DESIGN.md](INVENTORY_AND_PROJECT_COSTING_DESIGN.md), ADR-015 |
 | `asas_budget_management` | planned | Analytic / departmental budgets vs actuals | Enterprise `account_budget` absent |
-| `asas_payroll_accounting` | planned | Post payroll results to GL with analytics | No Community payroll |
+| `asas_payroll_accounting` | **design** | Payroll run calc/import + GL posting (separate layers); Pay-Split labor; advance recovery bridge | No Community/`hr_payroll*` — [PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md](PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md), ADR-016 |
 | `asas_financial_dashboard` | planned | Management KPIs over posted moves | After data + reports exist |
 
 ### Deprecated (do not build / do not restore)
@@ -70,7 +70,9 @@ account + analytic + base (USD company, SYP txns)
         │
 hr + hr_expense ──► asas_expenses (optional) / asas_employee_advances
         │
-account ──────────► asas_asset_management / asas_payroll_accounting (later)
+account ──────────► asas_asset_management
+        │
+hr + account (+ optional hr_timesheet) ──► asas_payroll_accounting (design; after HR install + statutory policy)
         │
 stock + purchase + project bridges (native install) ──► asas_project_costing (thin, after pilot)
         │
@@ -89,8 +91,10 @@ reports + analytic ──► asas_financial_dashboard (late)
 | `analytic` | Analytic core |
 | `account_payment` | Portal payments (auto with account) |
 | `account_debit_note` | Optional debit notes |
-| `hr` | Employees / HR org departments |
-| `hr_expense` | Expenses |
+| `hr` | Employees / versions (wage) / HR org departments (**source yes; uninstalled** on `odoo_20`) |
+| `hr_expense` | Expenses (**uninstalled**) |
+| `hr_attendance` / `hr_holidays` / `hr_work_entry` | Payroll input layer (**uninstalled**; no payslip engine) |
+| `hr_timesheet` | Analytic labor estimates (**uninstalled**; no payroll GL) |
 | `project` + `project_account` | Project ↔ Project Plan analytic + native other-plan columns; Analytic Items (**process/runtime verify — KI-012**) |
 | `contacts` | Partner UI |
 
@@ -108,7 +112,8 @@ reports + analytic ──► asas_financial_dashboard (late)
 | 1 / 0e | Advances & prepayments design | **done (proposal)** (2026-11-26) | [ADVANCES_AND_PREPAYMENTS_DESIGN.md](ADVANCES_AND_PREPAYMENTS_DESIGN.md) — ADR-013; **not** finance/legal-approved |
 | 1 / 0f | Fixed asset management & depreciation design | **done (proposal)** (2026-11-26) | [ASSET_MANAGEMENT_DESIGN.md](ASSET_MANAGEMENT_DESIGN.md) — ADR-014; **not** finance/legal-approved |
 | 1 / 0g | Inventory & project costing design | **done (proposal)** (2026-11-26) | [INVENTORY_AND_PROJECT_COSTING_DESIGN.md](INVENTORY_AND_PROJECT_COSTING_DESIGN.md) — ADR-015; **not** finance/legal-approved |
-| 1 | Accounting Foundation Design (overall) | **in progress (docs)** | Remaining: CoA/tax **approval**, advances/assets/inventory policy, access path, project+stock install decisions, runtime config — **no custom module code** |
+| 1 / 0h | Payroll & employee accounting design | **done (proposal)** (2026-11-26) | [PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md](PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md) — ADR-016; **not** finance/legal/HR-approved |
+| 1 | Accounting Foundation Design (overall) | **in progress (docs)** | Remaining: CoA/tax **approval**, advances/assets/inventory/payroll policy, access path, project+stock+HR install decisions, runtime config — **no custom module code** |
 | — | `asas_account_base` | **deprecated** | Do not restore; historical only |
 | 2 | `asas_analytic_accounting` | design → implementation when approved | Seed Departments plan; optional auto-create/validation/UX; prefer native project→dept column |
 | 3 | `asas_account_reports` | planned | Legal & management statements (incl. dept/project P&L) |
@@ -118,7 +123,7 @@ reports + analytic ──► asas_financial_dashboard (late)
 | 6b | Native stock/purchase/project install + SOP pilot | planned (config) | Prerequisite for materials costing (ADR-015); no custom code required for core flows |
 | 7 | `asas_project_costing` (thin) | design → after native pilot if gap remains | Cost sheet/margin/WIP helpers only |
 | 7b | `asas_budget_management` | planned | Budget vs analytic actuals |
-| 8 | Payroll scope + `asas_payroll_accounting` | planned | Depends on payroll product decision |
+| 8 | `asas_payroll_accounting` | design → implementation when approved | After HR install + PAY-PROD-1 + statutory/legal sign-off ([PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md](PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md)) |
 | 9 | `asas_financial_dashboard` | planned | Executive views |
 
 **Still in Phase 1.** Do not treat Phase 2+ as started until an implementation task is approved. Analytic design may be implemented later **without** restoring `asas_account_base`.
@@ -151,6 +156,7 @@ Former `asas_account_base` scope that remains **unsolved as design/config**:
 | Advances & prepayments (ADV-*, ADR-013) | Custom employee advances vs native commercial DP/prepaid; legal deduction limits | **proposed** design; not finance/legal-approved |
 | Fixed assets & depreciation (FA-*, ADR-014) | Custom register vs spreadsheet; lives/threshold/methods; NEW 451000/619100/619200 | **proposed** design; not finance/legal-approved |
 | Inventory & project costing (INV-*, ADR-015) | Periodic vs perpetual; AVCO; Project+stock install; thin `asas_project_costing`; C-REV-1 WIP | **proposed** design; not finance/legal-approved |
+| Payroll & employee accounting (PAY-*, ADR-016) | Custom run+GL vs external import; wage currency; statutory rates; Pay-Split; deduction limits | **proposed** design; not finance/legal/HR-approved |
 
 ---
 
@@ -174,5 +180,6 @@ Former `asas_account_base` scope that remains **unsolved as design/config**:
 - [ADVANCES_AND_PREPAYMENTS_DESIGN.md](ADVANCES_AND_PREPAYMENTS_DESIGN.md)
 - [ASSET_MANAGEMENT_DESIGN.md](ASSET_MANAGEMENT_DESIGN.md) (PPE register & depreciation)
 - [INVENTORY_AND_PROJECT_COSTING_DESIGN.md](INVENTORY_AND_PROJECT_COSTING_DESIGN.md) (stock + project costs)
+- [PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md](PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md) (payroll GL + employee settlements)
 - [MODULE_REGISTRY.md](MODULE_REGISTRY.md)
 - [DECISIONS.md](DECISIONS.md)

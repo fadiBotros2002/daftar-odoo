@@ -114,7 +114,7 @@ Lifecycle control points for all posting flows: **WF-ACC-017**.
 | WF-ACC-008 | Employee expense reimbursement — see detail below | Employee, Manager, Accounting | planned (Community `hr_expense`) | `hr_expense`, optional `asas_expenses` |
 | WF-ACC-009 | Employee advance issue & recovery (salary + expense) — see detail below | HR, Employee, Manager, Accounting | design (**custom**) | `asas_employee_advances` |
 | WF-ACC-010 | Asset capitalization & depreciation (A–F) — see detail below | Accounting, Controller | design (**custom**) | `asas_asset_management` |
-| WF-ACC-011 | Payroll posting to GL | HR, Accounting | planned (**custom**) | `asas_payroll_accounting` |
+| WF-ACC-011 | Payroll calculation, GL posting, payment & reconcile — see detail below | HR, Payroll, Accounting, Treasury | design (**custom**) | `asas_payroll_accounting` |
 | WF-ACC-012 | Customer credit notes & receipts (paired with WF-ACC-002) | Accounting | planned (Community) | `account` |
 | WF-ACC-013 | Vendor refunds & payments (paired with WF-ACC-001) | Accounting | planned (Community) | `account` |
 | WF-ACC-014 | Direct project expenses (vendor + company-paid) | Accounting, PM, Employee | planned (Community) | `account`, `hr_expense`, `analytic` |
@@ -297,6 +297,46 @@ Lifecycle control points for all posting flows: **WF-ACC-017**.
 - **Custom required**: full lifecycle document, approvals/states, settlement vs expenses, outstanding/overdue reports → **`asas_employee_advances`**. Payroll automation → later `asas_payroll_accounting`.
 - **Native vs custom**: Payment/expense engines = **Native**. Advance request/settlement UX & controls = **Custom**.
 - **Spec links**: [ADVANCES_AND_PREPAYMENTS_DESIGN.md](ADVANCES_AND_PREPAYMENTS_DESIGN.md); ADR-013; Matrix #14; WF-ACC-008; WF-ACC-011
+
+---
+
+### WF-ACC-011 — Payroll calculation, GL posting, payment & reconcile
+
+- **Status**: design (**custom** `asas_payroll_accounting`; not implemented). Community has **no** `hr_payroll*` / payslips (source + runtime verified 2026-11-26). Separate `hr_contract` module **absent** — wage lives on Community `hr.version`.
+- **Business intent**: Run monthly payroll from employee wage/inputs (or import); approve; post balanced expense and liability moves; pay net; recover advances; allocate project vs admin labor without double-counting timesheet analytic.
+- **Actors & approvals**:
+  | Step | Actor | Action |
+  |------|-------|--------|
+  | Open period / collect inputs | HR / Payroll officer | Attendance, leave, OT, bonuses, advances, timesheets |
+  | Calculate / import | Payroll officer | Build run lines (custom calc or file) — **no GL yet** |
+  | HR approve | HR Manager | Soft-lock figures |
+  | Finance approve | Controller (≠ calculator) | Authorize posting |
+  | Post | Accountant | Native `account.move` via posting service |
+  | Pay | Treasury | Clear **230000**; remit **230100/230200** when due |
+  | Reconcile | Controller | Register = GL; labor analytic vs **512000** |
+- **Native models / capabilities**:
+  - `hr.employee` / `hr.version.wage` / bank accounts = masters (**hr currently uninstalled** on `odoo_20`)
+  - `hr_timesheet` → analytic labor estimate only
+  - `hr_expense` / advances module = settlements outside or feeding payroll
+  - Payments/moves = **Native**
+- **Required GL & analytic** (working CoA — not finance-approved):
+  - Expense: **630000**, **512000**, **612100**; Liabilities: **230000**, **230100**, **230200**; Advances: **111500**; Liquidity/FX as needed
+  - Analytic: department on admin salaries; project ± dept on **512000**
+- **Illustrative journal entries** (USD placeholders — statutory rates **not invented**):
+
+  | # | Event | Debit | Credit | Analytic |
+  |---|-------|-------|--------|----------|
+  | 1 | Admin gross accrual | 630000 | 230000 | Dept |
+  | 2 | Allowances/benefits | 612100 *(or 630000)* | 230000 | Dept |
+  | 3 | Statutory + advance recovery (combined shape) | earnings accounts | 230100 + 111500 + 230000 (net) | Dept / — |
+  | 4 | Employer contribution (placeholder) | 630000/612100 | 230200 | Dept |
+  | 5 | Net pay bank | 230000 | 101404/101200 | — |
+  | 6 | Pay-Split project labor | 512000 + 630000 | 230000 | Project+Dept / Admin |
+
+- **Exception cases & controls**: SoD; no silent edit of posted moves (reverse); block pay if missing bank; Cap advance recovery; period accrual rules (PAY-ACCR-1); confidentiality of wage/register
+- **Custom required**: payroll run/structure/posting/payment helpers → **`asas_payroll_accounting`**. Advance docs → `asas_employee_advances`.
+- **Native vs custom**: HR masters/timesheets/expenses/payments = **Native**. Payslip engine + payroll GL automation = **Custom**. No Enterprise payroll.
+- **Spec links**: [PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md](PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md); ADR-016; Matrix #15; WF-ACC-009; WF-PROJ-003; PC-LAB-1
 
 ---
 
@@ -687,8 +727,9 @@ See expanded accounting sections WF-ACC-003, WF-ANA-005, and design §6. WF-ANA-
 | ID | Workflow | Actors | Status | Owning modules |
 |----|----------|--------|--------|----------------|
 | WF-HR-001 | Employee on project assignment | HR, PM | planned | `hr`, `project` |
-| WF-HR-002 | Attendance / leave affecting delivery capacity | HR, Employees | planned | TBD |
+| WF-HR-002 | Attendance / leave affecting delivery capacity | HR, Employees | planned | `hr_attendance`, `hr_holidays`, `hr_work_entry` (inputs; **uninstalled**) |
 | WF-HR-003 | HR org departments (separate from analytic costing departments) | HR | planned | `hr.department` (optional future sync to analytic — design decision D2) |
+| WF-HR-PAY-TERM | Termination / final settlement accounting | HR, Payroll, Accounting | design | `asas_payroll_accounting`, `asas_employee_advances` — see [PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md](PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md) |
 
 ---
 
@@ -708,6 +749,8 @@ See expanded accounting sections WF-ACC-003, WF-ANA-005, and design §6. WF-ANA-
 | P10 | Do **not** restore `asas_account_base` | Accepted (ADR-010) |
 | P11 | Inventory go-live: install `stock`/`stock_account`/`purchase`/`purchase_stock` + INV-VAL-1/INV-COST-1 | Open (ADR-015); all **uninstalled** on `odoo_20` (2026-11-26) |
 | P12 | C-REV-1 before any WIP automation (WF-PROJ-005) | Open |
+| P13 | Install `hr` (+ attendance/leave/timesheet as needed) before payroll pilot | Open (KI-019); all **uninstalled** on `odoo_20` (2026-11-26) |
+| P14 | Payroll statutory/legal policy + PAY-PROD-1 before `asas_payroll_accounting` build | Open (ADR-016) |
 
 ---
 
@@ -724,6 +767,7 @@ See expanded accounting sections WF-ACC-003, WF-ANA-005, and design §6. WF-ANA-
 | D8 | Use `project` app | Install & use vs analytic-only projects | **Must decide** before Phase 2 (KI-012) |
 | D9 | Project analytic auto-create | Manual / timesheets vs thin custom | Decide with D8 |
 | ADV-* | Employee/commercial advance policy, legal deduction limits, tax, DP account | See [ADVANCES_AND_PREPAYMENTS_DESIGN.md](ADVANCES_AND_PREPAYMENTS_DESIGN.md) §13 + ADR-013 | Working design proposed; **not** finally approved |
+| PAY-* | Payroll product, wage currency, statutory rates, Pay-Split, termination | See [PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md](PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md) §14 + ADR-016 | Working design proposed; **not** finally approved |
 
 Preserved accepted ADRs are **not** reopened: ADR-005, ADR-008, ADR-009, ADR-010.
 

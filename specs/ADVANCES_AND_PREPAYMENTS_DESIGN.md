@@ -464,7 +464,7 @@ Detail for WF-ACC-009 / 018 / 019 is also mirrored in [BUSINESS_WORKFLOWS.md](BU
 | **ADV-TYPE-111500** | `asset_receivable` vs `asset_current` for 111500 | receivable / current | Keep receivable; confirm with accountant |
 | **ADV-SUP-1** | Supplier advances via 112000 vs AP debit only | Prepaid asset / AP outstanding | **112000** preferred |
 | **ADV-CUST-1** | Confirm `downpayment_account_id` = 212000 | Yes / other liability | **Yes** |
-| **ADV-PAY-1** | Payroll deduction automation timing | After payroll product / manual JE only | Manual JE until payroll scope decided |
+| **ADV-PAY-1** | Payroll deduction automation timing | After payroll product / manual JE only | Manual JE until `asas_payroll_accounting` implemented ([PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md](PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md), ADR-016); then automate recovery |
 | **ADV-LEGAL-1** | Syrian payroll deduction limits & consent | Lawyer/HR review | **Mandatory before go-live** |
 | **ADV-TAX-1** | Taxable benefit / withholding on advances | Accountant review | Open — do not invent |
 | **ADV-INT-1** | Interest on employee advances | None / charge | **None** for pilot |

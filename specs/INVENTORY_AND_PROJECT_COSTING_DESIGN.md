@@ -391,7 +391,7 @@ Reverse of §5.3 (qty back; analytic reversal; GL reverse if perpetual consumpti
 | 512000 Direct Project Labor | 1,200 | | Project + Dept |
 | 230000 Salaries Payable *(or clearing)* | | 1,200 | — |
 
-Until then: optional manual misc JE with Controller approval — do not invent statutory payroll.
+Prefer **Pay-Split** with remaining admin on **630000** so total expense = payroll cost (see [PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md](PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md), ADR-016). Until then: optional manual misc JE with Controller approval — do not invent statutory payroll.
 
 ### 5.8 WIP capitalization, release, cost recognition
 
@@ -657,7 +657,7 @@ hr.analytic.line (timesheet) ──project_id──► project.project
 | **INV-ADJ-1** | Adjustment approval threshold | Policy amount | Finance sets |
 | **C-REV-1** | Revenue / WIP method | Invoice-based / % completion / WIP | **Invoice-based pilot**; reserve **110500/519000** |
 | **PC-MOD-1** | Build `asas_project_costing` now vs after native pilot | After pilot / now | **After native pilot** |
-| **PC-LAB-1** | Labor GL timing | Timesheet analytic only / payroll bridge | Analytic only until payroll scope |
+| **PC-LAB-1** | Labor GL timing | Timesheet analytic only / payroll bridge | Analytic only until payroll; then **Pay-Split** per [PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md](PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md) (ADR-016) — do not double-count |
 | KI-012 / D8 | Install Project app | Yes / analytic-only projects | **Yes** required for this design’s native bridges |
 | CoA / ADR-012 | Chart approval | — | Still **NOT finance-approved** |
 
