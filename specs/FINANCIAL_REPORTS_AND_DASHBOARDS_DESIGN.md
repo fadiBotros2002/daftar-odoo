@@ -6,7 +6,7 @@
 **Company**: ASAS Ventures (Syria)  
 **Books currency**: USD (ADR-008); SYP for transactions  
 **Engine**: Odoo 20 Community `account` + `analytic` (+ purchase / stock / project / HR / budget / assets designs when approved)  
-**Related**: [ACCOUNTING_CORE_AUDIT.md](ACCOUNTING_CORE_AUDIT.md), [ACCOUNTING_FEATURE_MATRIX.md](ACCOUNTING_FEATURE_MATRIX.md), [CHART_OF_ACCOUNTS_DESIGN.md](CHART_OF_ACCOUNTS_DESIGN.md), [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md), [INVENTORY_AND_PROJECT_COSTING_DESIGN.md](INVENTORY_AND_PROJECT_COSTING_DESIGN.md), [PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md](PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md), [BUDGET_MANAGEMENT_DESIGN.md](BUDGET_MANAGEMENT_DESIGN.md), [ASSET_MANAGEMENT_DESIGN.md](ASSET_MANAGEMENT_DESIGN.md), [BUSINESS_WORKFLOWS.md](BUSINESS_WORKFLOWS.md), [ACCOUNTING_ROADMAP.md](ACCOUNTING_ROADMAP.md), [DECISIONS.md](DECISIONS.md) (ADR-005/008/009/010/011/012/015/017/018)
+**Related**: [ACCOUNTING_CORE_AUDIT.md](ACCOUNTING_CORE_AUDIT.md), [ACCOUNTING_FEATURE_MATRIX.md](ACCOUNTING_FEATURE_MATRIX.md), [CHART_OF_ACCOUNTS_DESIGN.md](CHART_OF_ACCOUNTS_DESIGN.md), [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md), [INVENTORY_AND_PROJECT_COSTING_DESIGN.md](INVENTORY_AND_PROJECT_COSTING_DESIGN.md), [PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md](PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md), [BUDGET_MANAGEMENT_DESIGN.md](BUDGET_MANAGEMENT_DESIGN.md), [ASSET_MANAGEMENT_DESIGN.md](ASSET_MANAGEMENT_DESIGN.md), [SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md](SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md), [BUSINESS_WORKFLOWS.md](BUSINESS_WORKFLOWS.md), [ACCOUNTING_ROADMAP.md](ACCOUNTING_ROADMAP.md), [DECISIONS.md](DECISIONS.md) (ADR-005/008/009/010/011/012/015/017/018/021)
 
 ### Principles (preserved)
 
@@ -210,10 +210,10 @@ See §6 (full design). Summary: **custom**; not Cashflow Analysis; classificatio
 
 | Item | Spec |
 |------|------|
-| Native | Generic Tax Report **definitions** + tax tags on repartition |
-| Custom | Runner/export if interactive UI insufficient without Enterprise |
-| Policy | **Syrian legal review required** (ADR-003). Do not invent VAT returns. Status: RPT-TAX-1 open |
-| Until approved | Management tax extract from tax tags / tax lines only as draft |
+| Native | Generic Tax Report **definitions** + tax tags on repartition — **not** a Syrian statutory filing pack |
+| Custom | Management tax transaction ledger, period summary, payable/receivable recon (REC-TAX-*) via `asas_account_reports` extracts or AML pivots; interactive Enterprise tax closing **absent** |
+| Policy | Full regime design: [SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md](SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md) (ADR-021). **Syrian legal review required** (ADR-003). Do not invent VAT returns. Do not claim Generic Tax Report satisfies Syrian law. Status: RPT-TAX-1 open; GATE-TAX-LEGAL-1 before production claims |
+| Until approved | Management tax extract from tax tags / tax lines only as draft / watermarked |
 
 ---
 
@@ -702,7 +702,7 @@ Cross-reference — still open:
 | RPT-CF-1 | CFS method | Indirect pilot vs Direct vs both | **proposed**: Indirect pilot |
 | RPT-CF-TAG-1 | Remediate generic cash-flow tags | Retag with CoA approval vs ignore tags | open |
 | RPT-CF-LEGAL-1 | Statutory CFS | Required format by Syrian adviser | open |
-| RPT-TAX-1 | Tax report pack | Custom runner vs defer | open (legal) |
+| RPT-TAX-1 | Tax report pack | Management extracts / defer statutory forms | open (legal) — see ADR-021; GATE-TAX-LEGAL-1 |
 | RPT-SIGN-1 | Presentation signs | Confirm BS/P&L display conventions | open (finance) |
 | RPT-COMP-1 | Default comparatives | Prior year / prior period / both | open |
 | RPT-AGE-1 | Aging buckets | 30/60/90+ vs other | open |
@@ -732,4 +732,5 @@ Cross-reference — still open:
 
 | Date | Change |
 |------|--------|
+| 2026-11-26 | Tax reports §3.11 cross-link to [SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md](SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md) (ADR-021); clarify Generic Tax Report ≠ Syrian law; GATE-TAX-LEGAL-1. Still **not** finance/legal-approved. |
 | 2026-11-26 | Initial design: Community reporting source verification; statutory + management reports; statement engine; CFS; dashboards; `asas_account_reports` architecture; budget/costing QA; ADR-018. **Not finance/legal-approved.** |

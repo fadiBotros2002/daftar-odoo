@@ -4,6 +4,19 @@ Architecture and product decisions (lightweight ADR style). Newest first.
 
 ---
 
+## ADR-021 — Syrian tax & statutory accounting design (native tax engine first)
+
+| Field | Value |
+|-------|-------|
+| **Date** | 2026-11-26 |
+| **Status** | proposed (design documented; **not** finance/legal-approved; **no rates activated**) |
+| **Context** | ASAS Ventures (Syria) has no `l10n_sy*` pack (ADR-003, KI-004). Management CoA proposes tax/payroll placeholders (131000/251000/252000/230xxx) but fiscal country, applicable taxes, rates, e-invoice duties, and statutory SYP presentation remain open. Odoo 20 Community ships a full `account.tax` engine (groups, repartition, tags, fiscal positions, cash basis, `tax_lock_date`) plus Generic Tax Report **definitions**, but **not** Enterprise tax closing UI and **not** Syrian filing forms. Inventing VAT-like rates or assuming Decree 11 consumption duty / e-link mandates apply to ASAS would be unsafe. |
+| **Decision** | Adopt [SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md](SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md): (1) research Syrian frameworks with sources/confidence — **do not** treat cited rates as ASAS config; (2) prefer **native** Community tax engine for any approved invoice/bill taxes; (3) payroll statutory via `asas_payroll_accounting` after legal rates; CIT via misc JE; (4) management tax ledger/summary via reports extracts — Generic Tax Report ≠ Syrian law; (5) **defer** speculative `l10n_sy` / tax localization module (TAX-MOD-1) until a verified gap; (6) **GATE-TAX-LEGAL-1** + CV-* checklist before production tax activation; (7) never restore `asas_account_base`. Open C-TAX-* / TAX-* remain. |
+| **Alternatives considered** | Blind copy of neighbor `l10n_*`; invent VAT pack; build localization module before legal confirmation; claim Community Generic Tax Report is statutory |
+| **Consequences** | KI-004 / C-TAX-* gain a design baseline without approval; RPT-TAX-1 clarified; blueprint P1/P4/P8/P10/P12 tax gates reference GATE-TAX-LEGAL-1; no DB tax config in this task |
+
+---
+
 ## ADR-020 — Opening balances & accounting data migration design (native-first cutover)
 
 | Field | Value |

@@ -73,6 +73,7 @@
 | ADR-018 | Financial reports & dashboards | Finance / Legal | P10 | proposed |
 | ADR-019 | Security, permissions & audit | Finance / Legal / HR / IT | P2 | proposed |
 | ADR-020 | Opening balances & data migration | Finance / IT | P12 / GO | proposed — **not** finance-approved |
+| ADR-021 | Syrian tax & statutory accounting | Legal / Finance | P1 / GO | proposed — **not** finance/legal-approved; no rates activated |
 
 ---
 
@@ -84,7 +85,7 @@
 |-----------|-------------|---------|------------------------|-------|-------|------|--------|----------|
 | ADR-012 | Adopt management CoA design | Accept / edit / reject | Accept as management baseline pending Syrian accountant | Finance | FINANCE | High — wrong chart | P1 | proposed |
 | C-NUM-1 | Full renumber vs preserve+add | Preserve+add / staged / full | **Preserve + Add** | Finance | FINANCE | Medium — migration risk | P1 | proposed |
-| C-TAX-1 | Tax regime & rates | Accountant-defined | Placeholder accounts only; no rates invented | Legal + Finance | LEGAL | High — compliance | P1 / GO | open |
+| C-TAX-1 | Tax regime & rates | Accountant-defined | Placeholder accounts only; no rates invented; see ADR-021 design | Legal + Finance | LEGAL | High — compliance | P1 / GO | open |
 | C-TAX-2 | Fiscal country / positions | Replace US generic / neighbor proxy | Replace US assumption; **no** blind `l10n_*` | Legal + Finance | LEGAL | High | P1 / GO | open |
 | C-PAY-1 | Payroll statutory GL labels | Keep 230xxx REVIEW / redefine | Labels TBD; rates undefined | Legal + Finance | LEGAL | High | P8 / GO | open |
 | C-FA-1 | Asset classes & dep policy shell | Four classes / simplify | Four classes; lives = FA-LIFE-1 | Finance | FINANCE | Medium | P6 | proposed |
@@ -99,7 +100,25 @@
 | C-PACK-1 | CoA packaging module name | Manual / new data module | Manual first; **never** `asas_account_base` | Technical | TECH | Low | P1 | proposed |
 | INV-SCRAP-1 | Scrap expense account | NEW 511500 / reuse 514000 | Prefer **511500** | Finance | FINANCE | Low | P7 | proposed |
 | FA-GL-NEW | NEW 451000 / 619100 / 619200 | Accept / alternate | Accept if free at cutover | Finance | FINANCE | Medium | P6 | proposed |
-| KI-004 | No `l10n_sy*` | — | Custom CoA/tax required | Finance / Legal | LEGAL | High | P1 / GO | open |
+| KI-004 | No `l10n_sy*` | — | Custom CoA/tax required; design baseline ADR-021 | Finance / Legal | LEGAL | High | P1 / GO | open |
+
+### 4.1a Tax & statutory (ADR-021)
+
+| Stable ID | Description | Options | Working recommendation | Owner | Class | Risk | Blocks | Approval |
+|-----------|-------------|---------|------------------------|-------|-------|------|--------|----------|
+| ADR-021 | Tax architecture design | Accept / edit / reject | Native Community tax engine first; GATE-TAX-LEGAL-1 | Legal + Finance | LEGAL | High | P1 / GO | proposed |
+| TAX-SCOPE-1 | Consumption duty (Decree 11) applies to ASAS? | Yes lines / no | Confirm vs tables — **not assumed** | Legal | LEGAL | High | P1 / GO | open |
+| TAX-WHT-1 | Non-payroll withholding | Confirm / none | Open — do not invent | Legal | LEGAL | High | P4 / GO | open |
+| TAX-STAMP-1 | Stamp duty process | Expense/misc / tax engine | Adviser | Legal | LEGAL | Medium | P4 / GO | open |
+| TAX-EINV-1 | Electronic invoice linking mandate | Obligated / not / deferred | Confirm directorate decisions — **no connector yet** | Legal | LEGAL | High | GO | open |
+| TAX-FX-1 | Statutory FX conversion method | Adviser tables | Open | Legal + Finance | LEGAL | High | GO | open |
+| TAX-FX-PAY-1 | Wage-tax FX rule | Align PAY-CUR-1 | Open | Legal + HR | LEGAL | High | P8 / GO | open |
+| TAX-SETTLE-1 | Output/input netting vs gross remit | Net / gross | Adviser | Finance | FINANCE | Medium | P4 / GO | open |
+| TAX-PRICE-1 | Default tax-included pricing | Included / excluded | **Excluded** B2B pilot | Finance | FINANCE | Low | P4 | proposed |
+| TAX-DP-1 | Tax on customer down payments | Yes / no | Adviser | Legal | LEGAL | Medium | P5 / GO | open |
+| TAX-RET-1 | Record retention years | Adviser | Open — do not invent | Legal | LEGAL | Medium | GO | open |
+| TAX-MOD-1 | Build Syrian tax localization module | Now / defer | **Defer** until verified gap | Product + Legal | PRODUCT | Medium | — | proposed |
+| GATE-TAX-LEGAL-1 | Legal sign-off before production taxes | Pass / fail | **Hard block** for GO tax claims | Legal + Finance + MD | LEGAL | Critical | P1 / GO | open |
 
 ### 4.2 Currency & FX
 
@@ -245,7 +264,7 @@
 | RPT-CF-1 | CFS method | Indirect / Direct / both | **Indirect pilot** | Finance | FINANCE | High | P10 | proposed |
 | RPT-CF-TAG-1 | Generic cash-flow tags | Retag / ignore | Open with CoA | Finance | FINANCE | High — wrong CFS | P10 | open |
 | RPT-CF-LEGAL-1 | Statutory CFS format | Adviser | Open | Legal | LEGAL | High | GO | open |
-| RPT-TAX-1 | Tax report pack | Custom / defer | Open | Legal + Finance | LEGAL | High | GO | open |
+| RPT-TAX-1 | Tax report pack | Custom / defer | Management extracts OK; statutory forms defer (ADR-021) | Legal + Finance | LEGAL | High | GO | open |
 | RPT-SIGN-1 | Presentation signs | Confirm conventions | Open | Finance | FINANCE | Medium | P10 | open |
 | RPT-COMP-1 | Comparatives default | Prior year / period / both | Open | Finance | FINANCE | Low | P10 | open |
 | RPT-AGE-1 | Aging buckets | 30/60/90+ / other | Open | Finance | FINANCE | Low | P10 | open |
@@ -310,7 +329,7 @@
 | Class | Approximate open/proposed count | Typical blocker |
 |-------|----------------------------------|-----------------|
 | FINANCE | ~70 | CoA, valuation, recognition, budgets, reports |
-| LEGAL | ~15 | Tax, payroll statutory, deduction limits, audit weight |
+| LEGAL | ~25 | Tax/statutory (ADR-021), payroll statutory, deduction limits, audit weight |
 | PRODUCT / Management | ~20 | Project app, module build vs SOP, multi-company |
 | TECH | ~15 | Runtime verify, installs, engine choices |
 | HR | ~8 | Wage currency, termination, confidentiality |
@@ -319,7 +338,7 @@
 
 ## 6. Highest-risk unresolved blockers (must clear before production)
 
-1. **KI-004 / C-TAX-*** — Syrian tax & fiscal localization undefined.  
+1. **KI-004 / C-TAX-*** / **GATE-TAX-LEGAL-1** — Syrian tax design proposed (ADR-021) but regime/rates/e-invoice applicability **unapproved**; no production tax activation.  
 2. **ADR-012 / KI-015** — CoA not finance-approved (50-account inventory verified only).  
 3. **C-REV-1** — Construction revenue / WIP method.  
 4. **ADV-LEGAL-1 / PAY-TERM-1 / PAY statutory** — Employment law & payroll compliance.  
@@ -362,5 +381,6 @@ These are **not** finance approvals.
 
 | Date | Change |
 |------|--------|
+| 2026-11-26 | Added §4.1a tax/statutory decisions (ADR-021, TAX-*, GATE-TAX-LEGAL-1); linked C-TAX-* / RPT-TAX-1 / KI-004 to [SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md](SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md). No items newly approved; no rates invented. |
 | 2026-11-26 | Added §4.13 opening balances / migration decisions (ADR-020, MIG-*, KI-024); native opening/import evidence rows. No items newly approved. |
 | 2026-11-26 | Initial consolidated Decision and Blocker Register from Phase 1 specs audit. Documentation only; no decisions newly approved. |

@@ -7,7 +7,7 @@ It documents business scenarios, architecture, modules, data models, workflows, 
 ## How Agents and Developers Must Use This
 
 1. **Before development**: read this README, then `PROJECT_OVERVIEW.md`, `ARCHITECTURE.md`, `MODULE_REGISTRY.md`, and the relevant `modules/<module_name>.md`.
-2. **For accounting work**: also read `ACCOUNTING_CORE_AUDIT.md`, `ACCOUNTING_FEATURE_MATRIX.md`, `ACCOUNTING_ROADMAP.md`, `ANALYTIC_ACCOUNTING_DESIGN.md`, `BUSINESS_WORKFLOWS.md`, `CHART_OF_ACCOUNTS_DESIGN.md`, `ADVANCES_AND_PREPAYMENTS_DESIGN.md`, `ASSET_MANAGEMENT_DESIGN.md`, `INVENTORY_AND_PROJECT_COSTING_DESIGN.md`, `PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md`, `BUDGET_MANAGEMENT_DESIGN.md`, `FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md`, `SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md`, and `OPENING_BALANCES_AND_DATA_MIGRATION_DESIGN.md`.
+2. **For accounting work**: also read `ACCOUNTING_CORE_AUDIT.md`, `ACCOUNTING_FEATURE_MATRIX.md`, `ACCOUNTING_ROADMAP.md`, `ANALYTIC_ACCOUNTING_DESIGN.md`, `BUSINESS_WORKFLOWS.md`, `CHART_OF_ACCOUNTS_DESIGN.md`, `ADVANCES_AND_PREPAYMENTS_DESIGN.md`, `ASSET_MANAGEMENT_DESIGN.md`, `INVENTORY_AND_PROJECT_COSTING_DESIGN.md`, `PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md`, `BUDGET_MANAGEMENT_DESIGN.md`, `FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md`, `SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md`, `OPENING_BALANCES_AND_DATA_MIGRATION_DESIGN.md`, and `SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md`.
 3. **Before implementation**: read `FINAL_SPEC_AUDIT.md`, `DECISION_AND_BLOCKER_REGISTER.md`, `IMPLEMENTATION_BLUEPRINT.md`, and `END_TO_END_TEST_PLAN.md`.
 4. **Verify against code**: treat current code under `custom_addons/` as the authority if docs and code disagree; fix the docs.
 5. **After every code change**: update the affected specs automatically — do not wait for a documentation request.
@@ -41,6 +41,7 @@ It documents business scenarios, architecture, modules, data models, workflows, 
 | [IMPLEMENTATION_BLUEPRINT.md](IMPLEMENTATION_BLUEPRINT.md) | Phased implementation roadmap (design only — not executed) |
 | [END_TO_END_TEST_PLAN.md](END_TO_END_TEST_PLAN.md) | Cross-module test matrix & sample lifecycle UAT |
 | [OPENING_BALANCES_AND_DATA_MIGRATION_DESIGN.md](OPENING_BALANCES_AND_DATA_MIGRATION_DESIGN.md) | Cutover, opening TB, subledgers, recon (not finance-approved) |
+| [SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md](SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md) | Syrian tax & statutory architecture (not finance/legal-approved; no rates activated) |
 | [modules/](modules/) | Per-module specifications |
 
 ## Status Legend
@@ -73,4 +74,5 @@ It documents business scenarios, architecture, modules, data models, workflows, 
 - **Security, permissions & audit**: design proposal 2026-11-26 ([SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md](SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md)); ADR-019; thin `asas_security_access`; **not finance/legal/HR/IT-security-approved**
 - **Final cross-spec audit & blueprint**: 2026-11-26 — [FINAL_SPEC_AUDIT.md](FINAL_SPEC_AUDIT.md), [DECISION_AND_BLOCKER_REGISTER.md](DECISION_AND_BLOCKER_REGISTER.md), [IMPLEMENTATION_BLUEPRINT.md](IMPLEMENTATION_BLUEPRINT.md), [END_TO_END_TEST_PLAN.md](END_TO_END_TEST_PLAN.md)
 - **Opening balances & data migration**: design proposal 2026-11-26 ([OPENING_BALANCES_AND_DATA_MIGRATION_DESIGN.md](OPENING_BALANCES_AND_DATA_MIGRATION_DESIGN.md)); ADR-020; **not** finance-approved; execute at blueprint P12
+- **Syrian tax & statutory accounting**: design proposal 2026-11-26 ([SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md](SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md)); ADR-021; GATE-TAX-LEGAL-1; **not** finance/legal-approved; **no rates activated**
 - **Specs initialized**: 2026-11-16

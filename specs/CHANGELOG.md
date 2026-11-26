@@ -8,6 +8,18 @@ Format: newest first.
 
 ## 2026-11-26
 
+### Syrian tax & statutory accounting design (documentation only)
+
+- **What**: Designed ASAS Ventures Syrian tax & statutory accounting architecture on Odoo 20 Community: research of potentially applicable frameworks (income tax Law 24/2003 + Decree 30/2023; consumption duty Decree 11/2015 + Law 15/2024; payroll tax Title IV; GESS Law 92/1959; stamp Decree 44/2005; e-invoice linking notices) with sources, applicability conditions, and confidence tags — **ASAS rates/applicability not assumed**. Source-verified Community tax engine (`account.tax` / groups / repartition / tags / fiscal positions / exigibility / locks; Generic Tax Report **definitions** only; no Enterprise `account_reports`; no `l10n_sy*`). Architecture: native-first configurable taxes; CoA placeholders 131/251/252/230xxx; hypothetical illustrative JEs; management tax reports + REC-TAX-*; CV-* compliance checklist; **GATE-TAX-LEGAL-1** legal sign-off gate. TAX-MOD-1 defers speculative localization. ADR-021 proposed. **Not** finance/legal-approved; no tax activation; `asas_account_base` not restored. No modules/DB/code/commits.
+- **Why**: Close critical audit gap (Syrian tax rates/fiscal/filing) with a design that prefers Community tax engine and blocks unverified statutory claims.
+- **Affected files**:
+  - `SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md` (new)
+  - `DECISIONS.md` (ADR-021), `DECISION_AND_BLOCKER_REGISTER.md` (§4.1a), `IMPLEMENTATION_BLUEPRINT.md` (P1/GO), `FINAL_SPEC_AUDIT.md`
+  - `CHART_OF_ACCOUNTS_DESIGN.md`, `FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md`, `ACCOUNTING_ROADMAP.md`
+  - `KNOWN_ISSUES.md` (KI-004 update, KI-025), `README.md`, `CHANGELOG.md`
+- **Affected workflows**: Invoice/bill tax (when approved); payroll statutory; period close tax lock; P12 MIG-TAX-1; GO compliance
+- **Compatibility**: documentation-only
+
 ### Opening balances & accounting data migration design (documentation only)
 
 - **What**: Designed ASAS Ventures cutover and opening-balance migration on Odoo 20 Community: cutover date \(D\) / opening move \(D-1\); BS + open-subledger mode; AR/AP by open invoice/bill without dual summary GL; bank/cash by currency; advances/prepayments; inventory quants vs GL; per-asset FA opening; payroll liabilities; RE/CYE (**999998**/**999999**); WIP/project advances; FX rate evidence; INT-* integrity rules; native opening move / CoA & invoice & AML import / opening bank statements vs gaps; templates, import order, dry-run, approvals, rollback, recon pack, A-MIG-* acceptance. Source-verified Community opening APIs. ADR-020 proposed. **No** real ASAS balances assumed; **not** finance-approved; no new migration module by default; `asas_account_base` not restored. No modules/DB/code/imports/commits.

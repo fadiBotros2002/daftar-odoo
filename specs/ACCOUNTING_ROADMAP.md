@@ -122,7 +122,8 @@ reports + analytic ──► asas_financial_dashboard (late)
 | 1 / 0k | Security, permissions & audit controls design | **done (proposal)** (2026-11-26) | [SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md](SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md) — ADR-019; **not** finance/legal/HR/IT-security-approved |
 | 1 / 0L | Final cross-spec audit & blueprint | **done (docs)** (2026-11-26) | [FINAL_SPEC_AUDIT.md](FINAL_SPEC_AUDIT.md), [DECISION_AND_BLOCKER_REGISTER.md](DECISION_AND_BLOCKER_REGISTER.md), [IMPLEMENTATION_BLUEPRINT.md](IMPLEMENTATION_BLUEPRINT.md), [END_TO_END_TEST_PLAN.md](END_TO_END_TEST_PLAN.md) — **not** production approval |
 | 1 / 0M | Opening balances & accounting data migration design | **done (proposal)** (2026-11-26) | [OPENING_BALANCES_AND_DATA_MIGRATION_DESIGN.md](OPENING_BALANCES_AND_DATA_MIGRATION_DESIGN.md) — ADR-020; **not** finance-approved; execute at blueprint P12 |
-| 1 | Accounting Foundation Design (overall) | **in progress (docs)** | Remaining: CoA/tax **approval**, domain policy sign-offs, SEC-* thresholds, access path, project+stock+HR install decisions, runtime config, MIG-* cutover decisions — **no custom module code**; execution order → blueprint P0+ |
+| 1 / 0N | Syrian tax & statutory accounting design | **done (proposal)** (2026-11-26) | [SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md](SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md) — ADR-021; GATE-TAX-LEGAL-1; **not** finance/legal-approved; **no rates activated** |
+| 1 | Accounting Foundation Design (overall) | **in progress (docs)** | Remaining: CoA/tax **approval** (design exists), domain policy sign-offs, SEC-* thresholds, access path, project+stock+HR install decisions, runtime config, MIG-* cutover decisions — **no custom module code**; execution order → blueprint P0+ |
 | — | `asas_account_base` | **deprecated** | Do not restore; historical only |
 | 1b | `asas_security_access` (thin) | design → early when approved | Role packs / grant UX / approval matrix / optional lock UI — before or with first domain module |
 | 2 | `asas_analytic_accounting` | design → implementation when approved | Seed Departments plan; optional auto-create/validation/UX; prefer native project→dept column |
@@ -147,7 +148,7 @@ Former `asas_account_base` scope that remains **unsolved as design/config**:
 | Topic | Status |
 |-------|--------|
 | Deliberate accountant group assignment (`group_account_user`) without changing global manager implications (ADR-007) | **Design proposed** via `asas_security_access` role packs (ADR-019); still open for implementation / SEC-MOD-1; not mitigated by deleted module |
-| Syrian / ASAS CoA + taxes | CoA **design proposed** 2026-11-26 ([CHART_OF_ACCOUNTS_DESIGN.md](CHART_OF_ACCOUNTS_DESIGN.md), ADR-012); **not finance-approved**; taxes still open (ADR-003) |
+| Syrian / ASAS CoA + taxes | CoA **design proposed** 2026-11-26 ([CHART_OF_ACCOUNTS_DESIGN.md](CHART_OF_ACCOUNTS_DESIGN.md), ADR-012); tax/statutory architecture **designed** 2026-11-26 ([SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md](SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md), ADR-021); **not finance/legal-approved**; rates/applicability open (ADR-003, KI-004, KI-025) |
 | USD company currency + SYP activation on the live DB | Policy accepted (ADR-008); **runtime UNVERIFIED** |
 | Localization readiness markers / chart hooks | Not present (module deprecated) |
 
@@ -156,7 +157,7 @@ Former `asas_account_base` scope that remains **unsolved as design/config**:
 | Decision | Options | Status |
 |----------|---------|--------|
 | CoA design | Full Syrian statutory chart vs ASAS management chart vs start from `generic_coa` and customize | **proposed**: ASAS management chart mapped from `generic_coa` (ADR-012); statutory mapping still open |
-| Tax regime | Syrian VAT/taxes as of go-live | **open** |
+| Tax regime | Syrian applicable taxes as of go-live (not assumed VAT) | **design proposed** (ADR-021); rates/applicability **open** — GATE-TAX-LEGAL-1 |
 | Analytic plans ownership | Dedicated `asas_analytic_accounting` | **accepted** (ADR-009) |
 | Multi-company | Single company first | proposed |
 | Company currency | USD books vs SYP books | **accepted** USD + SYP txns (ADR-008) |
@@ -188,6 +189,7 @@ Former `asas_account_base` scope that remains **unsolved as design/config**:
 
 - [FINAL_SPEC_AUDIT.md](FINAL_SPEC_AUDIT.md) / [IMPLEMENTATION_BLUEPRINT.md](IMPLEMENTATION_BLUEPRINT.md) / [DECISION_AND_BLOCKER_REGISTER.md](DECISION_AND_BLOCKER_REGISTER.md) / [END_TO_END_TEST_PLAN.md](END_TO_END_TEST_PLAN.md)
 - [OPENING_BALANCES_AND_DATA_MIGRATION_DESIGN.md](OPENING_BALANCES_AND_DATA_MIGRATION_DESIGN.md)
+- [SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md](SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md)
 - [ACCOUNTING_CORE_AUDIT.md](ACCOUNTING_CORE_AUDIT.md)
 - [ACCOUNTING_FEATURE_MATRIX.md](ACCOUNTING_FEATURE_MATRIX.md)
 - [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md)

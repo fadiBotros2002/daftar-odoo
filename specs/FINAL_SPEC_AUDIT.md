@@ -17,7 +17,7 @@
 
 | Dimension | Assessment |
 |-----------|------------|
-| **Documentation completeness** | **High** for Phase 1 foundation design — core AR/AP, CoA proposal, analytic, advances, assets, inventory/project costing, payroll, budgets, reports, security all have dedicated designs |
+| **Documentation completeness** | **High** for Phase 1 foundation design — core AR/AP, CoA proposal, analytic, advances, assets, inventory/project costing, payroll, budgets, reports, security, opening balances, and Syrian tax/statutory architecture all have dedicated designs |
 | **Implementation readiness** | **Low** — zero installable custom modules; CoA/taxes unapproved; Project/stock/HR **uninstalled**; runtime USD currency UNVERIFIED; accountant access path open |
 | **Production / financial approval** | **Not approved** — explicitly blocked by KI-004, KI-015, statutory/tax, and domain policy opens |
 
@@ -27,7 +27,7 @@ Phase 1 design documentation is substantially complete. Implementation must not 
 
 ## 2. Specification inventory
 
-**Specs reviewed**: **30** Markdown files under `custom_addons/specs/` (excluding `.gitkeep`).
+**Specs reviewed**: **31+** Markdown files under `custom_addons/specs/` (excluding `.gitkeep`; includes post-audit additions ADR-020/021 designs).
 
 ### 2.1 Root specifications
 
@@ -46,7 +46,8 @@ Phase 1 design documentation is substantially complete. Implementation must not 
 | ACCOUNTING_FEATURE_MATRIX.md | Feature vs Community/custom | All features | Mapping table | updated 2026-11-26 | — | audit | Stale UNVERIFIED § corrected this audit | Matrix notes |
 | ACCOUNTING_ROADMAP.md | Module order & phases | All | Roadmap modules | design | §5 opens | ADR set | Align with blueprint phases | Success criteria later |
 | ANALYTIC_ACCOUNTING_DESIGN.md | Dept/project analytic | WF-ANA-*, WF-PROJ-001 | `asas_analytic_accounting` | design accepted | D4/D5/D7–D9 | `analytic`, `project` | Module stub file was missing | Design scenarios |
-| CHART_OF_ACCOUNTS_DESIGN.md | Management CoA | All posting WFs | Data packaging TBD | design **not approved** | C-*, FA-GL-NEW | `generic_coa` 50 accts | Tax pack; statutory map; §12 migrate vs preserve wording corrected | Mapping QA |
+| CHART_OF_ACCOUNTS_DESIGN.md | Management CoA | All posting WFs | Data packaging TBD | design **not approved** | C-*, FA-GL-NEW | `generic_coa` 50 accts | Statutory map open; tax pack → ADR-021 design; §12 migrate vs preserve wording corrected | Mapping QA |
+| **SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md** | Syrian tax & statutory architecture | WF-ACC invoices/bills; payroll; filings | Native tax ± deferred localization | **design** (2026-11-26) | ADR-021, C-TAX-*, TAX-*, GATE-TAX-LEGAL-1 | `account` tax engine; CoA placeholders | Rates/applicability unapproved; e-invoice mandate UNVERIFIED for ASAS | T-TAX-*; CV-* |
 | ADVANCES_AND_PREPAYMENTS_DESIGN.md | ADV-A..D | WF-ACC-009/018/019 | `asas_employee_advances` | design | ADV-* | CoA, hr, sale, purchase | Legal deduction limits | Exception scenarios |
 | ASSET_MANAGEMENT_DESIGN.md | PPE lifecycle | WF-ACC-010 | `asas_asset_management` | design | FA-* | CoA, account | Tax lives | UAT list §13 |
 | INVENTORY_AND_PROJECT_COSTING_DESIGN.md | Stock + project costs | WF-PUR/INV/PROJ | thin `asas_project_costing` | design | INV-*, C-REV-1, PC-* | stock/purchase/project | Apps uninstalled | §13 tests |
@@ -241,7 +242,7 @@ None material found beyond already-documented gaps. Re-verification 2026-11-26 c
 
 | Area | Status | Priority |
 |------|--------|----------|
-| Syrian tax rates, fiscal positions, filing calendar | Placeholder accounts only | **Critical** before GO |
+| Syrian tax rates, fiscal positions, filing calendar | **Architecture designed** 2026-11-26 ([SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md](SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md), ADR-021) with CV-* checklist & GATE-TAX-LEGAL-1; placeholder accounts only until sign-off; **no rates invented/activated** | **Critical** before GO |
 | CoA packaging module naming & data load procedure | C-PACK-1 open | High |
 | Opening balances / historical trial balance load | **Design proposed** 2026-11-26 ([OPENING_BALANCES_AND_DATA_MIGRATION_DESIGN.md](OPENING_BALANCES_AND_DATA_MIGRATION_DESIGN.md), ADR-020); MIG-* decisions & real balances still open; **not** finance-approved | High before GO (execution) |
 | Bank recon UX acceptance (Community forms) | KI-006 UNVERIFIED | Medium |
@@ -290,5 +291,6 @@ None material found beyond already-documented gaps. Re-verification 2026-11-26 c
 
 | Date | Change |
 |------|--------|
+| 2026-11-26 | Closing prior gap: Syrian tax & statutory accounting design (ADR-021); inventory row + §6 tax gap update; KI-025. Spec count increases; **no** rates approved/activated. Documentation only. |
 | 2026-11-26 | Closing prior gap: opening balances / migration design added (ADR-020); inventory row + §4/§6 updates. Spec count increases; policies still unapproved. Documentation only. |
 | 2026-11-26 | Initial final cross-specification audit; inventory of 30 specs; consistency/accounting/native matrices; corrections AUD-01..05 applied in companion files. Documentation only. |

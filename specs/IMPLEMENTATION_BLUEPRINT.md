@@ -71,7 +71,8 @@ Phases may overlap slightly after gates (e.g. P10 design scaffolding while P4 pi
 ### Prerequisites
 - P0 gate  
 - Finance review of [CHART_OF_ACCOUNTS_DESIGN.md](CHART_OF_ACCOUNTS_DESIGN.md)  
-- Syrian adviser engagement for C-TAX-* / C-LEGAL-1 (may run parallel; **rates not invented**)
+- Syrian adviser engagement for C-TAX-* / C-LEGAL-1 / **GATE-TAX-LEGAL-1** (may run parallel; **rates not invented**)
+- Tax architecture baseline: [SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md](SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md) (ADR-021)
 
 ### Work
 1. **Approve** ADR-012 working CoA (Preserve + Add) or record edits — **owner: Finance**.  
@@ -83,11 +84,13 @@ Phases may overlap slightly after gates (e.g. P10 design scaffolding while P4 pi
 7. Configure payment methods; outstanding receipt/payment accounts 101402/101403; transfer 101701.  
 8. Activate **USD** company currency; activate **SYP**; load rate SOP (ADR-008) — verify KI-010.  
 9. Set `downpayment_account_id` → **212000** (ADV-CUST-1).  
-10. Tax accounts/fiscal country: only after C-TAX-1/2 — placeholders allowed for non-production pilot with watermark.
+10. Tax accounts/fiscal country: only after C-TAX-1/2 **and** GATE-TAX-LEGAL-1 — placeholders allowed for non-production pilot with watermark; follow ADR-021 (native `account.tax` only; **no** speculative localization module).  
+11. Execute CV-01..15 checklist items that are prerequisites for any pilot tax masters (document “N/A” where adviser excludes a tax).
 
 ### Module dependencies
 - Native `account`, `analytic`  
-- CoA packaging: manual first (C-PACK-1); later new data module — **never** `asas_account_base`
+- CoA packaging: manual first (C-PACK-1); later new data module — **never** `asas_account_base`  
+- Tax: native engine only until TAX-MOD-1 reopened
 
 ### Completion gate
 - [ ] Written finance acceptance of management CoA (or signed delta list)  
@@ -96,9 +99,10 @@ Phases may overlap slightly after gates (e.g. P10 design scaffolding while P4 pi
 - [ ] Journals & outstanding accounts configured  
 - [ ] DP account = 212000  
 - [ ] Zero unintended moves before cutover freeze policy agreed  
-- [ ] Tax: either approved pack **or** explicit “management-only pilot — not statutory” watermark  
+- [ ] Tax: **GATE-TAX-LEGAL-1 passed** **or** explicit “management-only pilot — not statutory” watermark  
+- [ ] CV-* checklist status recorded (pass / N/A / deferred)  
 
-**Hard block for production**: C-TAX-1/2, C-LEGAL-1 unresolved → GO blocked even if P1 pilot proceeds as management-only.
+**Hard block for production**: C-TAX-1/2, C-LEGAL-1, or GATE-TAX-LEGAL-1 unresolved → GO blocked even if P1 pilot proceeds as management-only.
 
 ---
 
@@ -394,6 +398,7 @@ Phases may overlap slightly after gates (e.g. P10 design scaffolding while P4 pi
 - [ ] Opening TB balanced; AR/AP/advances/bank/inventory/NBV/payroll controls reconcile (in-scope)  
 - [ ] No dual-counted subledger vs opening move  
 - [ ] CoA/tax/legal approvals signed  
+- [ ] **GATE-TAX-LEGAL-1** signed (or scoped waiver that production posts carry **no** statutory tax claim)  
 - [ ] Currency, access, locks verified  
 - [ ] No Enterprise dependency  
 - [ ] `asas_account_base` absent  
@@ -439,5 +444,6 @@ P12 wraps go-live
 
 | Date | Change |
 |------|--------|
+| 2026-11-26 | Linked P1/GO to Syrian tax design (ADR-021): GATE-TAX-LEGAL-1, CV-* checklist, native-only tax until TAX-MOD-1. Not executed; no rates activated. |
 | 2026-11-26 | Linked P12 to opening-balances migration design (ADR-020); added dry-run/recon/A-MIG gates. Not executed. |
 | 2026-11-26 | Initial design-only implementation blueprint from final spec audit. Not executed. |

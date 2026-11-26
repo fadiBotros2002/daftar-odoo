@@ -6,7 +6,7 @@
 **Company**: ASAS Ventures (Syria)  
 **Books currency**: USD (ADR-008); SYP for transactions  
 **Engine**: Odoo 20 Community `account` + `analytic`  
-**Related**: [BUSINESS_WORKFLOWS.md](BUSINESS_WORKFLOWS.md), [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md), [ASSET_MANAGEMENT_DESIGN.md](ASSET_MANAGEMENT_DESIGN.md), [INVENTORY_AND_PROJECT_COSTING_DESIGN.md](INVENTORY_AND_PROJECT_COSTING_DESIGN.md), [PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md](PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md), [DECISIONS.md](DECISIONS.md) (ADR-003, ADR-008, ADR-009, ADR-010, ADR-011, ADR-012, ADR-014, ADR-015, ADR-016), [ACCOUNTING_ROADMAP.md](ACCOUNTING_ROADMAP.md)
+**Related**: [BUSINESS_WORKFLOWS.md](BUSINESS_WORKFLOWS.md), [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md), [ASSET_MANAGEMENT_DESIGN.md](ASSET_MANAGEMENT_DESIGN.md), [INVENTORY_AND_PROJECT_COSTING_DESIGN.md](INVENTORY_AND_PROJECT_COSTING_DESIGN.md), [PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md](PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md), [SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md](SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md), [DECISIONS.md](DECISIONS.md) (ADR-003, ADR-008, ADR-009, ADR-010, ADR-011, ADR-012, ADR-014, ADR-015, ADR-016, ADR-021), [ACCOUNTING_ROADMAP.md](ACCOUNTING_ROADMAP.md)
 
 ### Validation note (important)
 
@@ -531,7 +531,7 @@ Fiscal country on company is currently generic/`base.us` from `generic_coa` — 
 
 | ID | Topic | What is designed | What is **not** claimed |
 |----|-------|------------------|-------------------------|
-| C-TAX-1 | Tax regime | Placeholder accounts 115000/115100/231000/231100 | No VAT/rate/law invented |
+| C-TAX-1 | Tax regime | Working placeholders **131000/132000/251000/252000** (ideal 115xxx/231xxx = C-NUM-1 only); full regime design in [SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md](SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md) (ADR-021) | No VAT/rate/law invented; GATE-TAX-LEGAL-1 before activation |
 | C-TAX-2 | Fiscal country / positions | Must replace US generic assumption | No neighbor `l10n_*` adopted blindly |
 | C-PAY-1 | Payroll statutory accounts | 222000 / 222100 exist as liabilities | Contribution bases/rates undefined |
 | C-FA-1 | Depreciation | Asset + accum. dep. + 619000 | Methods/lives/residual undefined |
@@ -548,7 +548,7 @@ Fiscal country on company is currently generic/`base.us` from `generic_coa` — 
 |----|----------|---------|----------------|
 | **ADR-012** | Adopt this CoA design as working baseline | Accept / accept with edits / reject | Accept as **management** baseline pending Syrian accountant review — **still not finance-approved** (inventory verified ≠ design approved) |
 | C-NUM-1 | Full renumber to ideal ASAS bands vs preserve codes + add-only | Preserve+add (working) / staged renumber / full renumber | **Preserve + Add** as the **working recommendation**, pending formal approval; §4.10 is optional migration-only |
-| C-TAX-1..2 | Tax accounts & fiscal country | Accountant-defined | Mandatory before go-live |
+| C-TAX-1..2 | Tax accounts & fiscal country | Accountant-defined per [SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md](SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md) | Mandatory before go-live (GATE-TAX-LEGAL-1); do not invent rates |
 | C-REV-1 | Construction recognition | Invoice-based only vs WIP/% completion | Invoice-based for pilot; WIP accounts reserved |
 | C-INV-1 | Inventory accounts active? | Keep / archive | **Keep & configure** when stock go-live approved ([INVENTORY_AND_PROJECT_COSTING_DESIGN.md](INVENTORY_AND_PROJECT_COSTING_DESIGN.md), ADR-015); was “archive until process starts” |
 | INV-SCRAP-1 | Scrap/adjustment expense account | NEW **511500** / reuse 514000 | Prefer NEW free **511500** Inventory Adjustments & Scrap |
@@ -600,3 +600,4 @@ Fiscal country on company is currently generic/`base.us` from `generic_coa` — 
 | 2026-11-26 | Inventory/project costing design cross-link: C-INV-1 lean → keep **110100/110200** on stock go-live; NEW **511500** scrap/adjustment; WIP **110500/519000** gated on C-REV-1. Still **NOT finance-approved**. See [INVENTORY_AND_PROJECT_COSTING_DESIGN.md](INVENTORY_AND_PROJECT_COSTING_DESIGN.md), ADR-015. |
 | 2026-11-26 | Payroll design cross-link: preserve **230000/230100/230200/630000**; use NEW **512000/612100** for Pay-Split / benefits; statutory REVIEW unchanged — rates not invented. Still **NOT finance-approved**. See [PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md](PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md), ADR-016. |
 | 2026-11-26 | **Final spec audit correction**: §10 C-INV-1 wording aligned with §11/ADR-015 (keep inventory accounts on stock go-live). §12 alignment checklist split into **working Preserve+Add** vs **C-NUM-1 migrate-only** columns (avoid treating 113xxx/221xxx/710000 as live working codes). Still **NOT finance-approved**. |
+| 2026-11-26 | Tax design cross-link: C-TAX-1/2 point to [SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md](SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md) (ADR-021); working tax placeholders remain **131/132/251/252**; GATE-TAX-LEGAL-1 before activation. Still **NOT finance/legal-approved**. |
