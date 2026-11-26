@@ -6,7 +6,7 @@
 **Company**: ASAS Ventures (Syria)  
 **Books currency**: USD (ADR-008); SYP for transactions  
 **Engine**: Odoo 20 Community `account` + `analytic`  
-**Related**: [BUSINESS_WORKFLOWS.md](BUSINESS_WORKFLOWS.md), [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md), [DECISIONS.md](DECISIONS.md) (ADR-003, ADR-008, ADR-009, ADR-010, ADR-011, ADR-012), [ACCOUNTING_ROADMAP.md](ACCOUNTING_ROADMAP.md)
+**Related**: [BUSINESS_WORKFLOWS.md](BUSINESS_WORKFLOWS.md), [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md), [ASSET_MANAGEMENT_DESIGN.md](ASSET_MANAGEMENT_DESIGN.md), [DECISIONS.md](DECISIONS.md) (ADR-003, ADR-008, ADR-009, ADR-010, ADR-011, ADR-012, ADR-014), [ACCOUNTING_ROADMAP.md](ACCOUNTING_ROADMAP.md)
 
 ### Validation note (important)
 
@@ -329,6 +329,7 @@ Inventory basis: **§2.3 list**, subsequently **re-verified live** on `odoo_20` 
 | 413000 | IT & Software Services Revenue | إيرادات خدمات تكنولوجيا المعلومات | `income` | IT/software | NEW | WF-ACC-002 | **Yes** | |
 | 419000 | Other Operating Revenue | إيرادات تشغيلية أخرى | `income` | Misc operating | NEW | | Optional | |
 | 450000 | Other Income | إيرادات أخرى | `income_other` | Non-operating | EXISTING-RENAME | | No | MIGRATE-ONLY → 790000 |
+| 451000 | Gain on Disposal of Fixed Assets | أرباح التخلص من أصول ثابتة | `income_other` | PPE sale gain | NEW (free) | WF-ACC-010-F | Optional | [ASSET_MANAGEMENT_DESIGN.md](ASSET_MANAGEMENT_DESIGN.md); FA-GL-NEW |
 
 ### 4.6 Direct project costs
 
@@ -355,7 +356,9 @@ Inventory basis: **§2.3 list**, subsequently **re-verified live** on `odoo_20` 
 | 620000 | Bank Charges | عمولات مصرفية | `expense` | Bank fees | EXISTING-RENAME | WF-ACC-015 | Optional | MIGRATE-ONLY → 617000 |
 | 611000 | Tools & Minor Equipment Expensed | أدوات ومعدات صغيرة مصروفة | `expense` | Below capitalization threshold | EXISTING-RENAME RECLASSIFY | | Optional | Was Purchase of Equipments |
 | 618000 | Tools Expensed (alternate NEW) | أدوات مصروفة (بديل) | `expense` | Use only if 611000 kept for capex policy | NEW optional | | Optional | Prefer reclassify 611000 |
-| 619000 | Depreciation Expense | مصروف الاهتلاك | `expense_depreciation` | Periodic depreciation | NEW (free) | WF-ACC-010 | Optional | |
+| 619000 | Depreciation Expense | مصروف الاهتلاك | `expense_depreciation` | Periodic depreciation | NEW (free) | WF-ACC-010 | Optional | Lives/methods = C-FA-1 / FA-LIFE-1 — **not invented** |
+| 619100 | Loss on Disposal / Write-off of Fixed Assets | خسائر التخلص / شطب أصول ثابتة | `expense` | PPE disposal/write-off loss | NEW (free) | WF-ACC-010-F | Optional | [ASSET_MANAGEMENT_DESIGN.md](ASSET_MANAGEMENT_DESIGN.md); FA-GL-NEW |
+| 619200 | Impairment Loss — Fixed Assets | خسائر تدني قيمة أصول ثابتة | `expense` | IAS 36-style impairment | NEW (free) | WF-ACC-010-E | Optional | Local deductibility open (FA-IMP-1 / FA-TAX-1) |
 | 619500 | Shared Overhead Clearing | وسيط تكاليف مشتركة | `expense` | Optional Pattern B clearing | NEW (free) / W-OH-1 | WF-ANA-005 | **Yes** | Prefer same expense + analytic |
 
 ### 4.8 Foreign exchange & cash differences
@@ -379,9 +382,10 @@ Inventory basis: **§2.3 list**, subsequently **re-verified live** on `odoo_20` 
 | Liabilities + equity | 16 |
 | Revenue | 5 |
 | Direct costs | 5 |
-| Opex | 11 |
+| Opex (incl. dep / disposal / impairment) | 13 |
+| Other income (incl. disposal gain) | +1 (**451000**) |
 | FX & differences | 6 |
-| **Proposed operating set** | **~75** |
+| **Proposed operating set** | **~78** |
 
 Plus ARCHIVE candidates retained inactive. Final count depends on REVIEW outcomes.
 
@@ -546,7 +550,8 @@ Fiscal country on company is currently generic/`base.us` from `generic_coa` — 
 | C-TAX-1..2 | Tax accounts & fiscal country | Accountant-defined | Mandatory before go-live |
 | C-REV-1 | Construction recognition | Invoice-based only vs WIP/% completion | Invoice-based for pilot; WIP accounts reserved |
 | C-INV-1 | Inventory accounts active? | Keep / archive | Archive until inventory process starts |
-| C-FA-1 | Asset categories & lives | As proposed / simplify to fewer classes | Keep four classes |
+| C-FA-1 | Asset categories & lives | As proposed / simplify to fewer classes | Keep four classes; detailed lives = FA-LIFE-1 in [ASSET_MANAGEMENT_DESIGN.md](ASSET_MANAGEMENT_DESIGN.md) |
+| FA-GL-NEW | Approve NEW PPE P&L accounts **451000** / **619100** / **619200** | Accept / alternate free codes | Accept when CoA approved; required for disposal/impairment examples |
 | C-EMP-1 | Employee advance GL now | Create 111500 now / wait for module | **Create when CoA approved** (workflow-ready); lifecycle = `asas_employee_advances` ([ADVANCES_AND_PREPAYMENTS_DESIGN.md](ADVANCES_AND_PREPAYMENTS_DESIGN.md), ADR-013) |
 | C-OH-1 | Shared overhead clearing 619500 | Use / skip (W-OH-1) | Skip for pilot; analytic split on 611000 |
 | C-OWN-1 | Owner's current account | Keep 111900 / archive | Review with management |
@@ -587,3 +592,4 @@ Fiscal country on company is currently generic/`base.us` from `generic_coa` — 
 | 2026-11-26 | Initial CoA design from `generic_coa` reconstruction (50 accounts), ASAS proposed chart, mapping, open finance decisions. Documentation only; not finance-approved. |
 | 2026-11-26 | **QA / conflict resolution**: documented exact collisions (101300 cash vs PoS AR; 212000 employee payables vs deferred revenue; 302000 RE vs dividends; 611000/612000 rent/salary swaps); revised working design to preserve existing codes + free NEW codes; separated C-NUM-1 migration map; still **not finance-approved**. |
 | 2026-11-26 | **Live inventory verification (read-only):** `odoo_20` `account.account` = 50; codes/names/types match §2.3 (incl. 101300, 101401, 212000, 302000, 611000, 612000, 630000, 999998). Working numbering recommendation remains **Preserve + Add**, pending formal approval. Still **NOT finance-approved**. |
+| 2026-11-26 | Asset design cross-link: proposed NEW free PPE P&L accounts **451000** (disposal gain), **619100** (disposal/write-off loss), **619200** (impairment loss); open FA-GL-NEW. Still **NOT finance-approved**. See [ASSET_MANAGEMENT_DESIGN.md](ASSET_MANAGEMENT_DESIGN.md). |

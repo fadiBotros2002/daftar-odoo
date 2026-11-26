@@ -1,7 +1,7 @@
 # Accounting Roadmap — ASAS Ventures (Odoo 20 Community)
 
 **Current phase**: **Phase 1 — Accounting Foundation Design** (documentation only; no custom modules implemented)  
-**Design complete**: Community accounting audit (2026-11-23); flexible departments/projects analytic design (2026-11-25); **core accounting workflows** (2026-11-26); **CoA design proposal** (2026-11-26, not finance-approved)  
+**Design complete**: Community accounting audit (2026-11-23); flexible departments/projects analytic design (2026-11-25); **core accounting workflows** (2026-11-26); **CoA design proposal** (2026-11-26, not finance-approved); **advances & prepayments** (2026-11-26); **fixed assets & depreciation** (2026-11-26, not finance/legal-approved)  
 **Constraint**: Community only; no Enterprise; no paid Accounting subscription; no core patches.  
 **Deprecated**: `asas_account_base` — intentionally deleted; **do not restore** (ADR-010).
 
@@ -27,7 +27,7 @@
 | `asas_analytic_accounting` | **design** | Seed Departments plan + starter accounts; optional project→department field; thin defaults/validation | Departments must stay user-editable; [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md) |
 | `asas_account_reports` | planned | Balance Sheet, P&L, Trial Balance, General Ledger, Aged AR/AP, Partner Ledger (as needed) | Enterprise `account_reports` absent |
 | `asas_employee_advances` | design | Employee salary + expense advances / recoveries with GL | Not in Community — [ADVANCES_AND_PREPAYMENTS_DESIGN.md](ADVANCES_AND_PREPAYMENTS_DESIGN.md), ADR-013 |
-| `asas_asset_management` | planned | Fixed assets register, depreciation entries | No `account_asset` |
+| `asas_asset_management` | **design** | Fixed assets register, SL depreciation, disposal/impairment | No `account_asset` — [ASSET_MANAGEMENT_DESIGN.md](ASSET_MANAGEMENT_DESIGN.md), ADR-014 |
 | `asas_budget_management` | planned | Analytic / departmental budgets vs actuals | Enterprise `account_budget` absent |
 | `asas_payroll_accounting` | planned | Post payroll results to GL with analytics | No Community payroll |
 | `asas_financial_dashboard` | planned | Management KPIs over posted moves | After data + reports exist |
@@ -101,13 +101,14 @@ reports + analytic ──► asas_financial_dashboard (late)
 | 1 / 0c | Core accounting workflows design | **done** (2026-11-26) | [BUSINESS_WORKFLOWS.md](BUSINESS_WORKFLOWS.md) WF-ACC-001..017 detail |
 | 1 / 0d | Chart of Accounts design | **done (proposal)** (2026-11-26) | [CHART_OF_ACCOUNTS_DESIGN.md](CHART_OF_ACCOUNTS_DESIGN.md) — **awaiting finance approval** |
 | 1 / 0e | Advances & prepayments design | **done (proposal)** (2026-11-26) | [ADVANCES_AND_PREPAYMENTS_DESIGN.md](ADVANCES_AND_PREPAYMENTS_DESIGN.md) — ADR-013; **not** finance/legal-approved |
-| 1 | Accounting Foundation Design (overall) | **in progress (docs)** | Remaining: CoA/tax **approval**, advances policy/legal, access path, project-app decision, runtime config — **no custom module code** |
+| 1 / 0f | Fixed asset management & depreciation design | **done (proposal)** (2026-11-26) | [ASSET_MANAGEMENT_DESIGN.md](ASSET_MANAGEMENT_DESIGN.md) — ADR-014; **not** finance/legal-approved |
+| 1 | Accounting Foundation Design (overall) | **in progress (docs)** | Remaining: CoA/tax **approval**, advances/assets policy/legal, access path, project-app decision, runtime config — **no custom module code** |
 | — | `asas_account_base` | **deprecated** | Do not restore; historical only |
 | 2 | `asas_analytic_accounting` | design → implementation when approved | Seed Departments plan; optional auto-create/validation/UX; prefer native project→dept column |
 | 3 | `asas_account_reports` | planned | Legal & management statements (incl. dept/project P&L) |
 | 4 | Runtime UX decision | planned | Trial Community bank recon → decide `asas_cash_bank` |
 | 5 | `asas_expenses` (if needed) + `asas_employee_advances` | design → implementation when approved | Expense policy + employee advances cycle (commercial advances = native config) |
-| 6 | `asas_asset_management` | planned | Assets + depreciation moves |
+| 6 | `asas_asset_management` | design → implementation when approved | Assets + depreciation moves ([ASSET_MANAGEMENT_DESIGN.md](ASSET_MANAGEMENT_DESIGN.md)) |
 | 7 | `asas_budget_management` | planned | Budget vs analytic actuals |
 | 8 | Payroll scope + `asas_payroll_accounting` | planned | Depends on payroll product decision |
 | 9 | `asas_financial_dashboard` | planned | Executive views |
@@ -140,6 +141,7 @@ Former `asas_account_base` scope that remains **unsolved as design/config**:
 | Use of Odoo `project` app for costing masters | Use `project.project` vs analytic-only projects | **must verify** before Phase 2 implementation (`project`/`project_account` not currently on `odoo_20`) |
 | Workflow approvals / FX analytic / overhead GL (W-APPR-1, W-FX-1, W-OH-1, W-LOCK-1) | See [BUSINESS_WORKFLOWS.md](BUSINESS_WORKFLOWS.md) + ADR-011 | **proposed** |
 | Advances & prepayments (ADV-*, ADR-013) | Custom employee advances vs native commercial DP/prepaid; legal deduction limits | **proposed** design; not finance/legal-approved |
+| Fixed assets & depreciation (FA-*, ADR-014) | Custom register vs spreadsheet; lives/threshold/methods; NEW 451000/619100/619200 | **proposed** design; not finance/legal-approved |
 
 ---
 
@@ -160,5 +162,7 @@ Former `asas_account_base` scope that remains **unsolved as design/config**:
 - [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md)
 - [BUSINESS_WORKFLOWS.md](BUSINESS_WORKFLOWS.md) (core AR/AP/expense/liquidity/FX/lifecycle design)
 - [CHART_OF_ACCOUNTS_DESIGN.md](CHART_OF_ACCOUNTS_DESIGN.md) (proposed management CoA)
+- [ADVANCES_AND_PREPAYMENTS_DESIGN.md](ADVANCES_AND_PREPAYMENTS_DESIGN.md)
+- [ASSET_MANAGEMENT_DESIGN.md](ASSET_MANAGEMENT_DESIGN.md) (PPE register & depreciation)
 - [MODULE_REGISTRY.md](MODULE_REGISTRY.md)
 - [DECISIONS.md](DECISIONS.md)

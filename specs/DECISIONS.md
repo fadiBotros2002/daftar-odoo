@@ -4,6 +4,19 @@ Architecture and product decisions (lightweight ADR style). Newest first.
 
 ---
 
+## ADR-014 — Fixed asset management & depreciation design (Community custom)
+
+| Field | Value |
+|-------|-------|
+| **Date** | 2026-11-26 |
+| **Status** | proposed (design documented; **not** finance/legal-approved) |
+| **Context** | ASAS needs a PPE register, capitalization controls, straight-line depreciation, custody/transfers, impairment, and disposal gain/loss. Odoo 20 Community provides `asset_fixed` / `expense_depreciation` account types and manual bills/JEs, but **no** `account_asset` module (source-verified 2026-11-26). CoA already reserves **151xxx / 152xxx / 619000** (ADR-012). Tax/statutory lives must not be invented (C-FA-1). |
+| **Decision** | Adopt [ASSET_MANAGEMENT_DESIGN.md](ASSET_MANAGEMENT_DESIGN.md) as the working design: (1) **Custom** `asas_asset_management` for register, categories, schedules, cron/wizards, assignment/transfer, improvement, impairment, disposal; (2) **Native** `account.move` for all postings; (3) default **straight-line** / cost model; (4) propose NEW free P&L accounts **451000** / **619100** / **619200**; (5) open FA-* policy items for finance/Syrian adviser; (6) do not use Enterprise Assets; do not restore `asas_account_base`. |
+| **Alternatives considered** | Manual JE-only with spreadsheet register; vendor Enterprise Accounting; clone full Enterprise asset UX; dual tax+management books from day one |
+| **Consequences** | Roadmap Phase 6 scope clarified; implementation blocked on CoA/FA policy approval and FA-LIFE-1/FA-CAP-1; matrix #13 remains CUSTOM; policies remain unapproved |
+
+---
+
 ## ADR-013 — Advances & prepayments design (employee + commercial)
 
 | Field | Value |

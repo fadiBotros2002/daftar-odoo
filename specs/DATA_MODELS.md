@@ -19,6 +19,11 @@ Standard Odoo models appear only when customized or central to a documented work
 | *(none in tree)* | — | — | No custom models implemented | — |
 | `asas.employee.advance` | `asas_employee_advances` | New (proposed) | Salary / expense advance header & residual | **design** (not coded) |
 | `asas.employee.advance.line` | `asas_employee_advances` | New (proposed, optional) | Settlement lines (payment, expense, payroll, repayment) | **design** (not coded) |
+| `asas.asset.category` | `asas_asset_management` | New (proposed) | PPE category defaults (accounts, life, method) | **design** (not coded) |
+| `asas.asset` | `asas_asset_management` | New (proposed) | Fixed asset register header / NBV | **design** (not coded) |
+| `asas.asset.depreciation.line` | `asas_asset_management` | New (proposed) | Depreciation schedule lines ↔ moves | **design** (not coded) |
+| `asas.asset.event` | `asas_asset_management` | New (proposed, optional) | Transfer / maintenance / disposal log | **design** (not coded) |
+| `asas.asset.location` | `asas_asset_management` | New (proposed, optional) | Physical locations | **design** (not coded) |
 | `asas.grant.accounting.access.wizard` | `asas_account_base` | New (transient) | Historical only | **deprecated** (module deleted) |
 
 ## Inherited / Extended Models
@@ -42,9 +47,13 @@ account.move.line ──analytic_distribution──► account.analytic.line
 hr.employee ──work_contact_id──► res.partner
 asas.employee.advance (design) ──► hr.employee / account.payment / hr.expense
 sale/purchase down payments (native) ──► account.move (212000 / 112000)
+
+asas.asset.category (design) ──► account.account (gross / accum / expense)
+asas.asset (design) ──► asas.asset.category / hr.employee / account.move
+asas.asset.depreciation.line (design) ──► asas.asset / account.move
 ```
 
-No custom relationships implemented in code yet. Designs: [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md), [ADVANCES_AND_PREPAYMENTS_DESIGN.md](ADVANCES_AND_PREPAYMENTS_DESIGN.md).
+No custom relationships implemented in code yet. Designs: [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md), [ADVANCES_AND_PREPAYMENTS_DESIGN.md](ADVANCES_AND_PREPAYMENTS_DESIGN.md), [ASSET_MANAGEMENT_DESIGN.md](ASSET_MANAGEMENT_DESIGN.md).
 
 When models exist, document:
 

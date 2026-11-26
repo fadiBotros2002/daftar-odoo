@@ -54,6 +54,13 @@ Full design: [CHART_OF_ACCOUNTS_DESIGN.md](CHART_OF_ACCOUNTS_DESIGN.md) (ADR-012
 | 612000 | Rent & Occupancy | Expense | Shared overhead (preserve rent code) |
 | 441000 | FX Gain | Income | Exchange difference |
 | 641000 | FX Loss | Expense | Exchange difference |
+| 151100–151400 | Fixed asset gross (by class) | Fixed asset | Capitalization (WF-ACC-010) |
+| 152100–152400 | Accumulated depreciation | Fixed asset (contra) | Depreciation |
+| 619000 | Depreciation Expense | Depreciation | Periodic dep. |
+| 451000 | Gain on Disposal of Fixed Assets | Other income | Asset sale gain |
+| 619100 | Loss on Disposal / Write-off | Expense | Asset disposal/write-off |
+| 619200 | Impairment Loss — Fixed Assets | Expense | Impairment |
+| 611000 | Tools & Minor Equipment Expensed | Expense | Below capitalization threshold |
 
 Codes are a **management CoA proposal** pending finance/Syrian accountant approval. Examples use USD books; SYP document amounts convert at the rate on the move date.
 
@@ -94,7 +101,7 @@ Lifecycle control points for all posting flows: **WF-ACC-017**.
 | WF-ACC-007 | Period financial statements (BS/P&L/TB/GL/Aged) | Finance management | planned (**custom**) | `asas_account_reports` |
 | WF-ACC-008 | Employee expense reimbursement — see detail below | Employee, Manager, Accounting | planned (Community `hr_expense`) | `hr_expense`, optional `asas_expenses` |
 | WF-ACC-009 | Employee advance issue & recovery (salary + expense) — see detail below | HR, Employee, Manager, Accounting | design (**custom**) | `asas_employee_advances` |
-| WF-ACC-010 | Asset capitalization & depreciation | Accounting | planned (**custom**) | `asas_asset_management` |
+| WF-ACC-010 | Asset capitalization & depreciation (A–F) — see detail below | Accounting, Controller | design (**custom**) | `asas_asset_management` |
 | WF-ACC-011 | Payroll posting to GL | HR, Accounting | planned (**custom**) | `asas_payroll_accounting` |
 | WF-ACC-012 | Customer credit notes & receipts (paired with WF-ACC-002) | Accounting | planned (Community) | `account` |
 | WF-ACC-013 | Vendor refunds & payments (paired with WF-ACC-001) | Accounting | planned (Community) | `account` |
@@ -278,6 +285,44 @@ Lifecycle control points for all posting flows: **WF-ACC-017**.
 - **Custom required**: full lifecycle document, approvals/states, settlement vs expenses, outstanding/overdue reports → **`asas_employee_advances`**. Payroll automation → later `asas_payroll_accounting`.
 - **Native vs custom**: Payment/expense engines = **Native**. Advance request/settlement UX & controls = **Custom**.
 - **Spec links**: [ADVANCES_AND_PREPAYMENTS_DESIGN.md](ADVANCES_AND_PREPAYMENTS_DESIGN.md); ADR-013; Matrix #14; WF-ACC-008; WF-ACC-011
+
+---
+
+### WF-ACC-010 — Fixed asset capitalization, depreciation & disposal
+
+- **Status**: design (**custom** `asas_asset_management`; not implemented). Community has **no** `account_asset` module (source-verified 2026-11-26).
+- **Business intent**: Maintain a PPE register; capitalize eligible acquisitions; run straight-line depreciation; assign/transfer; improve; impair; dispose with gain/loss — all posting through native `account.move` into proposed CoA **151xxx / 152xxx / 619000 / 451000 / 619100 / 619200**.
+- **Subflows**: **010-A** register/capitalize; **010-B** periodic depreciation; **010-C** assignment/transfer; **010-D** improvements; **010-E** impairment; **010-F** disposal/sale/write-off.
+- **Actors & approvals**:
+  | Step | Actor | Action |
+  |------|-------|--------|
+  | Draft asset / link bill | Accountant / Procurement | Create `asas.asset` (future) from bill or opening |
+  | Approve capitalization | Controller / Accounting Manager (≠ preparer above threshold) | Confirm capex vs **611000** opex |
+  | Run depreciation | Accountant | Preview → post dep moves (FA-AUTO-1: draft-then-review for pilot) |
+  | Transfer / assign | Admin / Accountant | Location, employee, analytic — usually **no GL** |
+  | Approve impairment / disposal | Controller | Mandatory attachments (FA-DOC-1) |
+- **Native models / capabilities**:
+  - GL types `asset_fixed`, `expense_depreciation`; vendor bills / misc JE = **Native**
+  - Analytic distribution on expense lines = **Native**
+  - **No** asset register, schedules, cron, disposal wizards in Community
+- **Required GL & analytic**:
+  - Gross **1511xx**, accum **1521xx**, dep expense **619000**, disposal gain **451000**, disposal/write-off loss **619100**, impairment **619200**, below-threshold **611000**, AP/bank as counterpart
+  - Analytic: optional/recommended **Department** on **619000** (FA-ANA-1); usually none on BS gross
+- **Illustrative journal entries** (USD):
+
+  | # | Event | Debit | Credit | Analytic |
+  |---|-------|-------|--------|----------|
+  | 1 | Capitalize equipment bill $1,200 | 151200 1,200 | 211000 1,200 | — |
+  | 2 | Monthly SL depreciation $333.33 | 619000 333.33 | 152200 333.33 | Dept optional |
+  | 3 | Improvement $2,000 | 151300 2,000 | 211000 2,000 | — |
+  | 4 | Impairment $1,500 | 619200 1,500 | 152200 1,500 | Optional |
+  | 5 | Sale: NBV $3,000 proceeds $3,500 | Bank 3,500 + Accum 7,000 | Gross 10,000 + Gain 451000 500 | — |
+  | 6 | Write-off NBV $3,000 | Accum 7,000 + 619100 3,000 | Gross 10,000 | — |
+
+- **Exception cases & controls**: capex misclassified as opex (reverse/reclass); estimate changes prospective only; no double-post same period; period locks (W-LOCK-1); SYP acquisition stores rate but books cost in USD; do **not** invent tax lives (FA-LIFE-1).
+- **Custom required**: full register, categories, schedules, wizards, reports → **`asas_asset_management`**. Legal BS notes → later `asas_account_reports`.
+- **Native vs custom**: Posting engine = **Native**. Asset lifecycle UX & automation = **Custom**. Enterprise Assets = **ENT absent**.
+- **Spec links**: [ASSET_MANAGEMENT_DESIGN.md](ASSET_MANAGEMENT_DESIGN.md); ADR-014; Matrix #13; CoA §4.3; C-FA-1
 
 ---
 

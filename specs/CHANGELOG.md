@@ -8,6 +8,20 @@ Format: newest first.
 
 ## 2026-11-26
 
+### Fixed asset management & depreciation design (documentation only)
+
+- **What**: Designed ASAS Ventures PPE lifecycle on Odoo 20 Community: registration, capitalization (bill/opening), straight-line depreciation, assignment/transfer, improvements, impairment, disposal/sale/write-off, and reporting. Source-verified **no** `account_asset` in Community (only `asset_fixed` / `expense_depreciation` account types + manual JE/bills). Documented GL mapping to working CoA **151xxx / 152xxx / 619000** plus NEW free **451000 / 619100 / 619200**, illustrative USD journals, IAS 16/36 vs Syrian statutory split (no invented tax lives), proposed `asas.asset*` data model, UI/menus, security/SoD, cron/posting controls, tests/UAT, and open FA-* decisions. ADR-014 proposed. Policies remain **not** finance/legal-approved. No modules/DB/code; `asas_account_base` not restored.
+- **Why**: Close Phase 1 foundation gap for fixed assets before any implementation; keep Community-first and CoA collision-free numbering.
+- **Affected files**:
+  - `custom_addons/specs/ASSET_MANAGEMENT_DESIGN.md` (new)
+  - `custom_addons/specs/modules/asas_asset_management.md` (new)
+  - `custom_addons/specs/BUSINESS_WORKFLOWS.md` (WF-ACC-010 detail), `DECISIONS.md` (ADR-014), `ACCOUNTING_ROADMAP.md`
+  - `custom_addons/specs/MODULE_REGISTRY.md`, `DATA_MODELS.md`, `ACCOUNTING_FEATURE_MATRIX.md`
+  - `custom_addons/specs/KNOWN_ISSUES.md` (KI-007/KI-017), `CHART_OF_ACCOUNTS_DESIGN.md`, `README.md`, `modules/README.md`, `ARCHITECTURE.md`
+  - `custom_addons/specs/CHANGELOG.md`
+- **Affected workflows**: WF-ACC-010 / 010-A..F; cross-links WF-ACC-001 (capex vs expense), WF-ACC-016 (FX on bills)
+- **Compatibility**: documentation-only
+
 ### Advances & prepayments design (documentation only)
 
 - **What**: Designed ASAS Ventures treatment for (A) salary advances, (B) employee expense advances, (C) supplier advances, (D) customer advances/prepayments. Documented GL mapping to working CoA (**111500**, **112000**, **212000**, **214000**), journal examples (USD + SYP/FX notes), controls/SoD, native vs custom matrix, proposed `asas.employee.advance` data model, workflows WF-ACC-009/018/019, and open finance/legal decisions (ADV-*). Commercial flows = native-first (`sale` DP + prepaid supplier payments); employee lifecycle = custom `asas_employee_advances`. ADR-013 proposed. Policies remain **not** finance/legal-approved. No modules/DB/code; `asas_account_base` not restored.
