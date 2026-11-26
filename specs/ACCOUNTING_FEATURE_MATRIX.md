@@ -1,7 +1,7 @@
 # Accounting Feature Matrix — Odoo 20 Community
 
-**Date**: 2026-11-23 (updated 2026-11-26: advances, assets, inventory/project costing, payroll, **budget** designs)  
-**Workflow design**: [BUSINESS_WORKFLOWS.md](BUSINESS_WORKFLOWS.md). Advances: [ADVANCES_AND_PREPAYMENTS_DESIGN.md](ADVANCES_AND_PREPAYMENTS_DESIGN.md). Assets: [ASSET_MANAGEMENT_DESIGN.md](ASSET_MANAGEMENT_DESIGN.md). Inventory/project costing: [INVENTORY_AND_PROJECT_COSTING_DESIGN.md](INVENTORY_AND_PROJECT_COSTING_DESIGN.md). Payroll: [PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md](PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md). Budgets: [BUDGET_MANAGEMENT_DESIGN.md](BUDGET_MANAGEMENT_DESIGN.md).  
+**Date**: 2026-11-23 (updated 2026-11-26: advances, assets, inventory/project costing, payroll, budget, financial reports/dashboards, **security/permissions/audit** designs)  
+**Workflow design**: [BUSINESS_WORKFLOWS.md](BUSINESS_WORKFLOWS.md). Advances: [ADVANCES_AND_PREPAYMENTS_DESIGN.md](ADVANCES_AND_PREPAYMENTS_DESIGN.md). Assets: [ASSET_MANAGEMENT_DESIGN.md](ASSET_MANAGEMENT_DESIGN.md). Inventory/project costing: [INVENTORY_AND_PROJECT_COSTING_DESIGN.md](INVENTORY_AND_PROJECT_COSTING_DESIGN.md). Payroll: [PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md](PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md). Budgets: [BUDGET_MANAGEMENT_DESIGN.md](BUDGET_MANAGEMENT_DESIGN.md). Reports: [FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md](FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md). Security: [SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md](SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md).  
 **Legend**:
 
 | Label | Meaning |
@@ -15,7 +15,7 @@
 
 ---
 
-## Matrix (19 features)
+## Matrix (20 features)
 
 | # | Feature | SOURCE | UI | CONFIG | CUSTOM | Module(s) | Key models / methods | Permissions | Reports | Gap / notes |
 |---|---------|--------|----|--------|--------|-----------|----------------------|-------------|---------|-------------|
@@ -29,7 +29,7 @@
 | 8 | Multi-Currency | Yes | Yes | Activate USD company + SYP (txns) + rates | Optional rate feed | `base`, `account` | `res.currency`, move/line currency fields, FX accounts | `group_multi_currency` auto | None specific | USD/SYP exist inactive; company currency = USD (ADR-008); live rates = ENT upgrade flag |
 | 9 | Taxes | Yes | Yes | Tax setup / fiscal country | Syria tax rules custom | `account` | `account.tax`, repartition, fiscal positions | Manager configure | Generic Tax Report data | Full tax closing UX may need CUSTOM |
 | 10 | Analytic Accounting | Yes | Yes if group enabled | Enable analytic + plans | ASAS plans/rules | `analytic`, `account` | `account.analytic.*`, `analytic_distribution` | `group_analytic_accounting` | Analytic Report | Project `account_id` links analytic |
-| 11 | Financial Reporting | Partial | Partial | Report activation | **Yes** for legal pack | `account` (engine + limited reports); `account_reports` **ENT** | `account.report` model; invoice/cashflow pivots | Readonly/invoice | Invoice Analysis, Cashflow, Analytic; **no** BS/P&L/GL/TB | Largest Community gap |
+| 11 | Financial Reporting | Partial | Partial | Report activation | **Yes** for legal/management pack | `account` (engine + limited reports); `account_reports` **ENT**; `asas_account_reports` (**design**) | `account.report` defs (no Community runner); AML pivots; proposed ASAS statement engine | Readonly/invoice + custom report groups | Native: Invoice Analysis, Cashflow Analysis, Analytic, Partner Ledger **list**; **Custom**: BS/P&L/TB/GL/Aged/CFS | Largest Community gap; ADR-018; KI-003 |
 | 12 | Bank Reconciliation | Partial | Limited | Suspense, reconcile models | Widget/UX if needed | `account` | `account.bank.statement(.line)`, reconcile models, `reconcile()` | Basic for statements | Statement PDF | Widget is ENT (source test comment) |
 | 13 | Fixed Assets | No (types only) | No | CoA **151xxx/152xxx/619000** (+ proposed **451000/619100/619200**) when approved | **Yes** | `asas_asset_management` (**design**) | Proposed `asas.asset*` + native `account.move`; types `asset_fixed` / `expense_depreciation` exist | Custom asset groups + SoD | Register / schedule / NBV (custom); legal BS later reports | **No** `account_asset*` in Community (verified 2026-11-26); see ADR-014 |
 | 14 | Employee Advances | No | No | CoA **111500** when approved | **Yes** | `asas_employee_advances` (design) | Proposed `asas.employee.advance`; settle vs `hr.expense` / repayment / payroll | Custom groups + SoD | Outstanding/overdue | Salary + expense advances; distinct from reimbursements; see ADR-013 |
@@ -38,6 +38,7 @@
 | 17 | Inventory / WMS Valuation | Yes | Yes (when installed) | Warehouses, categories, cost method, periodic/perpetual | Thin SOP + optional landed costs; **not** a custom valuation engine | `stock`, `stock_account` (+ `purchase_stock`) | `stock.move` values / `product.value`; no `stock.valuation.layer` in Odoo 20 | Stock groups | Inventory value; GL reconcile to **110100** | **Source yes; uninstalled** on `odoo_20` (2026-11-26). ADR-015 |
 | 18 | Project Material & Cost Sheet | Partial | Partial | Install project+stock bridges; `analytic_costs` on issue types | **Yes** thin margin/WIP helpers after pilot | `project_purchase`, `project_stock`, `project_stock_account`, `hr_timesheet` (+ `asas_project_costing`) | Picking `project_id`; AAL from move value; PO analytic | Project + stock groups | Cost sheet / margin **custom**; Analytic Items native | Material analytic **not** automatic without `analytic_costs`. KI-013 profitability gap. ADR-015 |
 | 19 | Budget Management & Controls | No (upsell hook only) | No (Enterprise upgrade dialog) | Analytic plans + purchase/project for live controls | **Yes** | `asas_budget_management` (**design**); Enterprise `account_budget` **absent** | Proposed `asas.budget*` + reads POL/AML/AAL; no GL on approve | Custom budget groups + SoD | Budget vs actual / commitment / exceptions (custom) | ADR-017; commitments ≠ encumbrance GL; payments excluded from actuals |
+| 20 | Security, Permissions & Audit | Partial | Partial | Groups, company rules, lock dates, restrictive audit, hash | **Yes** thin layer + domain SoD | Native `account`/`hr`/… security; `asas_security_access` (**design**); domain module groups | `res.groups`, `ir.access`, lock fields, `mail.thread`, review_state; proposed role packs + approval matrix | Native groups + ASAS packs; never `group_system` for clerks | Audit trail menu; exception reports (custom detective) | ADR-019; KI-005/KI-022; no Enterprise Approvals/Studio; audit trail **not** claimed legally tamper-proof |
 
 ---
 
@@ -64,7 +65,7 @@
 |-----------|-----------------|-----------------|
 | 1–2, 8–9 config | `account` | *(open — former `asas_account_base` deprecated; do not restore)* |
 | 10, 16 | `analytic`, `project` | `asas_analytic_accounting` |
-| 6 reports, 11 | `account.report` engine | `asas_account_reports` |
+| 6 reports, 11 | Native pivots + AML; Community `account.report` defs only | `asas_account_reports` ([FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md](FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md)) |
 | 7, 12 UX | `account` journals/statements | `asas_cash_bank` (only if UX gap accepted) |
 | Expenses polish | `hr_expense` | `asas_expenses` (optional / thin) |
 | 14 | — | `asas_employee_advances` |
@@ -73,6 +74,7 @@
 | 17–18 | `stock*`, `purchase*`, `project_*` bridges | Thin `asas_project_costing` after native pilot ([INVENTORY_AND_PROJECT_COSTING_DESIGN.md](INVENTORY_AND_PROJECT_COSTING_DESIGN.md)) |
 | 19 Budgets | ENT `account_budget` absent; native actuals/PO amounts only | `asas_budget_management` ([BUDGET_MANAGEMENT_DESIGN.md](BUDGET_MANAGEMENT_DESIGN.md)) |
 | Exec KPIs | — | `asas_financial_dashboard` (late) |
+| 20 Security / SoD / audit | Native groups, locks, chatter, hash | Thin `asas_security_access` + domain module groups ([SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md](SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md)) |
 
 ---
 

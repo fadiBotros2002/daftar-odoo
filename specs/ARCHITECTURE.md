@@ -51,14 +51,15 @@ Until the first custom module is installed, document any conf change in `CHANGEL
 ## Accounting Layer (Community + planned custom)
 
 ```text
-asas_financial_dashboard          (planned, late)
+asas_financial_dashboard          (planned, late — consumes report services)
 asas_payroll_accounting           (design — not implemented)
 asas_budget_management            (design — not implemented)
 asas_asset_management             (design — not implemented)
 asas_project_costing              (design — thin; after native stock/project pilot)
 asas_employee_advances            (design — not implemented)
-asas_account_reports              (planned)
+asas_account_reports              (design — not implemented; ADR-018)
 asas_analytic_accounting          (design — not implemented)
+asas_security_access              (design — thin role packs / SoD matrix / lock UI; ADR-019)
 asas_account_base                 (deprecated — do not restore)
 ─────────────────────────────────────────────────
 account / analytic / hr / hr_expense / hr_timesheet / project / project_account
@@ -68,11 +69,12 @@ account / analytic / hr / hr_expense / hr_timesheet / project / project_account
 Rules specific to accounting:
 
 1. Never reimplement double-entry; inherit `account.move` / lines / payments.
-2. Financial statements that Enterprise ships in `account_reports` are custom Community reports.
-3. Do **not** change global `group_account_manager` implications (ADR-007). Accountant unlock remains an open foundation topic (no deleted-module restore).
+2. Financial statements that Enterprise ships in `account_reports` are custom Community reports (`asas_account_reports` design — [FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md](FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md)).
+3. Do **not** change global `group_account_manager` implications (ADR-007). Accountant unlock via deliberate grants / planned `asas_security_access` role packs (ADR-019) — **do not** restore `asas_account_base`.
 4. `custom_addons` is on `addons_path` (updated 2026-11-23 in `odoo20.conf`).
 5. Departments/projects costing: two analytic plans (Project Plan + Departments); see [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md) (ADR-009) — **preserve this design**.
 6. Full audit: [ACCOUNTING_CORE_AUDIT.md](ACCOUNTING_CORE_AUDIT.md). Deprecated module note: [modules/asas_account_base.md](modules/asas_account_base.md).
+7. Security: native-first groups/`ir.access`/locks/chatter; thin `asas_security_access` only for cross-cutting packs/matrix/lock UI — [SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md](SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md).
 
 ## Cross-Cutting Concerns (planned)
 
@@ -82,6 +84,7 @@ Rules specific to accounting:
 | Company currency | USD company; SYP (and others) on transactions | accepted (ADR-008; supersedes ADR-004) |
 | Analytic / project costing | Departments plan (dynamic analytic accounts) + Project Plan; optional project→department field | **design** (ADR-009); module not implemented |
 | Localization (Syria) | CoA/taxes still planned (no `l10n_sy`); packaging approach TBD without `asas_account_base` | planned (ADR-003) |
+| Security / SoD / audit | Native groups + locks + chatter; ASAS role packs / approval matrix / domain SoD; never Settings for clerks | **design** (ADR-019); not security-approved |
 | External integrations | Document per module when introduced | none yet |
 
 ## Related Documents
@@ -89,5 +92,7 @@ Rules specific to accounting:
 - Module inventory: [MODULE_REGISTRY.md](MODULE_REGISTRY.md)
 - Accounting roadmap: [ACCOUNTING_ROADMAP.md](ACCOUNTING_ROADMAP.md)
 - Analytic design: [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md)
+- Financial reports design: [FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md](FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md)
+- Security design: [SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md](SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md)
 - Decisions: [DECISIONS.md](DECISIONS.md)
 - Data models: [DATA_MODELS.md](DATA_MODELS.md)

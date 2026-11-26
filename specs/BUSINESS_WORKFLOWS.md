@@ -30,8 +30,12 @@ No custom workflows are implemented yet. Accounting workflows below reflect **Co
 | Finance Controller | Management + readonly accounting | Reviews period close, analytic pivots, exceptions |
 | Cashier / Treasury | Invoice or basic accounting | Cash/bank payments and receipts (company policy) |
 | PM | Project user | Maintains projects / optional responsible department |
+| AP / AR Clerk | `group_account_invoice` (often **without** `group_account_user`) | Operational billing; hide misc JE when possible |
+| HR Manager | `hr.group_hr_manager` | Wages; HR payroll approve |
+| Internal Auditor | `group_account_readonly` (+ custom read) | No post/pay/approve |
+| System Administrator | `base.group_system` | Technical only — **not** day-to-day finance |
 
-Accountant menu visibility for full journal entries depends on `group_account_user` / `group_account_readonly` (KI-005, ADR-007).
+Accountant menu visibility for full journal entries depends on `group_account_user` / `group_account_readonly` (KI-005, ADR-007). Full role–permission / SoD matrices: [SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md](SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md) (ADR-019).
 
 ### Illustrative CoA shorthand (design proposal — **not finance-approved**)
 
@@ -115,7 +119,7 @@ Lifecycle control points for all posting flows: **WF-ACC-017**.
 | WF-ACC-004 | Register customer/vendor payment and reconcile | Accounting | planned (Community) | `account` (`account.payment`, `account.payment.register`) |
 | WF-ACC-005 | Miscellaneous journal entry | Accounting | planned (group-gated) | `account` (accountant group assignment open — KI-005) |
 | WF-ACC-006 | Bank/cash statement matching | Accounting | planned (partial Community; widget ENT) | `account`, optional `asas_cash_bank` |
-| WF-ACC-007 | Period financial statements (BS/P&L/TB/GL/Aged) | Finance management | planned (**custom**) | `asas_account_reports` |
+| WF-ACC-007 | Period financial statements (BS/P&L/TB/GL/Aged/CFS) — see detail below | Finance management | design (**custom**) | `asas_account_reports` |
 | WF-ACC-008 | Employee expense reimbursement — see detail below | Employee, Manager, Accounting | planned (Community `hr_expense`) | `hr_expense`, optional `asas_expenses` |
 | WF-ACC-009 | Employee advance issue & recovery (salary + expense) — see detail below | HR, Employee, Manager, Accounting | design (**custom**) | `asas_employee_advances` |
 | WF-ACC-010 | Asset capitalization & depreciation (A–F) — see detail below | Accounting, Controller | design (**custom**) | `asas_asset_management` |
@@ -128,6 +132,9 @@ Lifecycle control points for all posting flows: **WF-ACC-017**.
 | WF-ACC-017 | Draft → review → post → reconcile → report | All finance actors | planned (mixed) | `account` + planned reports |
 | WF-ACC-018 | Supplier advances (prepayments) & application — see detail below | Purchase, Accounting, Treasury | design (native-first) | `account`, `purchase` |
 | WF-ACC-019 | Customer advances (down payments) & application — see detail below | Sales, Accounting, Treasury | design (native-first) | `account`, `sale` |
+| WF-SEC-001 | Role pack grant & access verification | System Admin, Controller | design | `asas_security_access` |
+| WF-SEC-002 | Period lock / unlock & lock exceptions | Finance Controller | design (native engine ± custom UI) | `account` + optional `asas_security_access` |
+| WF-SEC-003 | SoD exception & detective review | Controller, Internal Auditor | design | reports + domain modules |
 
 ---
 
@@ -597,9 +604,30 @@ Lifecycle control points for all posting flows: **WF-ACC-017**.
 
 ---
 
+### WF-ACC-007 — Period financial statements (BS / P&L / TB / GL / Aged / CFS)
+
+- **Status**: design (**custom** `asas_account_reports`; ADR-018; **not** finance/legal-approved)
+- **Business intent**: Produce company financial statements and aged partner reports in **USD** without Enterprise `account_reports`; support management profitability and budget vs actual as separate layered reports.
+- **Actors & approvals**: Accountant runs; Controller reviews REC checklist; report map config = report manager (SoD from sole posting authority).
+- **Native models / capabilities (interim)**:
+  - Journal Items / Entries, Partner Ledger **list**, Invoice Analysis, Analytic Items, Cashflow Analysis (bank lines), document PDFs
+  - Community `account.report` **definitions** + Generic Tax Report data — **no** Community statement runner UI
+  - Soft dashboard links to Enterprise P&L/Aged → absent (do not treat as available)
+- **Custom required**: Statement engine + BS/P&L/TB/GL/Journal/Partner/Aged/CFS pilot + PDF/XLSX + management layers — **`asas_account_reports`**. Role KPI boards → later `asas_financial_dashboard`.
+- **Required data rules**:
+  - Statutory totals = **posted** AML only; company currency `balance`
+  - Preserve **999998** (RE) / **999999** (unaffected CYE); BS CY earnings anti double-count per reports design §5.7
+  - Management: separate GL / AN / CM / FC / TS; budget \(Avail = B - A - C - R - V\)
+  - CFS: **indirect pilot** with explicit maps — not account-prefix-only; generic cash-flow tags unreliable until RPT-CF-TAG-1
+- **Exception cases & controls**: Draft exclusion; REC-01..09; CFS-REC-*; CoA maps unapproved → watermark management-only; tax pack blocked on RPT-TAX-1 / Syrian review
+- **Native vs custom**: Operational pivots/PDFs = **Native**. Legal/management statement pack = **Custom**. Enterprise reports = **ENT absent**.
+- **Spec links**: [FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md](FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md); ADR-018; KI-003/KI-011/KI-021; Matrix #11; WF-ACC-017
+
+---
+
 ### WF-ACC-017 — Draft, review, post, reconcile, and reporting
 
-- **Status**: planned (native lifecycle for moves/payments; statutory reports = custom)
+- **Status**: planned (native lifecycle for moves/payments; statutory reports = custom design ADR-018)
 - **Business intent**: One control spine for all accounting workflows: nothing hits GL/analytic pivots until posted; nothing is “closed” until reconciled where applicable; period reporting uses Community pivots short-term and ASAS statements when built.
 - **Actors & approvals** (generic gate model — detailed matrix open decision W-APPR-1):
 
@@ -617,7 +645,7 @@ Lifecycle control points for all posting flows: **WF-ACC-017**.
   - `action_post`, payment register, `reconcile()`, bank statement flows
   - Lock dates / fiscal periods (company settings)
   - Community reports: Invoice Analysis, Analytic Items, Cashflow Analysis, PDFs
-  - **Missing**: Balance Sheet, P&L, Trial Balance, General Ledger, Aged AR/AP as Enterprise pack (KI-003)
+  - **Missing**: Balance Sheet, P&L, Trial Balance, General Ledger, Aged AR/AP, CFS as Enterprise pack (KI-003) — **design** ADR-018 / WF-ACC-007
 - **Required GL & analytic**:
   - All workflows above; reporting reads posted `account.move.line` + `account.analytic.line`
   - Draft documents excluded from legal and analytic actuals
@@ -630,7 +658,7 @@ Lifecycle control points for all posting flows: **WF-ACC-017**.
   | 28 | Overhead allocation Pattern B | Misc $3,000 rent split |
   | 29 | Reconcile AR/AP/bank | Clear open items; FX moves auto |
   | 30 | Analytic review | Pivot by dept/project |
-  | 30 | Statutory pack | **Blocked** until `asas_account_reports` — interim: export journal items / trial from tools |
+  | 30 | Statutory pack | **Blocked** until `asas_account_reports` implemented — design ready (ADR-018); interim: export journal items / Community pivots |
 
 - **Exception cases & controls**:
   - Posting without `group_account_user` where misc required → KI-005
@@ -638,11 +666,22 @@ Lifecycle control points for all posting flows: **WF-ACC-017**.
   - Reporting off draft data → invalid; enforce posted-only SOP
   - Enterprise dashboard links to Aged/P&L silently absent → do not treat as available
 - **Custom required**:
-  - `asas_account_reports` for BS/P&L/TB/GL/Aged
-  - Accountant access grant approach (not restoring `asas_account_base`) — open foundation topic
-  - Optional approval workflow engine if dual control mandated beyond chatter
-- **Native vs custom**: Draft/post/pay/reconcile/lock = **Native**. Legal & aged statement pack = **Custom**. Enterprise report menus = **ENT**.
-- **Spec links**: KI-003, KI-005, KI-006; WF-ACC-001..016; roadmap Phase 3 reports
+  - `asas_account_reports` for BS/P&L/TB/GL/Aged/CFS (+ management layers) — see WF-ACC-007
+  - Accountant access grant via planned `asas_security_access` role packs (ADR-019) — **not** restoring `asas_account_base`
+  - Optional approval workflow / matrix if dual control mandated beyond chatter (SEC-APPR-1 / W-APPR-1)
+- **Native vs custom**: Draft/post/pay/reconcile/lock = **Native**. Legal & aged statement pack = **Custom** (designed). Enterprise report menus = **ENT**.
+- **Spec links**: KI-003, KI-005, KI-006, KI-021, KI-022; WF-ACC-001..016, WF-ACC-007, WF-SEC-*; [FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md](FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md); [SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md](SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md); roadmap Phase 3 reports
+
+---
+
+### WF-SEC-001 / WF-SEC-002 / WF-SEC-003 — Security & period controls
+
+- **Status**: design (documentation only; ADR-019)
+- **Business intent**: Consistent role grants without Settings privilege for clerks; Controller-owned period locks; detective SoD review.
+- **Actors**: System Admin (packs), Finance Controller (locks/exceptions), Internal Auditor (read-only review).
+- **Native**: `res.groups`, `ir.access`, company lock fields, `account.lock_exception`, audit trail menu, `review_state`.
+- **Custom**: thin `asas_security_access` (role packs, approval matrix, optional lock UI); domain module SoD for advances/payroll/budget/assets.
+- **Spec links**: [SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md](SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md); W-APPR-1; W-LOCK-1; KI-005; KI-022
 
 ---
 
@@ -778,10 +817,11 @@ See expanded accounting sections WF-ACC-003, WF-ANA-005, and design §6. WF-ANA-
 | P2 | CoA + taxes approved and loaded | Open (ADR-003, KI-004) |
 | P3 | Sale/purchase/bank/cash/general journals; payment methods; transfer + FX accounts | Config pending |
 | P4 | Analytic Accounting enabled; Project Plan intact; Departments plan + starter accounts | Design ready; not configured in this task |
-| P5 | Accountant access path (`group_account_user`) without forbidden global imply | Open (KI-005, ADR-007/010) |
+| P5 | Accountant access path (`group_account_user`) without forbidden global imply | Open (KI-005, ADR-007/010); **design** via `asas_security_access` (ADR-019) |
 | P6 | Decide use of Odoo `project` (+ install `project` / `project_account` on `odoo_20`) | Open (KI-012); **uninstalled** (re-verified 2026-11-26) — **required** for inventory/project costing bridges (ADR-015) |
 | P7 | Install/configure `hr_expense` if reimbursements in scope for pilot | Process decision |
-| P8 | Dual-control / approval matrix policy (W-APPR-1) | Open |
+| P8 | Dual-control / approval matrix policy (W-APPR-1 / SEC-APPR-1) | Open — see security design |
+| P15 | Security role packs / thresholds / lock UI (SEC-*, ADR-019) | Open — design proposed; not security-approved |
 | P9 | Shared-cost method for first close (A vs B) and whether driver engine needed (D5) | Recommended: native A/B first |
 | P10 | Do **not** restore `asas_account_base` | Accepted (ADR-010) |
 | P11 | Inventory go-live: install `stock`/`stock_account`/`purchase`/`purchase_stock` + INV-VAL-1/INV-COST-1 | Open (ADR-015); all **uninstalled** on `odoo_20` (2026-11-26) |
@@ -795,10 +835,11 @@ See expanded accounting sections WF-ACC-003, WF-ANA-005, and design §6. WF-ANA-
 
 | ID | Topic | Options | Recommendation |
 |----|-------|---------|----------------|
-| W-APPR-1 | Document approval matrix | Chatter-only vs formal multi-level approve before post | Start chatter + role SOP; custom approve only if audit demands |
+| W-APPR-1 | Document approval matrix | Chatter-only vs formal multi-level approve before post | Start chatter + role SOP for core AR/AP; **mandatory** state/SoD for advances/payroll/budget/disposal — see SEC-APPR-1 |
 | W-FX-1 | Analytic on FX gain/loss | Blank vs Admin/Shared department | Blank or Admin/Shared — **not** project |
 | W-OH-1 | Overhead reclass GL | Same expense account + analytic only vs dedicated allocation clearing accounts | Same expense + analytic for pilot (simpler) |
 | W-LOCK-1 | Period lock ownership | Accountant vs Controller-only lock dates | Controller owns lock; Accountant posts within open period |
+| SEC-* | Roles, thresholds, lock UI, audit legal weight | See [SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md](SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md) §10 + ADR-019 | Working design proposed; **not** finally approved |
 | D4 | Department applicability | Optional pilot vs mandatory day 1 | Pilot optional → then mandatory (from analytic design) |
 | D5 | Shared-cost engine | Native A–C vs custom drivers | Native first (from analytic design) |
 | D8 | Use `project` app | Install & use vs analytic-only projects | **Must decide** before Phase 2 (KI-012) |

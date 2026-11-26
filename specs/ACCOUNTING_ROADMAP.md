@@ -1,7 +1,7 @@
 # Accounting Roadmap — ASAS Ventures (Odoo 20 Community)
 
 **Current phase**: **Phase 1 — Accounting Foundation Design** (documentation only; no custom modules implemented)  
-**Design complete**: Community accounting audit (2026-11-23); flexible departments/projects analytic design (2026-11-25); **core accounting workflows** (2026-11-26); **CoA design proposal** (2026-11-26, not finance-approved); **advances & prepayments** (2026-11-26); **fixed assets & depreciation** (2026-11-26); **inventory & project costing** (2026-11-26); **payroll & employee accounting** (2026-11-26, not finance/legal/HR-approved); **budget management & financial controls** (2026-11-26, not finance/legal-approved)  
+**Design complete**: Community accounting audit (2026-11-23); flexible departments/projects analytic design (2026-11-25); **core accounting workflows** (2026-11-26); **CoA design proposal** (2026-11-26, not finance-approved); **advances & prepayments** (2026-11-26); **fixed assets & depreciation** (2026-11-26); **inventory & project costing** (2026-11-26); **payroll & employee accounting** (2026-11-26, not finance/legal/HR-approved); **budget management & financial controls** (2026-11-26, not finance/legal-approved); **financial reports & management dashboards** (2026-11-26, not finance/legal-approved); **security, permissions & audit controls** (2026-11-26, not finance/legal/HR/IT-security-approved)  
 **Constraint**: Community only; no Enterprise; no paid Accounting subscription; no core patches.  
 **Deprecated**: `asas_account_base` — intentionally deleted; **do not restore** (ADR-010).
 
@@ -25,13 +25,14 @@
 | Module | Status | Purpose | Why needed |
 |--------|--------|---------|------------|
 | `asas_analytic_accounting` | **design** | Seed Departments plan + starter accounts; optional project→department field; thin defaults/validation | Departments must stay user-editable; [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md) |
-| `asas_account_reports` | planned | Balance Sheet, P&L, Trial Balance, General Ledger, Aged AR/AP, Partner Ledger (as needed) | Enterprise `account_reports` absent |
+| `asas_account_reports` | **design** | BS, P&L, TB, GL, Journal, Partner Ledger, Aged AR/AP, CFS pilot, management profitability; PDF/XLSX | Enterprise `account_reports` absent — [FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md](FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md), ADR-018 |
 | `asas_employee_advances` | design | Employee salary + expense advances / recoveries with GL | Not in Community — [ADVANCES_AND_PREPAYMENTS_DESIGN.md](ADVANCES_AND_PREPAYMENTS_DESIGN.md), ADR-013 |
 | `asas_asset_management` | **design** | Fixed assets register, SL depreciation, disposal/impairment | No `account_asset` — [ASSET_MANAGEMENT_DESIGN.md](ASSET_MANAGEMENT_DESIGN.md), ADR-014 |
 | `asas_project_costing` | **design** (thin; after native pilot) | Project cost sheet / margin; optional WIP helpers; analytic_costs defaults | Native stock/project bridges first — [INVENTORY_AND_PROJECT_COSTING_DESIGN.md](INVENTORY_AND_PROJECT_COSTING_DESIGN.md), ADR-015 |
 | `asas_budget_management` | **design** | Company/dept/project opex+capex budgets, commitments, controls | Enterprise `account_budget` absent — [BUDGET_MANAGEMENT_DESIGN.md](BUDGET_MANAGEMENT_DESIGN.md), ADR-017 |
 | `asas_payroll_accounting` | **design** | Payroll run calc/import + GL posting (separate layers); Pay-Split labor; advance recovery bridge | No Community/`hr_payroll*` — [PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md](PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md), ADR-016 |
 | `asas_financial_dashboard` | planned | Management KPIs over posted moves | After data + reports exist |
+| `asas_security_access` | **design** | Role packs, grant UX, approval matrix, optional lock UI / audit events | Native-first; thin layer — [SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md](SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md), ADR-019 |
 
 ### Deprecated (do not build / do not restore)
 
@@ -62,9 +63,12 @@
 ```text
 account + analytic + base (USD company, SYP txns)
         │
+        ├──► asas_security_access        [design]  (role packs / matrix / lock UI)
+        │         │
+        │         ▼ (consumed by domain modules)
         ├──► asas_analytic_accounting   [design]
         │         │
-        │         ├──► asas_account_reports      [planned]
+        │         ├──► asas_account_reports      [design]
         │         ├──► asas_cash_bank            [planned, optional]
         │         └──► asas_budget_management    [design]
         │
@@ -114,10 +118,13 @@ reports + analytic ──► asas_financial_dashboard (late)
 | 1 / 0g | Inventory & project costing design | **done (proposal)** (2026-11-26) | [INVENTORY_AND_PROJECT_COSTING_DESIGN.md](INVENTORY_AND_PROJECT_COSTING_DESIGN.md) — ADR-015; **not** finance/legal-approved |
 | 1 / 0h | Payroll & employee accounting design | **done (proposal)** (2026-11-26) | [PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md](PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md) — ADR-016; **not** finance/legal/HR-approved |
 | 1 / 0i | Budget management & financial controls design | **done (proposal)** (2026-11-26) | [BUDGET_MANAGEMENT_DESIGN.md](BUDGET_MANAGEMENT_DESIGN.md) — ADR-017; **not** finance/legal-approved |
-| 1 | Accounting Foundation Design (overall) | **in progress (docs)** | Remaining: CoA/tax **approval**, advances/assets/inventory/payroll/budget policy, access path, project+stock+HR install decisions, runtime config — **no custom module code** |
+| 1 / 0j | Financial reports & management dashboards design | **done (proposal)** (2026-11-26) | [FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md](FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md) — ADR-018; **not** finance/legal-approved |
+| 1 / 0k | Security, permissions & audit controls design | **done (proposal)** (2026-11-26) | [SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md](SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md) — ADR-019; **not** finance/legal/HR/IT-security-approved |
+| 1 | Accounting Foundation Design (overall) | **in progress (docs)** | Remaining: CoA/tax **approval**, domain policy sign-offs, SEC-* thresholds, access path, project+stock+HR install decisions, runtime config — **no custom module code** |
 | — | `asas_account_base` | **deprecated** | Do not restore; historical only |
+| 1b | `asas_security_access` (thin) | design → early when approved | Role packs / grant UX / approval matrix / optional lock UI — before or with first domain module |
 | 2 | `asas_analytic_accounting` | design → implementation when approved | Seed Departments plan; optional auto-create/validation/UX; prefer native project→dept column |
-| 3 | `asas_account_reports` | planned | Legal & management statements (incl. dept/project P&L) |
+| 3 | `asas_account_reports` | design → implementation when approved | Legal & management statements (incl. dept/project P&L, CFS pilot) |
 | 4 | Runtime UX decision | planned | Trial Community bank recon → decide `asas_cash_bank` |
 | 5 | `asas_expenses` (if needed) + `asas_employee_advances` | design → implementation when approved | Expense policy + employee advances cycle (commercial advances = native config) |
 | 6 | `asas_asset_management` | design → implementation when approved | Assets + depreciation moves ([ASSET_MANAGEMENT_DESIGN.md](ASSET_MANAGEMENT_DESIGN.md)) |
@@ -137,7 +144,7 @@ Former `asas_account_base` scope that remains **unsolved as design/config**:
 
 | Topic | Status |
 |-------|--------|
-| Deliberate accountant group assignment (`group_account_user`) without changing global manager implications (ADR-007) | Open — Community config / future design; not mitigated by deleted module |
+| Deliberate accountant group assignment (`group_account_user`) without changing global manager implications (ADR-007) | **Design proposed** via `asas_security_access` role packs (ADR-019); still open for implementation / SEC-MOD-1; not mitigated by deleted module |
 | Syrian / ASAS CoA + taxes | CoA **design proposed** 2026-11-26 ([CHART_OF_ACCOUNTS_DESIGN.md](CHART_OF_ACCOUNTS_DESIGN.md), ADR-012); **not finance-approved**; taxes still open (ADR-003) |
 | USD company currency + SYP activation on the live DB | Policy accepted (ADR-008); **runtime UNVERIFIED** |
 | Localization readiness markers / chart hooks | Not present (module deprecated) |
@@ -159,6 +166,8 @@ Former `asas_account_base` scope that remains **unsolved as design/config**:
 | Inventory & project costing (INV-*, ADR-015) | Periodic vs perpetual; AVCO; Project+stock install; thin `asas_project_costing`; C-REV-1 WIP | **proposed** design; not finance/legal-approved |
 | Payroll & employee accounting (PAY-*, ADR-016) | Custom run+GL vs external import; wage currency; statutory rates; Pay-Split; deduction limits | **proposed** design; not finance/legal/HR-approved |
 | Budget management & controls (BUD-*, ADR-017) | ASAS-native module vs OCA; warn/block matrix; commitment FX; Path 1 actual source; timesheet money in actuals | **proposed** design; not finance/legal-approved |
+| Financial reports & dashboards (RPT-*, ADR-018) | ASAS statement engine vs extend Community `account.report`; CFS indirect vs direct; tax pack; 999998/999999 close procedure | **proposed** design; not finance/legal-approved |
+| Security, permissions & audit (SEC-*, ADR-019) | Thin `asas_security_access` vs SOP-only; dual-control before post; thresholds; lock UI; audit legal weight | **proposed** design; not finance/legal/HR/IT-security-approved |
 
 ---
 
@@ -184,5 +193,7 @@ Former `asas_account_base` scope that remains **unsolved as design/config**:
 - [INVENTORY_AND_PROJECT_COSTING_DESIGN.md](INVENTORY_AND_PROJECT_COSTING_DESIGN.md) (stock + project costs)
 - [PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md](PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md) (payroll GL + employee settlements)
 - [BUDGET_MANAGEMENT_DESIGN.md](BUDGET_MANAGEMENT_DESIGN.md) (budgets & financial controls)
+- [FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md](FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md) (statements & dashboards)
+- [SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md](SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md) (roles, SoD, audit)
 - [MODULE_REGISTRY.md](MODULE_REGISTRY.md)
 - [DECISIONS.md](DECISIONS.md)

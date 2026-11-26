@@ -35,6 +35,14 @@ Standard Odoo models appear only when customized or central to a documented work
 | `asas.budget.category` | `asas_budget_management` | New (proposed) | Opex/capex categories ↔ GL domain | **design** (not coded) |
 | `asas.budget.exception` | `asas_budget_management` | New (proposed) | Over-budget exception approvals | **design** (not coded) |
 | `asas.budget.reservation` | `asas_budget_management` | New (proposed, optional) | Soft reserved amounts \(V\) | **design** (not coded) |
+| `asas.financial.report` | `asas_account_reports` | New (proposed) | Statement definition header (BS/P&L/TB/…) | **design** (not coded) |
+| `asas.financial.report.line` | `asas_account_reports` | New (proposed) | Hierarchical report lines / formulas | **design** (not coded) |
+| `asas.financial.report.line.map` | `asas_account_reports` | New (proposed) | Account / type / domain mappings | **design** (not coded) |
+| `asas.financial.report.run` | `asas_account_reports` | New (proposed, optional) | Run snapshot / export audit | **design** (not coded) |
+| `asas.approval.matrix` (+ lines) | `asas_security_access` | New (proposed) | Configurable approval thresholds by document type | **design** (not coded) |
+| `asas.audit.event` | `asas_security_access` | New (proposed, optional) | Structured security/audit events if chatter insufficient | **design** (not coded; SEC-EVT-1) |
+| `asas.grant.role.pack.wizard` | `asas_security_access` | New (proposed, transient) | Grant ASAS role packs without Settings for clerks | **design** (not coded) |
+| `asas.lock.date.wizard` | `asas_security_access` | New (proposed, transient) | Controller lock-date UI (SEC-LOCK-UI-1) | **design** (not coded) |
 | `asas.grant.accounting.access.wizard` | `asas_account_base` | New (transient) | Historical only | **deprecated** (module deleted) |
 
 ## Inherited / Extended Models
@@ -71,12 +79,16 @@ asas.budget (design) ──► asas.budget.line / revision / exception
 asas.budget.line (design) ──reads──► account.analytic.line / purchase.order.line / account.move.line
   (no account.move created on budget approve/activate)
 
+asas.financial.report (design) ──► asas.financial.report.line ──► line.map
+asas.financial.report.* (design) ──reads──► account.move.line (posted) / analytic / POL / budget APIs
+  (no duplicate GL balances; no account.move created by reports)
+
 purchase.order (native) ──project_id──► project.project
 stock.picking (native) ──project_id──► project.project
 stock.move (native) ──analytic_account_line_ids──► account.analytic.line  (when analytic_costs)
 ```
 
-No custom relationships implemented in code yet. Designs: [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md), [ADVANCES_AND_PREPAYMENTS_DESIGN.md](ADVANCES_AND_PREPAYMENTS_DESIGN.md), [ASSET_MANAGEMENT_DESIGN.md](ASSET_MANAGEMENT_DESIGN.md), [INVENTORY_AND_PROJECT_COSTING_DESIGN.md](INVENTORY_AND_PROJECT_COSTING_DESIGN.md), [PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md](PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md), [BUDGET_MANAGEMENT_DESIGN.md](BUDGET_MANAGEMENT_DESIGN.md).
+No custom relationships implemented in code yet. Designs: [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md), [ADVANCES_AND_PREPAYMENTS_DESIGN.md](ADVANCES_AND_PREPAYMENTS_DESIGN.md), [ASSET_MANAGEMENT_DESIGN.md](ASSET_MANAGEMENT_DESIGN.md), [INVENTORY_AND_PROJECT_COSTING_DESIGN.md](INVENTORY_AND_PROJECT_COSTING_DESIGN.md), [PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md](PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md), [BUDGET_MANAGEMENT_DESIGN.md](BUDGET_MANAGEMENT_DESIGN.md), [FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md](FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md).
 
 When models exist, document:
 

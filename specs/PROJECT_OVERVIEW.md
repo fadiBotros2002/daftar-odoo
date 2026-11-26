@@ -60,6 +60,8 @@ Custom ERP for **ASAS Ventures**, a Syrian company spanning:
 | Inventory & project costing | Design proposal 2026-11-26 in [INVENTORY_AND_PROJECT_COSTING_DESIGN.md](INVENTORY_AND_PROJECT_COSTING_DESIGN.md); stock/project apps **uninstalled** on `odoo_20`; **not finance/legal-approved** |
 | Payroll & employee accounting | Design proposal 2026-11-26 in [PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md](PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md); no `hr_payroll*`; HR apps **uninstalled**; **not finance/legal/HR-approved** |
 | Budget management & controls | Design proposal 2026-11-26 in [BUDGET_MANAGEMENT_DESIGN.md](BUDGET_MANAGEMENT_DESIGN.md); Enterprise `account_budget` **absent**; **not finance/legal-approved** |
+| Financial reports & dashboards | Design proposal 2026-11-26 in [FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md](FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md); Enterprise `account_reports` **absent**; **not finance/legal-approved** |
+| Security, permissions & audit | Design proposal 2026-11-26 in [SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md](SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md); thin `asas_security_access`; **not finance/legal/HR/IT-security-approved** |
 
 ## Accounting Snapshot (from audit)
 
@@ -67,13 +69,14 @@ Custom ERP for **ASAS Ventures**, a Syrian company spanning:
 |------|------------------|
 | Double-entry engine, invoices, bills, payments | Present in `account` |
 | Analytic accounting | Present in `analytic` |
-| Legal financial statements (BS/P&L/GL/TB/Aged) | Not present (Enterprise `account_reports` absent) |
+| Legal financial statements (BS/P&L/GL/TB/Aged/CFS) | Not present (Enterprise `account_reports` absent); **designed** ADR-018 / `asas_account_reports` (not coded) |
 | Bank recon widget | Not present (engine/models yes) |
 | Syria CoA localization | Not present |
 | Fixed assets / budgets / payroll | Not present in Community; assets, advances, payroll, budgets **designed** (not coded) |
 | Inventory / project material costing | Community `stock*`/`purchase*`/`project_*` **in source**, **uninstalled** on `odoo_20`; design ADR-015 |
+| Security / SoD / audit | Native groups/locks/chatter/hash; maker-checker & lock UI gaps; **designed** ADR-019 / `asas_security_access` (not coded) |
 
-Details: [ACCOUNTING_CORE_AUDIT.md](ACCOUNTING_CORE_AUDIT.md), [ACCOUNTING_ROADMAP.md](ACCOUNTING_ROADMAP.md), [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md), [BUSINESS_WORKFLOWS.md](BUSINESS_WORKFLOWS.md), [CHART_OF_ACCOUNTS_DESIGN.md](CHART_OF_ACCOUNTS_DESIGN.md), [ADVANCES_AND_PREPAYMENTS_DESIGN.md](ADVANCES_AND_PREPAYMENTS_DESIGN.md), [ASSET_MANAGEMENT_DESIGN.md](ASSET_MANAGEMENT_DESIGN.md), [INVENTORY_AND_PROJECT_COSTING_DESIGN.md](INVENTORY_AND_PROJECT_COSTING_DESIGN.md), [PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md](PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md), [BUDGET_MANAGEMENT_DESIGN.md](BUDGET_MANAGEMENT_DESIGN.md).
+Details: [ACCOUNTING_CORE_AUDIT.md](ACCOUNTING_CORE_AUDIT.md), [ACCOUNTING_ROADMAP.md](ACCOUNTING_ROADMAP.md), [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md), [BUSINESS_WORKFLOWS.md](BUSINESS_WORKFLOWS.md), [CHART_OF_ACCOUNTS_DESIGN.md](CHART_OF_ACCOUNTS_DESIGN.md), [ADVANCES_AND_PREPAYMENTS_DESIGN.md](ADVANCES_AND_PREPAYMENTS_DESIGN.md), [ASSET_MANAGEMENT_DESIGN.md](ASSET_MANAGEMENT_DESIGN.md), [INVENTORY_AND_PROJECT_COSTING_DESIGN.md](INVENTORY_AND_PROJECT_COSTING_DESIGN.md), [PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md](PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md), [BUDGET_MANAGEMENT_DESIGN.md](BUDGET_MANAGEMENT_DESIGN.md), [FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md](FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md), [SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md](SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md).
 
 ## High-Level Roadmap
 
@@ -87,11 +90,12 @@ Details: [ACCOUNTING_CORE_AUDIT.md](ACCOUNTING_CORE_AUDIT.md), [ACCOUNTING_ROADM
 8. ~~Inventory & project costing design~~ (done 2026-11-26; awaiting finance approval + stock/project install).
 9. ~~Payroll & employee accounting design~~ (done 2026-11-26; awaiting finance/legal/HR approval).
 10. ~~Budget management & financial controls design~~ (done 2026-11-26; awaiting finance/legal approval).
-11. **Phase 1 (current)**: CoA/tax approval, advances/assets/inventory/payroll/budget policy sign-off, `project`+`stock`+HR install decisions, accountant access, workflow sign-offs.
-12. **Later (not started)**: implement `asas_analytic_accounting` from the preserved design when approved.
-13. Community financial reports pack.
-14. Native stock/purchase/project pilot, then thin `asas_project_costing` if needed; advances, assets, budgets, payroll, dashboard (roadmap order).
-15. HR processes tied to project delivery and timesheets.
+11. ~~Financial reports & management dashboards design~~ (done 2026-11-26; awaiting finance/legal approval).
+12. **Phase 1 (current)**: CoA/tax approval, advances/assets/inventory/payroll/budget/reports policy sign-off, `project`+`stock`+HR install decisions, accountant access, workflow sign-offs.
+13. **Later (not started)**: implement `asas_analytic_accounting` from the preserved design when approved.
+14. Implement Community financial reports pack (`asas_account_reports`) when approved.
+15. Native stock/purchase/project pilot, then thin `asas_project_costing` if needed; advances, assets, budgets, payroll, dashboard (roadmap order).
+16. HR processes tied to project delivery and timesheets.
 
 `asas_account_base` is **out of roadmap** (deprecated / do not restore).
 

@@ -14,6 +14,8 @@ Design docs (no module folder yet):
 - [../INVENTORY_AND_PROJECT_COSTING_DESIGN.md](../INVENTORY_AND_PROJECT_COSTING_DESIGN.md) — inventory & project costing; module [asas_project_costing.md](asas_project_costing.md) status **design** (thin; after native pilot)
 - [../PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md](../PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md) — payroll & employee accounting; module [asas_payroll_accounting.md](asas_payroll_accounting.md) status **design**
 - [../BUDGET_MANAGEMENT_DESIGN.md](../BUDGET_MANAGEMENT_DESIGN.md) — budgets & financial controls; module [asas_budget_management.md](asas_budget_management.md) status **design**
+- [../FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md](../FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md) — financial statements & dashboards; module [asas_account_reports.md](asas_account_reports.md) status **design**
+- [../SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md](../SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md) — roles, SoD, audit; module [asas_security_access.md](asas_security_access.md) status **design**
 
 Other modules: [../MODULE_REGISTRY.md](../MODULE_REGISTRY.md), [../ACCOUNTING_ROADMAP.md](../ACCOUNTING_ROADMAP.md).
 

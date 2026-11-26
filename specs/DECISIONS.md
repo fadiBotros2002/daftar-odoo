@@ -4,6 +4,32 @@ Architecture and product decisions (lightweight ADR style). Newest first.
 
 ---
 
+## ADR-019 — Security, permissions & audit controls design (native-first; thin `asas_security_access`)
+
+| Field | Value |
+|-------|-------|
+| **Date** | 2026-11-26 |
+| **Status** | proposed (design documented; **not** finance/legal/HR/IT-security-approved) |
+| **Context** | ASAS needs roles, SoD, approval thresholds, period locks, audit visibility, and confidentiality across AR/AP, cash, advances, assets, inventory, payroll, budgets, and reports on Odoo 20 Community. Native `res.groups` / `ir.access` / field `groups=` / multi-company domains / lock-date engine / chatter / restrictive audit trail / hash exist. Community gaps: `group_account_manager` does not imply `group_account_user` (ADR-007/KI-005); no maker-checker ACL split on post; no Closing Lock Dates UI; no Enterprise Approvals/Studio/auditlog. Former grant wizard lived in deleted `asas_account_base` — must not restore (ADR-010). |
+| **Decision** | Adopt [SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md](SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md): (1) **Native-first** security; (2) twelve business roles with privilege packs — never grant `base.group_system` to normal accounting users; (3) SoD via ACL + record rules + state machines + constraints where modules exist, else SOP/detective for core AR/AP pilot (align W-APPR-1); (4) configurable approval matrix with finance-owned thresholds (SEC-THRESH-1); (5) Controller owns locks (W-LOCK-1); (6) thin optional **`asas_security_access`** for role packs/grant UX, matrix, optional lock UI — does **not** reimplement Odoo security engines; (7) do not claim audit trail/hash legally tamper-proof without SEC-AUDIT-1; (8) do not restore `asas_account_base`. Open SEC-* items remain. |
+| **Alternatives considered** | SOP + native groups only; duplicate role logic only inside each feature module; restore `asas_account_base` grant wizard; depend on Enterprise Approvals/Studio |
+| **Consequences** | Roadmap gains security design phase; KI-005 mitigation path clarified without forbidden global imply; matrix #20 added; implementation blocked on SEC-MOD-1/thresholds and domain modules; policies remain unapproved |
+
+---
+
+## ADR-018 — Financial reports & management dashboards design (Community custom; no Enterprise `account_reports`)
+
+| Field | Value |
+|-------|-------|
+| **Date** | 2026-11-26 |
+| **Status** | proposed (design documented; **not** finance/legal-approved) |
+| **Context** | ASAS needs BS, P&L, TB, GL, Partner Ledger, Aged AR/AP, Cash Flow, bank/cash extracts, management profitability/budget boards, and role dashboards on Odoo 20 Community. Community provides AML/analytic pivots, Invoice/Cashflow Analysis, Partner Ledger **list**, `account.report` **definition** models + Generic Tax Report data, and cash-flow **tags**, but **no** Enterprise `account_reports` runner/UI (KI-003). Dashboard soft-links to P&L/Aged are absent gracefully. CoA preserves **999998** / **999999**. Budgets use \(Avail = B - A - C - R - V\) (ADR-017). |
+| **Decision** | Adopt [FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md](FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md): (1) **Custom** `asas_account_reports` statement engine reading posted `account.move.line` (no GL duplicate); (2) management reports separate GL / analytic / commitment / forecast / timesheet layers; (3) CFS **indirect pilot** with explicit classification maps — **not** prefix-only and **not** raw unverified generic tags; (4) treat **999998** (RE) / **999999** (unaffected CYE) per design §5.7 without double-counting profit; (5) `asas_financial_dashboard` remains late Phase 9 consumer of the same services; (6) no Enterprise `account_reports`; do not restore `asas_account_base`. Open RPT-* items remain for finance/legal. |
+| **Alternatives considered** | Spreadsheet-only statements; depend on Enterprise Accounting reports; reimplement full Enterprise OWL report stack on incomplete Community `account.report`; classify cash flow by account code prefixes alone |
+| **Consequences** | Roadmap Phase 3 becomes design-complete; implementation blocked on CoA/maps, RPT-* sign-off, and data volume for management reports (KI-012); matrix #11 remains CUSTOM; policies remain unapproved |
+
+---
+
 ## ADR-017 — Budget management & financial controls design (Community custom; no Enterprise budget)
 
 | Field | Value |

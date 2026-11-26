@@ -11,14 +11,17 @@ Standard Odoo modules are not listed here unless customized via a dedicated cust
 - `asas_account_base` was **intentionally deleted** and **must not be restored**.
 - `asas_analytic_accounting` has a completed **design** document only.
 - `asas_budget_management` has a completed **design** document only (2026-11-26); Enterprise `account_budget` absent.
+- `asas_account_reports` has a completed **design** document only (2026-11-26); Enterprise `account_reports` absent.
+- `asas_security_access` has a completed **design** document only (2026-11-26); thin role/SoD/audit layer — does not restore `asas_account_base`.
 
 ## Registry
 
 | Technical name | Display name | Status | Version | Depends on | Spec |
 |----------------|--------------|--------|---------|------------|------|
 | `asas_account_base` | ASAS Accounting Base | **deprecated** (intentionally deleted; do not restore) | — | — | [modules/asas_account_base.md](modules/asas_account_base.md) |
+| `asas_security_access` | ASAS Security, Permissions & Audit Access | **design** | — | `base`, `account` (proposed) | [SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md](SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md), [modules/asas_security_access.md](modules/asas_security_access.md), ADR-019 |
 | `asas_analytic_accounting` | ASAS Analytic Accounting | **design** | — | `analytic`, `account`, `project` (proposed) | [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md) |
-| `asas_account_reports` | ASAS Accounting Reports | planned | — | `account`, `analytic` (proposed) | roadmap |
+| `asas_account_reports` | ASAS Accounting Reports | **design** | — | `account`, `analytic` (proposed; soft purchase/project/stock/budget/…) | [FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md](FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md), [modules/asas_account_reports.md](modules/asas_account_reports.md), ADR-018 |
 | `asas_cash_bank` | ASAS Cash & Bank | planned (conditional) | — | `account` | roadmap — defer until UX trial |
 | `asas_expenses` | ASAS Expenses | planned (optional/thin) | — | `hr_expense`, `account` | roadmap |
 | `asas_employee_advances` | ASAS Employee Advances | design | [modules/asas_employee_advances.md](modules/asas_employee_advances.md) | `account`, `hr` (+ `hr_expense` integration) | [ADVANCES_AND_PREPAYMENTS_DESIGN.md](ADVANCES_AND_PREPAYMENTS_DESIGN.md), ADR-013 |

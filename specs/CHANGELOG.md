@@ -8,6 +8,34 @@ Format: newest first.
 
 ## 2026-11-26
 
+### Security, permissions & audit controls design (documentation only)
+
+- **What**: Designed ASAS Ventures security on Odoo 20 Community: twelve business roles (System Admin through Internal Auditor); role–permission matrices for native accounting and designed custom modules; SoD conflict matrix (technical vs workflow vs policy); configurable approval matrix placeholders; period lock ownership; audit/chatter/hash controls with explicit **non**-claim of legal tamper-proof status; confidentiality (wage, own advances, project/dept scope); access test cases T-SEC-01..16. Source-verified native groups/`ir.access`/locks/`review_state`/restrictive audit; gaps: no maker-checker ACL on post, no Closing Lock Dates UI, no Enterprise Approvals/Studio/auditlog; `group_account_manager` ≠ full accountant (ADR-007). Proposed thin `asas_security_access` (role packs/matrix/lock UI) — **not** a security-engine rebuild; **do not** restore `asas_account_base`. ADR-019 proposed. Policies **not** finance/legal/HR/IT-security-approved. No modules/DB/code.
+- **Why**: Close Phase 1 gap for access control and audit before implementation; keep Community-native first and avoid over-privileged finance users.
+- **Affected files**:
+  - `custom_addons/specs/SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md` (new)
+  - `custom_addons/specs/modules/asas_security_access.md` (new)
+  - `BUSINESS_WORKFLOWS.md` (actors; WF-SEC-001..003; W-APPR-1/W-LOCK-1/SEC-* links), `DECISIONS.md` (ADR-019), `ACCOUNTING_ROADMAP.md`
+  - `MODULE_REGISTRY.md`, `DATA_MODELS.md`, `ACCOUNTING_FEATURE_MATRIX.md` (#20)
+  - `KNOWN_ISSUES.md` (KI-005/KI-022), `README.md`, `modules/README.md`, `ARCHITECTURE.md`, `PROJECT_OVERVIEW.md`
+  - `CHANGELOG.md`
+- **Affected workflows**: WF-ACC-017; WF-SEC-001..003; cross-links to advances/payroll/budget/asset SoD
+- **Compatibility**: documentation-only
+
+### Financial reports & management dashboards design (documentation only)
+
+- **What**: Designed ASAS Ventures financial statements and management dashboards on Odoo 20 Community: BS, P&L, TB, GL, Journal Report, Partner Ledger, Aged AR/AP, Cash Flow Statement (indirect pilot), bank/cash extracts, tax (legal review pending), management profitability/budget/WIP/advances/assets/inventory/FX reports with explicit GL vs analytic vs commitment vs forecast vs timesheet layers; statement engine reading posted AML (no GL duplicate); careful **999998**/**999999** equity treatment; role dashboards deferred to late `asas_financial_dashboard`; cross-check budget \(Avail = B - A - C - R - V\) and Path 1/2 anti double-count. Source-verified **no** Enterprise `account_reports`; Community pivots/`account.report` defs/Cashflow Analysis ≠ statutory pack. Proposed `asas_account_reports`. ADR-018 proposed. Policies **not** finance/legal-approved. No modules/DB/code; `asas_account_base` not restored.
+- **Why**: Close Phase 1 gap for reporting (KI-003) before implementation; avoid Enterprise report assumptions and cash-flow prefix/tag fallacies.
+- **Affected files**:
+  - `custom_addons/specs/FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md` (new)
+  - `custom_addons/specs/modules/asas_account_reports.md` (new)
+  - `BUSINESS_WORKFLOWS.md` (WF-ACC-007 detail; WF-ACC-017 links), `DECISIONS.md` (ADR-018), `ACCOUNTING_ROADMAP.md`
+  - `MODULE_REGISTRY.md`, `DATA_MODELS.md`, `ACCOUNTING_FEATURE_MATRIX.md` (#11)
+  - `KNOWN_ISSUES.md` (KI-003/KI-011/KI-021), `README.md`, `modules/README.md`, `ARCHITECTURE.md`, `PROJECT_OVERVIEW.md`
+  - `CHANGELOG.md`
+- **Affected workflows**: WF-ACC-007, WF-ACC-017; management cross-links to budget/project/inventory designs
+- **Compatibility**: documentation-only
+
 ### Budget management & financial controls design (documentation only)
 
 - **What**: Designed ASAS Ventures budgeting and financial controls on Odoo 20 Community: company/department/project operating and capital budgets; periods/revisions; original vs current approved; states draft→submit→approve→activate→revise→close; multi-currency inputs with USD control totals; formulas for Actual / Commitment / Received-not-billed / Reserved / Available / Variance / FAC with anti double-counting across PO→receipt→bill→payment→analytic; warn/block controls, exceptions, SoD, access rules; budgets never post GL. Source-verified **no** `account_budget` (Enterprise upsell only). Proposed `asas_budget_management`. ADR-017 proposed. Policies **not** finance/legal-approved. No modules/DB/code; `asas_account_base` not restored.
