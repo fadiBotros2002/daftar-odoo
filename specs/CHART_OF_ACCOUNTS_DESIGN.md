@@ -1,7 +1,7 @@
 # Chart of Accounts Design — ASAS Ventures
 
 **Status**: `design` proposal — **NOT finance-approved**  
-**Date**: 2026-11-26 (QA / conflict resolution same day)  
+**Date**: 2026-11-26 (QA / conflict resolution; live inventory verification same day)  
 **Scope**: Documentation only. No database changes, no modules, no migrations, no restore of `asas_account_base`.  
 **Company**: ASAS Ventures (Syria)  
 **Books currency**: USD (ADR-008); SYP for transactions  
@@ -10,9 +10,13 @@
 
 ### Validation note (important)
 
-This QA pass compares the **proposed** CoA to the **documented 50-account inventory** in §2 (project-confirmed count; reconstructed from Community `generic_coa` + liquidity/utility accounts during the 2026-11-26 design task).
+**Live inventory verification (2026-11-26, read-only):** the `odoo_20` database was freshly checked. `account.account` contains **exactly 50** records. Codes, names, and `account_type` values **match** the documented inventory in §2.3.
 
-**This is not a fresh live-database validation.** A direct `odoo_20` export was attempted earlier and did not complete (DB auth hang). Do **not** treat §2 codes as re-verified against PostgreSQL until a read-only export is attached to this spec.
+Sample codes confirmed present (names/types as in §2.3): `101300` (Accounts Receivable PoS), `101401` (Bank Suspense Account), `101404` (Bank), `212000` (Deferred Revenue), `302000` (Dividends), `611000` (Purchase of Equipments), `612000` (Rent), `630000` (Salary Expenses), `999998` (Accumulated Retained Earnings).
+
+**Working numbering recommendation (pending formal approval):** **Preserve + Add** — keep existing codes; add NEW accounts only on free codes. Ideal renumbering remains **C-NUM-1** and is not the working design.
+
+**Still NOT finance-approved.** Verification of the current 50-account inventory does **not** approve the proposed CoA, NEW accounts, archives, or any migration.
 
 ---
 
@@ -49,7 +53,7 @@ This QA pass compares the **proposed** CoA to the **documented 50-account invent
 
 | Fact | Source |
 |------|--------|
-| `odoo_20` has **50** GL accounts | Project-confirmed decision for this task |
+| `odoo_20` has **50** GL accounts | **Verified live 2026-11-26** (read-only): `account.account` count = 50; codes/names/types match §2.3 |
 | **No** `account.move` records | Project-confirmed |
 | Chart origin | Odoo 20 Community **Generic (Minimal) Chart of Accounts** (`generic_coa`) |
 | Template accounts | `addons/account/data/template/account.account-generic_coa.csv` (**45** rows) |
@@ -64,7 +68,7 @@ This QA pass compares the **proposed** CoA to the **documented 50-account invent
 | B | Auto: Bank Suspense, Outstanding Receipts, Outstanding Payments, Funds in Transit, Bank journal liquidity | 5 |
 | | **Total** | **50** |
 
-Liquidity/utility codes below follow Community generation (`prefix.ljust(digits-1,'0')+'1'` then next free): expected `101401`–`101404`, `101701`. **Confirm on a read-only export before any future migration** if the DB was manually altered. This task did **not** mutate the database.
+Liquidity/utility codes follow Community generation (`prefix.ljust(digits-1,'0')+'1'` then next free): **confirmed live** as `101401`–`101404`, `101701` (and the rest of §2.3). This documentation task did **not** mutate the database.
 
 ### 2.2 Classification legend
 
@@ -143,7 +147,7 @@ Liquidity/utility codes below follow Community generation (`prefix.ljust(digits-
 
 ### 2.5 QA — conflicts found and resolutions (2026-11-26)
 
-Inventory basis: **documented §2.3 list** (not a fresh DB dump).
+Inventory basis: **§2.3 list**, subsequently **re-verified live** on `odoo_20` (2026-11-26, read-only; 50 accounts; codes/names/types match).
 
 #### A. Exact code collisions (proposed NEW/repurpose vs existing different purpose)
 
@@ -227,7 +231,7 @@ Inventory basis: **documented §2.3 list** (not a fresh DB dump).
 
 - Codes are **6 digits**.
 - **Do not** encode department or project in the GL code.
-- **Working design** = preserve existing + add free codes. **Ideal ASAS band** (111000, 710000, …) = C-NUM-1 only.
+- **Working numbering recommendation (pending formal approval):** **Preserve + Add** — preserve existing codes; add free NEW codes only. **Ideal ASAS band** (111000, 710000, …) = C-NUM-1 only (not applied until explicitly approved).
 
 ---
 
@@ -504,8 +508,8 @@ Fiscal country on company is currently generic/`base.us` from `generic_coa` — 
 
 | Step | Action | Risk |
 |------|--------|------|
-| 0 | Finance approves this design (ADR-012 / open decisions) | Without approval, do not change DB |
-| 1 | Read-only export of current 50 accounts + company defaults + journals | Confirm liquidity codes |
+| 0 | Finance approves this design (ADR-012 / open decisions) | Without approval, do not change DB — inventory verification alone is not approval |
+| 1 | Read-only re-check of current 50 accounts + company defaults + journals before cutover | **Account inventory verified 2026-11-26**; still re-check defaults/journals immediately before any future migration |
 | 2 | Because **zero moves**, preferred path: rename/recode/archive in place **or** rebuild chart on a disposable DB and replace | Recode in place is feasible only with no moves and careful default remaps |
 | 3 | Create NEW accounts; map EXISTING; set `active=False` on ARCHIVE | Never delete accounts referenced by journals/defaults |
 | 4 | Repoint company defaults, journals, products, taxes | Broken defaults block posting |
@@ -537,8 +541,8 @@ Fiscal country on company is currently generic/`base.us` from `generic_coa` — 
 
 | ID | Decision | Options | Recommendation |
 |----|----------|---------|----------------|
-| **ADR-012** | Adopt this CoA design as working baseline | Accept / accept with edits / reject | Accept as **management** baseline pending Syrian accountant review |
-| C-NUM-1 | Full renumber to ideal ASAS bands vs preserve codes + add-only | Preserve+add (working) / staged renumber / full renumber | **Preserve + add** until migration explicitly approved; §4.10 is optional |
+| **ADR-012** | Adopt this CoA design as working baseline | Accept / accept with edits / reject | Accept as **management** baseline pending Syrian accountant review — **still not finance-approved** (inventory verified ≠ design approved) |
+| C-NUM-1 | Full renumber to ideal ASAS bands vs preserve codes + add-only | Preserve+add (working) / staged renumber / full renumber | **Preserve + Add** as the **working recommendation**, pending formal approval; §4.10 is optional migration-only |
 | C-TAX-1..2 | Tax accounts & fiscal country | Accountant-defined | Mandatory before go-live |
 | C-REV-1 | Construction recognition | Invoice-based only vs WIP/% completion | Invoice-based for pilot; WIP accounts reserved |
 | C-INV-1 | Inventory accounts active? | Keep / archive | Archive until inventory process starts |
@@ -581,4 +585,5 @@ Fiscal country on company is currently generic/`base.us` from `generic_coa` — 
 | Date | Change |
 |------|--------|
 | 2026-11-26 | Initial CoA design from `generic_coa` reconstruction (50 accounts), ASAS proposed chart, mapping, open finance decisions. Documentation only; not finance-approved. |
-| 2026-11-26 | **QA / conflict resolution**: documented exact collisions (101300 cash vs PoS AR; 212000 employee payables vs deferred revenue; 302000 RE vs dividends; 611000/612000 rent/salary swaps); revised working design to preserve existing codes + free NEW codes; separated C-NUM-1 migration map; not a fresh DB validation; still **not finance-approved**. |
+| 2026-11-26 | **QA / conflict resolution**: documented exact collisions (101300 cash vs PoS AR; 212000 employee payables vs deferred revenue; 302000 RE vs dividends; 611000/612000 rent/salary swaps); revised working design to preserve existing codes + free NEW codes; separated C-NUM-1 migration map; still **not finance-approved**. |
+| 2026-11-26 | **Live inventory verification (read-only):** `odoo_20` `account.account` = 50; codes/names/types match §2.3 (incl. 101300, 101401, 212000, 302000, 611000, 612000, 630000, 999998). Working numbering recommendation remains **Preserve + Add**, pending formal approval. Still **NOT finance-approved**. |

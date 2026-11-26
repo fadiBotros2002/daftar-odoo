@@ -8,6 +8,13 @@ Format: newest first.
 
 ## 2026-11-26
 
+### CoA live inventory verification (documentation only)
+
+- **What**: Recorded a fresh read-only verification of `odoo_20`: `account.account` = **50** records; codes, names, and types match the documented inventory (samples include `101300`, `101401`, `212000`, `302000`, `611000`, `612000`, `630000`, `999998`). Updated KI-015 accordingly. Working numbering recommendation remains **Preserve + Add**, pending formal approval. CoA design stays **NOT finance-approved**. No DB/module/config changes.
+- **Why**: Close the inventory-freshness gap before any future migration planning; keep design status honest.
+- **Affected files**: `CHART_OF_ACCOUNTS_DESIGN.md`, `KNOWN_ISSUES.md` (KI-015), `CHANGELOG.md`
+- **Compatibility**: documentation-only
+
 ### CoA QA — code conflict resolution (documentation only)
 
 - **What**: Validated proposed CoA against the **documented** 50-account inventory (not a fresh `odoo_20` DB export). Fixed hard collisions: `101300` PoS AR vs proposed SYP cash → cash **101510**; `212000` deferred revenue vs employee payables → employee **214000/214100**; blocked RE→`302000` while Dividends lives there; blocked rent/salary swaps onto `611000`/`612000`. Working design now **preserves existing codes** + adds free NEW codes; ideal renumber map is C-NUM-1 only. Still **not finance-approved**.
