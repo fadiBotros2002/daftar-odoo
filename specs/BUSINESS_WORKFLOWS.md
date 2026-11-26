@@ -61,6 +61,13 @@ Full design: [CHART_OF_ACCOUNTS_DESIGN.md](CHART_OF_ACCOUNTS_DESIGN.md) (ADR-012
 | 619100 | Loss on Disposal / Write-off | Expense | Asset disposal/write-off |
 | 619200 | Impairment Loss — Fixed Assets | Expense | Impairment |
 | 611000 | Tools & Minor Equipment Expensed | Expense | Below capitalization threshold |
+| 110100 | Inventory Valuation | Current asset | Stock BS (WF-INV-*) |
+| 110200 | Inventory Variation | Current asset | Periodic closing |
+| 110500 | Project WIP | Current asset | Optional C-REV-1 |
+| 511000 | Direct Project Materials | Cost of revenue | Materials to jobs |
+| 511500 | Inventory Adjustments & Scrap | Cost of revenue | Shrinkage (NEW proposed) |
+| 512000–514000 | Labor / Subcon / Other direct | Cost of revenue | Project costs |
+| 519000 | WIP / COR Clearing | Cost of revenue | Optional |
 
 Codes are a **management CoA proposal** pending finance/Syrian accountant approval. Examples use USD books; SYP document amounts convert at the rate on the move date.
 
@@ -72,16 +79,21 @@ Codes are a **management CoA proposal** pending finance/Syrian accountant approv
 |----|----------|--------|--------|----------------|
 | WF-PROJ-001 | Create engagement/project and analytic structure (optional responsible department) | PM, Finance | planned | `project` (+ optional seed/`asas_analytic_accounting`; department via native plan column) |
 | WF-PROJ-002 | Plan tasks/phases and assign resources | PM, Team leads | planned | `project` |
-| WF-PROJ-003 | Timesheet / progress capture | Employees, PM | planned | TBD |
-| WF-PROJ-004 | Project costing vs budget | PM, Finance | planned | analytic + `asas_budget_management` (planned) |
+| WF-PROJ-003 | Timesheet / progress capture | Employees, PM | design (native `hr_timesheet` when installed) | `hr_timesheet`, `project` |
+| WF-PROJ-004 | Project costing vs budget / margin — see detail below | PM, Finance | design (mixed) | analytic + optional `asas_project_costing` + `asas_budget_management` |
+| WF-PROJ-005 | WIP capitalize & release (optional; C-REV-1) | Controller, Accounting | design (policy-gated) | native JE ± thin `asas_project_costing` |
 
 ## Domain: Purchasing & Inventory
 
+Detail: [INVENTORY_AND_PROJECT_COSTING_DESIGN.md](INVENTORY_AND_PROJECT_COSTING_DESIGN.md) (ADR-015). Runtime: stock/purchase/project **uninstalled** on `odoo_20` (source present).
+
 | ID | Workflow | Actors | Status | Owning modules |
 |----|----------|--------|--------|----------------|
-| WF-PUR-001 | Project-linked purchase request → RFQ → PO | Requestor, Purchase, PM | planned | TBD |
-| WF-INV-001 | Receive materials to stock or project location | Warehouse, Site | planned | TBD |
-| WF-INV-002 | Issue materials to project / job | Warehouse, Site | planned | TBD |
+| WF-PUR-001 | Project-linked purchase request → RFQ → PO — see detail below | Requestor, Purchase, PM | design (native) | `purchase`, `project_purchase` |
+| WF-INV-001 | Receive materials to stock — see detail below | Warehouse, Purchase | design (native) | `stock`, `purchase_stock`, `stock_account` |
+| WF-INV-002 | Issue materials to project / job — see detail below | Warehouse, Site, PM | design (native + config) | `stock`, `project_stock`, `project_stock_account` |
+| WF-INV-003 | Returns, adjustments, scrap | Warehouse, Controller | design (native) | `stock`, `stock_account` |
+| WF-INV-004 | Period inventory valuation close & GL reconcile | Accounting Manager | design (native) | `stock_account`, `account` |
 
 ---
 
@@ -630,6 +642,46 @@ See expanded accounting sections WF-ACC-003, WF-ANA-005, and design §6. WF-ANA-
 
 ---
 
+### WF-PUR-001 — Project-linked purchase → PO
+
+- **Status**: design (**native** `purchase` + `project_purchase`; apps uninstalled on `odoo_20`)
+- **Business intent**: Buy materials/services for a project with analytic defaults; distinguish warehouse replenishment vs direct project expense.
+- **Actors**: Requestor → Purchase → PM (project confirm) → Approver (threshold) → Accountant (bill).
+- **Native**: `purchase.order.project_id`; line `analytic_distribution` merged from project plans; bill posts analytic on expense/valuation lines.
+- **GL**: Commitment = no JE; bill → **110100** (perpetual storable) or **511000/513000/514000** (direct) / Cr **211000**.
+- **Spec links**: [INVENTORY_AND_PROJECT_COSTING_DESIGN.md](INVENTORY_AND_PROJECT_COSTING_DESIGN.md) §3–4; ADR-015
+
+### WF-INV-001 / WF-INV-002 — Receive & issue to project
+
+- **Status**: design (**native** stock + `project_stock_account` config)
+- **Receive (001)**: PO → incoming picking; move **value** in USD; JE depends on INV-VAL-1 (periodic vs perpetual).
+- **Issue (002)**: Picking with `project_id`; enable picking type **`analytic_costs`** → `account.analytic.line` from move value. GL consumption Dr **511000** / Cr **110100** when perpetual + location valuation account set.
+- **Double-cost rule**: Do not expense on bill **and** issue analytic for the same goods (Path 1 vs Path 2).
+- **Illustrative**: Issue $2,000 → analytic −2,000 on project; optional Dr 511000 / Cr 110100.
+- **Spec links**: Inventory design §3.4, §5.2–5.4; KI-012
+
+### WF-INV-003 / WF-INV-004 — Scrap/adjust & valuation close
+
+- **003**: Scrap/adjust via inventory loss location; perpetual → Dr **511500** (proposed) / Cr **110100**.
+- **004**: Period close `action_close_stock_valuation`; reconcile stock value to **110100/110200**; lock dates (W-LOCK-1).
+- **Spec links**: Inventory design §3.3, §5.5; INV-VAL-1
+
+### WF-PROJ-004 — Project costing vs budget / margin
+
+- **Status**: design (analytic **native**; margin/budget **custom**)
+- **Cost inputs**: Materials (issue AAL or bill), labor (timesheet AAL; GL later), subcon/expenses (bills), overhead (WF-ANA-005).
+- **Commitments**: Open PO (no GL). **Actuals**: posted docs + analytic lines.
+- **Reports**: Analytic Items native; structured cost sheet/margin → optional `asas_project_costing`; budget → `asas_budget_management`.
+- **Spec links**: Inventory design §4, §9; KI-013
+
+### WF-PROJ-005 — WIP capitalize & release (optional)
+
+- **Status**: design (**policy-gated** on C-REV-1); default pilot = **no WIP** (invoice-based revenue).
+- **If approved**: reclass costs to **110500**; release via **519000**/COR when revenue recognized — method **not invented**.
+- **Spec links**: Inventory design §5.8; CoA C-REV-1
+
+---
+
 ## Domain: HR
 
 | ID | Workflow | Actors | Status | Owning modules |
@@ -649,11 +701,13 @@ See expanded accounting sections WF-ACC-003, WF-ANA-005, and design §6. WF-ANA-
 | P3 | Sale/purchase/bank/cash/general journals; payment methods; transfer + FX accounts | Config pending |
 | P4 | Analytic Accounting enabled; Project Plan intact; Departments plan + starter accounts | Design ready; not configured in this task |
 | P5 | Accountant access path (`group_account_user`) without forbidden global imply | Open (KI-005, ADR-007/010) |
-| P6 | Decide use of Odoo `project` (+ install `project` / `project_account` on `odoo_20`) | Open (KI-012); **not currently installed** per project decision |
+| P6 | Decide use of Odoo `project` (+ install `project` / `project_account` on `odoo_20`) | Open (KI-012); **uninstalled** (re-verified 2026-11-26) — **required** for inventory/project costing bridges (ADR-015) |
 | P7 | Install/configure `hr_expense` if reimbursements in scope for pilot | Process decision |
 | P8 | Dual-control / approval matrix policy (W-APPR-1) | Open |
 | P9 | Shared-cost method for first close (A vs B) and whether driver engine needed (D5) | Recommended: native A/B first |
 | P10 | Do **not** restore `asas_account_base` | Accepted (ADR-010) |
+| P11 | Inventory go-live: install `stock`/`stock_account`/`purchase`/`purchase_stock` + INV-VAL-1/INV-COST-1 | Open (ADR-015); all **uninstalled** on `odoo_20` (2026-11-26) |
+| P12 | C-REV-1 before any WIP automation (WF-PROJ-005) | Open |
 
 ---
 

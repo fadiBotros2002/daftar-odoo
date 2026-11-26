@@ -4,6 +4,19 @@ Architecture and product decisions (lightweight ADR style). Newest first.
 
 ---
 
+## ADR-015 — Inventory management & project cost accounting design (Community-native first)
+
+| Field | Value |
+|-------|-------|
+| **Date** | 2026-11-26 |
+| **Status** | proposed (design documented; **not** finance/legal-approved) |
+| **Context** | ASAS needs warehouse materials, USD inventory valuation, project material issues, and project cost/margin visibility. Odoo 20 Community ships `stock`/`stock_account` (periodic & perpetual; AVCO/FIFO/standard; move-value model — **no** `stock.valuation.layer`), `purchase`/`purchase_stock`, and project bridges (`project_purchase`, `project_stock`, `project_stock_account` analytic costs). On runtime `odoo_20` these apps are **uninstalled** (KI-012). Community `project_account` does **not** implement a profitability pack (KI-013). Enterprise budget/profitability absent. CoA reserves **110100/110200/110500** and NEW **511xxx** (ADR-012). |
+| **Decision** | Adopt [INVENTORY_AND_PROJECT_COSTING_DESIGN.md](INVENTORY_AND_PROJECT_COSTING_DESIGN.md): (1) **Native-first** inventory & procurement & project material analytic (install/configure stock+purchase+project bridges when approved); (2) prevent double costing via Path 1 (stock then issue) vs Path 2 (direct bill) SOP; (3) thin optional **`asas_project_costing`** only for cost sheet/margin, config defaults, and WIP helpers **if** C-REV-1 requires — after native pilot (PC-MOD-1); (4) budgets remain `asas_budget_management`; (5) revise C-INV-1 lean toward **keep** inventory accounts when stock go-live approved; (6) do not rebuild stock/analytic/GL; do not restore `asas_account_base`. Open INV-* / C-REV-1 remain for finance. |
+| **Alternatives considered** | Spreadsheet-only inventory; force Enterprise Accounting; custom stock engine; always expense materials (no warehouse); build full WIP/% completion before pilot |
+| **Consequences** | Roadmap gains inventory/project-cost design phase; implementation blocked on CoA, KI-012 Project install, INV-VAL-1/INV-COST-1; custom module deferred until native pilot proves gaps |
+
+---
+
 ## ADR-014 — Fixed asset management & depreciation design (Community custom)
 
 | Field | Value |

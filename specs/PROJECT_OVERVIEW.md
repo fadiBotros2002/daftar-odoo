@@ -57,6 +57,7 @@ Custom ERP for **ASAS Ventures**, a Syrian company spanning:
 | Chart of Accounts | Design proposal 2026-11-26 in [CHART_OF_ACCOUNTS_DESIGN.md](CHART_OF_ACCOUNTS_DESIGN.md); **not finance-approved** |
 | Advances & prepayments | Design proposal 2026-11-26; **not finance/legal-approved** |
 | Fixed assets & depreciation | Design proposal 2026-11-26 in [ASSET_MANAGEMENT_DESIGN.md](ASSET_MANAGEMENT_DESIGN.md); **not finance/legal-approved** |
+| Inventory & project costing | Design proposal 2026-11-26 in [INVENTORY_AND_PROJECT_COSTING_DESIGN.md](INVENTORY_AND_PROJECT_COSTING_DESIGN.md); stock/project apps **uninstalled** on `odoo_20`; **not finance/legal-approved** |
 
 ## Accounting Snapshot (from audit)
 
@@ -68,8 +69,9 @@ Custom ERP for **ASAS Ventures**, a Syrian company spanning:
 | Bank recon widget | Not present (engine/models yes) |
 | Syria CoA localization | Not present |
 | Fixed assets / budgets / payroll | Not present in Community; assets & advances **designed** (not coded) |
+| Inventory / project material costing | Community `stock*`/`purchase*`/`project_*` **in source**, **uninstalled** on `odoo_20`; design ADR-015 |
 
-Details: [ACCOUNTING_CORE_AUDIT.md](ACCOUNTING_CORE_AUDIT.md), [ACCOUNTING_ROADMAP.md](ACCOUNTING_ROADMAP.md), [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md), [BUSINESS_WORKFLOWS.md](BUSINESS_WORKFLOWS.md), [CHART_OF_ACCOUNTS_DESIGN.md](CHART_OF_ACCOUNTS_DESIGN.md), [ADVANCES_AND_PREPAYMENTS_DESIGN.md](ADVANCES_AND_PREPAYMENTS_DESIGN.md), [ASSET_MANAGEMENT_DESIGN.md](ASSET_MANAGEMENT_DESIGN.md).
+Details: [ACCOUNTING_CORE_AUDIT.md](ACCOUNTING_CORE_AUDIT.md), [ACCOUNTING_ROADMAP.md](ACCOUNTING_ROADMAP.md), [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md), [BUSINESS_WORKFLOWS.md](BUSINESS_WORKFLOWS.md), [CHART_OF_ACCOUNTS_DESIGN.md](CHART_OF_ACCOUNTS_DESIGN.md), [ADVANCES_AND_PREPAYMENTS_DESIGN.md](ADVANCES_AND_PREPAYMENTS_DESIGN.md), [ASSET_MANAGEMENT_DESIGN.md](ASSET_MANAGEMENT_DESIGN.md), [INVENTORY_AND_PROJECT_COSTING_DESIGN.md](INVENTORY_AND_PROJECT_COSTING_DESIGN.md).
 
 ## High-Level Roadmap
 
@@ -80,11 +82,11 @@ Details: [ACCOUNTING_CORE_AUDIT.md](ACCOUNTING_CORE_AUDIT.md), [ACCOUNTING_ROADM
 5. ~~Chart of Accounts design proposal~~ (done 2026-11-26; **awaiting finance approval**).
 6. ~~Advances & prepayments design~~ (done 2026-11-26; awaiting finance/legal approval).
 7. ~~Fixed assets & depreciation design~~ (done 2026-11-26; awaiting finance/legal approval).
-8. **Phase 1 (current)**: CoA/tax approval, advances/assets policy sign-off, `project` app fit, accountant access approach, workflow sign-offs W-APPR-1 / W-FX-1 / W-OH-1 / W-LOCK-1.
-9. **Later (not started)**: implement `asas_analytic_accounting` from the preserved design when approved.
-10. Community financial reports pack.
-11. Implement advances, assets, budgets, payroll accounting, dashboard (ordered in accounting roadmap).
-12. Purchase/inventory adaptations for site and project material flows.
+8. ~~Inventory & project costing design~~ (done 2026-11-26; awaiting finance approval + stock/project install).
+9. **Phase 1 (current)**: CoA/tax approval, advances/assets/inventory policy sign-off, `project`+`stock` install decisions, accountant access, workflow sign-offs.
+10. **Later (not started)**: implement `asas_analytic_accounting` from the preserved design when approved.
+11. Community financial reports pack.
+12. Native stock/purchase/project pilot, then thin `asas_project_costing` if needed; advances, assets, budgets, payroll, dashboard (roadmap order).
 13. HR processes tied to project delivery and timesheets.
 
 `asas_account_base` is **out of roadmap** (deprecated / do not restore).

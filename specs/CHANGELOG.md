@@ -8,6 +8,20 @@ Format: newest first.
 
 ## 2026-11-26
 
+### Inventory management & project cost accounting design (documentation only)
+
+- **What**: Designed ASAS Ventures inventory lifecycle (masters, warehouses, receipts/issues/returns/adjustments/scrap), Odoo 20 Community valuation (periodic/perpetual; AVCO/FIFO/standard; **no** `stock.valuation.layer` — move values), project material Path 1/2 with anti double-costing, project cost categories (materials/labor/subcon/OH), WIP/billing/margin distinctions, and 10 illustrative USD journals mapped to EXISTING **110100/110200/110500** + NEW **511xxx/511500**. Source-verified stock/purchase/project bridges; runtime **uninstalled** on `odoo_20`. Justified thin deferred `asas_project_costing` (margin/WIP helpers only). ADR-015 proposed. Policies **not** finance-approved. No modules/DB/code; `asas_account_base` not restored.
+- **Why**: Close Phase 1 gap for inventory and project costing before implementation; keep Community-native first.
+- **Affected files**:
+  - `custom_addons/specs/INVENTORY_AND_PROJECT_COSTING_DESIGN.md` (new)
+  - `custom_addons/specs/modules/asas_project_costing.md` (new)
+  - `BUSINESS_WORKFLOWS.md`, `DECISIONS.md` (ADR-015), `ACCOUNTING_ROADMAP.md`
+  - `MODULE_REGISTRY.md`, `DATA_MODELS.md`, `ACCOUNTING_FEATURE_MATRIX.md` (#17–18)
+  - `KNOWN_ISSUES.md` (KI-012/KI-018), `CHART_OF_ACCOUNTS_DESIGN.md`, `README.md`, `modules/README.md`, `ARCHITECTURE.md`, `PROJECT_OVERVIEW.md`
+  - `CHANGELOG.md`
+- **Affected workflows**: WF-PUR-001, WF-INV-001..004, WF-PROJ-003..005; cross-links WF-ACC-001/002/014/016/019, WF-ANA-005
+- **Compatibility**: documentation-only
+
 ### Fixed asset management & depreciation design (documentation only)
 
 - **What**: Designed ASAS Ventures PPE lifecycle on Odoo 20 Community: registration, capitalization (bill/opening), straight-line depreciation, assignment/transfer, improvements, impairment, disposal/sale/write-off, and reporting. Source-verified **no** `account_asset` in Community (only `asset_fixed` / `expense_depreciation` account types + manual JE/bills). Documented GL mapping to working CoA **151xxx / 152xxx / 619000** plus NEW free **451000 / 619100 / 619200**, illustrative USD journals, IAS 16/36 vs Syrian statutory split (no invented tax lives), proposed `asas.asset*` data model, UI/menus, security/SoD, cron/posting controls, tests/UAT, and open FA-* decisions. ADR-014 proposed. Policies remain **not** finance/legal-approved. No modules/DB/code; `asas_account_base` not restored.

@@ -24,6 +24,7 @@ Standard Odoo models appear only when customized or central to a documented work
 | `asas.asset.depreciation.line` | `asas_asset_management` | New (proposed) | Depreciation schedule lines ↔ moves | **design** (not coded) |
 | `asas.asset.event` | `asas_asset_management` | New (proposed, optional) | Transfer / maintenance / disposal log | **design** (not coded) |
 | `asas.asset.location` | `asas_asset_management` | New (proposed, optional) | Physical locations | **design** (not coded) |
+| `asas.project.wip.move` | `asas_project_costing` | New (proposed, optional) | WIP capitalize/release helper (C-REV-1 only) | **design** (not coded; deferred) |
 | `asas.grant.accounting.access.wizard` | `asas_account_base` | New (transient) | Historical only | **deprecated** (module deleted) |
 
 ## Inherited / Extended Models
@@ -51,9 +52,13 @@ sale/purchase down payments (native) ──► account.move (212000 / 112000)
 asas.asset.category (design) ──► account.account (gross / accum / expense)
 asas.asset (design) ──► asas.asset.category / hr.employee / account.move
 asas.asset.depreciation.line (design) ──► asas.asset / account.move
+
+purchase.order (native) ──project_id──► project.project
+stock.picking (native) ──project_id──► project.project
+stock.move (native) ──analytic_account_line_ids──► account.analytic.line  (when analytic_costs)
 ```
 
-No custom relationships implemented in code yet. Designs: [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md), [ADVANCES_AND_PREPAYMENTS_DESIGN.md](ADVANCES_AND_PREPAYMENTS_DESIGN.md), [ASSET_MANAGEMENT_DESIGN.md](ASSET_MANAGEMENT_DESIGN.md).
+No custom relationships implemented in code yet. Designs: [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md), [ADVANCES_AND_PREPAYMENTS_DESIGN.md](ADVANCES_AND_PREPAYMENTS_DESIGN.md), [ASSET_MANAGEMENT_DESIGN.md](ASSET_MANAGEMENT_DESIGN.md), [INVENTORY_AND_PROJECT_COSTING_DESIGN.md](INVENTORY_AND_PROJECT_COSTING_DESIGN.md).
 
 When models exist, document:
 
@@ -84,6 +89,10 @@ Source-verified 2026-11-23. Full detail: [ACCOUNTING_CORE_AUDIT.md](ACCOUNTING_C
 | `bill.to.po.wizard` / PO `is_downpayment` | `purchase` | Link vendor bill lines as PO down payments |
 | `project.project` (`account_id` + other plan columns via mixin) | `project` | Project ↔ Project Plan analytic; optional Departments column when plan exists |
 | `project_account` helpers | `project_account` | Analytic Items action on project (Community; not a P&L pack) |
+| `stock.*` / `stock_account` | Inventory | Warehouses, moves, Odoo 20 move valuation (no SVL) |
+| `purchase.*` / `purchase_stock` | Procurement | PO, receipts, bills |
+| `project_purchase` / `project_stock` / `project_stock_account` | Bridges | PO/picking ↔ project; analytic costs flag |
+| `hr_timesheet` (analytic lines) | Labor | Analytic cost from hourly cost; no payroll GL |
 
 ## Update Rule
 

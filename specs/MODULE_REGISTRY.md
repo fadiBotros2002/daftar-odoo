@@ -23,6 +23,7 @@ Standard Odoo modules are not listed here unless customized via a dedicated cust
 | `asas_employee_advances` | ASAS Employee Advances | design | [modules/asas_employee_advances.md](modules/asas_employee_advances.md) | `account`, `hr` (+ `hr_expense` integration) | [ADVANCES_AND_PREPAYMENTS_DESIGN.md](ADVANCES_AND_PREPAYMENTS_DESIGN.md), ADR-013 |
 | `asas_payroll_accounting` | ASAS Payroll Accounting | planned | — | `account` + future payroll | roadmap |
 | `asas_asset_management` | ASAS Asset Management | **design** | — | `account`, `analytic`, `mail` (+ optional `hr`) | [ASSET_MANAGEMENT_DESIGN.md](ASSET_MANAGEMENT_DESIGN.md), [modules/asas_asset_management.md](modules/asas_asset_management.md), ADR-014 |
+| `asas_project_costing` | ASAS Project Costing | **design** (thin; after native pilot) | — | `account`, `analytic`, `project` (+ optional stock/purchase bridges) | [INVENTORY_AND_PROJECT_COSTING_DESIGN.md](INVENTORY_AND_PROJECT_COSTING_DESIGN.md), [modules/asas_project_costing.md](modules/asas_project_costing.md), ADR-015 |
 | `asas_budget_management` | ASAS Budget Management | planned | — | `asas_analytic_accounting` | roadmap |
 | `asas_financial_dashboard` | ASAS Financial Dashboard | planned | — | reports + analytic | roadmap |
 
@@ -38,7 +39,11 @@ Do **not** list `asas_account_base` as a dependency of new modules.
 | `contacts` | Partner directory UI |
 | `hr` | Employees, HR departments (org only; not analytic costing masters) |
 | `hr_expense` | Employee expenses → accounting |
-| `project` / `project_account` | Project masters ↔ Project Plan analytic; Departments plan column native on project; Analytic Items bridge (**source OK; verify ASAS uses Project app — KI-012**) |
+| `project` / `project_account` | Project masters ↔ Project Plan analytic; Departments plan column native on project; Analytic Items bridge (**source OK; uninstalled on `odoo_20` — KI-012**) |
+| `stock` / `stock_account` | Warehouse ops + Odoo 20 valuation (periodic/perpetual; AVCO/FIFO/standard; move values — no SVL) | **source OK; uninstalled** |
+| `purchase` / `purchase_stock` | PO, receipts, bills for stock | **source OK; uninstalled** |
+| `project_purchase` / `project_stock` / `project_stock_account` | PO/picking ↔ project; analytic costs on picking types | **source OK; uninstalled** |
+| `hr_timesheet` | Labor analytic (no payroll GL) | **source OK; uninstalled** |
 
 ## How to Register a Module
 

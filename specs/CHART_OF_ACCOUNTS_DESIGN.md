@@ -6,7 +6,7 @@
 **Company**: ASAS Ventures (Syria)  
 **Books currency**: USD (ADR-008); SYP for transactions  
 **Engine**: Odoo 20 Community `account` + `analytic`  
-**Related**: [BUSINESS_WORKFLOWS.md](BUSINESS_WORKFLOWS.md), [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md), [ASSET_MANAGEMENT_DESIGN.md](ASSET_MANAGEMENT_DESIGN.md), [DECISIONS.md](DECISIONS.md) (ADR-003, ADR-008, ADR-009, ADR-010, ADR-011, ADR-012, ADR-014), [ACCOUNTING_ROADMAP.md](ACCOUNTING_ROADMAP.md)
+**Related**: [BUSINESS_WORKFLOWS.md](BUSINESS_WORKFLOWS.md), [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md), [ASSET_MANAGEMENT_DESIGN.md](ASSET_MANAGEMENT_DESIGN.md), [INVENTORY_AND_PROJECT_COSTING_DESIGN.md](INVENTORY_AND_PROJECT_COSTING_DESIGN.md), [DECISIONS.md](DECISIONS.md) (ADR-003, ADR-008, ADR-009, ADR-010, ADR-011, ADR-012, ADR-014, ADR-015), [ACCOUNTING_ROADMAP.md](ACCOUNTING_ROADMAP.md)
 
 ### Validation note (important)
 
@@ -274,9 +274,9 @@ Inventory basis: **§2.3 list**, subsequently **re-verified live** on `odoo_20` 
 | 111600 | Employee Receivables — Other | ذمم موظفين أخرى | `asset_receivable` | Other employee dues | NEW (free) | WF-ACC-008 | No | |
 | 122000 | Related Party Receivables | ذمم أطراف ذات علاقة | `asset_receivable` | Owners/affiliates | EXISTING-RENAME REVIEW | — | No | Was Owner's Current Account |
 | 112000 | Advances to Suppliers | دفعات مقدمة للموردين | `asset_prepayments` | Vendor prepayments | NEW (free) | WF-ACC-001/013 | Optional | |
-| 110100 | Inventory | المخزون | `asset_current` | Stock valuation | EXISTING-RENAME REVIEW | WF-INV-* | Optional | MIGRATE-ONLY → 113000 |
-| 110200 | Inventory Variation | تغيّر المخزون | `asset_current` | Contra/variation | EXISTING-RENAME REVIEW | | No | |
-| 110500 | Project Work in Progress | أعمال تحت التنفيذ — مشاريع | `asset_current` | Contract/project WIP | EXISTING-RENAME | WF-PROJ-004 | Yes (project) | Recognition method TBD |
+| 110100 | Inventory | المخزون | `asset_current` | Stock valuation | EXISTING-RENAME REVIEW | WF-INV-* | Optional | Keep when C-INV-1/ADR-015 stock go-live; MIGRATE-ONLY → 113000 |
+| 110200 | Inventory Variation | تغيّر المخزون | `asset_current` | Periodic closing / variation | EXISTING-RENAME REVIEW | WF-INV-004 | No | Odoo 20 periodic valuation |
+| 110500 | Project Work in Progress | أعمال تحت التنفيذ — مشاريع | `asset_current` | Contract/project WIP | EXISTING-RENAME | WF-PROJ-005 | Yes (project) | Only if C-REV-1 adopts WIP; else idle |
 | 110400 | Production / WIP Overhead Clearing | تكاليف إنتاج وسيطة | `asset_current` | Optional manufacturing clearing | EXISTING-RENAME REVIEW | | Optional | Archive if unused |
 | 131000 | Recoverable Input Tax | ضريبة قابلة للاسترداد | `asset_current` | Input/recoverable tax | EXISTING-RENAME REVIEW | Tax setup | No | **Syrian accountant** |
 | 132000 | Tax Receivable | ضرائب مدينة / مستحقة على الغير | `asset_receivable` | Tax receivable | EXISTING-RENAME REVIEW | | No | **Syrian accountant** |
@@ -335,11 +335,12 @@ Inventory basis: **§2.3 list**, subsequently **re-verified live** on `odoo_20` 
 
 | Code | English | Arabic | Type | Purpose | Status | Workflows | Analytic | Assumptions |
 |------|---------|--------|------|---------|--------|-----------|----------|-------------|
-| 511000 | Direct Project Materials | مواد مباشرة للمشاريع | `expense_direct_cost` | Materials to jobs | NEW (split 500000) | WF-ACC-001, 014 | **Yes** | |
-| 512000 | Direct Project Labor | أجور مباشرة للمشاريع | `expense_direct_cost` | Labor charged to jobs | NEW | WF-ACC-011/014 | **Yes** | Allocation basis TBD |
+| 511000 | Direct Project Materials | مواد مباشرة للمشاريع | `expense_direct_cost` | Materials to jobs | NEW (split 500000) | WF-ACC-001, 014, WF-INV-002 | **Yes** | Stock issue or direct bill — [INVENTORY_AND_PROJECT_COSTING_DESIGN.md](INVENTORY_AND_PROJECT_COSTING_DESIGN.md) |
+| 511500 | Inventory Adjustments & Scrap | تسويات وأتلاف مخزون | `expense_direct_cost` | Shrinkage/scrap/adjust | NEW (free) | WF-INV-003 | Optional | INV-SCRAP-1 |
+| 512000 | Direct Project Labor | أجور مباشرة للمشاريع | `expense_direct_cost` | Labor charged to jobs | NEW | WF-ACC-011/014 | **Yes** | Allocation basis TBD; timesheet analytic may precede GL |
 | 513000 | Subcontractor Costs | تكاليف مقاولين من الباطن | `expense_direct_cost` | Subcontracts | NEW | WF-ACC-001 | **Yes** | |
-| 514000 | Other Direct Project Costs | تكاليف مباشرة أخرى | `expense_direct_cost` | Travel, permits, etc. on jobs | NEW | WF-ACC-008, 014 | **Yes** | |
-| 519000 | WIP / Cost of Revenue Clearing | وسيط تكاليف / تكلفة الإيراد | `expense_direct_cost` | Optional recognition clearing | NEW / REVIEW | Construction | Yes | Only if % completion used |
+| 514000 | Other Direct Project Costs | تكاليف مباشرة أخرى | `expense_direct_cost` | Travel, rentals, permits, etc. on jobs | NEW | WF-ACC-008, 014 | **Yes** | |
+| 519000 | WIP / Cost of Revenue Clearing | وسيط تكاليف / تكلفة الإيراد | `expense_direct_cost` | Optional recognition clearing | NEW / REVIEW | Construction | Yes | Only if C-REV-1 uses WIP/% completion |
 
 ### 4.7 Operating expenses (shared / admin)
 
@@ -549,7 +550,8 @@ Fiscal country on company is currently generic/`base.us` from `generic_coa` — 
 | C-NUM-1 | Full renumber to ideal ASAS bands vs preserve codes + add-only | Preserve+add (working) / staged renumber / full renumber | **Preserve + Add** as the **working recommendation**, pending formal approval; §4.10 is optional migration-only |
 | C-TAX-1..2 | Tax accounts & fiscal country | Accountant-defined | Mandatory before go-live |
 | C-REV-1 | Construction recognition | Invoice-based only vs WIP/% completion | Invoice-based for pilot; WIP accounts reserved |
-| C-INV-1 | Inventory accounts active? | Keep / archive | Archive until inventory process starts |
+| C-INV-1 | Inventory accounts active? | Keep / archive | **Keep & configure** when stock go-live approved ([INVENTORY_AND_PROJECT_COSTING_DESIGN.md](INVENTORY_AND_PROJECT_COSTING_DESIGN.md), ADR-015); was “archive until process starts” |
+| INV-SCRAP-1 | Scrap/adjustment expense account | NEW **511500** / reuse 514000 | Prefer NEW free **511500** Inventory Adjustments & Scrap |
 | C-FA-1 | Asset categories & lives | As proposed / simplify to fewer classes | Keep four classes; detailed lives = FA-LIFE-1 in [ASSET_MANAGEMENT_DESIGN.md](ASSET_MANAGEMENT_DESIGN.md) |
 | FA-GL-NEW | Approve NEW PPE P&L accounts **451000** / **619100** / **619200** | Accept / alternate free codes | Accept when CoA approved; required for disposal/impairment examples |
 | C-EMP-1 | Employee advance GL now | Create 111500 now / wait for module | **Create when CoA approved** (workflow-ready); lifecycle = `asas_employee_advances` ([ADVANCES_AND_PREPAYMENTS_DESIGN.md](ADVANCES_AND_PREPAYMENTS_DESIGN.md), ADR-013) |
@@ -593,3 +595,4 @@ Fiscal country on company is currently generic/`base.us` from `generic_coa` — 
 | 2026-11-26 | **QA / conflict resolution**: documented exact collisions (101300 cash vs PoS AR; 212000 employee payables vs deferred revenue; 302000 RE vs dividends; 611000/612000 rent/salary swaps); revised working design to preserve existing codes + free NEW codes; separated C-NUM-1 migration map; still **not finance-approved**. |
 | 2026-11-26 | **Live inventory verification (read-only):** `odoo_20` `account.account` = 50; codes/names/types match §2.3 (incl. 101300, 101401, 212000, 302000, 611000, 612000, 630000, 999998). Working numbering recommendation remains **Preserve + Add**, pending formal approval. Still **NOT finance-approved**. |
 | 2026-11-26 | Asset design cross-link: proposed NEW free PPE P&L accounts **451000** (disposal gain), **619100** (disposal/write-off loss), **619200** (impairment loss); open FA-GL-NEW. Still **NOT finance-approved**. See [ASSET_MANAGEMENT_DESIGN.md](ASSET_MANAGEMENT_DESIGN.md). |
+| 2026-11-26 | Inventory/project costing design cross-link: C-INV-1 lean → keep **110100/110200** on stock go-live; NEW **511500** scrap/adjustment; WIP **110500/519000** gated on C-REV-1. Still **NOT finance-approved**. See [INVENTORY_AND_PROJECT_COSTING_DESIGN.md](INVENTORY_AND_PROJECT_COSTING_DESIGN.md), ADR-015. |
