@@ -20,7 +20,7 @@ Standard Odoo modules are not listed here unless customized via a dedicated cust
 | `asas_account_reports` | ASAS Accounting Reports | planned | — | `account`, `analytic` (proposed) | roadmap |
 | `asas_cash_bank` | ASAS Cash & Bank | planned (conditional) | — | `account` | roadmap — defer until UX trial |
 | `asas_expenses` | ASAS Expenses | planned (optional/thin) | — | `hr_expense`, `account` | roadmap |
-| `asas_employee_advances` | ASAS Employee Advances | planned | — | `account`, `hr` | roadmap |
+| `asas_employee_advances` | ASAS Employee Advances | design | [modules/asas_employee_advances.md](modules/asas_employee_advances.md) | `account`, `hr` (+ `hr_expense` integration) | [ADVANCES_AND_PREPAYMENTS_DESIGN.md](ADVANCES_AND_PREPAYMENTS_DESIGN.md), ADR-013 |
 | `asas_payroll_accounting` | ASAS Payroll Accounting | planned | — | `account` + future payroll | roadmap |
 | `asas_asset_management` | ASAS Asset Management | planned | — | `account` | roadmap |
 | `asas_budget_management` | ASAS Budget Management | planned | — | `asas_analytic_accounting` | roadmap |

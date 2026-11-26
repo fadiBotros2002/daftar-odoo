@@ -8,6 +8,20 @@ Format: newest first.
 
 ## 2026-11-26
 
+### Advances & prepayments design (documentation only)
+
+- **What**: Designed ASAS Ventures treatment for (A) salary advances, (B) employee expense advances, (C) supplier advances, (D) customer advances/prepayments. Documented GL mapping to working CoA (**111500**, **112000**, **212000**, **214000**), journal examples (USD + SYP/FX notes), controls/SoD, native vs custom matrix, proposed `asas.employee.advance` data model, workflows WF-ACC-009/018/019, and open finance/legal decisions (ADV-*). Commercial flows = native-first (`sale` DP + prepaid supplier payments); employee lifecycle = custom `asas_employee_advances`. ADR-013 proposed. Policies remain **not** finance/legal-approved. No modules/DB/code; `asas_account_base` not restored.
+- **Why**: Close Phase 1 foundation gap for advances before any implementation; preserve CoA collision resolutions and Community-first approach.
+- **Affected files**:
+  - `custom_addons/specs/ADVANCES_AND_PREPAYMENTS_DESIGN.md` (new)
+  - `custom_addons/specs/modules/asas_employee_advances.md` (new)
+  - `custom_addons/specs/BUSINESS_WORKFLOWS.md`, `DECISIONS.md` (ADR-013), `ACCOUNTING_ROADMAP.md`
+  - `custom_addons/specs/MODULE_REGISTRY.md`, `DATA_MODELS.md`, `ACCOUNTING_FEATURE_MATRIX.md`
+  - `custom_addons/specs/KNOWN_ISSUES.md` (KI-007/KI-016), `CHART_OF_ACCOUNTS_DESIGN.md`, `README.md`, `modules/README.md`
+  - `custom_addons/specs/CHANGELOG.md`
+- **Affected workflows**: WF-ACC-009-A/B, WF-ACC-018, WF-ACC-019; cross-links WF-ACC-008/011/001/002
+- **Compatibility**: documentation-only
+
 ### CoA live inventory verification (documentation only)
 
 - **What**: Recorded a fresh read-only verification of `odoo_20`: `account.account` = **50** records; codes, names, and types match the documented inventory (samples include `101300`, `101401`, `212000`, `302000`, `611000`, `612000`, `630000`, `999998`). Updated KI-015 accordingly. Working numbering recommendation remains **Preserve + Add**, pending formal approval. CoA design stays **NOT finance-approved**. No DB/module/config changes.

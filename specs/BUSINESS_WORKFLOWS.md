@@ -45,8 +45,10 @@ Full design: [CHART_OF_ACCOUNTS_DESIGN.md](CHART_OF_ACCOUNTS_DESIGN.md) (ADR-012
 | 101510 | Cash — SYP Petty Cash | Cash | Petty cash (**not** 101300 PoS AR) |
 | 101701 | Liquidity Transfer | Current asset | Internal transfer suspense |
 | 211000 | Trade Payables | Payable | Vendor bills |
-| 214000 | Employee Payables — Expenses | Payable | Expense reimbursement (**not** 212000 deferred revenue) |
-| 212000 | Customer Prepayments / Deferred Revenue | Current liability | Customer advances |
+| 214000 | Employee Payables — Expenses | Payable | Expense reimbursement / overspend (**not** 212000 deferred revenue) |
+| 212000 | Customer Prepayments / Deferred Revenue | Current liability | Customer advances (ADV-D) |
+| 111500 | Employee Advances | Receivable | Salary + expense advances (ADV-A/B) |
+| 112000 | Advances to Suppliers | Prepayments | Supplier advances (ADV-C) |
 | 411000–413000 | Line revenues (AE / Construction / IT) | Income | Customer invoices |
 | 511000–514000 | Direct project costs | Cost of revenue | Materials, labor, subcon, other |
 | 612000 | Rent & Occupancy | Expense | Shared overhead (preserve rent code) |
@@ -91,7 +93,7 @@ Lifecycle control points for all posting flows: **WF-ACC-017**.
 | WF-ACC-006 | Bank/cash statement matching | Accounting | planned (partial Community; widget ENT) | `account`, optional `asas_cash_bank` |
 | WF-ACC-007 | Period financial statements (BS/P&L/TB/GL/Aged) | Finance management | planned (**custom**) | `asas_account_reports` |
 | WF-ACC-008 | Employee expense reimbursement — see detail below | Employee, Manager, Accounting | planned (Community `hr_expense`) | `hr_expense`, optional `asas_expenses` |
-| WF-ACC-009 | Employee advance issue & recovery | HR, Accounting | planned (**custom**) | `asas_employee_advances` |
+| WF-ACC-009 | Employee advance issue & recovery (salary + expense) — see detail below | HR, Employee, Manager, Accounting | design (**custom**) | `asas_employee_advances` |
 | WF-ACC-010 | Asset capitalization & depreciation | Accounting | planned (**custom**) | `asas_asset_management` |
 | WF-ACC-011 | Payroll posting to GL | HR, Accounting | planned (**custom**) | `asas_payroll_accounting` |
 | WF-ACC-012 | Customer credit notes & receipts (paired with WF-ACC-002) | Accounting | planned (Community) | `account` |
@@ -100,6 +102,8 @@ Lifecycle control points for all posting flows: **WF-ACC-017**.
 | WF-ACC-015 | Cash/bank receipts, payments & internal transfers | Accounting, Treasury | planned (Community) | `account` |
 | WF-ACC-016 | USD/SYP multi-currency & exchange differences | Accounting Admin, Accountant | planned (Community config) | `account`, `base` |
 | WF-ACC-017 | Draft → review → post → reconcile → report | All finance actors | planned (mixed) | `account` + planned reports |
+| WF-ACC-018 | Supplier advances (prepayments) & application — see detail below | Purchase, Accounting, Treasury | design (native-first) | `account`, `purchase` |
+| WF-ACC-019 | Customer advances (down payments) & application — see detail below | Sales, Accounting, Treasury | design (native-first) | `account`, `sale` |
 
 ---
 
@@ -235,7 +239,73 @@ Lifecycle control points for all posting flows: **WF-ACC-017**.
   - Employee advances & recovery → `asas_employee_advances` (**required** for that scenario)
   - Structured project expense report → later reports / dashboard
 - **Native vs custom**: Reimbursable & company-card expenses = **Native**. Advances = **Custom**. Parallel expense engine = **Do not build**.
-- **Spec links**: Matrix #14–#16; design §4.2; WF-ANA-004; WF-ACC-009
+- **Spec links**: Matrix #14–#16; design §4.2; WF-ANA-004; WF-ACC-009; [ADVANCES_AND_PREPAYMENTS_DESIGN.md](ADVANCES_AND_PREPAYMENTS_DESIGN.md)
+
+---
+
+### WF-ACC-009 — Employee advances (salary & expense)
+
+- **Status**: design (**custom** `asas_employee_advances`; not implemented)
+- **Business intent**: Issue and recover **salary advances** (ADV-A) and **expense advances** (ADV-B) as employee receivables on **111500**, without booking income/expense at issuance and without using vendor AP.
+- **Actors & approvals**:
+  | Step | Actor | Action |
+  |------|-------|--------|
+  | Request | Employee / HR | Create advance (type, amount, currency, due/recovery plan) |
+  | Approve | Manager / HR / Finance (configurable) | Approve or refuse (**≠** payer) |
+  | Pay | Treasury / Accountant | Outbound payment → Dr **111500** / Cr bank/cash |
+  | Claim (expense type) | Employee | Submit receipts via `hr.expense` |
+  | Settle | Accountant | Apply repayment, expense settlement, or authorized payroll deduction; return unused / pay overspend (**214000**) |
+  | Monitor | Controller | Outstanding / overdue report |
+- **Native models / capabilities**:
+  - Payments/moves/reconcile = **Native** building blocks
+  - `hr.expense` = classification of **actual** spend (not the advance document)
+  - **No** Community salary-advance model; **no** Community payroll/payslip
+- **Required GL & analytic**:
+  - GL: **111500** (advance), liquidity **101404/101200/101510**, overspend **214000**, payroll clear **230000** (when bridge exists), FX **441000/641000**
+  - Analytic: optional on issuance; **Yes** on expense settlement lines (project ± dept)
+- **Illustrative journal entries** (USD):
+
+  | # | Event | Debit | Credit | Analytic |
+  |---|-------|-------|--------|----------|
+  | 1 | Salary advance $500 paid Bank USD | 111500 500 | 101404 500 | Optional dept |
+  | 2 | Partial repayment $200 | 101404 200 | 111500 200 | — |
+  | 3 | Expense advance $300 issued | 111500 300 | 101510 300 | Optional |
+  | 4 | Approved expenses $250 on project | 514000 250 | 111500 250 | Project + Dept |
+  | 5 | Return unused $50 | 101510 50 | 111500 50 | — |
+  | 6 | Overspend $60 after $300 advance | 514000 360 | 111500 300 + 214000 60 | Project + Dept |
+
+- **Exception cases & controls**: partial balances; overdue without claims; duplicate payment block; SoD approver≠payer; month-end 111500 reconciliation; payroll deduction legal limits (**ADV-LEGAL-1** — professional verification)
+- **Custom required**: full lifecycle document, approvals/states, settlement vs expenses, outstanding/overdue reports → **`asas_employee_advances`**. Payroll automation → later `asas_payroll_accounting`.
+- **Native vs custom**: Payment/expense engines = **Native**. Advance request/settlement UX & controls = **Custom**.
+- **Spec links**: [ADVANCES_AND_PREPAYMENTS_DESIGN.md](ADVANCES_AND_PREPAYMENTS_DESIGN.md); ADR-013; Matrix #14; WF-ACC-008; WF-ACC-011
+
+---
+
+### WF-ACC-018 — Supplier advances (prepayments)
+
+- **Status**: design (native-first; CoA **112000** not yet loaded/approved)
+- **Business intent**: Pay suppliers before delivery; hold **prepaid asset** distinct from Trade Payables; apply to later bills; handle refunds/residuals.
+- **Actors & approvals**: Purchase requestor → Purchase/Finance approver (threshold) → Treasury payer → Accountant applies to bill.
+- **Native models / capabilities**: `account.payment` (outbound; destination **112000** preferred), vendor bills, reconcile, `purchase` bill↔PO down payment (`is_downpayment`, `bill.to.po.wizard`).
+- **Required GL & analytic**: Dr **112000** / Cr bank on pay; on bill apply Cr **112000** + Cr **211000** for remainder; analytic on expense/asset lines when goods/services recognized — **not** at pure prepayment if unknown.
+- **Illustrative**: Dr 112000 2,000 / Cr 101404 2,000; later Dr 511000 5,000 / Cr 112000 2,000 / Cr 211000 3,000.
+- **Exceptions**: advance > final bill → refund or residual prepaid; do not income silently; SYP payments → WF-ACC-016.
+- **Native vs custom**: **Native** + SOP. Custom only if a dedicated supplier-advance UI is later justified.
+- **Spec links**: Advances design §5; CoA §4.2; WF-ACC-001/013
+
+---
+
+### WF-ACC-019 — Customer advances (down payments)
+
+- **Status**: design (native-first; configure DP liability **212000**)
+- **Business intent**: Collect customer prepayments; recognize **liability** until revenue conditions met; apply to invoices; refunds/partials/FX.
+- **Actors & approvals**: Sales/PM agree → Accountant creates DP invoice (`sale.advance.payment.inv`) → Treasury receives → final invoice deducts DPs.
+- **Native models / capabilities**: `sale.advance.payment.inv`; `sale.order.line.is_downpayment`; `res.company.downpayment_account_id` **must** be **212000** (avoid default-to-income).
+- **Required GL & analytic**: Dr AR / Cr **212000** on DP invoice; receipt clears AR; final invoice recognizes revenue **411–413** and clears **212000**; analytic **Yes** on revenue lines.
+- **Illustrative**: DP $10,000 liability; final $40,000 revenue with $10,000 DP applied → net AR $30,000.
+- **Exceptions**: cancellation/refund; multi-currency FX on open items; construction recognition method still **C-REV-1**.
+- **Native vs custom**: **Native**. No Enterprise deferred-revenue amortization assumed.
+- **Spec links**: Advances design §6; CoA §4.4; WF-ACC-002/012/016
 
 ---
 
@@ -554,6 +624,7 @@ See expanded accounting sections WF-ACC-003, WF-ANA-005, and design §6. WF-ANA-
 | D5 | Shared-cost engine | Native A–C vs custom drivers | Native first (from analytic design) |
 | D8 | Use `project` app | Install & use vs analytic-only projects | **Must decide** before Phase 2 (KI-012) |
 | D9 | Project analytic auto-create | Manual / timesheets vs thin custom | Decide with D8 |
+| ADV-* | Employee/commercial advance policy, legal deduction limits, tax, DP account | See [ADVANCES_AND_PREPAYMENTS_DESIGN.md](ADVANCES_AND_PREPAYMENTS_DESIGN.md) §13 + ADR-013 | Working design proposed; **not** finally approved |
 
 Preserved accepted ADRs are **not** reopened: ADR-005, ADR-008, ADR-009, ADR-010.
 

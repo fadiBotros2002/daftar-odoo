@@ -7,7 +7,7 @@ It documents business scenarios, architecture, modules, data models, workflows, 
 ## How Agents and Developers Must Use This
 
 1. **Before development**: read this README, then `PROJECT_OVERVIEW.md`, `ARCHITECTURE.md`, `MODULE_REGISTRY.md`, and the relevant `modules/<module_name>.md`.
-2. **For accounting work**: also read `ACCOUNTING_CORE_AUDIT.md`, `ACCOUNTING_FEATURE_MATRIX.md`, `ACCOUNTING_ROADMAP.md`, `ANALYTIC_ACCOUNTING_DESIGN.md`, `BUSINESS_WORKFLOWS.md`, and `CHART_OF_ACCOUNTS_DESIGN.md`.
+2. **For accounting work**: also read `ACCOUNTING_CORE_AUDIT.md`, `ACCOUNTING_FEATURE_MATRIX.md`, `ACCOUNTING_ROADMAP.md`, `ANALYTIC_ACCOUNTING_DESIGN.md`, `BUSINESS_WORKFLOWS.md`, `CHART_OF_ACCOUNTS_DESIGN.md`, and `ADVANCES_AND_PREPAYMENTS_DESIGN.md`.
 3. **Verify against code**: treat current code under `custom_addons/` as the authority if docs and code disagree; fix the docs.
 4. **After every code change**: update the affected specs automatically — do not wait for a documentation request.
 
@@ -28,6 +28,7 @@ It documents business scenarios, architecture, modules, data models, workflows, 
 | [ACCOUNTING_ROADMAP.md](ACCOUNTING_ROADMAP.md) | Custom accounting module plan and order |
 | [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md) | Departments & project analytic design (flexible plans) |
 | [CHART_OF_ACCOUNTS_DESIGN.md](CHART_OF_ACCOUNTS_DESIGN.md) | Proposed ASAS management CoA (not finance-approved) |
+| [ADVANCES_AND_PREPAYMENTS_DESIGN.md](ADVANCES_AND_PREPAYMENTS_DESIGN.md) | Employee advances + commercial prepayments (not finance/legal-approved) |
 | [modules/](modules/) | Per-module specifications |
 
 ## Status Legend
@@ -45,10 +46,11 @@ It documents business scenarios, architecture, modules, data models, workflows, 
 - **Phase**: **Phase 1 — Accounting Foundation Design** (documentation only; no custom modules implemented)
 - **Odoo version**: 20 Community
 - **Company**: ASAS Ventures (Syria); company currency **USD**; **SYP** for transactions (ADR-008)
-- **Custom modules**: none installable; `asas_account_base` **deprecated / intentionally deleted — do not restore**; `asas_analytic_accounting` = **design** only
+- **Custom modules**: none installable; `asas_account_base` **deprecated / intentionally deleted — do not restore**; `asas_analytic_accounting` = **design** only; `asas_employee_advances` = **design** only
 - **Addons root**: `custom_addons/` (on `addons_path`)
 - **Accounting audit**: completed 2026-11-23
 - **Analytic design**: completed 2026-11-25 ([ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md)); `project`/`project_account` source verification amended same day (native dept column; thinner custom scope)
-- **Core accounting workflows**: designed 2026-11-26 ([BUSINESS_WORKFLOWS.md](BUSINESS_WORKFLOWS.md) WF-ACC-001..017); ADR-011 proposed
+- **Core accounting workflows**: designed 2026-11-26 ([BUSINESS_WORKFLOWS.md](BUSINESS_WORKFLOWS.md) WF-ACC-001..017); ADR-011 proposed; advances workflows WF-ACC-009/018/019 same day
 - **Chart of Accounts**: design proposal 2026-11-26 ([CHART_OF_ACCOUNTS_DESIGN.md](CHART_OF_ACCOUNTS_DESIGN.md)); ADR-012 proposed; **not finance-approved**
+- **Advances & prepayments**: design proposal 2026-11-26 ([ADVANCES_AND_PREPAYMENTS_DESIGN.md](ADVANCES_AND_PREPAYMENTS_DESIGN.md)); ADR-013 proposed; **not finance/legal-approved**
 - **Specs initialized**: 2026-11-16

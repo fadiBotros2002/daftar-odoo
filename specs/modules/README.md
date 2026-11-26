@@ -9,6 +9,7 @@ Module specs:
 Design docs (no module folder yet):
 
 - [../ANALYTIC_ACCOUNTING_DESIGN.md](../ANALYTIC_ACCOUNTING_DESIGN.md) — `asas_analytic_accounting` status **design**
+- [../ADVANCES_AND_PREPAYMENTS_DESIGN.md](../ADVANCES_AND_PREPAYMENTS_DESIGN.md) — advances/prepayments; module [asas_employee_advances.md](asas_employee_advances.md) status **design**
 
 Other modules: [../MODULE_REGISTRY.md](../MODULE_REGISTRY.md), [../ACCOUNTING_ROADMAP.md](../ACCOUNTING_ROADMAP.md).
 

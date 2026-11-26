@@ -26,7 +26,7 @@
 |--------|--------|---------|------------|
 | `asas_analytic_accounting` | **design** | Seed Departments plan + starter accounts; optional project→department field; thin defaults/validation | Departments must stay user-editable; [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md) |
 | `asas_account_reports` | planned | Balance Sheet, P&L, Trial Balance, General Ledger, Aged AR/AP, Partner Ledger (as needed) | Enterprise `account_reports` absent |
-| `asas_employee_advances` | planned | Employee advances / recoveries with GL | Not in Community |
+| `asas_employee_advances` | design | Employee salary + expense advances / recoveries with GL | Not in Community — [ADVANCES_AND_PREPAYMENTS_DESIGN.md](ADVANCES_AND_PREPAYMENTS_DESIGN.md), ADR-013 |
 | `asas_asset_management` | planned | Fixed assets register, depreciation entries | No `account_asset` |
 | `asas_budget_management` | planned | Analytic / departmental budgets vs actuals | Enterprise `account_budget` absent |
 | `asas_payroll_accounting` | planned | Post payroll results to GL with analytics | No Community payroll |
@@ -100,12 +100,13 @@ reports + analytic ──► asas_financial_dashboard (late)
 | 1 / 0b | Analytic departments & projects design | **done** (2026-11-25) | [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md) |
 | 1 / 0c | Core accounting workflows design | **done** (2026-11-26) | [BUSINESS_WORKFLOWS.md](BUSINESS_WORKFLOWS.md) WF-ACC-001..017 detail |
 | 1 / 0d | Chart of Accounts design | **done (proposal)** (2026-11-26) | [CHART_OF_ACCOUNTS_DESIGN.md](CHART_OF_ACCOUNTS_DESIGN.md) — **awaiting finance approval** |
-| 1 | Accounting Foundation Design (overall) | **in progress (docs)** | Remaining: CoA/tax **approval**, access path, project-app decision, runtime config — **no custom module code** |
+| 1 / 0e | Advances & prepayments design | **done (proposal)** (2026-11-26) | [ADVANCES_AND_PREPAYMENTS_DESIGN.md](ADVANCES_AND_PREPAYMENTS_DESIGN.md) — ADR-013; **not** finance/legal-approved |
+| 1 | Accounting Foundation Design (overall) | **in progress (docs)** | Remaining: CoA/tax **approval**, advances policy/legal, access path, project-app decision, runtime config — **no custom module code** |
 | — | `asas_account_base` | **deprecated** | Do not restore; historical only |
 | 2 | `asas_analytic_accounting` | design → implementation when approved | Seed Departments plan; optional auto-create/validation/UX; prefer native project→dept column |
 | 3 | `asas_account_reports` | planned | Legal & management statements (incl. dept/project P&L) |
 | 4 | Runtime UX decision | planned | Trial Community bank recon → decide `asas_cash_bank` |
-| 5 | `asas_expenses` (if needed) + `asas_employee_advances` | planned | Expense policy + advances cycle |
+| 5 | `asas_expenses` (if needed) + `asas_employee_advances` | design → implementation when approved | Expense policy + employee advances cycle (commercial advances = native config) |
 | 6 | `asas_asset_management` | planned | Assets + depreciation moves |
 | 7 | `asas_budget_management` | planned | Budget vs analytic actuals |
 | 8 | Payroll scope + `asas_payroll_accounting` | planned | Depends on payroll product decision |
@@ -138,6 +139,7 @@ Former `asas_account_base` scope that remains **unsolved as design/config**:
 | Analytic open decisions D4/D5/D7–D9 (D1/D2/D3/D6 settled) | See design §10 | pending where not yet confirmed |
 | Use of Odoo `project` app for costing masters | Use `project.project` vs analytic-only projects | **must verify** before Phase 2 implementation (`project`/`project_account` not currently on `odoo_20`) |
 | Workflow approvals / FX analytic / overhead GL (W-APPR-1, W-FX-1, W-OH-1, W-LOCK-1) | See [BUSINESS_WORKFLOWS.md](BUSINESS_WORKFLOWS.md) + ADR-011 | **proposed** |
+| Advances & prepayments (ADV-*, ADR-013) | Custom employee advances vs native commercial DP/prepaid; legal deduction limits | **proposed** design; not finance/legal-approved |
 
 ---
 

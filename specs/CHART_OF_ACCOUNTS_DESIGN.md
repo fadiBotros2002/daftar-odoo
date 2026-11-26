@@ -547,7 +547,7 @@ Fiscal country on company is currently generic/`base.us` from `generic_coa` — 
 | C-REV-1 | Construction recognition | Invoice-based only vs WIP/% completion | Invoice-based for pilot; WIP accounts reserved |
 | C-INV-1 | Inventory accounts active? | Keep / archive | Archive until inventory process starts |
 | C-FA-1 | Asset categories & lives | As proposed / simplify to fewer classes | Keep four classes |
-| C-EMP-1 | Employee advance GL now | Create 111500 now / wait for module | **Create now** (workflow-ready) |
+| C-EMP-1 | Employee advance GL now | Create 111500 now / wait for module | **Create when CoA approved** (workflow-ready); lifecycle = `asas_employee_advances` ([ADVANCES_AND_PREPAYMENTS_DESIGN.md](ADVANCES_AND_PREPAYMENTS_DESIGN.md), ADR-013) |
 | C-OH-1 | Shared overhead clearing 619500 | Use / skip (W-OH-1) | Skip for pilot; analytic split on 611000 |
 | C-OWN-1 | Owner's current account | Keep 111900 / archive | Review with management |
 | C-POS-1 | PoS receivable | Archive | **Archive** |

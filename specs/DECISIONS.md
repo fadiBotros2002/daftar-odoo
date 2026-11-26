@@ -4,6 +4,19 @@ Architecture and product decisions (lightweight ADR style). Newest first.
 
 ---
 
+## ADR-013 — Advances & prepayments design (employee + commercial)
+
+| Field | Value |
+|-------|-------|
+| **Date** | 2026-11-26 |
+| **Status** | proposed (design documented; **not** finance/legal-approved) |
+| **Context** | ASAS needs salary advances, employee expense advances, supplier prepayments, and customer down payments. Community provides sale/purchase down-payment flows and generic payments/reconcile, but **no** employee advance lifecycle and **no** Community payroll. CoA already reserves **111500**, **112000**, **212000**, **214000** (ADR-012). Advances must not be booked as income/expense at issuance. |
+| **Decision** | Adopt [ADVANCES_AND_PREPAYMENTS_DESIGN.md](ADVANCES_AND_PREPAYMENTS_DESIGN.md) as the working design: (1) **Custom** `asas_employee_advances` for salary + expense advances (WF-ACC-009-A/B) posting to **111500**, settling vs repayment/payroll/`hr.expense`, overspend via **214000**; (2) **Native-first** supplier advances on **112000** (WF-ACC-018) and customer advances on **212000** via `sale` DP + `downpayment_account_id` (WF-ACC-019); (3) do not abuse Trade Payables for employee advances; (4) do not restore `asas_account_base`. Open ADV-* legal/tax/payroll decisions remain for professionals. |
+| **Alternatives considered** | Manual JE-only for all advances; Enterprise payroll/Approvals; booking customer DP to income; supplier advances only as AP debits; expanding `hr_expense` into an advance engine |
+| **Consequences** | Phase 5 module scope clarified; commercial pilot can proceed with config/SOP after CoA approval; employee advances blocked on module + legal sign-off; policies remain unapproved |
+
+---
+
 ## ADR-012 — ASAS management Chart of Accounts design (from generic_coa)
 
 | Field | Value |

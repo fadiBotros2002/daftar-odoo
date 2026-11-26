@@ -17,6 +17,8 @@ Standard Odoo models appear only when customized or central to a documented work
 | Model (`_name`) | Module | Kind | Purpose | Status |
 |-----------------|--------|------|---------|--------|
 | *(none in tree)* | — | — | No custom models implemented | — |
+| `asas.employee.advance` | `asas_employee_advances` | New (proposed) | Salary / expense advance header & residual | **design** (not coded) |
+| `asas.employee.advance.line` | `asas_employee_advances` | New (proposed, optional) | Settlement lines (payment, expense, payroll, repayment) | **design** (not coded) |
 | `asas.grant.accounting.access.wizard` | `asas_account_base` | New (transient) | Historical only | **deprecated** (module deleted) |
 
 ## Inherited / Extended Models
@@ -25,6 +27,7 @@ Standard Odoo models appear only when customized or central to a documented work
 |-------|--------|----------------------------|--------|
 | `res.company` / `res.config.settings` / `account.chart.template` | `asas_account_base` | Historical localization/currency markers & hooks | **deprecated** (do not restore) |
 | `project.project` | Community `project` (+ planned thin `asas_analytic_accounting`) | Native `account_id` (Project Plan) + native `x_plan{id}_id` for Departments once that plan exists; custom inherit only if auto-create / validation / UX needed | **native capable**; custom **design** optional (KI-012) |
+| `hr.expense` | planned thin inherit in `asas_employee_advances` | Optional `asas_advance_id` link for expense-advance settlement | **design** |
 
 ## Relationship Map
 
@@ -35,9 +38,13 @@ project.project ──x_plan{N}_id (native, after Departments plan)──► acc
 account.move.line ──analytic_distribution──► account.analytic.line
       (on post)              ├── account_id (project plan column)
                              └── x_plan{N}_id (departments plan column)
+
+hr.employee ──work_contact_id──► res.partner
+asas.employee.advance (design) ──► hr.employee / account.payment / hr.expense
+sale/purchase down payments (native) ──► account.move (212000 / 112000)
 ```
 
-No custom relationships implemented in code yet. Design: [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md).
+No custom relationships implemented in code yet. Designs: [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md), [ADVANCES_AND_PREPAYMENTS_DESIGN.md](ADVANCES_AND_PREPAYMENTS_DESIGN.md).
 
 When models exist, document:
 
@@ -62,8 +69,10 @@ Source-verified 2026-11-23. Full detail: [ACCOUNTING_CORE_AUDIT.md](ACCOUNTING_C
 | `account.analytic.account` | `analytic` | Department and project cost centers (`active` = archive) |
 | `account.analytic.line` | `analytic` | Posted analytic items (company currency = USD) |
 | `account.analytic.distribution.model` | `analytic` (+ `account` criteria) | Prefill distribution rules |
-| `hr.expense` | `hr_expense` | Employee expenses → moves (`analytic.mixin`) |
-| `hr.department` / `hr.employee` | `hr` | HR org only — **not** the analytic department master |
+| `hr.expense` | `hr_expense` | Employee expenses → moves (`analytic.mixin`); **not** cash-advance issuance |
+| `hr.department` / `hr.employee` | `hr` | HR org only — **not** the analytic department master; employee partner via `work_contact_id` for advances |
+| `sale.advance.payment.inv` | `sale` | Customer down payment invoices (set company DP account → **212000**) |
+| `bill.to.po.wizard` / PO `is_downpayment` | `purchase` | Link vendor bill lines as PO down payments |
 | `project.project` (`account_id` + other plan columns via mixin) | `project` | Project ↔ Project Plan analytic; optional Departments column when plan exists |
 | `project_account` helpers | `project_account` | Analytic Items action on project (Community; not a P&L pack) |
 

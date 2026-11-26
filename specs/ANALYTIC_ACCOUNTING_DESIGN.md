@@ -433,3 +433,4 @@ Tracked as **KI-012**.
 | 2026-11-25 | Consistency review: status `design`; no restore of `asas_account_base`; project-app verification checklist (KI-012); D1/D2/D6 marked accepted |
 | 2026-11-25 | **Project/project_account source verification**: responsible department is native via plan mixin on `project.project`; `project_account` = Analytic Items only (no Community profitability pack); project analytic auto-create not universal; custom scope reduced (D3 revised, D9 added) |
 | 2026-11-26 | Cross-linked to core accounting workflow design in `BUSINESS_WORKFLOWS.md` (revenue/cost/overhead/FX/lifecycle journal examples). Architecture decisions unchanged. |
+| 2026-11-26 | Cross-linked advances design: employee advance issuance analytic optional; expense settlement requires project±dept; commercial prepaid/DP follow CoA rules ([ADVANCES_AND_PREPAYMENTS_DESIGN.md](ADVANCES_AND_PREPAYMENTS_DESIGN.md)). |
