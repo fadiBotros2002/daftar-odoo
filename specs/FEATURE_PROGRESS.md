@@ -28,11 +28,11 @@
 
 ## F00 — Infrastructure, environments, backup & DR
 
-- **Status**: READY (design DESIGNED; safe prep allowed)
-- **Last completed action**: Design docs ADR-024 + design closure (docs only)
-- **Evidence**: `05-infrastructure/INFRASTRUCTURE_AND_DEPLOYMENT_DESIGN.md`, `05-infrastructure/BACKUP_AND_DISASTER_RECOVERY_DESIGN.md`, `06-delivery/DESIGN_CLOSURE_REPORT.md`
-- **Open blockers**: INFRA-PY-1 (Python ≥3.12), INFRA-HOST-1, INFRA-RPO-1/RTO-1, DOC-BK-1 restore drills not executed
-- **Next action**: With owner permission — verify addons_path / plan Python upgrade / draft conf.example (no secrets; no `odoo_20` mutation without explicit OK)
+- **Status**: IN_PROGRESS
+- **Last completed action**: Scratch DB backup/restore drill PASS — dump `odoo_20` (read) → restore `odoo_f00_drill` → dump → restore `odoo_f00_drill_b`; module counts 684/684/684; `odoo_20` not written
+- **Evidence**: `05-infrastructure/F00_BACKUP_DRILL.md`; local `backups/f00_drill/20261128_161903/` (gitignored); launch SOP + env verify prior steps
+- **Open blockers**: Full filestore pair + attachment open (DOC-BK-1 remaining); INFRA-HOST-1; INFRA-RPO-1/RTO-1
+- **Next action**: Optional filestore copy drill (owner OK) OR record F00 residual as GO-gated; cleanup scratch DBs when desired
 - **Date updated**: 2026-11-28
 
 ## F01 — CoA, journals, USD/SYP & tax

@@ -98,6 +98,11 @@ specs/
 
 - [INFRASTRUCTURE_AND_DEPLOYMENT_DESIGN.md](05-infrastructure/INFRASTRUCTURE_AND_DEPLOYMENT_DESIGN.md)
 - [BACKUP_AND_DISASTER_RECOVERY_DESIGN.md](05-infrastructure/BACKUP_AND_DISASTER_RECOVERY_DESIGN.md)
+- [F00_ENV_VERIFICATION.md](05-infrastructure/F00_ENV_VERIFICATION.md) — سجل تحقق DEV
+- [F00_DEV_LAUNCH_SOP.md](05-infrastructure/F00_DEV_LAUNCH_SOP.md) — كيف تشغّل أودو (عربي)
+- [F00_BACKUP_DRILL.md](05-infrastructure/F00_BACKUP_DRILL.md) — تمرين نسخ/استعادة تجريبي
+- قالب الإعداد: [`../config/odoo.conf.example`](../config/odoo.conf.example)
+- سكربت التشغيل: `scripts/start-odoo.bat` (من جذر odoo-20.0)
 
 ---
 

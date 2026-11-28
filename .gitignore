@@ -18,6 +18,7 @@ venv/
 *.sql
 *.dump
 *.backup
+backups/
 
 # Editor and system files
 .vscode/

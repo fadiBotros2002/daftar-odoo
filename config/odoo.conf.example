@@ -1,0 +1,30 @@
+; ASAS Ventures — Odoo 20 Community configuration TEMPLATE
+; Copy to a local file outside Git (e.g. odoo20.conf) and fill secrets.
+; Never commit real admin_passwd / db_password.
+; Related: Feature F00 / ADR-024 / KI-002
+
+[options]
+; --- Paths (adjust per machine) ---
+addons_path = /path/to/odoo-20.0/odoo/addons,/path/to/odoo-20.0/addons,/path/to/odoo-20.0/custom_addons
+data_dir = /path/to/odoo-data
+
+; --- Database (DEV example names — use separate DB per env) ---
+db_host = localhost
+db_port = 5432
+db_user = odoo
+db_password = CHANGE_ME
+db_name = odoo_dev
+; db_template = template0
+; For new Windows DBs match collation of odoo_20 (KI-008)
+
+; --- HTTP / security ---
+http_interface = 127.0.0.1
+http_port = 8069
+; PROD: set list_db = False and terminate TLS at reverse proxy; proxy_mode = True
+list_db = True
+proxy_mode = False
+admin_passwd = CHANGE_ME_MASTER_PASSWORD
+
+; --- Runtime ---
+; Prefer Python >= 3.12 (Odoo 20 MIN_PY). Use project venv if system Python is older.
+without_demo = True

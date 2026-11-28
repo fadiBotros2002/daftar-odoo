@@ -29,6 +29,8 @@ Confirmed policy:
 custom_addons/
 ├── PROJECT_CONTROL.md     # Arabic owner board (Feature IDs)
 ├── AGENTS.md              # Agent protocol pointer
+├── config/
+│   └── odoo.conf.example  # Conf template (no secrets) — F00
 ├── specs/
 │   ├── FEATURE_INDEX.md / NAVIGATION.md / README.md
 │   ├── 01-overview/ … 06-delivery/   # designs by role

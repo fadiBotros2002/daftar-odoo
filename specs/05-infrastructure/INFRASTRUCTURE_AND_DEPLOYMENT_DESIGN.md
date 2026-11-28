@@ -83,7 +83,7 @@
 
 | Concern | Working recommendation |
 |---------|------------------------|
-| Conf templates | Commit **`odoo.conf.example`** (no secrets) in `custom_addons` or ops repo |
+| Conf templates | **`custom_addons/config/odoo.conf.example`** created (F00, 2026-11-28) — no secrets; copy locally |
 | Secrets | OS secret store / env vars / vault — **not** Git (KI-002) |
 | `addons_path` | Same logical order: `custom_addons`, then Community `addons` / `odoo/addons` |
 | Versions | Pin Odoo source tag/commit + `custom_addons` release tag for each deploy |

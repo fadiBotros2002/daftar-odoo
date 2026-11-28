@@ -8,6 +8,34 @@ Format: newest first.
 
 ## 2026-11-28
 
+### F00 scratch backup/restore drill (DOC-BK-1 partial PASS)
+
+- **What**: With owner permission for experimental DBs only: created `odoo_f00_drill` / `odoo_f00_drill_b`; `pg_dump -Fc` of `odoo_20` (read-only); restored into scratch; second dump/restore to `odoo_f00_drill_b`; verified `ir_module_module` count **684** on all three. Filestore full copy deferred. Dumps under gitignored `custom_addons/backups/`. Evidence `F00_BACKUP_DRILL.md`. **Did not mutate `odoo_20`.**
+- **Why**: Execute first real backup/restore path for F00 / DOC-BK-1 without risking live DB writes.
+- **Affected files**: `F00_BACKUP_DRILL.md`, `PROJECT_CONTROL.md`, `FEATURE_PROGRESS.md`, `.gitignore` (`backups/`), `CHANGELOG.md`
+- **Compatibility**: local ops drill only
+
+### F00 owner confirmed start-odoo.bat success
+
+- **What**: Owner reported launch via `scripts\start-odoo.bat` succeeded. Progress updated; next F00 gate = backup/restore drill pending explicit permission.
+- **Why**: Close the DEV launch smoke-test for INFRA-PY-1 path.
+- **Affected files**: `PROJECT_CONTROL.md`, `FEATURE_PROGRESS.md`, `F00_DEV_LAUNCH_SOP.md`, `CHANGELOG.md`
+- **Compatibility**: documentation status only
+
+### F00 DEV launch SOP + start scripts (venv Python ≥3.12)
+
+- **What**: Continued **F00**: added `scripts/start-odoo.ps1` and `scripts/start-odoo.bat` that refuse Python &lt;3.12 and launch `odoo-bin -c odoo20.conf` via project venv; Arabic owner SOP `specs/05-infrastructure/F00_DEV_LAUNCH_SOP.md`. No DB mutation; no secrets in Git; does not start the server automatically.
+- **Why**: Make the safe launch path obvious so Odoo 20 is not started with system Python 3.10.
+- **Affected files**: `scripts/start-odoo.ps1`, `scripts/start-odoo.bat`, `F00_DEV_LAUNCH_SOP.md`, `PROJECT_CONTROL.md`, `FEATURE_PROGRESS.md`, `CHANGELOG.md`
+- **Compatibility**: local DEV tooling only
+
+### F00 first execution step — DEV env verify + conf template
+
+- **What**: Started Feature **F00**: read-only verification of Odoo 20 mins, `addons_path` (includes `custom_addons`), HTTP bind; discovered system Python **3.10.11** vs project **venv 3.12.10**; added `custom_addons/config/odoo.conf.example` (no secrets) and `specs/05-infrastructure/F00_ENV_VERIFICATION.md`. Updated `PROJECT_CONTROL` / `FEATURE_PROGRESS` to **IN_PROGRESS**. No DB/config mutation of live `odoo_20`; no installs; no commits.
+- **Why**: First safe P0 step toward infrastructure readiness without touching production data.
+- **Affected files**: `config/odoo.conf.example`, `F00_ENV_VERIFICATION.md`, `PROJECT_CONTROL.md`, `FEATURE_PROGRESS.md`, `FEATURE_INDEX.md`, `CHANGELOG.md`
+- **Compatibility**: docs/ops hygiene only
+
 ### Specs folder reorganization (documentation only)
 
 - **What**: Moved flat `specs/*.md` designs into role folders: `01-overview/`, `02-decisions/`, `03-accounting/`, `04-domains/`, `05-infrastructure/`, `06-delivery/` (+ existing `modules/`). Root keeps only `README.md`, `NAVIGATION.md`, `FEATURE_INDEX.md`, `FEATURE_PROGRESS.md`. Relative links rewritten; `PROJECT_CONTROL` / `AGENTS` / cursor rules updated. No accounting policy changes; no code/DB.
