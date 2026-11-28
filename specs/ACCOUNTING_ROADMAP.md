@@ -1,7 +1,7 @@
 # Accounting Roadmap — ASAS Ventures (Odoo 20 Community)
 
 **Current phase**: **Phase 1 — Accounting Foundation Design** (documentation only; no custom modules implemented)  
-**Design complete**: Community accounting audit (2026-11-23); flexible departments/projects analytic design (2026-11-25); **core accounting workflows** (2026-11-26); **CoA design proposal** (2026-11-26, not finance-approved); **advances & prepayments** (2026-11-26); **fixed assets & depreciation** (2026-11-26); **inventory & project costing** (2026-11-26); **payroll & employee accounting** (2026-11-26, not finance/legal/HR-approved); **budget management & financial controls** (2026-11-26, not finance/legal-approved); **financial reports & management dashboards** (2026-11-26, not finance/legal-approved); **security, permissions & audit controls** (2026-11-26, not finance/legal/HR/IT-security-approved); **final cross-spec audit & blueprint** (2026-11-26, not production approval); **opening balances & data migration** (2026-11-26, not finance-approved)  
+**Design complete**: Community accounting audit (2026-11-23); flexible departments/projects analytic design (2026-11-25); **core accounting workflows** (2026-11-26); **CoA design proposal** (2026-11-26, not finance-approved); **advances & prepayments** (2026-11-26); **fixed assets & depreciation** (2026-11-26); **inventory & project costing** (2026-11-26); **payroll & employee accounting** (2026-11-26, not finance/legal/HR-approved); **budget management & financial controls** (2026-11-26, not finance/legal-approved); **financial reports & management dashboards** (2026-11-26, not finance/legal-approved); **security, permissions & audit controls** (2026-11-26, not finance/legal/HR/IT-security-approved); **final cross-spec audit & blueprint** (2026-11-26, not production approval); **opening balances & data migration** (2026-11-26, not finance-approved); **Syrian tax & statutory** (2026-11-26, not finance/legal-approved); **bank reconciliation & treasury** (2026-11-28, not finance/legal-approved)  
 **Constraint**: Community only; no Enterprise; no paid Accounting subscription; no core patches.  
 **Deprecated**: `asas_account_base` — intentionally deleted; **do not restore** (ADR-010).
 
@@ -44,7 +44,7 @@
 
 | Module | Recommendation |
 |--------|----------------|
-| `asas_cash_bank` | **Defer** until Community statement/payment UX is tested. Build only if bank reconciliation UX is insufficient without Enterprise widget. |
+| `asas_cash_bank` | **Defer** until P4 Community statement/payment UX trial (TREAS-UX-1 / KI-006). Build only if recon UX is insufficient without Enterprise widget. Design baseline: [BANK_RECONCILIATION_AND_TREASURY_DESIGN.md](BANK_RECONCILIATION_AND_TREASURY_DESIGN.md), ADR-022. |
 | `asas_expenses` | **Thin**. Prefer configure/extend `hr_expense`; create only for ASAS-specific policies (approval matrix, project rules, advance integration). |
 
 ### Do not create (duplicate)
@@ -123,12 +123,13 @@ reports + analytic ──► asas_financial_dashboard (late)
 | 1 / 0L | Final cross-spec audit & blueprint | **done (docs)** (2026-11-26) | [FINAL_SPEC_AUDIT.md](FINAL_SPEC_AUDIT.md), [DECISION_AND_BLOCKER_REGISTER.md](DECISION_AND_BLOCKER_REGISTER.md), [IMPLEMENTATION_BLUEPRINT.md](IMPLEMENTATION_BLUEPRINT.md), [END_TO_END_TEST_PLAN.md](END_TO_END_TEST_PLAN.md) — **not** production approval |
 | 1 / 0M | Opening balances & accounting data migration design | **done (proposal)** (2026-11-26) | [OPENING_BALANCES_AND_DATA_MIGRATION_DESIGN.md](OPENING_BALANCES_AND_DATA_MIGRATION_DESIGN.md) — ADR-020; **not** finance-approved; execute at blueprint P12 |
 | 1 / 0N | Syrian tax & statutory accounting design | **done (proposal)** (2026-11-26) | [SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md](SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md) — ADR-021; GATE-TAX-LEGAL-1; **not** finance/legal-approved; **no rates activated** |
-| 1 | Accounting Foundation Design (overall) | **in progress (docs)** | Remaining: CoA/tax **approval** (design exists), domain policy sign-offs, SEC-* thresholds, access path, project+stock+HR install decisions, runtime config, MIG-* cutover decisions — **no custom module code**; execution order → blueprint P0+ |
+| 1 / 0O | Bank reconciliation & treasury design | **done (proposal)** (2026-11-28) | [BANK_RECONCILIATION_AND_TREASURY_DESIGN.md](BANK_RECONCILIATION_AND_TREASURY_DESIGN.md) — ADR-022; live **101401–404/701**; **not** finance/legal-approved; `asas_cash_bank` conditional |
+| 1 | Accounting Foundation Design (overall) | **in progress (docs)** | Remaining: CoA/tax **approval** (design exists), domain policy sign-offs, SEC-* / TREAS-* thresholds, access path, project+stock+HR install decisions, runtime config, MIG-* cutover decisions — **no custom module code**; execution order → blueprint P0+ |
 | — | `asas_account_base` | **deprecated** | Do not restore; historical only |
 | 1b | `asas_security_access` (thin) | design → early when approved | Role packs / grant UX / approval matrix / optional lock UI — before or with first domain module |
 | 2 | `asas_analytic_accounting` | design → implementation when approved | Seed Departments plan; optional auto-create/validation/UX; prefer native project→dept column |
 | 3 | `asas_account_reports` | design → implementation when approved | Legal & management statements (incl. dept/project P&L, CFS pilot) |
-| 4 | Runtime UX decision | planned | Trial Community bank recon → decide `asas_cash_bank` |
+| 4 | Runtime UX decision (treasury) | planned (design done) | Trial Community bank recon (ADR-022) → decide `asas_cash_bank` (TREAS-UX-1) |
 | 5 | `asas_expenses` (if needed) + `asas_employee_advances` | design → implementation when approved | Expense policy + employee advances cycle (commercial advances = native config) |
 | 6 | `asas_asset_management` | design → implementation when approved | Assets + depreciation moves ([ASSET_MANAGEMENT_DESIGN.md](ASSET_MANAGEMENT_DESIGN.md)) |
 | 6b | Native stock/purchase/project install + SOP pilot | planned (config) | Prerequisite for materials costing (ADR-015); no custom code required for core flows |
@@ -172,6 +173,7 @@ Former `asas_account_base` scope that remains **unsolved as design/config**:
 | Financial reports & dashboards (RPT-*, ADR-018) | ASAS statement engine vs extend Community `account.report`; CFS indirect vs direct; tax pack; 999998/999999 close procedure | **proposed** design; not finance/legal-approved |
 | Security, permissions & audit (SEC-*, ADR-019) | Thin `asas_security_access` vs SOP-only; dual-control before post; thresholds; lock UI; audit legal weight | **proposed** design; not finance/legal/HR/IT-security-approved |
 | Opening balances & migration (MIG-*, ADR-020) | Cutover date; BS vs history; AR/AP counterpart; inventory GL source; dry-runs; native vs scripts | **proposed** design; not finance-approved |
+| Bank recon & treasury (TREAS-*, ADR-022) | Native outstanding/statement path; cashboxes; import; `asas_cash_bank` gate | **proposed** design; not finance/legal-approved |
 
 ---
 

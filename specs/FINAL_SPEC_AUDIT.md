@@ -60,6 +60,7 @@ Phase 1 design documentation is substantially complete. Implementation must not 
 | **DECISION_AND_BLOCKER_REGISTER.md** | All open decisions | Cross | Cross | **new** | Full register | ADRs/KI | — | — |
 | **END_TO_END_TEST_PLAN.md** | Cross-module test matrix | Sample lifecycle | Cross | **new** | — | Blueprint | Evidence templates | Full matrix |
 | **OPENING_BALANCES_AND_DATA_MIGRATION_DESIGN.md** | Cutover, opening TB, subledgers, recon | WF-MIG-001..010 | Native + scripts (no module by default) | **design** (2026-11-26) | ADR-020, MIG-* | CoA, currency, domain policies | Was audit gap §6 — now designed; **not** approved | A-MIG-*; T-MIG-* |
+| **BANK_RECONCILIATION_AND_TREASURY_DESIGN.md** | Bank recon & treasury | WF-ACC-004/006/015; WF-TREAS-* | Native; `asas_cash_bank` conditional | **design** (2026-11-28) | ADR-022, TREAS-*, KI-006/026 | `account` banking; live **101401–404/701** | Not finance-approved; ENT widget/import absent | T-TREAS-*; T-BNK-* |
 
 ### 2.2 Module specifications (`modules/`)
 

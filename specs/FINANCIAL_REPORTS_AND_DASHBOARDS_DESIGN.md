@@ -199,12 +199,19 @@ See §6 (full design). Summary: **custom**; not Cashflow Analysis; classificatio
 
 ### 3.10 Bank and cash reports
 
+Full treasury report pack: [BANK_RECONCILIATION_AND_TREASURY_DESIGN.md](BANK_RECONCILIATION_AND_TREASURY_DESIGN.md) §8 (ADR-022). Every report must tie to posted GL.
+
 | Report | Source | Notes |
 |--------|--------|-------|
-| Cash/bank position | AML balances on `asset_cash` / bank journal default accounts as of date | Ties to BS cash |
+| Cash/bank position by journal & currency | AML on `asset_cash` / journal defaults (**101404**, **101200**, **101510**) | Ties to BS cash |
+| Bank reconciliation statement | Statement `balance_end_real` + uncleared OR/OP/suspense | Month-end WF-TREAS-001 |
+| Outstanding receipts/payments | Unreconciled AML **101402** / **101403** | Not the bank account |
 | Statement activity | `account.bank.statement(.line)` + related moves | Native Cashflow Analysis for trends |
-| Unreconciled statement lines | Statement lines without matched move | Controls (KI-006 UX) |
-| Internal transfers / suspense | Suspense & outstanding transfer accounts | Period close checklist |
+| Unreconciled statement lines / suspense | Lines still on **101401** | Controls (KI-006 UX) |
+| Transfer in transit | Balance **101701** | Period close checklist |
+| Cash count difference | **442000** / **642000** | WF-TREAS-002 |
+| Bank fee & FX | **620000**, **441000**, **641000** | P&L extracts |
+| Treasury liquidity summary | Cash/bank GL + **101701** | Dashboard KPI candidate |
 
 ### 3.11 Tax reports
 

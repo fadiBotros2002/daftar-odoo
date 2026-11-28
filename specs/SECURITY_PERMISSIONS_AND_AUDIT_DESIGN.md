@@ -254,9 +254,10 @@ Detailed group XML names remain in domain designs (ADR-013…018); this matrix i
 | ID | Conflict | Prevent technically? | Workflow / state machine? | Organizational policy only? |
 |----|----------|----------------------|---------------------------|-----------------------------|
 | SoD-INV-1 | Invoice create vs approve (above threshold) | Partial — same ACL today | Yes — review_state / activities / custom approve | Threshold policy SEC-APPR-1 |
-| SoD-PAY-1 | Payment prepare vs approve | Partial | Yes — payment states / dual user | Cash policy |
-| SoD-PAY-2 | Payment approve vs bank reconciliation | Soft — different menus/groups if Treasury≠Accountant | Assign packs so recon uses Accountant/Controller | Yes |
+| SoD-PAY-1 | Payment prepare vs approve | Partial | Yes — payment states / dual user | Cash policy / treasury design |
+| SoD-PAY-2 | Payment approve vs bank reconciliation | Soft — different menus/groups if Treasury≠Accountant | Assign packs so recon uses Accountant/Controller | Yes — [BANK_RECONCILIATION_AND_TREASURY_DESIGN.md](BANK_RECONCILIATION_AND_TREASURY_DESIGN.md) |
 | SoD-PAY-3 | Same user posts vendor bill and pays it above threshold | Custom constraint optional | Activity + report exception | Yes for pilot |
+| SoD-BANK-1 | Bank master (`res.partner.bank`) change vs payment execute | Partial — `group_validate_bank_account` | Chatter + dual control | Treasury design TREAS-* |
 | SoD-SAL-1 | Salary calculation vs HR/Finance approval | Yes — payroll groups + states | Yes (WF-ACC-011) | — |
 | SoD-SAL-2 | Payroll approve vs net payment | Yes — treasury vs finance groups | Yes | — |
 | SoD-ADV-1 | Advance request vs approve | Yes — record rules + state | Yes | — |
@@ -603,4 +604,5 @@ account.move / account.payment / analytic (unchanged engines)
 
 | Date | Change | Why |
 |------|--------|-----|
+| 2026-11-28 | Cross-link treasury design; add SoD-BANK-1; SoD-PAY-* note ADR-022 | Align cash/bank SoD with [BANK_RECONCILIATION_AND_TREASURY_DESIGN.md](BANK_RECONCILIATION_AND_TREASURY_DESIGN.md) |
 | 2026-11-26 | Initial design: roles, matrices, SoD, native capability audit, thin `asas_security_access`, test cases, open SEC-* | Phase 1 foundation; documentation only |

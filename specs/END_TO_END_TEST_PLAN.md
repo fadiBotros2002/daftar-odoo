@@ -49,17 +49,25 @@
 | T-SEC-07 | S | Own advance only (employee) | Cannot read peers | Record rule |
 | T-SEC-* | S | Full pack T-SEC-01..16 from security design | Pass or waive with reason | Checklist |
 
-### 2.3 Core AR/AP/bank
+### 2.3 Core AR/AP/bank / treasury
+
+See also T-TREAS-* in [BANK_RECONCILIATION_AND_TREASURY_DESIGN.md](BANK_RECONCILIATION_AND_TREASURY_DESIGN.md) §10 (ADR-022).
 
 | ID | Type | Scenario | Acceptance criteria | Evidence |
 |----|------|----------|---------------------|----------|
 | T-AR-01 | E | Customer invoice + analytic | Posted; AR 121000; income 411–413; analytic lines | Move + AAL |
 | T-AR-02 | I | Credit note | Reverses residual correctly | Reconcile |
-| T-AR-03 | I | Receipt via outstanding then bank | 101402 clears; bank 101404 | Statement |
+| T-AR-03 | I | Receipt via outstanding then bank | 101402 clears; bank **101404** (not OP) | Statement |
 | T-AP-01 | E | Vendor bill + analytic | AP 211000; expense/asset correct | Move |
-| T-AP-02 | I | Vendor payment | 101403 → bank; AP clear | Payment |
-| T-BNK-01 | I | Internal transfer USD↔SYP | 101701 clears; FX handled | Two journals |
+| T-AP-02 | I | Vendor payment | **101403** → **101404**; AP clear | Payment |
+| T-BNK-01 | I | Internal transfer USD↔SYP | **101701** clears; FX to 441000/641000 | Two journals |
 | T-BNK-02 | R | Bank statement match | Outstanding cleared; no duplicate | Statement lines |
+| T-BNK-03 | I | Bank fee via statement | **620000** + bank↓ | Statement + P&L |
+| T-BNK-04 | I | Cash shortage/overage | **642000**/**442000**; cash GL = count | Count sheet |
+| T-BNK-05 | R | Month-end recon pack | GL cash = statement ± explained uncleared OR/OP/suspense/transit | WF-TREAS-001 pack |
+| T-BNK-06 | S | Invoice-only user cannot CRUD statements | Needs `group_account_basic` | ACL |
+| T-BNK-07 | N | Mis-map 101404 as outstanding | Config/SOP catch; liquidity wrong | Review |
+| T-TREAS-01..16 | mixed | Full treasury suite | Per treasury design §10 | Checklist |
 | T-EXP-01 | I | `hr_expense` reimbursement | Expense → payable 214000 path per design; not 111500 | Moves |
 
 ### 2.4 Advances

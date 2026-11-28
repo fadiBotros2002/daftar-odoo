@@ -6,6 +6,20 @@ Format: newest first.
 
 ---
 
+## 2026-11-28
+
+### Bank reconciliation & treasury management design (documentation only)
+
+- **What**: Designed ASAS Ventures bank reconciliation and treasury on Odoo 20 Community: multi-currency bank/cash journals; customer receipts and vendor/employee payments via outstanding **101402/101403**; statement matching via suspense **101401** onto bank **101404**; internal transfers via **101701**; petty cash counts (**442000/642000**); bank fees **620000**; FX **441000/641000**. Source-verified Community capabilities (journals, payments, statements, reconcile API, reconcile models, opening bank statements) vs Enterprise gaps (recon widget, online sync, QIF/OFX import). Corrected/reaffirmed live CoA liquidity mapping (task-brief code swap rejected). Eleven balanced USD JE examples; treasury SoD; native-vs-custom (`asas_cash_bank` conditional); treasury reports + T-TREAS-* tests. ADR-022 proposed. **Not** finance/legal-approved; no modules/DB/code/commits; `asas_account_base` not restored.
+- **Why**: Close Phase 1 gap for treasury/bank recon before P4 pilot; prefer Community engine without Enterprise banking dependencies.
+- **Affected files**:
+  - `BANK_RECONCILIATION_AND_TREASURY_DESIGN.md` (new)
+  - `DECISIONS.md` (ADR-022), `DECISION_AND_BLOCKER_REGISTER.md` (§4.13a), `IMPLEMENTATION_BLUEPRINT.md` (P4), `END_TO_END_TEST_PLAN.md` (T-BNK/T-TREAS)
+  - `BUSINESS_WORKFLOWS.md` (WF-ACC-004/006/015 + WF-TREAS-001..003), `CHART_OF_ACCOUNTS_DESIGN.md`, `FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md`
+  - `ACCOUNTING_ROADMAP.md`, `MODULE_REGISTRY.md`, `KNOWN_ISSUES.md` (KI-006 update, KI-026), `README.md`, `CHANGELOG.md`
+- **Affected workflows**: WF-ACC-004/006/015/016; WF-TREAS-001..003; WF-MIG-008; P4 pilot gates
+- **Compatibility**: documentation-only
+
 ## 2026-11-26
 
 ### Syrian tax & statutory accounting design (documentation only)

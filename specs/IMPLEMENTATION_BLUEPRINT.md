@@ -166,26 +166,33 @@ Phases may overlap slightly after gates (e.g. P10 design scaffolding while P4 pi
 ### Prerequisites
 - P1, P2, P3 (analytic optional on first invoice if D4 optional)  
 - ADR-011 working acceptance  
+- ADR-022 treasury design accepted as working baseline (not necessarily finance-approved)  
+- Journals: Bank USD **101404**, outstanding **101402/101403**, suspense **101401**, transfer **101701**; SYP bank/cash when CoA allows  
 - Optional: install `sale` if customer DP in pilot; `hr_expense` if reimbursements
 
 ### Work
 1. Pilot WF-ACC-002/012 customer invoice + credit + receipt.  
 2. Pilot WF-ACC-001/013 vendor bill + refund + payment.  
-3. Pilot WF-ACC-004/015/006 payments, internal transfer, statement matching (Community forms).  
-4. Pilot WF-ACC-016 SYP document with FX to USD.  
-5. Pilot WF-ACC-008 expense reimbursement if `hr_expense` installed.  
-6. Pilot WF-ACC-017 draft→review→post→reconcile (chatter/SOP per W-APPR-1).  
-7. Trial bank recon UX → decide `asas_cash_bank` (KI-006).  
-8. Commercial advances native pilot: WF-ACC-018/019 (needs 112000 + DP 212000).
+3. Pilot WF-ACC-004/015/006 + WF-TREAS-001..003 per [BANK_RECONCILIATION_AND_TREASURY_DESIGN.md](BANK_RECONCILIATION_AND_TREASURY_DESIGN.md): payments via OR/OP, internal transfer via **101701**, manual statement matching (Community forms).  
+4. Pilot WF-ACC-016 SYP document with FX to USD (**441000/641000**).  
+5. Pilot cash count difference (**442000/642000**) and bank fee (**620000**).  
+6. Pilot WF-ACC-008 expense reimbursement if `hr_expense` installed.  
+7. Pilot WF-ACC-017 draft→review→post→reconcile (chatter/SOP per W-APPR-1).  
+8. Trial bank recon UX → decide `asas_cash_bank` (KI-006 / TREAS-UX-1); confirm TREAS-XFER-1 / TREAS-IMP-1.  
+9. Commercial advances native pilot: WF-ACC-018/019 (needs 112000 + DP 212000).  
+10. Run T-TREAS-01..16 sample set (design tests; not executed in docs phase).
 
 ### Module dependencies
 - Native `account` (+ `sale`/`purchase`/`hr_expense` as scoped)  
-- No custom AR/AP engine
+- No custom AR/AP / payment / recon engine  
+- `asas_cash_bank` only if TREAS-UX-1 fails
 
 ### Completion gate
 - [ ] Balanced sample AR/AP/FX/transfer posted  
 - [ ] AR/AP residuals reconcile  
-- [ ] Outstanding receipt/payment clear correctly  
+- [ ] Outstanding receipt/payment (**101402/101403**) clear to **101404** correctly  
+- [ ] **101701** clears after two-leg transfers  
+- [ ] Month-end recon pack evidence (GL vs statement)  
 - [ ] Bank UX decision recorded (build / defer `asas_cash_bank`)  
 - [ ] ADV-CUST-1 verified (DP not income)  
 - [ ] KI-014 pilot blockers cleared for core scope  
@@ -429,7 +436,7 @@ P12 wraps go-live
 | 1b `asas_security_access` | P2 |
 | 2 `asas_analytic_accounting` | P3 |
 | 3 `asas_account_reports` | P10 |
-| 4 bank UX decision | P4 |
+| 4 bank UX decision (ADR-022 / TREAS-UX-1) | P4 |
 | 5 advances (+ optional expenses) | P5 |
 | 6 assets | P6 |
 | 6b native stock/project | P7 |

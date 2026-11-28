@@ -4,6 +4,19 @@ Architecture and product decisions (lightweight ADR style). Newest first.
 
 ---
 
+## ADR-022 — Bank reconciliation & treasury management design (Community native-first)
+
+| Field | Value |
+|-------|-------|
+| **Date** | 2026-11-28 |
+| **Status** | proposed (design documented; **not** finance/legal-approved) |
+| **Context** | ASAS needs multi-currency (USD/SYP) bank and cash operations, outstanding receipt/payment clearing, internal transfers, statement matching, petty cash, and treasury controls on Odoo 20 Community. Live CoA already has **101401** Suspense, **101402** Outstanding Receipts, **101403** Outstanding Payments, **101404** Bank (USD liquidity), **101701** Funds in Transit, FX **441000/641000**, cash difference **442000/642000**, bank fees **620000**. Community ships journals, payments, statements, reconcile APIs, and reconcile models, but **not** the Enterprise reconciliation widget, online bank sync, or QIF/OFX import packs. A task brief had inverted liquidity codes; live inventory remains authoritative. |
+| **Decision** | Adopt [BANK_RECONCILIATION_AND_TREASURY_DESIGN.md](BANK_RECONCILIATION_AND_TREASURY_DESIGN.md): (1) native payments + outstanding **101402/101403** + statement matching via suspense **101401** onto bank **101404**; (2) internal transfers via **101701**; (3) NEW **101200** SYP bank and **101510** cash when CoA approved; (4) no Enterprise banking dependencies; (5) defer `asas_cash_bank` until P4 UX trial (TREAS-UX-1 / KI-006); (6) treasury SoD with security design; (7) treasury reports reconcile to posted GL via `asas_account_reports` extracts; (8) never restore `asas_account_base`. Open TREAS-* remain. |
+| **Alternatives considered** | Depend on Enterprise recon/sync/import; build custom payment/recon engine; treat 101404 as outstanding (rejected — contradicts live inventory); restore `asas_account_base` |
+| **Consequences** | Blueprint P4 gains detailed treasury design; new KI-026; ADR-022 / TREAS-* enter decision register; liquidity NEW accounts still gated on CoA approval; policies remain unapproved |
+
+---
+
 ## ADR-021 — Syrian tax & statutory accounting design (native tax engine first)
 
 | Field | Value |

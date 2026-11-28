@@ -116,9 +116,9 @@ Lifecycle control points for all posting flows: **WF-ACC-017**.
 | WF-ACC-001 | Vendor bill (PO / project cost) — see detail below | Accounting, Purchase | planned (Community) | `account`, later purchase links |
 | WF-ACC-002 | Customer invoice — see detail below | Accounting, Sales/PM | planned (Community) | `account` |
 | WF-ACC-003 | Analytic distribution for multi-domain jobs (dept ± project) | Accounting, PM | planned | `analytic`, `asas_analytic_accounting` |
-| WF-ACC-004 | Register customer/vendor payment and reconcile | Accounting | planned (Community) | `account` (`account.payment`, `account.payment.register`) |
+| WF-ACC-004 | Register customer/vendor payment and reconcile | Accounting | design (Community) | `account` (`account.payment`, `account.payment.register`) — see treasury design |
 | WF-ACC-005 | Miscellaneous journal entry | Accounting | planned (group-gated) | `account` (accountant group assignment open — KI-005) |
-| WF-ACC-006 | Bank/cash statement matching | Accounting | planned (partial Community; widget ENT) | `account`, optional `asas_cash_bank` |
+| WF-ACC-006 | Bank/cash statement matching | Accounting | design (partial Community; widget ENT) | `account`, optional `asas_cash_bank` — [BANK_RECONCILIATION_AND_TREASURY_DESIGN.md](BANK_RECONCILIATION_AND_TREASURY_DESIGN.md) |
 | WF-ACC-007 | Period financial statements (BS/P&L/TB/GL/Aged/CFS) — see detail below | Finance management | design (**custom**) | `asas_account_reports` |
 | WF-ACC-008 | Employee expense reimbursement — see detail below | Employee, Manager, Accounting | planned (Community `hr_expense`) | `hr_expense`, optional `asas_expenses` |
 | WF-ACC-009 | Employee advance issue & recovery (salary + expense) — see detail below | HR, Employee, Manager, Accounting | design (**custom**) | `asas_employee_advances` |
@@ -127,11 +127,14 @@ Lifecycle control points for all posting flows: **WF-ACC-017**.
 | WF-ACC-012 | Customer credit notes & receipts (paired with WF-ACC-002) | Accounting | planned (Community) | `account` |
 | WF-ACC-013 | Vendor refunds & payments (paired with WF-ACC-001) | Accounting | planned (Community) | `account` |
 | WF-ACC-014 | Direct project expenses (vendor + company-paid) | Accounting, PM, Employee | planned (Community) | `account`, `hr_expense`, `analytic` |
-| WF-ACC-015 | Cash/bank receipts, payments & internal transfers | Accounting, Treasury | planned (Community) | `account` |
+| WF-ACC-015 | Cash/bank receipts, payments & internal transfers | Accounting, Treasury | design (Community) | `account` — treasury design |
 | WF-ACC-016 | USD/SYP multi-currency & exchange differences | Accounting Admin, Accountant | planned (Community config) | `account`, `base` |
 | WF-ACC-017 | Draft → review → post → reconcile → report | All finance actors | planned (mixed) | `account` + planned reports |
 | WF-ACC-018 | Supplier advances (prepayments) & application — see detail below | Purchase, Accounting, Treasury | design (native-first) | `account`, `purchase` |
 | WF-ACC-019 | Customer advances (down payments) & application — see detail below | Sales, Accounting, Treasury | design (native-first) | `account`, `sale` |
+| WF-TREAS-001 | Month-end bank reconciliation pack | Treasurer, Accountant, Controller | design (native + reports) | `account`, later `asas_account_reports` |
+| WF-TREAS-002 | Petty cash count & replenishment | Cashier, Controller | design (native) | `account` |
+| WF-TREAS-003 | Liquidity transfer (incl. FX conversion) | Treasury, Accountant | design (native) | `account` — via **101701** |
 | WF-SEC-001 | Role pack grant & access verification | System Admin, Controller | design | `asas_security_access` |
 | WF-SEC-002 | Period lock / unlock & lock exceptions | Finance Controller | design (native engine ± custom UI) | `account` + optional `asas_security_access` |
 | WF-SEC-003 | SoD exception & detective review | Controller, Internal Auditor | design | reports + domain modules |
@@ -433,47 +436,50 @@ Lifecycle control points for all posting flows: **WF-ACC-017**.
 
 ### WF-ACC-004 / WF-ACC-006 / WF-ACC-015 — Cash and bank payments, receipts, and internal transfers
 
-- **Status**: planned (native journals/payments/statements; recon widget = ENT)
-- **Business intent**: Move liquidity for customer receipts, vendor/employee payments, and transfers between cash/bank journals (USD ↔ SYP or bank ↔ cash).
+- **Status**: design (native journals/payments/statements; recon widget = ENT) — detailed in [BANK_RECONCILIATION_AND_TREASURY_DESIGN.md](BANK_RECONCILIATION_AND_TREASURY_DESIGN.md) (ADR-022)
+- **Business intent**: Move liquidity for customer receipts, vendor/employee payments, and transfers between cash/bank journals (USD ↔ SYP or bank ↔ cash); clear outstanding via bank statements.
 - **Actors & approvals**:
   | Step | Actor | Action |
   |------|-------|--------|
-  | Configure journals & outstanding accounts | Accounting Admin | Bank/cash journals, payment methods, `transfer_account_id` |
-  | Customer receipt / vendor payment | Accountant / Treasury | Payment linked to invoice/bill or standalone |
-  | Internal transfer | Accountant / Treasury | Internal transfer payment (paired) or misc entry via liquidity transfer account |
-  | Statement encode & match | Accountant | `account.bank.statement` / lines; manual reconcile |
-  | Period review | Finance Controller | Unreconciled liquidity, suspense, transfers in transit |
+  | Configure journals & outstanding accounts | Accounting Admin | Bank/cash journals, payment methods, `transfer_account_id` → **101701** |
+  | Customer receipt / vendor payment | Accountant / Treasury | Payment linked to invoice/bill or standalone (SoD-PAY-1) |
+  | Internal transfer | Accountant / Treasury | Two-leg movement via **101701** (TREAS-XFER-1); WF-TREAS-003 |
+  | Statement encode & match | Accountant (`group_account_basic`) | `account.bank.statement` / lines; manual `reconcile()` |
+  | Period review | Finance Controller | WF-TREAS-001: unreconciled **101401/402/403/701** |
 - **Native models / capabilities**:
   - `account.journal` types `bank`, `cash`, `credit`
-  - `account.payment` (inbound/outbound; internal transfer pairing)
-  - Company `transfer_account_id` for liquidity in transit
-  - `account.bank.statement` / `account.bank.statement.line`; `account.reconcile.model`
-  - `account.move.line.reconcile()` API
-  - **Not native UI**: Enterprise bank reconciliation widget (KI-006)
-- **Required GL & analytic**:
-  - GL: Bank USD, Bank SYP, Cash SYP, Liquidity Transfer (1300), counterpart AR/AP/expense/income
-  - Analytic: usually **none** on pure liquidity lines; if posting fees/charges on the same payment, put analytic on fee expense line
-- **Illustrative journal entries**:
+  - `account.payment` / `account.payment.register` (inbound → **101402**; outbound → **101403**)
+  - Company `transfer_account_id` = **101701**; FX **441000/641000**; cash difference **442000/642000**
+  - `account.bank.statement` / `.line`; `account.reconcile.model` (Internal Transfers, Bank Fees)
+  - `account.move.line.reconcile()` API; `action_undo_reconciliation`
+  - **Not native**: Enterprise recon widget; online sync; QIF/OFX import (Community `bank_statements_source` = `undefined` only)
+  - Internal-transfer UX: action exists; classic `is_internal_transfer` field **absent** in this Community tree — confirm at P4 (TREAS-XFER-1)
+- **Required GL & analytic** (live codes):
+  - **101404** Bank USD; proposed **101200** Bank SYP; proposed **101510** Cash SYP; clearing **101401/402/403/701**
+  - Fees **620000**; never treat **101403** or **101401** as operating bank; **101404** is the USD bank liquidity account
+  - Analytic: usually **none** on pure liquidity; optional admin dept on fees/cash differences
+- **Illustrative journal entries** (USD books; see treasury design §4 for full set):
 
   | # | Event | Debit | Credit | Notes |
   |---|-------|-------|--------|-------|
-  | 1 | Customer receipt $5,000 Bank USD | Bank USD 5,000 | AR 5,000 | Reconcile AR |
-  | 2 | Vendor payment $1,200 Bank USD | AP 1,200 | Bank USD 1,200 | Reconcile AP |
-  | 3 | Internal transfer Bank USD → Cash SYP (books USD) | Liquidity Transfer 500 | Bank USD 500 | Outbound leg |
-  | 4 | Receive leg in Cash SYP journal | Cash SYP 500 | Liquidity Transfer 500 | Clear transfer; FX if currencies differ — WF-ACC-016 |
-  | 5 | Bank fee $15 on USD account | Bank Fee Expense 15 | Bank USD 15 | Optional dept analytic on fee |
+  | 1 | Customer receipt via outstanding | **101402** 5,000 | AR 5,000 | Then statement clears OR → **101404** |
+  | 2 | Vendor payment via outstanding | AP 1,200 | **101403** 1,200 | Then statement clears OP → **101404** |
+  | 3 | Internal transfer outbound | **101701** 500 | **101404** 500 | Outbound leg |
+  | 4 | Receive leg Cash SYP | **101510** 500 | **101701** 500 | Clear transit; FX → WF-ACC-016 |
+  | 5 | Bank fee $15 | **620000** 15 | **101404** 15 | Optional dept analytic |
 
 - **Exception cases & controls**:
-  - Transfer stuck on Liquidity Transfer → second leg missing or mis-dated
-  - Duplicate payment vs statement line → reconcile carefully; undo reconciliation if needed
-  - Cash shortage / overage → misc entry with approval + optional Admin dept analytic
-  - Paying from wrong currency journal → FX noise; correct journal + rate
-  - Community statement UX may be slow for high volume → pilot before building `asas_cash_bank`
+  - Transfer stuck on **101701** → second leg missing (WF-TREAS-003)
+  - Duplicate payment → native warning + TREAS-DUP-1; undo recon if needed
+  - Cash shortage / overage → **642000** / **442000** with count evidence (WF-TREAS-002)
+  - Wrong currency journal → FX noise; correct journal + rate (TREAS-FX-1)
+  - Community statement UX may be insufficient → P4 trial before `asas_cash_bank` (TREAS-UX-1 / KI-006)
 - **Custom required**:
-  - Bank recon widget / assisted matching UX → `asas_cash_bank` **only if** pilot fails (roadmap conditional)
-  - Cashflow statutory report pack → partly Community Cashflow Analysis; full treasury pack TBD
-- **Native vs custom**: Payments, transfers, statements, manual reconcile = **Native**. Enterprise recon widget = **ENT**. Custom cash UX = **Conditional**.
-- **Spec links**: Matrix #5, #7, #12; KI-006; WF-ACC-016; WF-ACC-017
+  - Bank recon assisted UX → `asas_cash_bank` **only if** TREAS-UX-1 fails
+  - Treasury report pack → `asas_account_reports` (outstanding, liquidity, fees/FX, in-transit)
+  - Optional CSV statement import → TREAS-IMP-1 (still posts native statement lines)
+- **Native vs custom**: Payments, statements, manual reconcile, FX = **Native**. Enterprise widget/sync/import = **ENT absent**. Custom cash UX = **Conditional**.
+- **Spec links**: [BANK_RECONCILIATION_AND_TREASURY_DESIGN.md](BANK_RECONCILIATION_AND_TREASURY_DESIGN.md); ADR-022; Matrix #5, #7, #12; KI-006; WF-TREAS-001..003; WF-ACC-016; WF-ACC-017
 
 ---
 

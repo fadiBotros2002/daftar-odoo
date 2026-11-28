@@ -1,6 +1,6 @@
 # Decision and Blocker Register — ASAS Ventures Accounting
 
-**Status**: living register — **documentation audit 2026-11-26**  
+**Status**: living register — **updated 2026-11-28** (treasury design)  
 **Scope**: Collects open decisions from ADRs, known issues, and domain designs.  
 **Rules**: Do **not** mark unresolved items approved. Do **not** invent Syrian legal/tax rates. Do **not** restore `asas_account_base`.
 
@@ -74,6 +74,7 @@
 | ADR-019 | Security, permissions & audit | Finance / Legal / HR / IT | P2 | proposed |
 | ADR-020 | Opening balances & data migration | Finance / IT | P12 / GO | proposed — **not** finance-approved |
 | ADR-021 | Syrian tax & statutory accounting | Legal / Finance | P1 / GO | proposed — **not** finance/legal-approved; no rates activated |
+| ADR-022 | Bank reconciliation & treasury | Finance / Treasury | P4 | proposed — **not** finance/legal-approved |
 
 ---
 
@@ -296,13 +297,36 @@
 |-----------|-------------|---------|------------------------|-------|-------|------|--------|----------|
 | KI-001 | `addons_path` includes `custom_addons` | Mirror all envs | Confirm other envs | Technical | TECH | Medium | P0 | mitigated locally |
 | KI-002 | Conf/secrets untracked | Keep local | Do not commit secrets | Technical | TECH | High if leaked | — | open (hygiene) |
-| KI-006 | Bank recon widget ENT | Trial Community UX / custom | Trial before `asas_cash_bank` | Finance + Technical | PRODUCT | Medium | P4 | open |
+| KI-006 | Bank recon widget ENT | Trial Community UX / custom | Trial before `asas_cash_bank` (TREAS-UX-1) | Finance + Technical | PRODUCT | Medium | P4 | open |
+| KI-026 | Treasury design not finance-approved | Accept / edit ADR-022 | Design exists; policies open | Finance | FINANCE | Medium | P4 / GO | open |
 | KI-008 | Windows/Postgres collation | Explicit DB create | Match `odoo_20` collation | Technical | TECH | Medium | P0 | open |
 | KI-009 | `asas_account_base` deleted | Do not restore | **Accepted** ADR-010 | Technical | TECH | — | — | mitigated (docs) |
 | KI-011 | Analytic pivot ≠ mgmt P&L | Custom reports | ADR-018 | Finance | FINANCE | Medium | P10 | open |
 | KI-013 | `project_account` marketing drift | Ignore ENT wording | Docs corrected | Technical | TECH | Low | — | mitigated |
 | KI-014 | Workflow pilot blockers | Resolve P1–P5 prereqs | CoA, currency, access, project | Finance + Technical | PRODUCT | High | P4 | open |
 | KI-015 | CoA design not finance-approved | Approve / edit | Inventory verified ≠ approved | Finance | FINANCE | High | P1 / GO | open |
+
+### 4.13a Bank reconciliation & treasury (ADR-022)
+
+| Stable ID | Description | Options | Working recommendation | Owner | Class | Risk | Blocks | Approval |
+|-----------|-------------|---------|------------------------|-------|-------|------|--------|----------|
+| ADR-022 | Treasury & bank recon design | Accept / edit / reject | Native Community first; live CoA **101401–404/701** | Finance + Treasury | FINANCE | High — liquidity integrity | P4 | proposed |
+| TREAS-UX-1 | Community recon UX sufficient? | Defer custom / build `asas_cash_bank` | **Trial in P4** then decide | Finance + Technical | PRODUCT | Medium | P4 | open |
+| TREAS-IMP-1 | Statement file import | Manual / CSV helper / OCA | **Manual** first; no Enterprise QIF | Technical | PRODUCT | Medium | P4 | proposed |
+| TREAS-XFER-1 | Internal transfer UX | Two-leg SOP / custom wizard | Confirm runtime; **SOP + 101701** first | Technical | TECH | Medium | P4 | open |
+| TREAS-SUSP-1 | Shared vs per-journal suspense | Shared **101401** / split | Shared pilot | Finance | FINANCE | Low | P1 | proposed |
+| TREAS-OROP-1 | Shared vs per-journal OR/OP | Shared **101402/403** / split | Shared pilot | Finance | FINANCE | Low | P1 | proposed |
+| TREAS-CASH-1 | Number of cashboxes | One / many | Start one **101510** | Finance | FINANCE | Low | P1 | proposed |
+| TREAS-LIMIT-1 | Cashbox limits | Amounts TBD | Finance sets | Finance | FINANCE | Medium | GO | open |
+| TREAS-COUNT-1 | Count frequency / dual custody | Policy | Finance | Finance | FINANCE | Medium | GO | open |
+| TREAS-CUST-1 | Custody assignment | SOP / field | **SOP** first | Finance | PRODUCT | Low | GO | proposed |
+| TREAS-FX-1 | Who may override FX rates | Admin / Controller | Restrict + audit | Finance + IT | FINANCE | High | P4 / GO | open |
+| TREAS-DUP-1 | Duplicate payment enforcement | Warn / block | **Warn** pilot | Finance | PRODUCT | Medium | P4 | proposed |
+| TREAS-FEE-1 | Fee analytic | None / admin dept | Optional admin | Finance | FINANCE | Low | P4 | proposed |
+| KI-006 | Bank recon widget ENT | Trial / custom | Linked to TREAS-UX-1 | Finance + Technical | PRODUCT | Medium | P4 | open |
+| KI-026 | Treasury policy unapproved | — | Block production treasury SoD claims | Finance | FINANCE | Medium | P4 / GO | open |
+
+**Live inventory reminder:** **101404** = Bank (USD); **101403** = Outstanding Payments — do not invert.
 
 ### 4.13 Opening balances & data migration
 
@@ -372,6 +396,10 @@
 | Opening bank statements on opening-move post | Confirmed | `account_move._create_opening_balance_bank_statements` |
 | Invoice / misc / AML import templates | Confirmed | `account.move` / `account.move.line` `get_import_templates` |
 | No Enterprise migration cockpit in Community tree | Confirmed | Absent |
+| Bank statement models + reconcile API (no ENT widget) | Confirmed | `account.bank.statement(.line)`; test comment widget=ENT |
+| Community `bank_statements_source` selection | Confirmed = `undefined` only | `account_journal._get_bank_statements_available_sources` |
+| QIF/OFX import / online sync in Community tree | Confirmed **absent** (upsell flags only) | `res_config_settings` `upgrade_boolean` |
+| Live liquidity codes 101401 Suspense / 402 OR / 403 OP / 404 Bank / 701 Transit | Confirmed | CoA §2.3 live verify 2026-11-26 |
 
 These are **not** finance approvals.
 
@@ -381,6 +409,7 @@ These are **not** finance approvals.
 
 | Date | Change |
 |------|--------|
+| 2026-11-28 | Added §4.13a treasury decisions (ADR-022, TREAS-*, KI-026); Community banking evidence rows; live CoA liquidity reminder. No items newly approved. |
 | 2026-11-26 | Added §4.1a tax/statutory decisions (ADR-021, TAX-*, GATE-TAX-LEGAL-1); linked C-TAX-* / RPT-TAX-1 / KI-004 to [SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md](SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md). No items newly approved; no rates invented. |
 | 2026-11-26 | Added §4.13 opening balances / migration decisions (ADR-020, MIG-*, KI-024); native opening/import evidence rows. No items newly approved. |
 | 2026-11-26 | Initial consolidated Decision and Blocker Register from Phase 1 specs audit. Documentation only; no decisions newly approved. |
