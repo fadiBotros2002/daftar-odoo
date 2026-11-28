@@ -60,7 +60,7 @@ Phase 1 design documentation is substantially complete. Implementation must not 
 | **DECISION_AND_BLOCKER_REGISTER.md** | All open decisions | Cross | Cross | **new** | Full register | ADRs/KI | — | — |
 | **END_TO_END_TEST_PLAN.md** | Cross-module test matrix | Sample lifecycle | Cross | **new** | — | Blueprint | Evidence templates | Full matrix |
 | **OPENING_BALANCES_AND_DATA_MIGRATION_DESIGN.md** | Cutover, opening TB, subledgers, recon | WF-MIG-001..010 | Native + scripts (no module by default) | **design** (2026-11-26) | ADR-020, MIG-* | CoA, currency, domain policies | Was audit gap §6 — now designed; **not** approved | A-MIG-*; T-MIG-* |
-| **BANK_RECONCILIATION_AND_TREASURY_DESIGN.md** | Bank recon & treasury | WF-ACC-004/006/015; WF-TREAS-* | Native; `asas_cash_bank` conditional | **design** (2026-11-28) | ADR-022, TREAS-*, KI-006/026 | `account` banking; live **101401–404/701** | Not finance-approved; ENT widget/import absent | T-TREAS-*; T-BNK-* |
+| **BANK_RECONCILIATION_AND_TREASURY_DESIGN.md** | Bank recon & treasury | WF-ACC-004/006/015; WF-TREAS-* | Native; `asas_cash_bank` conditional | **design** (2026-11-28) | ADR-022, TREAS-*, KI-006/026 | `account` banking; live **101402–404/701** | Not finance-approved; ENT widget/import absent | T-TREAS-*; T-BNK-* |
 
 ### 2.2 Module specifications (`modules/`)
 
@@ -111,7 +111,7 @@ Phase 1 design documentation is substantially complete. Implementation must not 
 |--------|-------------|-------|
 | CoA codes across designs | **Mostly yes** after prior QA | 111500, 112000, 212000, 214000, 151xxx/152xxx, 511xxx, 512000, 619000, 451000/619100/619200, 999998/999999 aligned |
 | Customer/vendor invoicing | Yes | Native `account.move`; analytic distribution; DP→212000 |
-| Payments / bank | Yes | Outstanding 101402/101403; transfer 101701; recon widget ENT gap KI-006 |
+| Payments / bank | Yes | Outstanding 101403/101404; transfer 101701; recon widget ENT gap KI-006 |
 | Multi-currency | Yes | ADR-008; FX 441000/641000; W-FX-1 open |
 | Analytic projects/depts | Yes | ADR-009; native mixin; D8 install open |
 | Advances | Yes | Employee custom; commercial native; not income/expense at issue |
@@ -192,7 +192,7 @@ None material found beyond already-documented gaps. Re-verification 2026-11-26 c
 | Debits = credits | All illustrative JEs balanced in USD | OK for examples; runtime untested |
 | Existing vs proposed CoA | 50 EXISTING preserved; NEW on free codes | Design OK; **not loaded/approved** |
 | AR/AP reconciliation | Native residual + planned Aged reports | Engine OK; Aged custom |
-| Bank vs outstanding receipt/payment | 101404 vs 101402/101403 | Correct Community pattern |
+| Bank vs outstanding receipt/payment | **101401** Bank vs **101403/101404** OR/OP | Confirmed SQL 2026-11-28 (not 101404 as bank) |
 | Employee advances vs payroll clearing | 111500 vs 230000; recovery bridge | Design OK; legal open |
 | Customer/supplier prepayments | 212000 liability / 112000 asset | Correct classification |
 | Asset capitalization without duplicate | Register posts once via `account.move` | Design OK |

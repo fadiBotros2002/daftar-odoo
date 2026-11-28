@@ -1,7 +1,7 @@
 # Chart of Accounts Design — ASAS Ventures
 
 **Status**: `design` proposal — **NOT finance-approved**  
-**Date**: 2026-11-26 (QA / conflict resolution; live inventory verification same day)  
+**Date**: 2026-11-26 (QA / conflict resolution); liquidity codes **re-verified 2026-11-28**  
 **Scope**: Documentation only. No database changes, no modules, no migrations, no restore of `asas_account_base`.  
 **Company**: ASAS Ventures (Syria)  
 **Books currency**: USD (ADR-008); SYP for transactions  
@@ -10,9 +10,9 @@
 
 ### Validation note (important)
 
-**Live inventory verification (2026-11-26, read-only):** the `odoo_20` database was freshly checked. `account.account` contains **exactly 50** records. Codes, names, and `account_type` values **match** the documented inventory in §2.3.
+**Live inventory verification:** `odoo_20` re-checked **2026-11-28** (read-only SQL) and previously **2026-11-26**. `account.account` = **exactly 50** records; **0** moves. Liquidity codes/names/types/roles in §2.3a supersede any draft that labeled **101404** as Bank.
 
-Sample codes confirmed present (names/types as in §2.3): `101300` (Accounts Receivable PoS), `101401` (Bank Suspense Account), `101404` (Bank), `212000` (Deferred Revenue), `302000` (Dividends), `611000` (Purchase of Equipments), `612000` (Rent), `630000` (Salary Expenses), `999998` (Accumulated Retained Earnings).
+Sample codes confirmed present: `101300` (Accounts Receivable PoS), `101401` (Bank), `101402` (Bank Suspense Account), `101403` (Outstanding Receipts), `101404` (Outstanding Payments), `212000` (Deferred Revenue), `302000` (Dividends), `611000` (Purchase of Equipments), `612000` (Rent), `630000` (Salary Expenses), `999998` (Accumulated Retained Earnings).
 
 **Working numbering recommendation (pending formal approval):** **Preserve + Add** — keep existing codes; add NEW accounts only on free codes. Ideal renumbering remains **C-NUM-1** and is not the working design.
 
@@ -53,8 +53,8 @@ Sample codes confirmed present (names/types as in §2.3): `101300` (Accounts Rec
 
 | Fact | Source |
 |------|--------|
-| `odoo_20` has **50** GL accounts | **Verified live 2026-11-26** (read-only): `account.account` count = 50; codes/names/types match §2.3 |
-| **No** `account.move` records | Project-confirmed |
+| `odoo_20` has **50** GL accounts | **Re-verified live 2026-11-28** (read-only SQL): count = 50; liquidity ids/codes/names/types in §2.3a |
+| **No** `account.move` records | **Re-verified 2026-11-28**: move/AML/statement counts = 0 |
 | Chart origin | Odoo 20 Community **Generic (Minimal) Chart of Accounts** (`generic_coa`) |
 | Template accounts | `addons/account/data/template/account.account-generic_coa.csv` (**45** rows) |
 | Company liquidity prefixes | `template_generic_coa.py`: bank `1014`, cash `1015`, transfer `1017` |
@@ -68,7 +68,19 @@ Sample codes confirmed present (names/types as in §2.3): `101300` (Accounts Rec
 | B | Auto: Bank Suspense, Outstanding Receipts, Outstanding Payments, Funds in Transit, Bank journal liquidity | 5 |
 | | **Total** | **50** |
 
-Liquidity/utility codes follow Community generation (`prefix.ljust(digits-1,'0')+'1'` then next free): **confirmed live** as `101401`–`101404`, `101701` (and the rest of §2.3). This documentation task did **not** mutate the database.
+Liquidity/utility codes (live 2026-11-28): **101401** Bank (`asset_cash`), **101402** Suspense, **101403** Outstanding Receipts, **101404** Outstanding Payments, **101701** Funds in Transit. Earlier CoA drafts that put Bank on 101404 were **documentation errors** (DB rows unchanged since 2026-11-23). This documentation task did **not** mutate the database.
+
+### 2.3a Liquidity evidence snapshot (2026-11-28)
+
+| id | code | name | account_type | journal / company role |
+|----|------|------|--------------|------------------------|
+| 46 | 101401 | Bank | `asset_cash` | Bank journal `default_account_id` |
+| 47 | 101402 | Bank Suspense Account | `asset_current` | Journal + company suspense |
+| 49 | 101403 | Outstanding Receipts | `asset_current` | xmlid payment debit (OR) |
+| 50 | 101404 | Outstanding Payments | `asset_current` | xmlid payment credit (OP) |
+| 48 | 101701 | Funds in Transit | `asset_current` | company `transfer_account_id` |
+
+Full treasury QA: [BANK_RECONCILIATION_AND_TREASURY_DESIGN.md](BANK_RECONCILIATION_AND_TREASURY_DESIGN.md) §1.0–1.2.
 
 ### 2.2 Classification legend
 
@@ -85,11 +97,11 @@ Liquidity/utility codes follow Community generation (`prefix.ljust(digits-1,'0')
 | Code (expected) | English name (as loaded) | `account_type` | Classification | Proposed ASAS fate | Notes |
 |-----------------|--------------------------|----------------|----------------|--------------------|-------|
 | 101000 | Current Assets | `asset_current` | ARCHIVE | Archive after go-live mapping | Generic placeholder; ASAS uses specific asset accounts |
-| 101401 | Bank Suspense Account | `asset_current` | KEEP / RENAME | **Preserve 101401** | MIGRATE-ONLY → 101900 |
-| 101402 | Outstanding Receipts | `asset_current` | KEEP / RENAME | **Preserve 101402** | MIGRATE-ONLY → 101910 |
-| 101403 | Outstanding Payments | `asset_current` | KEEP / RENAME | **Preserve 101403** | MIGRATE-ONLY → 101920 |
-| 101404 | Bank | `asset_cash` | RENAME | **Preserve 101404** as Bank USD; **ADD** 101200 Bank SYP | Do not require 101100 |
-| 101701 | Funds in Transit | `asset_current` | KEEP / RENAME | **Preserve 101701** | MIGRATE-ONLY → 101800 |
+| 101401 | Bank | `asset_cash` | RENAME | **Preserve 101401** as Bank USD; **ADD** 101200 Bank SYP | Live id=46; journal default — **not** outstanding |
+| 101402 | Bank Suspense Account | `asset_current` | KEEP / RENAME | **Preserve 101402** | Live id=47; MIGRATE-ONLY → 101900 |
+| 101403 | Outstanding Receipts | `asset_current` | KEEP / RENAME | **Preserve 101403** | Live id=49; MIGRATE-ONLY → 101910 |
+| 101404 | Outstanding Payments | `asset_current` | KEEP / RENAME | **Preserve 101404** | Live id=50; **not** the bank account; MIGRATE-ONLY → 101920 |
+| 101701 | Funds in Transit | `asset_current` | KEEP / RENAME | **Preserve 101701** | Live id=48; MIGRATE-ONLY → 101800 |
 | 110100 | Inventory Valuation | `asset_current` | REVIEW | Map → 113000 if inventory used | Construction/IT may need stock later |
 | 110200 | Inventory Variation | `asset_current` | REVIEW | Map → 113100 or archive | Depends on inventory decision |
 | 110400 | Cost of Production | `asset_current` | REVIEW | Map → 114100 or archive | Manufacturing-oriented |
@@ -172,8 +184,8 @@ Inventory basis: **§2.3 list**, subsequently **re-verified live** on `odoo_20` 
 | Purpose | Conflict | Resolution |
 |---------|----------|------------|
 | Deferred revenue / customer prepayments | Existing 212000 + proposed 213000 | Use **212000 only** until migration; 213000 reserved as *optional* C-NUM-1 target, not a second live account |
-| Bank USD | Existing 101404 + proposed 101100 | **Preserve 101404** as Bank — USD (rename). 101100 optional *additional* USD bank only if needed (free code) |
-| Liquidity clearing | Existing 101401/402/403/701 + proposed 101900/910/920/800 | **Preserve existing codes**; renumber targets are migration-only |
+| Bank USD | Existing 101401 + proposed 101100 | **Preserve 101401** as Bank — USD (rename). 101100 optional *additional* USD bank only if needed (free code) |
+| Liquidity clearing | Existing 101402/402/403/701 + proposed 101900/910/920/800 | **Preserve existing codes**; renumber targets are migration-only |
 | FX gain/loss | Existing 441000/641000 + proposed 710000/720000 | **Preserve 441000/641000** as company defaults until C-NUM-1 |
 
 #### D. Questionable `account_type` / tags (policy — not code collisions)
@@ -254,15 +266,15 @@ Inventory basis: **§2.3 list**, subsequently **re-verified live** on `odoo_20` 
 
 | Code | English | Arabic | Type | Purpose | Status | Workflows | Analytic | Assumptions |
 |------|---------|--------|------|---------|--------|-----------|----------|-------------|
-| 101404 | Bank — USD Operating | بنك — دولار تشغيلي | `asset_cash` | Main USD bank journal | EXISTING-RENAME (was Bank) | WF-ACC-015, 004 | No | Preserve code; confirm IBAN |
+| 101401 | Bank — USD Operating | بنك — دولار تشغيلي | `asset_cash` | Main USD bank journal | EXISTING-RENAME (was Bank) | WF-ACC-015, 004 | No | Preserve code; confirm IBAN |
 | 101200 | Bank — SYP Operating | بنك — ليرة سورية تشغيلي | `asset_cash` | SYP bank journal | NEW (free) | WF-ACC-015, 016 | No | |
 | 101510 | Cash — SYP Petty Cash | صندوق نقدي — ل.س | `asset_cash` | Petty cash | NEW (free) | WF-ACC-015 | No | **Not 101300** (PoS AR) |
 | 101701 | Liquidity Transfer / Funds in Transit | تحويلات سيولة قيد التنفيذ | `asset_current` | Internal transfers | EXISTING-RENAME | WF-ACC-015 | No | Reconcile = True; company `transfer_account_id` |
-| 101401 | Bank Suspense | حساب وسيط بنكي | `asset_current` | Statement suspense | EXISTING-RENAME | WF-ACC-006 | No | |
-| 101402 | Outstanding Receipts | مقبوضات معلّقة | `asset_current` | Inbound payment clearing | EXISTING-RENAME | WF-ACC-004 | No | Reconcile = True |
-| 101403 | Outstanding Payments | مدفوعات معلّقة | `asset_current` | Outbound payment clearing | EXISTING-RENAME | WF-ACC-004 | No | Reconcile = True |
+| 101402 | Bank Suspense | حساب وسيط بنكي | `asset_current` | Statement suspense | EXISTING-RENAME | WF-ACC-006 | No | |
+| 101403 | Outstanding Receipts | مقبوضات معلّقة | `asset_current` | Inbound payment clearing | EXISTING-RENAME | WF-ACC-004 | No | Reconcile = True |
+| 101404 | Outstanding Payments | مدفوعات معلّقة | `asset_current` | Outbound payment clearing | EXISTING-RENAME | WF-ACC-004 | No | Reconcile = True |
 | 101300 | Accounts Receivable (PoS) | ذمم نقاط البيع | `asset_receivable` | Legacy PoS AR | ARCHIVE candidate | — | No | Do not reuse for cash |
-| 101100 | Bank — USD (additional) | بنك دولار إضافي | `asset_cash` | Optional second USD bank | NEW optional (free) | WF-ACC-015 | No | Only if needed beyond 101404 |
+| 101100 | Bank — USD (additional) | بنك دولار إضافي | `asset_cash` | Optional second USD bank | NEW optional (free) | WF-ACC-015 | No | Only if needed beyond 101401 |
 
 ### 4.2 Receivables, advances, prepayments (assets)
 
@@ -398,7 +410,7 @@ Plus ARCHIVE candidates retained inactive. Final count depends on REVIEW outcome
 | 121200 | 111200 | Accrued revenue |
 | 212000 | 213000 | Deferred revenue (only after 214xxx already holds employee payables) |
 | 101701 | 101800 | Liquidity transfer |
-| 101401–101403 | 101900–101920 | Suspense / outstanding |
+| 101402–101404 | 101900–101920 | Suspense / outstanding |
 | 441000 / 641000 | 710000 / 720000 | FX gain / loss |
 | 999998 / 999999 | 302000 / 309999 | **Blocked** until Dividends leaves 302000 (e.g. Dividends → 303000 first) |
 | 630000 / 612000 / 620000 | 612000 / 611000 / 617000 | **Blocked** as previously drafted — requires careful staged remap to avoid the collisions in §2.5 |
@@ -424,10 +436,10 @@ After finance approval, configure on `res.company` / journals (**native**; no cu
 | `default_cash_difference_expense_account_id` | **642000** |
 | Early payment discount gain/loss | **443000** / **643000** |
 | Deferred expense (prepayments) | **141000** |
-| Bank journal USD `default_account_id` | **101404** |
+| Bank journal USD `default_account_id` | **101401** |
 | Bank journal SYP `default_account_id` | **101200** (NEW) |
 | Cash journal SYP `default_account_id` | **101510** (NEW) |
-| Suspense / outstanding on bank journals | **101401** / **101402** / **101403** |
+| Suspense / outstanding on bank journals | **101402** / **101403** / **101404** |
 | Product income accounts | **411000** / **412000** / **413000** by product category |
 | Expense products (`hr_expense`) | **514000** or **614000** by policy |
 | Employee expense payable (policy) | **214000** |
@@ -570,7 +582,7 @@ Fiscal country on company is currently generic/`base.us` from `generic_coa` — 
 
 | Requirement | Working coverage (Preserve + Add) | Migrate-only ideal (C-NUM-1) |
 |-------------|-----------------------------------|------------------------------|
-| Cash & bank | **101404** USD, **101200** SYP bank, **101510** cash; clearing **101401–403/701** | Optional liquidity renumber map in §4.10 |
+| Cash & bank | **101401** USD, **101200** SYP bank, **101510** cash; clearing **101402–404/701** | Optional liquidity renumber map in §4.10 |
 | AR / AP | **121000** / **211000** | Optional → 111000 / keep AP |
 | Employee advances & settlements | **111500** / **214000–214100** | — |
 | Supplier advances & customer prepayments | **112000** / **212000** | — |
@@ -595,10 +607,10 @@ Fiscal country on company is currently generic/`base.us` from `generic_coa` — 
 |------|--------|
 | 2026-11-26 | Initial CoA design from `generic_coa` reconstruction (50 accounts), ASAS proposed chart, mapping, open finance decisions. Documentation only; not finance-approved. |
 | 2026-11-26 | **QA / conflict resolution**: documented exact collisions (101300 cash vs PoS AR; 212000 employee payables vs deferred revenue; 302000 RE vs dividends; 611000/612000 rent/salary swaps); revised working design to preserve existing codes + free NEW codes; separated C-NUM-1 migration map; still **not finance-approved**. |
-| 2026-11-26 | **Live inventory verification (read-only):** `odoo_20` `account.account` = 50; codes/names/types match §2.3 (incl. 101300, 101401, 212000, 302000, 611000, 612000, 630000, 999998). Working numbering recommendation remains **Preserve + Add**, pending formal approval. Still **NOT finance-approved**. |
+| 2026-11-26 | **Live inventory verification (read-only):** `odoo_20` `account.account` = 50; codes/names/types match §2.3 (incl. 101300, 101402, 212000, 302000, 611000, 612000, 630000, 999998). Working numbering recommendation remains **Preserve + Add**, pending formal approval. Still **NOT finance-approved**. |
 | 2026-11-26 | Asset design cross-link: proposed NEW free PPE P&L accounts **451000** (disposal gain), **619100** (disposal/write-off loss), **619200** (impairment loss); open FA-GL-NEW. Still **NOT finance-approved**. See [ASSET_MANAGEMENT_DESIGN.md](ASSET_MANAGEMENT_DESIGN.md). |
 | 2026-11-26 | Inventory/project costing design cross-link: C-INV-1 lean → keep **110100/110200** on stock go-live; NEW **511500** scrap/adjustment; WIP **110500/519000** gated on C-REV-1. Still **NOT finance-approved**. See [INVENTORY_AND_PROJECT_COSTING_DESIGN.md](INVENTORY_AND_PROJECT_COSTING_DESIGN.md), ADR-015. |
 | 2026-11-26 | Payroll design cross-link: preserve **230000/230100/230200/630000**; use NEW **512000/612100** for Pay-Split / benefits; statutory REVIEW unchanged — rates not invented. Still **NOT finance-approved**. See [PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md](PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md), ADR-016. |
 | 2026-11-26 | **Final spec audit correction**: §10 C-INV-1 wording aligned with §11/ADR-015 (keep inventory accounts on stock go-live). §12 alignment checklist split into **working Preserve+Add** vs **C-NUM-1 migrate-only** columns (avoid treating 113xxx/221xxx/710000 as live working codes). Still **NOT finance-approved**. |
 | 2026-11-26 | Tax design cross-link: C-TAX-1/2 point to [SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md](SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md) (ADR-021); working tax placeholders remain **131/132/251/252**; GATE-TAX-LEGAL-1 before activation. Still **NOT finance/legal-approved**. |
-| 2026-11-28 | Treasury design cross-link: live liquidity mapping reaffirmed — **101401** Suspense, **101402** OR, **101403** OP, **101404** Bank USD, **101701** transit; NEW **101200/101510**; never invert 101404↔outstanding. See [BANK_RECONCILIATION_AND_TREASURY_DESIGN.md](BANK_RECONCILIATION_AND_TREASURY_DESIGN.md), ADR-022. Still **NOT finance-approved**. |
+| 2026-11-28 | **Liquidity QA:** fresh read-only SQL on `odoo_20` proved **101401**=Bank, **101402**=Suspense, **101403**=OR, **101404**=OP, **101701**=Transit (ids 46/47/49/50/48; unchanged since 2026-11-23). Corrected prior doc error that had swapped Bank↔utilities. §2.3a evidence added. Still **NOT finance-approved**. |

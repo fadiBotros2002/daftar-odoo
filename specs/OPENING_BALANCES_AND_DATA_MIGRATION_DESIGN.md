@@ -105,7 +105,7 @@ Load non-subledger BS (and optional summary P&L per MIG-HIST-1) via native `open
 
 ### WF-MIG-008 — Bank & cash continuity
 
-Confirm liquidity opening lines; Community posts opening bank statement lines (“Opening balance”) for bank/cash journals when the opening move is posted. Reconcile statement opening to GL **101404** / SYP bank / cash accounts.
+Confirm liquidity opening lines; Community posts opening bank statement lines (“Opening balance”) for bank/cash journals when the opening move is posted. Reconcile statement opening to GL **101401** / SYP bank / cash accounts.
 
 ### WF-MIG-009 — Reconciliation & sign-off
 
@@ -125,9 +125,9 @@ All figures below are **template categories**. No real ASAS amounts are assumed.
 
 | Group | Typical accounts (working CoA) | Load method |
 |-------|--------------------------------|-------------|
-| Cash & banks | 101404 Bank USD; NEW 101200 Bank SYP; cash journals | Opening move **or** bank statement opening after liquidity lines; currency residual on SYP journals |
-| Outstanding receipts/payments | 101402 / 101403 | Prefer **zero** at cutover; clear in legacy first. If residual, open AML + matching plan |
-| Suspense / transit | 101401 / 101701 | Prefer **zero**; investigate before GO |
+| Cash & banks | 101401 Bank USD; NEW 101200 Bank SYP; cash journals | Opening move **or** bank statement opening after liquidity lines; currency residual on SYP journals |
+| Outstanding receipts/payments | 101403 / 101404 | Prefer **zero** at cutover; clear in legacy first. If residual, open AML + matching plan |
+| Suspense / transit | 101402 / 101701 | Prefer **zero**; investigate before GO |
 | Inventory | 110100 (± 110200) | Stock quants + valuation path (INV-VAL-1); GL must match |
 | WIP | 110500 | Only if C-REV-1 uses WIP; else zero |
 | Trade AR | 121000 | **Open invoices** (MIG-ARAP-1) |
@@ -167,7 +167,7 @@ Mirror of §4.2 on **211000** with `in_invoice` / refunds. Path 2 project bills 
 
 | Journal | Account | Opening |
 |---------|---------|---------|
-| Bank USD | 101404 | USD balance |
+| Bank USD | 101401 | USD balance |
 | Bank SYP | 101200 (NEW when approved) | SYP `amount_currency` + USD balance at frozen rate |
 | Cash SYP | cash journal default | Same pattern |
 
@@ -175,7 +175,7 @@ Native behavior: posting the company opening move creates/replaces **Opening Bal
 
 ### 4.5 Outstanding payments & receipts
 
-Prefer clearing 101402/101403 in legacy before cutover. If unavoidable, import unmatched outstanding with a documented clearing plan in week 1 — do not leave unexplained suspense into period lock.
+Prefer clearing 101403/101404 in legacy before cutover. If unavoidable, import unmatched outstanding with a documented clearing plan in week 1 — do not leave unexplained suspense into period lock.
 
 ### 4.6 Employee advances & liabilities
 
@@ -276,7 +276,7 @@ Do not rewrite historical capitalized asset USD cost for payment-date FX (ADR-01
 | **INT-10** | Draft moves excluded from recon pack (same as REC-09 in reports design). |
 | **INT-11** | Bank statement “Opening balance” lines reconcile to liquidity GL; no second manual bank opening JE for the same amount. |
 | **INT-12** | Payroll liability register = 230xxx GL. |
-| **INT-13** | Outstanding 101402/101403 unexplained ≠ GO. |
+| **INT-13** | Outstanding 101403/101404 unexplained ≠ GO. |
 | **INT-14** | Equity presentation respects 999998/999999 anti double-count (reports §5.7). |
 
 ---
@@ -554,7 +554,7 @@ Dr 121000 1,000 / Cr 412000 1,000 — **avoid** if MIG-HIST-1 forbids P&L; prefe
 | **MIG-ARAP-2** | Counterpart for open invoice/bill import | Prefer BS-neutral counterpart (equity/opening clearing) so cutover does not inflate current-period revenue/expense; alternatively date invoices in prior FY already closed in reports. **Open — Finance.** |
 
 **B. Summary cash opening via opening move:**  
-Dr 101404 5,000 / Cr 999999 (balancer as needed among other lines).
+Dr 101401 5,000 / Cr 999999 (balancer as needed among other lines).
 
 **C. Asset opening:**  
 Dr 151100 10,000 / Cr 152100 4,000 / Cr equity-or-opening 6,000; register NBV 6,000.

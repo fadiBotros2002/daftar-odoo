@@ -37,7 +37,7 @@ Full design: [../ADVANCES_AND_PREPAYMENTS_DESIGN.md](../ADVANCES_AND_PREPAYMENTS
 
 - **New models (proposed)**: `asas.employee.advance` (+ optional settlement lines)
 - **Inherited**: thin `hr.expense` link field; no fork of `account.payment` / `account.move`
-- **GL**: **111500** (shared for salary/expense types — ADV-GL-1); overspend **214000**; liquidity 101404/101200/101510; FX 441000/641000
+- **GL**: **111500** (shared for salary/expense types — ADV-GL-1); overspend **214000**; liquidity 101401/101200/101510; FX 441000/641000
 - **Security**: employee own records; accountant all; approver team policy; SoD checks where enforceable
 - **No Enterprise**: no `hr_payroll`, no Approvals app
 

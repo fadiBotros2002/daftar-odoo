@@ -196,7 +196,7 @@ All examples are **illustrative USD**, balanced, and use working CoA codes.
 | **214000** | Employee Payables — Expenses | NEW | Reimbursements / overspend |
 | **214100** | Employee Payables — Settlements | NEW | Final settlement payable |
 | **211100** | Accrued Expenses | EXISTING-RENAME | Optional if accrual before payroll approve (PAY-ACCR-1) |
-| **101404** | Bank — USD | EXISTING-RENAME | Payment |
+| **101401** | Bank — USD | EXISTING-RENAME | Payment |
 | **101200** | Bank — SYP | NEW | SYP payment |
 | **441000** / **641000** | FX Gain / Loss | EXISTING | Multi-currency settle |
 
@@ -260,7 +260,7 @@ Or included in combined Example 3. Requires authorized deduction (ADV-LEGAL-1).
 | Account | Dr | Cr |
 |---------|----|----|
 | 230000 Salaries Payable | 2,200 | |
-| 101404 Bank — USD *(or 101200 SYP)* | | 2,200 |
+| 101401 Bank — USD *(or 101200 SYP)* | | 2,200 |
 
 SYP payment: enter payment currency SYP; company USD amount per rate; residual FX → 441000/641000 (WF-ACC-016).
 

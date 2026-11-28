@@ -293,7 +293,7 @@ Amounts are training examples. **Not** live postings. **Not** finance-approved.
 | **110500** | Project Work in Progress | EXISTING-RENAME | Optional WIP asset |
 | **211000** | Trade Payables | EXISTING | AP |
 | **121000** | Trade Receivables | EXISTING | AR |
-| **101404** | Bank — USD | EXISTING-RENAME | Payment |
+| **101401** | Bank — USD | EXISTING-RENAME | Payment |
 | **412000** | Construction Contract Revenue | NEW | Progress billing example |
 | **212000** | Customer Prepayments / Deferred Revenue | EXISTING-RENAME | Advances |
 | **511000** | Direct Project Materials | NEW | Materials expense / COR |

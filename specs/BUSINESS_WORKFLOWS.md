@@ -44,7 +44,7 @@ Full design: [CHART_OF_ACCOUNTS_DESIGN.md](CHART_OF_ACCOUNTS_DESIGN.md) (ADR-012
 | Code | Name | Typical type | Use in examples |
 |------|------|--------------|-----------------|
 | 121000 | Trade Receivables | Receivable | Customer invoices (preserve existing code) |
-| 101404 | Bank — USD Operating | Bank | USD bank journal (rename of existing Bank) |
+| 101401 | Bank — USD Operating | Bank | USD bank journal (rename of existing Bank) |
 | 101200 | Bank — SYP Operating | Bank | SYP bank journal (NEW free code) |
 | 101510 | Cash — SYP Petty Cash | Cash | Petty cash (**not** 101300 PoS AR) |
 | 101701 | Liquidity Transfer | Current asset | Internal transfer suspense |
@@ -308,14 +308,14 @@ Lifecycle control points for all posting flows: **WF-ACC-017**.
   - `hr.expense` = classification of **actual** spend (not the advance document)
   - **No** Community salary-advance model; **no** Community payroll/payslip
 - **Required GL & analytic**:
-  - GL: **111500** (advance), liquidity **101404/101200/101510**, overspend **214000**, payroll clear **230000** (when bridge exists), FX **441000/641000**
+  - GL: **111500** (advance), liquidity **101401/101200/101510**, overspend **214000**, payroll clear **230000** (when bridge exists), FX **441000/641000**
   - Analytic: optional on issuance; **Yes** on expense settlement lines (project ± dept)
 - **Illustrative journal entries** (USD):
 
   | # | Event | Debit | Credit | Analytic |
   |---|-------|-------|--------|----------|
-  | 1 | Salary advance $500 paid Bank USD | 111500 500 | 101404 500 | Optional dept |
-  | 2 | Partial repayment $200 | 101404 200 | 111500 200 | — |
+  | 1 | Salary advance $500 paid Bank USD | 111500 500 | 101401 500 | Optional dept |
+  | 2 | Partial repayment $200 | 101401 200 | 111500 200 | — |
   | 3 | Expense advance $300 issued | 111500 300 | 101510 300 | Optional |
   | 4 | Approved expenses $250 on project | 514000 250 | 111500 250 | Project + Dept |
   | 5 | Return unused $50 | 101510 50 | 111500 50 | — |
@@ -358,7 +358,7 @@ Lifecycle control points for all posting flows: **WF-ACC-017**.
   | 2 | Allowances/benefits | 612100 *(or 630000)* | 230000 | Dept |
   | 3 | Statutory + advance recovery (combined shape) | earnings accounts | 230100 + 111500 + 230000 (net) | Dept / — |
   | 4 | Employer contribution (placeholder) | 630000/612100 | 230200 | Dept |
-  | 5 | Net pay bank | 230000 | 101404/101200 | — |
+  | 5 | Net pay bank | 230000 | 101401/101200 | — |
   | 6 | Pay-Split project labor | 512000 + 630000 | 230000 | Project+Dept / Admin |
 
 - **Exception cases & controls**: SoD; no silent edit of posted moves (reverse); block pay if missing bank; Cap advance recovery; period accrual rules (PAY-ACCR-1); confidentiality of wage/register
@@ -413,7 +413,7 @@ Lifecycle control points for all posting flows: **WF-ACC-017**.
 - **Actors & approvals**: Purchase requestor → Purchase/Finance approver (threshold) → Treasury payer → Accountant applies to bill.
 - **Native models / capabilities**: `account.payment` (outbound; destination **112000** preferred), vendor bills, reconcile, `purchase` bill↔PO down payment (`is_downpayment`, `bill.to.po.wizard`).
 - **Required GL & analytic**: Dr **112000** / Cr bank on pay; on bill apply Cr **112000** + Cr **211000** for remainder; analytic on expense/asset lines when goods/services recognized — **not** at pure prepayment if unknown.
-- **Illustrative**: Dr 112000 2,000 / Cr 101404 2,000; later Dr 511000 5,000 / Cr 112000 2,000 / Cr 211000 3,000.
+- **Illustrative**: Dr 112000 2,000 / Cr 101401 2,000; later Dr 511000 5,000 / Cr 112000 2,000 / Cr 211000 3,000.
 - **Exceptions**: advance > final bill → refund or residual prepaid; do not income silently; SYP payments → WF-ACC-016.
 - **Native vs custom**: **Native** + SOP. Custom only if a dedicated supplier-advance UI is later justified.
 - **Spec links**: Advances design §5; CoA §4.2; WF-ACC-001/013
@@ -445,28 +445,28 @@ Lifecycle control points for all posting flows: **WF-ACC-017**.
   | Customer receipt / vendor payment | Accountant / Treasury | Payment linked to invoice/bill or standalone (SoD-PAY-1) |
   | Internal transfer | Accountant / Treasury | Two-leg movement via **101701** (TREAS-XFER-1); WF-TREAS-003 |
   | Statement encode & match | Accountant (`group_account_basic`) | `account.bank.statement` / lines; manual `reconcile()` |
-  | Period review | Finance Controller | WF-TREAS-001: unreconciled **101401/402/403/701** |
+  | Period review | Finance Controller | WF-TREAS-001: unreconciled **101402/402/403/701** |
 - **Native models / capabilities**:
   - `account.journal` types `bank`, `cash`, `credit`
-  - `account.payment` / `account.payment.register` (inbound → **101402**; outbound → **101403**)
+  - `account.payment` / `account.payment.register` (inbound → **101403**; outbound → **101404**)
   - Company `transfer_account_id` = **101701**; FX **441000/641000**; cash difference **442000/642000**
   - `account.bank.statement` / `.line`; `account.reconcile.model` (Internal Transfers, Bank Fees)
   - `account.move.line.reconcile()` API; `action_undo_reconciliation`
   - **Not native**: Enterprise recon widget; online sync; QIF/OFX import (Community `bank_statements_source` = `undefined` only)
   - Internal-transfer UX: action exists; classic `is_internal_transfer` field **absent** in this Community tree — confirm at P4 (TREAS-XFER-1)
 - **Required GL & analytic** (live codes):
-  - **101404** Bank USD; proposed **101200** Bank SYP; proposed **101510** Cash SYP; clearing **101401/402/403/701**
-  - Fees **620000**; never treat **101403** or **101401** as operating bank; **101404** is the USD bank liquidity account
+  - **101401** Bank USD; proposed **101200** Bank SYP; proposed **101510** Cash SYP; clearing **101402/403/404/701**
+  - Fees **620000**; never treat **101404** or **101402** as operating bank; **101401** is the USD bank liquidity account
   - Analytic: usually **none** on pure liquidity; optional admin dept on fees/cash differences
 - **Illustrative journal entries** (USD books; see treasury design §4 for full set):
 
   | # | Event | Debit | Credit | Notes |
   |---|-------|-------|--------|-------|
-  | 1 | Customer receipt via outstanding | **101402** 5,000 | AR 5,000 | Then statement clears OR → **101404** |
-  | 2 | Vendor payment via outstanding | AP 1,200 | **101403** 1,200 | Then statement clears OP → **101404** |
-  | 3 | Internal transfer outbound | **101701** 500 | **101404** 500 | Outbound leg |
+  | 1 | Customer receipt via outstanding | **101403** 5,000 | AR 5,000 | Then statement clears OR → **101401** |
+  | 2 | Vendor payment via outstanding | AP 1,200 | **101404** 1,200 | Then statement clears OP → **101401** |
+  | 3 | Internal transfer outbound | **101701** 500 | **101401** 500 | Outbound leg |
   | 4 | Receive leg Cash SYP | **101510** 500 | **101701** 500 | Clear transit; FX → WF-ACC-016 |
-  | 5 | Bank fee $15 | **620000** 15 | **101404** 15 | Optional dept analytic |
+  | 5 | Bank fee $15 | **620000** 15 | **101401** 15 | Optional dept analytic |
 
 - **Exception cases & controls**:
   - Transfer stuck on **101701** → second leg missing (WF-TREAS-003)

@@ -310,12 +310,12 @@
 
 | Stable ID | Description | Options | Working recommendation | Owner | Class | Risk | Blocks | Approval |
 |-----------|-------------|---------|------------------------|-------|-------|------|--------|----------|
-| ADR-022 | Treasury & bank recon design | Accept / edit / reject | Native Community first; live CoA **101401–404/701** | Finance + Treasury | FINANCE | High — liquidity integrity | P4 | proposed |
+| ADR-022 | Treasury & bank recon design | Accept / edit / reject | Native Community first; live CoA **101402–404/701** | Finance + Treasury | FINANCE | High — liquidity integrity | P4 | proposed |
 | TREAS-UX-1 | Community recon UX sufficient? | Defer custom / build `asas_cash_bank` | **Trial in P4** then decide | Finance + Technical | PRODUCT | Medium | P4 | open |
 | TREAS-IMP-1 | Statement file import | Manual / CSV helper / OCA | **Manual** first; no Enterprise QIF | Technical | PRODUCT | Medium | P4 | proposed |
 | TREAS-XFER-1 | Internal transfer UX | Two-leg SOP / custom wizard | Confirm runtime; **SOP + 101701** first | Technical | TECH | Medium | P4 | open |
-| TREAS-SUSP-1 | Shared vs per-journal suspense | Shared **101401** / split | Shared pilot | Finance | FINANCE | Low | P1 | proposed |
-| TREAS-OROP-1 | Shared vs per-journal OR/OP | Shared **101402/403** / split | Shared pilot | Finance | FINANCE | Low | P1 | proposed |
+| TREAS-SUSP-1 | Shared vs per-journal suspense | Shared **101402** / split | Shared pilot | Finance | FINANCE | Low | P1 | proposed |
+| TREAS-OROP-1 | Shared vs per-journal OR/OP | Shared **101403/404** / split | Shared pilot | Finance | FINANCE | Low | P1 | proposed |
 | TREAS-CASH-1 | Number of cashboxes | One / many | Start one **101510** | Finance | FINANCE | Low | P1 | proposed |
 | TREAS-LIMIT-1 | Cashbox limits | Amounts TBD | Finance sets | Finance | FINANCE | Medium | GO | open |
 | TREAS-COUNT-1 | Count frequency / dual custody | Policy | Finance | Finance | FINANCE | Medium | GO | open |
@@ -326,7 +326,7 @@
 | KI-006 | Bank recon widget ENT | Trial / custom | Linked to TREAS-UX-1 | Finance + Technical | PRODUCT | Medium | P4 | open |
 | KI-026 | Treasury policy unapproved | — | Block production treasury SoD claims | Finance | FINANCE | Medium | P4 / GO | open |
 
-**Live inventory reminder:** **101404** = Bank (USD); **101403** = Outstanding Payments — do not invert.
+**Live inventory reminder (SQL 2026-11-28):** **101401**=Bank (id 46, journal default); **101402**=Suspense; **101403**=OR; **101404**=Outstanding Payments (id 50) — **never** invert Bank↔OP. DB rows unchanged since 2026-11-23.
 
 ### 4.13 Opening balances & data migration
 
@@ -399,7 +399,7 @@
 | Bank statement models + reconcile API (no ENT widget) | Confirmed | `account.bank.statement(.line)`; test comment widget=ENT |
 | Community `bank_statements_source` selection | Confirmed = `undefined` only | `account_journal._get_bank_statements_available_sources` |
 | QIF/OFX import / online sync in Community tree | Confirmed **absent** (upsell flags only) | `res_config_settings` `upgrade_boolean` |
-| Live liquidity codes 101401 Suspense / 402 OR / 403 OP / 404 Bank / 701 Transit | Confirmed | CoA §2.3 live verify 2026-11-26 |
+| Live liquidity codes 101401 Bank / 402 Suspense / 403 OR / 404 OP / 701 Transit | **Re-confirmed SQL 2026-11-28** (ids 46/47/49/50/48; unchanged since 2026-11-23) | Prior CoA draft Bank@101404 was docs-only error |
 
 These are **not** finance approvals.
 
@@ -409,6 +409,7 @@ These are **not** finance approvals.
 
 | Date | Change |
 |------|--------|
+| 2026-11-28 | Liquidity SQL QA: corrected live map to **101401**=Bank / **101404**=OP; evidence row + reminder updated. No items newly approved. |
 | 2026-11-28 | Added §4.13a treasury decisions (ADR-022, TREAS-*, KI-026); Community banking evidence rows; live CoA liquidity reminder. No items newly approved. |
 | 2026-11-26 | Added §4.1a tax/statutory decisions (ADR-021, TAX-*, GATE-TAX-LEGAL-1); linked C-TAX-* / RPT-TAX-1 / KI-004 to [SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md](SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md). No items newly approved; no rates invented. |
 | 2026-11-26 | Added §4.13 opening balances / migration decisions (ADR-020, MIG-*, KI-024); native opening/import evidence rows. No items newly approved. |

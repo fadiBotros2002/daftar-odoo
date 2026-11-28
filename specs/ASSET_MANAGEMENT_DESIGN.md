@@ -185,7 +185,7 @@ See §9.
 | **619000** | Depreciation Expense | `expense_depreciation` | Periodic dep. |
 | **611000** | Tools & Minor Equipment Expensed | `expense` | Below threshold / non-capex |
 | **211000** | Trade Payables | `liability_payable` | Acquisition on credit |
-| **101404 / 101200 / 101510** | Banks / cash | `asset_cash` | Cash purchase / sale proceeds |
+| **101401 / 101200 / 101510** | Banks / cash | `asset_cash` | Cash purchase / sale proceeds |
 | **121000** | Trade Receivables | `asset_receivable` | Sale on credit |
 | **441000 / 641000** | FX Gain / Loss | income / expense | FX on foreign-currency bills/settlements |
 
@@ -226,7 +226,7 @@ Amounts are **illustrative USD** for training. Not live postings. IAS references
 | 151200 Office Equipment & Computers | 1,200 | | — |
 | 211000 Trade Payables | | 1,200 | — |
 
-**Payment later:** Dr 211000 / Cr 101404.
+**Payment later:** Dr 211000 / Cr 101401.
 
 **Financial statements:** BS fixed assets ↑; liabilities ↑ until paid. No P&L until depreciation.
 
@@ -302,7 +302,7 @@ Thereafter depreciate revised NBV over remaining life. **Tax deductibility of im
 
 | Account | Dr | Cr |
 |---------|----|----|
-| 101404 Bank — USD | 3,500 | |
+| 101401 Bank — USD | 3,500 | |
 | 152200 Accum. Dep. — Equipment | 7,000 | |
 | 151200 Office Equipment | | 10,000 |
 | 451000 Gain on Disposal of Fixed Assets | | 500 |

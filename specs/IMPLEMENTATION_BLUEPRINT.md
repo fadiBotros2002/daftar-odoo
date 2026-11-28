@@ -81,7 +81,7 @@ Phases may overlap slightly after gates (e.g. P10 design scaffolding while P4 pi
 4. Create NEW free accounts used by designs: e.g. 101200, 101510, 111500, 112000, 214000/214100, 1511xx/152xxx (as approved), 411–413, 511xxx/511500/512000/612100, 451000/619100/619200, etc.  
 5. Configure company defaults (receivable/payable/income/expense/FX/transfer).  
 6. Create/adjust sale, purchase, bank USD, bank SYP, cash SYP, general journals.  
-7. Configure payment methods; outstanding receipt/payment accounts 101402/101403; transfer 101701.  
+7. Configure payment methods; outstanding receipt/payment accounts 101403/101404; transfer 101701.  
 8. Activate **USD** company currency; activate **SYP**; load rate SOP (ADR-008) — verify KI-010.  
 9. Set `downpayment_account_id` → **212000** (ADV-CUST-1).  
 10. Tax accounts/fiscal country: only after C-TAX-1/2 **and** GATE-TAX-LEGAL-1 — placeholders allowed for non-production pilot with watermark; follow ADR-021 (native `account.tax` only; **no** speculative localization module).  
@@ -167,7 +167,7 @@ Phases may overlap slightly after gates (e.g. P10 design scaffolding while P4 pi
 - P1, P2, P3 (analytic optional on first invoice if D4 optional)  
 - ADR-011 working acceptance  
 - ADR-022 treasury design accepted as working baseline (not necessarily finance-approved)  
-- Journals: Bank USD **101404**, outstanding **101402/101403**, suspense **101401**, transfer **101701**; SYP bank/cash when CoA allows  
+- Journals: Bank USD **101401**, outstanding **101403/101404**, suspense **101402**, transfer **101701**; SYP bank/cash when CoA allows  
 - Optional: install `sale` if customer DP in pilot; `hr_expense` if reimbursements
 
 ### Work
@@ -190,7 +190,7 @@ Phases may overlap slightly after gates (e.g. P10 design scaffolding while P4 pi
 ### Completion gate
 - [ ] Balanced sample AR/AP/FX/transfer posted  
 - [ ] AR/AP residuals reconcile  
-- [ ] Outstanding receipt/payment (**101402/101403**) clear to **101404** correctly  
+- [ ] Outstanding receipt/payment (**101403/101404**) clear to **101401** correctly  
 - [ ] **101701** clears after two-leg transfers  
 - [ ] Month-end recon pack evidence (GL vs statement)  
 - [ ] Bank UX decision recorded (build / defer `asas_cash_bank`)  

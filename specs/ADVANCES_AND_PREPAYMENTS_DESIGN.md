@@ -54,7 +54,7 @@ Supporting payables (not advances):
 | **214000** | Employee Payables — Expenses | `liability_payable` | Overspend / reimbursement | NEW (free) |
 | **214100** | Employee Payables — Settlements | `liability_payable` | Final settle | NEW (free) |
 | **230000** | Salaries Payable | `liability_current` | Payroll net | EXISTING |
-| **101404** | Bank — USD | `asset_cash` | Disbursement / recovery | EXISTING-RENAME |
+| **101401** | Bank — USD | `asset_cash` | Disbursement / recovery | EXISTING-RENAME |
 | **101200** | Bank — SYP | `asset_cash` | SYP disbursement | NEW |
 | **101510** | Cash — SYP Petty | `asset_cash` | Small cash issues | NEW (**not** 101300) |
 | **441000** / **641000** | FX Gain / Loss | income / expense | Multi-currency settle | EXISTING |
@@ -84,13 +84,13 @@ Supporting payables (not advances):
 | Account | Dr | Cr | Analytic |
 |---------|----|----|----------|
 | 111500 Employee Advances | 500 | | Optional (dept only; **not** a project cost substitute) |
-| 101404 Bank — USD | | 500 | — |
+| 101401 Bank — USD | | 500 | — |
 
 **Partial cash repayment ($200):**
 
 | Account | Dr | Cr |
 |---------|----|----|
-| 101404 Bank — USD | 200 | |
+| 101401 Bank — USD | 200 | |
 | 111500 Employee Advances | | 200 |
 
 **Payroll deduction ($300) — illustrative when payroll GL bridge exists:**
@@ -152,7 +152,7 @@ Exact payroll clearing shape depends on future `asas_payroll_accounting` / payro
 | Account | Dr | Cr | Analytic |
 |---------|----|----|----------|
 | 111500 Employee Advances | 300 | | Optional dept |
-| 101510 Cash SYP / 101404 Bank | | 300 | — |
+| 101510 Cash SYP / 101401 Bank | | 300 | — |
 
 **Classify approved expenses $250 (project Alpha / Construction) — settle against advance:**
 
@@ -165,7 +165,7 @@ Exact payroll clearing shape depends on future `asas_payroll_accounting` / payro
 
 | Account | Dr | Cr |
 |---------|----|----|
-| 101510 / 101404 | 50 | |
+| 101510 / 101401 | 50 | |
 | 111500 Employee Advances | | 50 |
 
 **Overspend example — advance $300, approved expenses $360:**
@@ -214,7 +214,7 @@ Request + approval; payment proof; receipts/invoices; expense records; settlemen
 | Account | Dr | Cr | Analytic |
 |---------|----|----|----------|
 | 112000 Advances to Suppliers | 2,000 | | Optional (project if known) |
-| 101404 Bank — USD | | 2,000 | — |
+| 101401 Bank — USD | | 2,000 | — |
 
 **Apply when vendor bill $5,000 for project materials arrives:**
 
@@ -232,7 +232,7 @@ Request + approval; payment proof; receipts/invoices; expense records; settlemen
 
 | Account | Dr | Cr |
 |---------|----|----|
-| 101404 Bank | 500 | |
+| 101401 Bank | 500 | |
 | 112000 Advances to Suppliers | | 500 |
 
 ### 5.3 Controls & docs
@@ -270,7 +270,7 @@ Without this, Community may default down payments to **income** — unacceptable
 
 | Account | Dr | Cr |
 |---------|----|----|
-| 101404 Bank — USD | 10,000 | |
+| 101401 Bank — USD | 10,000 | |
 | 121000 Trade Receivables | | 10,000 |
 
 **Final invoice $40,000 with DP deduction $10,000 (net AR $30,000) — illustrative shape:**

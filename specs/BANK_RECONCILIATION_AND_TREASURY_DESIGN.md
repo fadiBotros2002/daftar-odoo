@@ -12,7 +12,7 @@
 1. Prefer **native** Odoo 20 Community banking, payments, statements, and reconcile APIs.  
 2. Do **not** assume Enterprise bank sync, reconciliation widget, QIF/OFX/CAMT import, batch payment, or `account_accountant`.  
 3. Respect the **live-verified** CoA inventory (§1). Do not invent Syrian banking legal restrictions or FX rates.  
-4. Never treat **101403 Outstanding Payments** (or any clearing account) as the operating bank; never treat **101404** as Outstanding Payments.  
+4. Never treat **101404 Outstanding Payments** (or **101402** Suspense / **101403** OR) as the operating bank. Operating USD bank liquidity is **101401**.  
 5. CoA, cash custody, and banking policies remain **unapproved**; this design does not approve them.  
 6. Never restore `asas_account_base` (ADR-010).  
 7. Thin custom (`asas_cash_bank`) only after P4 Community UX trial fails (KI-006 / TREAS-UX-1).
@@ -21,40 +21,87 @@
 
 ## 1. Live liquidity inventory (authoritative)
 
-**Source**: `odoo_20` read-only verification 2026-11-26 — 50 `account.account` rows; codes/names/types match CoA §2.3. Generation path: Generic CoA bank prefix `1014` + `_setup_utility_bank_accounts` / `_create_outstanding_accounts` + bank journal default liquidity.
+### 1.0 Fresh read-only evidence — 2026-11-28
+
+**Method**: PostgreSQL read-only against DB `odoo_20` (user `odoo20`, `SELECT` only). No writes, installs, or Odoo ORM posts.  
+**UTC timestamp**: `2026-11-28 08:08:07` (session) / queries completed same day.  
+**Company**: ASAS Ventures (`res_company.id = 1`).  
+**Counts**: `account.account` = **50**; `account_move` = **0**; `account_move_line` = **0**; bank statements = **0**.
+
+| id | code | name (en_US) | account_type | reconcile | create_date | write_date |
+|----|------|--------------|--------------|-----------|-------------|------------|
+| 46 | **101401** | Bank | `asset_cash` | false | 2026-11-23 10:18:18 | 2026-11-23 10:18:18 |
+| 47 | **101402** | Bank Suspense Account | `asset_current` | false | 2026-11-23 10:18:18 | 2026-11-23 10:18:18 |
+| 49 | **101403** | Outstanding Receipts | `asset_current` | true | 2026-11-23 10:18:18 | 2026-11-23 10:18:18 |
+| 50 | **101404** | Outstanding Payments | `asset_current` | true | 2026-11-23 10:18:18 | 2026-11-23 10:18:18 |
+| 48 | **101701** | Funds in Transit | `asset_current` | true | 2026-11-23 10:18:18 | 2026-11-23 10:18:18 |
+
+**Bank journal configuration** (`account_journal` id=6, name=Bank, code=BNK1, type=`bank`):
+
+| Journal role | account_id | code | name | account_type |
+|--------------|------------|------|------|--------------|
+| `default_account_id` (liquidity) | 46 | **101401** | Bank | `asset_cash` |
+| `suspense_account_id` | 47 | **101402** | Bank Suspense Account | `asset_current` |
+
+**Payment method lines** on Bank journal: inbound/outbound Manual — `payment_account_id` currently **NULL** (falls back at payment time to chart xmlids below).
+
+**Company / xmlid utility roles** (distinguish **name** from **role**):
+
+| Role | xmlid / field | account_id | code | name |
+|------|---------------|------------|------|------|
+| Company suspense default | `account_journal_suspense_account_id` | 47 | 101402 | Bank Suspense Account |
+| Outstanding receipts (inbound) | `1_account_journal_payment_debit_account_id` | 49 | 101403 | Outstanding Receipts |
+| Outstanding payments (outbound) | `1_account_journal_payment_credit_account_id` | 50 | 101404 | Outstanding Payments |
+| Funds in transit | `transfer_account_id` / `1_transfer_account_id` | 48 | 101701 | Funds in Transit |
+| Bank journal liquidity | `1_bank_journal_default_account_46` | 46 | 101401 | Bank |
+| FX gain / loss | company fields | — | 441000 / 641000 | Foreign Exchange Gain / Loss |
+| Cash difference gain / loss | company fields | — | 442000 / 642000 | Cash Difference Gain / Loss |
+
+### 1.1 Account names vs journal configuration roles
+
+| Concept | Means | Live binding |
+|---------|-------|--------------|
+| Account **name** “Bank” | Label on `account.account` | Code **101401** |
+| Journal **default / liquidity** account | Where bank balance lives | **101401** on journal BNK1 |
+| Account **name** “Bank Suspense Account” | Label only | Code **101402** |
+| Journal / company **suspense** role | Unmatched statement counterpart | **101402** |
+| Account **name** “Outstanding Receipts/Payments” | Labels | **101403** / **101404** |
+| Payment **outstanding** roles | Clearing until statement match | xmlids → **101403** / **101404** (method lines unset) |
+
+Do **not** infer role from code order alone; always confirm journal `default_account_id`, `suspense_account_id`, payment method / xmlid outstanding accounts, and company `transfer_account_id`.
+
+### 1.2 Documentation discrepancy analysis (resolved 2026-11-28)
+
+| Source | Claimed mapping | Verdict vs 2026-11-28 DB |
+|--------|-----------------|--------------------------|
+| Prior Odoo Shell / user capture | 101401=Bank, 101402=Suspense, 101403=OR, 101404=OP | **MATCHES live DB** |
+| CoA design §2.3 (2026-11-26) + treasury design first draft (2026-11-28 morning) | 101401=Suspense, 101402=OR, 101403=OP, 101404=Bank | **WRONG** — inverted bank vs utilities |
+| This QA re-query | See §1.0 | **Authoritative** |
+
+**Did records change?** No. All five liquidity rows have identical `create_date` = `write_date` = `2026-11-23 10:18:18.363333`. Zero moves/AML/statements. The CoA/treasury docs reconstructed generation order incorrectly (assumed suspense before bank liquidity); they did **not** reflect a DB rename. Specs corrected to live evidence on **2026-11-28**.
+
+**Working rule:** Bank USD liquidity = **101401**. Never treat **101404** as the main bank account.
+
+### 1.3 Inventory summary (for examples)
 
 | Code | Live English name | `account_type` | Treasury role | Fate (working CoA) |
 |------|-------------------|----------------|---------------|--------------------|
-| **101401** | Bank Suspense Account | `asset_current` | Statement line suspense until matched | EXISTING — preserve |
-| **101402** | Outstanding Receipts | `asset_current` | Inbound payment clearing (`reconcile=True`) | EXISTING — preserve |
-| **101403** | Outstanding Payments | `asset_current` | Outbound payment clearing (`reconcile=True`) | EXISTING — preserve |
-| **101404** | Bank | `asset_cash` | **Main USD bank liquidity** (journal `default_account_id`) | EXISTING-RENAME → Bank — USD Operating |
+| **101401** | Bank | `asset_cash` | **Main USD bank liquidity** (`default_account_id`) | EXISTING-RENAME → Bank — USD Operating |
+| **101402** | Bank Suspense Account | `asset_current` | Statement suspense | EXISTING — preserve |
+| **101403** | Outstanding Receipts | `asset_current` | Inbound payment clearing (`reconcile=True`) | EXISTING — preserve |
+| **101404** | Outstanding Payments | `asset_current` | Outbound payment clearing (`reconcile=True`) | EXISTING — preserve |
 | **101701** | Funds in Transit | `asset_current` | Company `transfer_account_id` (`reconcile=True`) | EXISTING — preserve |
-| **441000** | Foreign Exchange Gain | `income` | Company FX gain default | EXISTING — preserve |
-| **641000** | Foreign Exchange Loss | `expense` | Company FX loss default | EXISTING — preserve |
-| **442000** | Cash Difference Gain | `income` | Cash count overage | EXISTING — preserve |
-| **642000** | Cash Difference Loss | `expense` | Cash count shortage | EXISTING — preserve |
-| **620000** | Bank Fees | `expense` | Bank charges / fees | EXISTING-RENAME → Bank Charges |
+| **441000** / **641000** | FX Gain / Loss | income / expense | Company FX defaults | EXISTING — preserve |
+| **442000** / **642000** | Cash Difference Gain / Loss | income / expense | Cash count | EXISTING — preserve |
+| **620000** | Bank Fees | `expense` | Bank charges | EXISTING-RENAME → Bank Charges |
 
-### 1.1 Brief vs live mapping conflict (resolved)
-
-An earlier task brief swapped codes (`101401`=Bank, `101404`=Outstanding Payments). **That mapping is incorrect.** Live inventory and Community generation order create:
-
-1. Suspense → **101401**  
-2. Outstanding Receipts → **101402**  
-3. Outstanding Payments → **101403**  
-4. Bank journal liquidity → **101404**  
-5. Funds in Transit (prefix `1017`) → **101701**
-
-All JE examples and reports in this design use the **live** mapping. **Never** treat **101404** as Outstanding Payments; **never** treat **101401** as the operating bank.
-
-### 1.2 Proposed NEW liquidity accounts (not yet in DB)
+### 1.4 Proposed NEW liquidity accounts (not yet in DB)
 
 | Code | Name | Type | Status | Use |
 |------|------|------|--------|-----|
 | **101200** | Bank — SYP Operating | `asset_cash` | NEW (free) | SYP bank journal |
 | **101510** | Cash — SYP Petty Cash | `asset_cash` | NEW (free) | Cash journal (**not** 101300 PoS AR) |
-| **101100** | Bank — USD (additional) | `asset_cash` | NEW optional | Second USD bank only if needed |
+| **101100** | Bank — USD (additional) | `asset_cash` | NEW optional | Second USD bank only if needed beyond **101401** |
 | **101511+** | Additional cashboxes | `asset_cash` | NEW optional | Per cashbox (TREAS-CASH-1) |
 
 ---
@@ -67,7 +114,7 @@ All JE examples and reports in this design use the **live** mapping. **Never** t
 |------------|----------------|-------|
 | Bank / cash / credit journals | `account.journal` `type` in `bank`, `cash`, `credit` | `default_account_id`, `suspense_account_id`, payment method lines |
 | Payments | `account.payment`, `account.payment.register` | States include draft / paid / reconciled / canceled / rejected |
-| Outstanding clearing | Payment method `payment_account_id`; company outstanding xmlids | Inbound → 101402; outbound → 101403 (typical) |
+| Outstanding clearing | Payment method `payment_account_id`; company outstanding xmlids | Inbound → 101403; outbound → 101404 (typical) |
 | Bank statements | `account.bank.statement`, `account.bank.statement.line` | Lines create linked `account.move`; suspense then match |
 | Reconcile API | `account.move.line.reconcile()`, partial/full reconcile | Works without Enterprise widget |
 | Reconcile models | `account.reconcile.model` | Includes Internal Transfers + Bank Fees templates |
@@ -123,7 +170,7 @@ All JE examples and reports in this design use the **live** mapping. **Never** t
 
 | Journal | Type | Currency | `default_account_id` | Suspense | Inbound outstanding | Outbound outstanding |
 |---------|------|----------|----------------------|----------|---------------------|----------------------|
-| Bank USD Operating | bank | USD (company) | **101404** | **101401** | **101402** | **101403** |
+| Bank USD Operating | bank | USD (company) | **101401** | **101402** | **101403** | **101404** |
 | Bank SYP Operating | bank | SYP | **101200** (NEW) | Prefer dedicated or shared suspense (TREAS-SUSP-1) | OR / OP (shared or journal-specific) | same |
 | Cash SYP Petty | cash | SYP | **101510** (NEW) | Optional | May post direct to cash (`asset_cash`) for petty | same |
 | Bank USD #2 (optional) | bank | USD | **101100** (NEW) | Same pattern | Same or dedicated | Same |
@@ -132,7 +179,7 @@ All JE examples and reports in this design use the **live** mapping. **Never** t
 
 - One liquidity GL account ↔ one primary journal (avoid shared `default_account_id` across journals).  
 - Payment methods: Manual inbound/outbound with outstanding accounts for bank journals; petty cash may use liquidity account directly (payment then “reconciled” without statement suspense — document SOP).  
-- Opening balances: liquidity on opening move + native “Opening balance” statement lines (WF-MIG-008). Prefer **zero** 101401/402/403/701 at cutover.  
+- Opening balances: liquidity on opening move + native “Opening balance” statement lines (WF-MIG-008). Prefer **zero** 101402/402/403/701 at cutover.  
 - Bank master data (`res.partner.bank`) changes require `group_validate_bank_account` / Approver (SoD-BANK-1).
 
 #### Cash and bank controls (policy — open)
@@ -148,9 +195,9 @@ All JE examples and reports in this design use the **live** mapping. **Never** t
 
 ```text
 Invoice (AR 121000)
-    → Register payment (inbound) → Dr 101402 Outstanding Receipts / Cr AR
-    → Bank statement line → Dr 101404 Bank / Cr 101401 Suspense (then match)
-    → Reconcile 101402 ↔ statement counterpart → clear outstanding
+    → Register payment (inbound) → Dr 101403 Outstanding Receipts / Cr AR
+    → Bank statement line → Dr 101401 Bank / Cr 101402 Suspense (then match)
+    → Reconcile 101403 ↔ statement counterpart → clear outstanding
 ```
 
 | Scenario | Treatment |
@@ -159,14 +206,14 @@ Invoice (AR 121000)
 | Partial receipt | Leave invoice residual; OR for paid slice only |
 | Overpayment | Residual credit on AR / open payment; refund outbound or leave credit (SOP) |
 | Customer advance (DP) | ADV-D → **212000**; receipt same outstanding path |
-| Direct-to-bank method | If payment method liquidity = 101404, payment hits bank immediately; statement still needed for bank feed truth |
+| Direct-to-bank method | If payment method liquidity = 101401, payment hits bank immediately; statement still needed for bank feed truth |
 
 ### 3.C Supplier and employee payments
 
 ```text
 Bill (AP 211000) or employee payable / advance
-    → Outbound payment → Dr AP (or 111500/214000) / Cr 101403 Outstanding Payments
-    → Statement debit → clear 101403 against bank 101404
+    → Outbound payment → Dr AP (or 111500/214000) / Cr 101404 Outstanding Payments
+    → Statement debit → clear 101404 against bank 101401
 ```
 
 | Scenario | Treatment |
@@ -182,10 +229,10 @@ Bill (AP 211000) or employee payable / advance
 
 | Pattern | Debit | Credit | Clear |
 |---------|-------|--------|-------|
-| Bank USD → Bank SYP (USD books) | 101701 | 101404 (via OP or direct) | Inbound SYP journal: Dr 101200 / Cr 101701; FX if rates differ |
-| Cash → Bank | 101701 | 101510 | Dr 101404 / Cr 101701 |
-| Bank → Cash | 101701 | 101404 | Dr 101510 / Cr 101701 |
-| Bank A USD → Bank B USD | 101701 | 101404-A | Dr 101100-B / Cr 101701 |
+| Bank USD → Bank SYP (USD books) | 101701 | 101401 (via OP or direct) | Inbound SYP journal: Dr 101200 / Cr 101701; FX if rates differ |
+| Cash → Bank | 101701 | 101510 | Dr 101401 / Cr 101701 |
+| Bank → Cash | 101701 | 101401 | Dr 101510 / Cr 101701 |
+| Bank A USD → Bank B USD | 101701 | 101401-A | Dr 101100-B / Cr 101701 |
 
 **In-transit rule:** 101701 must trend to zero after both legs post and reconcile. Aged 101701 = missing second leg or FX/timing issue.
 
@@ -198,7 +245,7 @@ Bill (AP 211000) or employee payable / advance
 | Manual statement entry | Create `account.bank.statement` + lines (requires `group_account_basic`) |
 | File import | **Not** in Community tree — manual entry or future controlled CSV import (TREAS-IMP-1); no Enterprise QIF dependency |
 | Matching | Reconcile statement move lines (suspense/outstanding) with payment/ counterpart AML via `reconcile()` / reconcile models |
-| Unmatched | Remain on 101401 suspense and/or open OR/OP; month-end report |
+| Unmatched | Remain on 101402 suspense and/or open OR/OP; month-end report |
 | Bank fees | Statement line + reco model “Bank Fees” → **620000**; or write-off line |
 | Interest income | Counterpart income account (policy); not invented statutory treatment |
 | Duplicates | Same date/amount/ref SOP + payment duplicate warning; optional custom later |
@@ -227,13 +274,13 @@ Invoice $1,000 already posted (Dr 121000 / Cr revenue).
 
 | # | Event | Account | Debit | Credit |
 |---|-------|---------|------:|-------:|
-| 1a | Register inbound payment | 101402 Outstanding Receipts | 1,000 | |
+| 1a | Register inbound payment | 101403 Outstanding Receipts | 1,000 | |
 | 1b | | 121000 Accounts Receivable | | 1,000 |
-| 2a | Bank statement credit $1,000 | 101404 Bank — USD | 1,000 | |
-| 2b | | 101401 Bank Suspense | | 1,000 |
-| 3 | Reconcile suspense/OR lines | 101401 ↔ 101402 clear | — | — |
+| 2a | Bank statement credit $1,000 | 101401 Bank — USD | 1,000 | |
+| 2b | | 101402 Bank Suspense | | 1,000 |
+| 3 | Reconcile suspense/OR lines | 101402 ↔ 101403 clear | — | — |
 
-Net liquidity: Dr **101404** 1,000; AR cleared.
+Net liquidity: Dr **101401** 1,000; AR cleared.
 
 ### Example 2 — Vendor payment and bank settlement
 
@@ -242,10 +289,10 @@ Bill $400 posted (Dr expense / Cr 211000).
 | # | Event | Account | Debit | Credit |
 |---|-------|---------|------:|-------:|
 | 1a | Outbound payment | 211000 Accounts Payable | 400 | |
-| 1b | | 101403 Outstanding Payments | | 400 |
-| 2a | Bank statement debit | 101401 Bank Suspense | 400 | |
-| 2b | | 101404 Bank — USD | | 400 |
-| 3 | Reconcile OP ↔ statement | clear 101403 / 101401 | — | — |
+| 1b | | 101404 Outstanding Payments | | 400 |
+| 2a | Bank statement debit | 101402 Bank Suspense | 400 | |
+| 2b | | 101401 Bank — USD | | 400 |
+| 3 | Reconcile OP ↔ statement | clear 101404 / 101402 | — | — |
 
 ### Example 3 — Partial payment and advance payment
 
@@ -254,7 +301,7 @@ Bill $400 posted (Dr expense / Cr 211000).
 | Account | Debit | Credit |
 |---------|------:|-------:|
 | 211000 AP | 250 | |
-| 101403 Outstanding Payments | | 250 |
+| 101404 Outstanding Payments | | 250 |
 
 Residual AP $150 remains. Later bank settlement clears only $250 OP.
 
@@ -262,7 +309,7 @@ Residual AP $150 remains. Later bank settlement clears only $250 OP.
 
 | # | Event | Debit | Credit |
 |---|-------|------:|-------:|
-| 1 | Pay advance | 112000 Advances to Suppliers 800 | 101403 (then bank) 800 |
+| 1 | Pay advance | 112000 Advances to Suppliers 800 | 101404 (then bank) 800 |
 | 2 | Bill $800 recognized | Expense/Asset 800 | 211000 800 |
 | 3 | Apply prepayment | 211000 800 | 112000 800 |
 
@@ -274,7 +321,7 @@ Assume B uses **101100** (proposed).
 
 | # | Leg | Debit | Credit |
 |---|-----|------:|-------:|
-| 1 | Out from A | 101701 Funds in Transit 5,000 | 101404 (via OP or liquidity) 5,000 |
+| 1 | Out from A | 101701 Funds in Transit 5,000 | 101401 (via OP or liquidity) 5,000 |
 | 2 | In to B | 101100 Bank USD #2 5,000 | 101701 5,000 |
 | 3 | Reconcile | 101701 → 0 | |
 
@@ -283,7 +330,7 @@ Assume B uses **101100** (proposed).
 | # | Leg | Debit | Credit |
 |---|-----|------:|-------:|
 | 1 | Remove from petty | 101701 200 | 101510 Cash SYP 200* |
-| 2 | Bank deposit | 101404 200 | 101701 200 |
+| 2 | Bank deposit | 101401 200 | 101701 200 |
 
 \*Books in USD; if cash journal is SYP, `amount_currency` holds SYP; USD balance from rate — WF-ACC-016.
 
@@ -293,7 +340,7 @@ Convert USD 100 from Bank USD to Bank SYP. Placeholder rate: books show SYP leg 
 
 | # | Leg | Debit | Credit |
 |---|-----|------:|-------:|
-| 1 | Out USD | 101701 100 | 101404 100 |
+| 1 | Out USD | 101701 100 | 101401 100 |
 | 2 | In SYP bank (USD balance 98) | 101200 98 | 101701 98 |
 | 3 | FX loss | 641000 2 | 101701 2 |
 
@@ -304,7 +351,7 @@ Convert USD 100 from Bank USD to Bank SYP. Placeholder rate: books show SYP leg 
 | Account | Debit | Credit |
 |---------|------:|-------:|
 | 620000 Bank Charges | 15 | |
-| 101404 Bank — USD | | 15 |
+| 101401 Bank — USD | | 15 |
 
 (Via statement line + reco model, or direct liquidity counterpart.)
 
@@ -314,8 +361,8 @@ After payment posted to OR/OP, statement match:
 
 | Clear | Mechanism |
 |-------|-----------|
-| 101402 | Reconcile OR AML with bank statement counterpart |
-| 101403 | Reconcile OP AML with bank statement counterpart |
+| 101403 | Reconcile OR AML with bank statement counterpart |
+| 101404 | Reconcile OP AML with bank statement counterpart |
 
 Uncleared OR/OP = “payments in transit” — must appear on outstanding report.
 
@@ -336,7 +383,7 @@ AR invoiced USD 1,000 when rate implied SYP invoice; customer pays SYP later wor
 
 | Account | Debit | Credit |
 |---------|------:|-------:|
-| 101402 or 101404 | 1,020 | |
+| 101403 or 101401 | 1,020 | |
 | 121000 AR | | 1,000 |
 | 441000 FX Gain | | 20 |
 
@@ -344,15 +391,15 @@ AR invoiced USD 1,000 when rate implied SYP invoice; customer pays SYP later wor
 
 ### Example 11 — Bank statement opening balances and reconciliation
 
-Opening move includes Dr **101404** 10,000 (and other BS). On post, Community creates statement “Opening Balance” with line payment_ref “Opening balance”.
+Opening move includes Dr **101401** 10,000 (and other BS). On post, Community creates statement “Opening Balance” with line payment_ref “Opening balance”.
 
 | Check | Rule |
 |-------|------|
 | Statement opening amount | Equals liquidity opening in journal currency |
 | After go-live activity | `balance_end_real` tracks bank/cash truth |
-| Month-end | GL 101404 (and SYP/cash accounts) = statement ending + uncleared timing items explained |
+| Month-end | GL 101401 (and SYP/cash accounts) = statement ending + uncleared timing items explained |
 
-Prefer cutover with **zero** 101401/402/403/701 (OPENING design).
+Prefer cutover with **zero** 101402/402/403/701 (OPENING design).
 
 ---
 
@@ -365,10 +412,10 @@ Prefer cutover with **zero** 101401/402/403/701 (OPENING design).
 | `expense_currency_exchange_account_id` | **641000** |
 | `default_cash_difference_income_account_id` | **442000** |
 | `default_cash_difference_expense_account_id` | **642000** |
-| Bank USD `default_account_id` | **101404** |
-| Bank USD `suspense_account_id` | **101401** |
-| Inbound payment account | **101402** |
-| Outbound payment account | **101403** |
+| Bank USD `default_account_id` | **101401** |
+| Bank USD `suspense_account_id` | **101402** |
+| Inbound payment account | **101403** |
+| Outbound payment account | **101404** |
 | Bank fee expense | **620000** |
 | Bank SYP / Cash SYP | **101200** / **101510** when approved |
 
@@ -420,7 +467,7 @@ Every report must reconcile to **posted** AML / TB.
 | Report | Source | Reconciles to |
 |--------|--------|---------------|
 | Bank reconciliation statement | Statement `balance_end_real` + uncleared OR/OP/suspense + GL | GL `asset_cash` per journal |
-| Outstanding receipts/payments | Unreconciled AML on **101402** / **101403** | TB those accounts |
+| Outstanding receipts/payments | Unreconciled AML on **101403** / **101404** | TB those accounts |
 | Cash balance by journal & currency | Journal default accounts + currency residual | BS cash lines |
 | Cash count difference | Moves on **442000** / **642000** + count docs | P&L + cash GL |
 | Transfer in transit | Unreconciled / balance **101701** | TB 101701 |
@@ -448,7 +495,7 @@ Native assist: Cashflow Analysis (statement lines); Partner Ledger / AML filters
 
 1. Freeze statement entry for period.  
 2. Match all possible statement lines.  
-3. Export: GL vs statement; aged 101401/402/403/701; fees; FX.  
+3. Export: GL vs statement; aged 101402/402/403/701; fees; FX.  
 4. Controller sign-off; unresolved items listed with owners.  
 5. Soft-close liquidity review before fiscal lock.
 
@@ -472,8 +519,8 @@ Native assist: Cashflow Analysis (statement lines); Partner Ledger / AML filters
 
 | ID | Type | Scenario | Acceptance |
 |----|------|----------|------------|
-| T-TREAS-01 | I | Receipt → OR → statement → clear | 101402=0; bank +AR correct |
-| T-TREAS-02 | I | Vendor pay → OP → statement | 101403=0; AP clear |
+| T-TREAS-01 | I | Receipt → OR → statement → clear | 101403=0; bank +AR correct |
+| T-TREAS-02 | I | Vendor pay → OP → statement | 101404=0; AP clear |
 | T-TREAS-03 | I | Partial pay | Residuals correct on invoice + OP |
 | T-TREAS-04 | I | Internal transfer two legs | 101701=0 |
 | T-TREAS-05 | I | Cash→bank deposit | Cash↓ bank↑; transit clear |
@@ -481,7 +528,7 @@ Native assist: Cashflow Analysis (statement lines); Partner Ledger / AML filters
 | T-TREAS-07 | I | Bank fee via statement | 620000 + bank↓ |
 | T-TREAS-08 | R | Month-end recon pack | GL = statement ± explained uncleared |
 | T-TREAS-09 | I | Cash shortage | 642000; cash GL matches count |
-| T-TREAS-10 | N | Treat 101403 as bank | Config test fails / SOP catch |
+| T-TREAS-10 | N | Treat 101404 as bank | Config test fails / SOP catch |
 | T-TREAS-11 | S | Cashier cannot approve own > threshold | SoD |
 | T-TREAS-12 | S | Invoice-only user cannot CRUD statements | ACL (`group_account_basic` required) |
 | T-TREAS-13 | I | Opening balance statement | Matches opening liquidity |
@@ -498,8 +545,8 @@ Native assist: Cashflow Analysis (statement lines); Partner Ledger / AML filters
 | TREAS-UX-1 | Community recon UX sufficient? | Defer custom / build `asas_cash_bank` | **Trial in P4** then decide | P4 exit |
 | TREAS-IMP-1 | Statement file import | Manual only / CSV helper / OCA | Manual first | Volume scale |
 | TREAS-XFER-1 | Internal transfer UX completeness | Two-leg SOP / custom wizard | Confirm runtime; SOP first | P4 |
-| TREAS-SUSP-1 | Shared vs per-journal suspense | Shared 101401 / per bank | Shared pilot; split if confusion | P1 |
-| TREAS-OROP-1 | Shared vs per-journal OR/OP | Shared 101402/403 / split | Shared pilot | P1 |
+| TREAS-SUSP-1 | Shared vs per-journal suspense | Shared 101402 / per bank | Shared pilot; split if confusion | P1 |
+| TREAS-OROP-1 | Shared vs per-journal OR/OP | Shared 101403/403 / split | Shared pilot | P1 |
 | TREAS-CASH-1 | Number of cashboxes | One / many | Start one **101510** | P1 |
 | TREAS-LIMIT-1 | Cashbox limits | Amounts | Finance | GO |
 | TREAS-COUNT-1 | Count frequency / dual custody | Policy | Finance | GO |
@@ -518,7 +565,7 @@ Native assist: Cashflow Analysis (statement lines); Partner Ledger / AML filters
 
 ## 12. Implementation notes (for later — not executed)
 
-1. After CoA approval: rename 101404; create 101200/101510; wire journals and payment methods.  
+1. After CoA approval: rename 101401; create 101200/101510; wire journals and payment methods.  
 2. Set company transfer + FX + cash difference accounts (§5).  
 3. Grant Treasury `group_account_invoice` + `group_account_basic`; Accountant also `group_account_user` as needed (KI-005).  
 4. Pilot T-TREAS-* in P4; record TREAS-UX-1.  
@@ -531,4 +578,5 @@ Native assist: Cashflow Analysis (statement lines); Partner Ledger / AML filters
 
 | Date | Change |
 |------|--------|
-| 2026-11-28 | Initial design: Community banking source audit; live CoA liquidity mapping; treasury architecture; 11 balanced examples; security; native vs custom; reports; tests; open TREAS-* decisions. **Not** finance/legal-approved. Documentation only. |
+| 2026-11-28 | Initial design (morning): Community banking source audit; treasury architecture; examples; TREAS-* — temporarily used **incorrect** liquidity code map from CoA draft. |
+| 2026-11-28 | **QA correction (afternoon):** read-only SQL re-query of `odoo_20` established live map **101401**=Bank, **101402**=Suspense, **101403**=OR, **101404**=OP, **101701**=Transit; journal BNK1 default=101401, suspense=101402; xmlids for OR/OP; create=write 2026-11-23 (no DB change). Specs and examples corrected. **Not** finance/legal-approved. Documentation only. |

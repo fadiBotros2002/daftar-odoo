@@ -8,9 +8,16 @@ Format: newest first.
 
 ## 2026-11-28
 
+### Treasury liquidity code QA — live SQL re-verification (documentation only)
+
+- **What**: Strictly read-only PostgreSQL query on `odoo_20` (UTC ~2026-11-28 08:08) for codes **101401–101404** and **101701**, plus Bank journal BNK1 and company/xmlid roles. **Actual live map:** id 46 **101401** Bank `asset_cash`; id 47 **101402** Bank Suspense; id 49 **101403** Outstanding Receipts; id 50 **101404** Outstanding Payments; id 48 **101701** Funds in Transit. Journal default=**101401**, suspense=**101402**. OR/OP xmlids → 101403/101404; payment method `payment_account_id` NULL. `create_date`=`write_date`=2026-11-23 10:18:18 for all five — **no DB change** since chart load. Prior CoA/treasury draft that placed Bank on 101404 was a **documentation reconstruction error**. Specs and JE examples corrected to live evidence (cyclic remap + narrative QA). Still **not** finance-approved. No accounting/DB/code/commits.
+- **Why**: Resolve contradiction between prior Odoo Shell capture and morning treasury draft; evidence before further design trust.
+- **Affected files**: `BANK_RECONCILIATION_AND_TREASURY_DESIGN.md` §1; `CHART_OF_ACCOUNTS_DESIGN.md` §2.3/§2.3a; advances/assets/payroll/inventory/migration/workflows/reports/blueprint/tests/ADR-022/register/KI-015/KI-026/CHANGELOG; related examples using bank **101401** and OP **101404**.
+- **Compatibility**: documentation-only; read-only DB access
+
 ### Bank reconciliation & treasury management design (documentation only)
 
-- **What**: Designed ASAS Ventures bank reconciliation and treasury on Odoo 20 Community: multi-currency bank/cash journals; customer receipts and vendor/employee payments via outstanding **101402/101403**; statement matching via suspense **101401** onto bank **101404**; internal transfers via **101701**; petty cash counts (**442000/642000**); bank fees **620000**; FX **441000/641000**. Source-verified Community capabilities (journals, payments, statements, reconcile API, reconcile models, opening bank statements) vs Enterprise gaps (recon widget, online sync, QIF/OFX import). Corrected/reaffirmed live CoA liquidity mapping (task-brief code swap rejected). Eleven balanced USD JE examples; treasury SoD; native-vs-custom (`asas_cash_bank` conditional); treasury reports + T-TREAS-* tests. ADR-022 proposed. **Not** finance/legal-approved; no modules/DB/code/commits; `asas_account_base` not restored.
+- **What**: Designed ASAS Ventures bank reconciliation and treasury on Odoo 20 Community: multi-currency bank/cash journals; customer receipts and vendor/employee payments via outstanding **101403/101404**; statement matching via suspense **101402** onto bank **101401**; internal transfers via **101701**; petty cash counts (**442000/642000**); bank fees **620000**; FX **441000/641000**. Source-verified Community capabilities vs Enterprise gaps. Eleven balanced USD JE examples; treasury SoD; `asas_cash_bank` conditional; T-TREAS-* tests. ADR-022 proposed. Liquidity codes later confirmed by afternoon SQL QA (see entry above). **Not** finance/legal-approved; no modules/DB/code/commits; `asas_account_base` not restored.
 - **Why**: Close Phase 1 gap for treasury/bank recon before P4 pilot; prefer Community engine without Enterprise banking dependencies.
 - **Affected files**:
   - `BANK_RECONCILIATION_AND_TREASURY_DESIGN.md` (new)
@@ -158,7 +165,7 @@ Format: newest first.
 
 ### CoA live inventory verification (documentation only)
 
-- **What**: Recorded a fresh read-only verification of `odoo_20`: `account.account` = **50** records; codes, names, and types match the documented inventory (samples include `101300`, `101401`, `212000`, `302000`, `611000`, `612000`, `630000`, `999998`). Updated KI-015 accordingly. Working numbering recommendation remains **Preserve + Add**, pending formal approval. CoA design stays **NOT finance-approved**. No DB/module/config changes.
+- **What**: Recorded a fresh read-only verification of `odoo_20`: `account.account` = **50** records; codes, names, and types match the documented inventory (samples include `101300`, `101402`, `212000`, `302000`, `611000`, `612000`, `630000`, `999998`). Updated KI-015 accordingly. Working numbering recommendation remains **Preserve + Add**, pending formal approval. CoA design stays **NOT finance-approved**. No DB/module/config changes.
 - **Why**: Close the inventory-freshness gap before any future migration planning; keep design status honest.
 - **Affected files**: `CHART_OF_ACCOUNTS_DESIGN.md`, `KNOWN_ISSUES.md` (KI-015), `CHANGELOG.md`
 - **Compatibility**: documentation-only

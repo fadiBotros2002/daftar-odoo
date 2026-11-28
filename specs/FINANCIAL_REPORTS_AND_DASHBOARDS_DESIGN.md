@@ -203,11 +203,11 @@ Full treasury report pack: [BANK_RECONCILIATION_AND_TREASURY_DESIGN.md](BANK_REC
 
 | Report | Source | Notes |
 |--------|--------|-------|
-| Cash/bank position by journal & currency | AML on `asset_cash` / journal defaults (**101404**, **101200**, **101510**) | Ties to BS cash |
+| Cash/bank position by journal & currency | AML on `asset_cash` / journal defaults (**101401**, **101200**, **101510**) | Ties to BS cash |
 | Bank reconciliation statement | Statement `balance_end_real` + uncleared OR/OP/suspense | Month-end WF-TREAS-001 |
-| Outstanding receipts/payments | Unreconciled AML **101402** / **101403** | Not the bank account |
+| Outstanding receipts/payments | Unreconciled AML **101403** / **101404** | Not the bank account |
 | Statement activity | `account.bank.statement(.line)` + related moves | Native Cashflow Analysis for trends |
-| Unreconciled statement lines / suspense | Lines still on **101401** | Controls (KI-006 UX) |
+| Unreconciled statement lines / suspense | Lines still on **101402** | Controls (KI-006 UX) |
 | Transfer in transit | Balance **101701** | Period close checklist |
 | Cash count difference | **442000** / **642000** | WF-TREAS-002 |
 | Bank fee & FX | **620000**, **441000**, **641000** | P&L extracts |
