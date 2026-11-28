@@ -4,6 +4,19 @@ Architecture and product decisions (lightweight ADR style). Newest first.
 
 ---
 
+## ADR-023 — Document management & accounting archive design (native attachments first)
+
+| Field | Value |
+|-------|-------|
+| **Date** | 2026-11-28 |
+| **Status** | proposed (design documented; **not** finance/legal/IT-security-approved) |
+| **Context** | ASAS needs supporting documents for invoices, payments, bank statements, POs, advances, payroll, assets, inventory, projects, tax filings, and migration evidence on Odoo 20 Community. Enterprise Documents is absent. Native `ir.attachment` (filestore/DB, checksum, parent-record ACL), `mail.thread` / main attachment, and `mail.activity` exist; `account.move` already inherits thread + activity mixins and invoice PDF attachment fields. Syrian Commercial Code Law 33/2007 Art. 19 frames **10-year** retention for commercial books and a conditional Ministry-approved electronic-copy route; Labor Law 17/2010 Art. 91 requires employee files **≥1 year** after termination. Broader tax retention and e-archive legal validity for Odoo filestore remain open. |
+| **Decision** | Adopt [DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md](DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md): (1) **native-first** attachments/chatter/activities; (2) no Enterprise Documents/OCR dependency; (3) no parallel binary storage engine; (4) optional thin **`asas_document_archive`** only after DOC-MOD-1 (checklists, required-docs gates, retention metadata, missing/expiry reports, unlink soft-block); (5) configurable retention classes — do not invent statutory periods; Art. 19 / Art. 91 cited with confidence tags; TAX-RET-1 / DOC-LEGAL-1 / DOC-ELEC-1 before GO claims; (6) never claim WORM/legal immutability without SEC-AUDIT-1; (7) never restore `asas_account_base`. |
+| **Alternatives considered** | Enterprise Documents; full custom DMS/filestore; claim Odoo = Ministry e-books without advice; restore `asas_account_base` |
+| **Consequences** | New KI-027; DOC-* in decision register; security/tax designs cross-linked; module registry gains conditional archive addon; policies remain unapproved |
+
+---
+
 ## ADR-022 — Bank reconciliation & treasury management design (Community native-first)
 
 | Field | Value |

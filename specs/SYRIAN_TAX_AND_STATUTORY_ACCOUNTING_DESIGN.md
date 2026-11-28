@@ -170,9 +170,9 @@ Every legal topic below requires **local accountant / lawyer confirmation** befo
 |-------|---------|
 | Topic | Declarations, remittances, inspections, retention |
 | Primary references | Law 24/2003 (penalties Art. 107 excerpt on GCTF); Decree 11/2015 Art. 3 monthly sales/service statements for covered operators; Art. 77 payroll lists; Stamp Decree 44/2005 remittance rules; secondary investor handbook on tax file & inspections |
-| Retention | Exact statutory retention period for ASAS **UNVERIFIED** in this pass (do not hard-code “10 years” as legal fact without adviser confirmation) |
-| Confidence | Filing duties **CONDITIONALLY APPLICABLE** by tax type; retention **UNVERIFIED** |
-| Required confirmation | Calendar of returns; payment channels; retention years; Arabic filing captions (C-AR-1) |
+| Retention | Tax-filing retention for ASAS **UNVERIFIED** (TAX-RET-1). Separately, Commercial Code Law **33/2007** Art. **19** requires **10 years** for *commercial books* after closing (**FRAMEWORK-VERIFIED**); Labor Law **17/2010** Art. **91** requires employee files **≥1 year** after termination — see [DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md](DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md). Do not treat Art. 19 as automatic approval of all tax archives or of Odoo e-storage. |
+| Confidence | Filing duties **CONDITIONALLY APPLICABLE** by tax type; tax retention **UNVERIFIED**; commercial books retention framework cited |
+| Required confirmation | Calendar of returns; payment channels; tax retention years; Arabic filing captions (C-AR-1); DOC-LEGAL-1 / DOC-ELEC-1 |
 
 ### 3.10 E-invoicing / electronic invoice linking
 

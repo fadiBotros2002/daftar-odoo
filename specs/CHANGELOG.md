@@ -8,6 +8,18 @@ Format: newest first.
 
 ## 2026-11-28
 
+### Document management & accounting archive design (documentation only)
+
+- **What**: Designed ASAS Ventures document management and accounting archive on Odoo 20 Community: native-first `ir.attachment` + `mail.thread` / `mail.activity` (source-verified; Enterprise Documents **absent**); category taxonomy for invoices, payments, bank, PO, advances, payroll (confidential), assets, inventory, projects, tax, migration; lifecycle/version SOP; security (parent ACL, delete restrictions, backup); retention research — Commercial Code Law **33/2007** Art. **19** (10 years commercial books; conditional Ministry e-copy) and Labor Law **17/2010** Art. **91** (≥1 year employee files) with confidence tags; tax retention remains **UNVERIFIED** (TAX-RET-1). Optional thin `asas_document_archive` only if DOC-MOD-1. ADR-023 proposed. **Not** finance/legal-approved; no modules/DB/code/commits; `asas_account_base` not restored.
+- **Why**: Close Phase 1 gap for supporting-document controls without inventing statutory periods or claiming immutable legal archive.
+- **Affected files**:
+  - `DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md` (new)
+  - `DECISIONS.md` (ADR-023), `DECISION_AND_BLOCKER_REGISTER.md` (§4.11a), `IMPLEMENTATION_BLUEPRINT.md` (P0 DOC-BK-1), `END_TO_END_TEST_PLAN.md` (T-DOC-*)
+  - `SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md`, `SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md` (retention cross-link), `BUSINESS_WORKFLOWS.md`
+  - `ACCOUNTING_ROADMAP.md`, `MODULE_REGISTRY.md`, `KNOWN_ISSUES.md` (KI-027), `README.md`, `FINAL_SPEC_AUDIT.md`, `CHANGELOG.md`
+- **Affected workflows**: WF-DOC-*; period close evidence; migration A-MIG packs; payroll confidentiality
+- **Compatibility**: documentation-only
+
 ### Treasury liquidity code QA — live SQL re-verification (documentation only)
 
 - **What**: Strictly read-only PostgreSQL query on `odoo_20` (UTC ~2026-11-28 08:08) for codes **101401–101404** and **101701**, plus Bank journal BNK1 and company/xmlid roles. **Actual live map:** id 46 **101401** Bank `asset_cash`; id 47 **101402** Bank Suspense; id 49 **101403** Outstanding Receipts; id 50 **101404** Outstanding Payments; id 48 **101701** Funds in Transit. Journal default=**101401**, suspense=**101402**. OR/OP xmlids → 101403/101404; payment method `payment_account_id` NULL. `create_date`=`write_date`=2026-11-23 10:18:18 for all five — **no DB change** since chart load. Prior CoA/treasury draft that placed Bank on 101404 was a **documentation reconstruction error**. Specs and JE examples corrected to live evidence (cyclic remap + narrative QA). Still **not** finance-approved. No accounting/DB/code/commits.

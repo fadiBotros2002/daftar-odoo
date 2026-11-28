@@ -22,7 +22,7 @@
 
 | Phase | Name | Nature |
 |-------|------|--------|
-| P0 | Infrastructure & environment | Config / verify |
+| P0 | Infrastructure & environment (incl. filestore backup DOC-BK-1) | Config / verify |
 | P1 | CoA, journals, USD/SYP | Config + finance approval |
 | P2 | Security & accounting access | Config ± thin custom |
 | P3 | Analytic departments & projects | Config ± thin custom + native installs |
@@ -53,14 +53,14 @@ Phases may overlap slightly after gates (e.g. P10 design scaffolding while P4 pi
 2. Confirm DB `odoo_20` (or promote path: copy → UAT → prod later).  
 3. Document collation practice for new DBs (KI-008).  
 4. Verify installed modules vs source availability (do not install in this doc task).  
-5. Establish backup procedure before any future CoA mutation.
+5. Establish backup procedure before any future CoA mutation — include **PostgreSQL + filestore** (DOC-BK-1; [DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md](DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md)).
 
 ### Module dependencies
 - None custom.
 
 ### Completion gate
 - [ ] `addons_path` verified on target env  
-- [ ] Backup/restore drill documented  
+- [ ] Backup/restore drill documented (DB + `ir.attachment` filestore)  
 - [ ] Runtime inventory of installed modules recorded  
 - [ ] KI-010 currency verification scheduled for P1  
 
@@ -118,17 +118,20 @@ Phases may overlap slightly after gates (e.g. P10 design scaffolding while P4 pi
 3. Finance sets SEC-THRESH-1 numbers.  
 4. Confirm W-LOCK-1: Controller owns lock dates.  
 5. Document SoD matrix operational SOP for core AR/AP until domain modules exist.  
-6. Restrict `base.group_system` to named admins (SEC-ADMIN-1).
+6. Restrict `base.group_system` to named admins (SEC-ADMIN-1).  
+7. Adopt attachment SOP from [DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md](DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md) (ADR-023): checklists, no public payroll files, DOC-DEL-1; defer `asas_document_archive` until DOC-MOD-1.
 
 ### Module dependencies
 - `asas_security_access` (design → implement) depends on `base`, `account`  
-- Consumed by later domain modules
+- Consumed by later domain modules  
+- Document archive remains native+SOP unless DOC-MOD-1
 
 ### Completion gate
 - [ ] Accountant can open full journal UI (KI-005 mitigated)  
 - [ ] Role packs or equivalent grants documented per named user  
 - [ ] Lock ownership assigned  
 - [ ] Thresholds filled or explicit interim SOP  
+- [ ] Attachment/confidentiality SOP published  
 - [ ] T-SEC smoke tests from security design pass on UAT  
 
 ---

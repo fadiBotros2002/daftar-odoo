@@ -48,6 +48,7 @@
 | T-SEC-06 | S | Wage confidentiality | Non-HR cannot read wage | Access error |
 | T-SEC-07 | S | Own advance only (employee) | Cannot read peers | Record rule |
 | T-SEC-* | S | Full pack T-SEC-01..16 from security design | Pass or waive with reason | Checklist |
+| T-DOC-01..12 | mixed | Attachment/archive suite | Per [DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md](DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md) §9 | Checklist |
 
 ### 2.3 Core AR/AP/bank / treasury
 

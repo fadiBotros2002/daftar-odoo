@@ -135,6 +135,7 @@ Lifecycle control points for all posting flows: **WF-ACC-017**.
 | WF-TREAS-001 | Month-end bank reconciliation pack | Treasurer, Accountant, Controller | design (native + reports) | `account`, later `asas_account_reports` |
 | WF-TREAS-002 | Petty cash count & replenishment | Cashier, Controller | design (native) | `account` |
 | WF-TREAS-003 | Liquidity transfer (incl. FX conversion) | Treasury, Accountant | design (native) | `account` — via **101701** |
+| WF-DOC-INV..MIG | Supporting document attach / retain / missing-docs — see [DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md](DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md) | All finance/HR actors | design (native attachments; optional `asas_document_archive`) | `ir.attachment`, `mail` |
 | WF-SEC-001 | Role pack grant & access verification | System Admin, Controller | design | `asas_security_access` |
 | WF-SEC-002 | Period lock / unlock & lock exceptions | Finance Controller | design (native engine ± custom UI) | `account` + optional `asas_security_access` |
 | WF-SEC-003 | SoD exception & detective review | Controller, Internal Auditor | design | reports + domain modules |

@@ -32,7 +32,7 @@
 | BR-SEC-05 | Posted move immutability via SOP + native controls; proper reversals | Must |
 | BR-SEC-06 | Period / fiscal / tax / hard lock ownership and exceptions | Must |
 | BR-SEC-07 | Audit visibility (chatter, audit trail menu, custom event logs where native gaps) | Must |
-| BR-SEC-08 | Attachment requirements for high-risk docs (disposal, advances, exceptions) | Must |
+| BR-SEC-08 | Attachment requirements for high-risk docs (disposal, advances, exceptions) | Must — detail [DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md](DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md) ADR-023 |
 | BR-SEC-09 | Duplicate invoice/payment safeguards | Must |
 | BR-SEC-10 | Multi-currency rate change restricted and auditable | Must |
 | BR-SEC-11 | Bank/cash reconciliation access separated from payment approval where practical | Must |
@@ -604,5 +604,6 @@ account.move / account.payment / analytic (unchanged engines)
 
 | Date | Change | Why |
 |------|--------|-----|
+| 2026-11-28 | Cross-link document archive design (ADR-023); BR-SEC-08 points to attachment/checklist design | Align attachments/SoD with [DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md](DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md) |
 | 2026-11-28 | Cross-link treasury design; add SoD-BANK-1; SoD-PAY-* note ADR-022 | Align cash/bank SoD with [BANK_RECONCILIATION_AND_TREASURY_DESIGN.md](BANK_RECONCILIATION_AND_TREASURY_DESIGN.md) |
 | 2026-11-26 | Initial design: roles, matrices, SoD, native capability audit, thin `asas_security_access`, test cases, open SEC-* | Phase 1 foundation; documentation only |

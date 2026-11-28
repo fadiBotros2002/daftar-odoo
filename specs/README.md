@@ -7,7 +7,7 @@ It documents business scenarios, architecture, modules, data models, workflows, 
 ## How Agents and Developers Must Use This
 
 1. **Before development**: read this README, then `PROJECT_OVERVIEW.md`, `ARCHITECTURE.md`, `MODULE_REGISTRY.md`, and the relevant `modules/<module_name>.md`.
-2. **For accounting work**: also read `ACCOUNTING_CORE_AUDIT.md`, `ACCOUNTING_FEATURE_MATRIX.md`, `ACCOUNTING_ROADMAP.md`, `ANALYTIC_ACCOUNTING_DESIGN.md`, `BUSINESS_WORKFLOWS.md`, `CHART_OF_ACCOUNTS_DESIGN.md`, `ADVANCES_AND_PREPAYMENTS_DESIGN.md`, `ASSET_MANAGEMENT_DESIGN.md`, `INVENTORY_AND_PROJECT_COSTING_DESIGN.md`, `PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md`, `BUDGET_MANAGEMENT_DESIGN.md`, `FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md`, `SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md`, `OPENING_BALANCES_AND_DATA_MIGRATION_DESIGN.md`, `SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md`, and `BANK_RECONCILIATION_AND_TREASURY_DESIGN.md`.
+2. **For accounting work**: also read `ACCOUNTING_CORE_AUDIT.md`, `ACCOUNTING_FEATURE_MATRIX.md`, `ACCOUNTING_ROADMAP.md`, `ANALYTIC_ACCOUNTING_DESIGN.md`, `BUSINESS_WORKFLOWS.md`, `CHART_OF_ACCOUNTS_DESIGN.md`, `ADVANCES_AND_PREPAYMENTS_DESIGN.md`, `ASSET_MANAGEMENT_DESIGN.md`, `INVENTORY_AND_PROJECT_COSTING_DESIGN.md`, `PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md`, `BUDGET_MANAGEMENT_DESIGN.md`, `FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md`, `SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md`, `OPENING_BALANCES_AND_DATA_MIGRATION_DESIGN.md`, `SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md`, `BANK_RECONCILIATION_AND_TREASURY_DESIGN.md`, and `DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md`.
 3. **Before implementation**: read `FINAL_SPEC_AUDIT.md`, `DECISION_AND_BLOCKER_REGISTER.md`, `IMPLEMENTATION_BLUEPRINT.md`, and `END_TO_END_TEST_PLAN.md`.
 4. **Verify against code**: treat current code under `custom_addons/` as the authority if docs and code disagree; fix the docs.
 5. **After every code change**: update the affected specs automatically — do not wait for a documentation request.
@@ -43,6 +43,7 @@ It documents business scenarios, architecture, modules, data models, workflows, 
 | [OPENING_BALANCES_AND_DATA_MIGRATION_DESIGN.md](OPENING_BALANCES_AND_DATA_MIGRATION_DESIGN.md) | Cutover, opening TB, subledgers, recon (not finance-approved) |
 | [SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md](SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md) | Syrian tax & statutory architecture (not finance/legal-approved; no rates activated) |
 | [BANK_RECONCILIATION_AND_TREASURY_DESIGN.md](BANK_RECONCILIATION_AND_TREASURY_DESIGN.md) | Bank recon & treasury (not finance/legal-approved; Community native-first) |
+| [DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md](DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md) | Attachments & accounting archive (not finance/legal-approved; native `ir.attachment` first) |
 | [modules/](modules/) | Per-module specifications |
 
 ## Status Legend
@@ -76,5 +77,6 @@ It documents business scenarios, architecture, modules, data models, workflows, 
 - **Final cross-spec audit & blueprint**: 2026-11-26 — [FINAL_SPEC_AUDIT.md](FINAL_SPEC_AUDIT.md), [DECISION_AND_BLOCKER_REGISTER.md](DECISION_AND_BLOCKER_REGISTER.md), [IMPLEMENTATION_BLUEPRINT.md](IMPLEMENTATION_BLUEPRINT.md), [END_TO_END_TEST_PLAN.md](END_TO_END_TEST_PLAN.md)
 - **Opening balances & data migration**: design proposal 2026-11-26 ([OPENING_BALANCES_AND_DATA_MIGRATION_DESIGN.md](OPENING_BALANCES_AND_DATA_MIGRATION_DESIGN.md)); ADR-020; **not** finance-approved; execute at blueprint P12
 - **Syrian tax & statutory accounting**: design proposal 2026-11-26 ([SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md](SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md)); ADR-021; GATE-TAX-LEGAL-1; **not** finance/legal-approved; **no rates activated**
-- **Bank reconciliation & treasury**: design proposal 2026-11-28 ([BANK_RECONCILIATION_AND_TREASURY_DESIGN.md](BANK_RECONCILIATION_AND_TREASURY_DESIGN.md)); ADR-022; live liquidity **101402–101401/101701**; **not** finance/legal-approved; `asas_cash_bank` still conditional
+- **Bank reconciliation & treasury**: design proposal 2026-11-28 ([BANK_RECONCILIATION_AND_TREASURY_DESIGN.md](BANK_RECONCILIATION_AND_TREASURY_DESIGN.md)); ADR-022; live liquidity **101401–101404/101701**; **not** finance/legal-approved; `asas_cash_bank` still conditional
+- **Document management & archiving**: design proposal 2026-11-28 ([DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md](DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md)); ADR-023; native attachments first; optional `asas_document_archive`; **not** finance/legal-approved
 - **Specs initialized**: 2026-11-16

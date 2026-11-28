@@ -75,6 +75,7 @@
 | ADR-020 | Opening balances & data migration | Finance / IT | P12 / GO | proposed — **not** finance-approved |
 | ADR-021 | Syrian tax & statutory accounting | Legal / Finance | P1 / GO | proposed — **not** finance/legal-approved; no rates activated |
 | ADR-022 | Bank reconciliation & treasury | Finance / Treasury | P4 | proposed — **not** finance/legal-approved |
+| ADR-023 | Document management & archiving | Finance / Legal / IT | P2 / P4 / GO | proposed — **not** finance/legal-approved |
 
 ---
 
@@ -117,7 +118,7 @@
 | TAX-SETTLE-1 | Output/input netting vs gross remit | Net / gross | Adviser | Finance | FINANCE | Medium | P4 / GO | open |
 | TAX-PRICE-1 | Default tax-included pricing | Included / excluded | **Excluded** B2B pilot | Finance | FINANCE | Low | P4 | proposed |
 | TAX-DP-1 | Tax on customer down payments | Yes / no | Adviser | Legal | LEGAL | Medium | P5 / GO | open |
-| TAX-RET-1 | Record retention years | Adviser | Open — do not invent | Legal | LEGAL | Medium | GO | open |
+| TAX-RET-1 | Record retention years | Adviser | Open — do not invent; see also DOC-* / Art. 19 books baseline | Legal | LEGAL | Medium | GO | open |
 | TAX-MOD-1 | Build Syrian tax localization module | Now / defer | **Defer** until verified gap | Product + Legal | PRODUCT | Medium | — | proposed |
 | GATE-TAX-LEGAL-1 | Legal sign-off before production taxes | Pass / fail | **Hard block** for GO tax claims | Legal + Finance + MD | LEGAL | Critical | P1 / GO | open |
 
@@ -291,6 +292,21 @@
 | KI-005 | Accountant access path | Manual grants / role packs | Design via ADR-019; not coded | Technical | TECH | High | P2 / P4 | open |
 | KI-022 | Security policy unapproved | — | Block production SoD claims | IT / Finance | PRODUCT | Medium | P2 / GO | open |
 
+### 4.11a Document management & archiving (ADR-023)
+
+| Stable ID | Description | Options | Working recommendation | Owner | Class | Risk | Blocks | Approval |
+|-----------|-------------|---------|------------------------|-------|-------|------|--------|----------|
+| ADR-023 | Document archive design | Accept / edit / reject | Native `ir.attachment` + chatter first | Finance + IT | PRODUCT | Medium | P2 / P4 | proposed |
+| DOC-MOD-1 | Build `asas_document_archive`? | Defer / thin custom | **Native+SOP first**; custom after checklist pain | Technical + Finance | PRODUCT | Medium | P4 | proposed |
+| DOC-LEGAL-1 | Confirm commercial books + e-archive rules for ASAS | Lawyer | **Mandatory before GO claims** | Legal | LEGAL | High | GO | open |
+| DOC-ELEC-1 | Ministry-approved electronic means (Art. 19/2) | Adviser | Open — do not claim Odoo = approved e-books | Legal | LEGAL | High | GO | open |
+| DOC-DEL-1 | Block unlink on posted parents | SOP / constrain | SOP pilot → constrain if needed | Finance | FINANCE | Medium | P4 | proposed |
+| DOC-NUM-1 | Separate DMS numbering | No / yes | **No** default | Finance | PRODUCT | Low | — | proposed |
+| DOC-HOLD-1 | Legal hold | SOP / custom | SOP until volume | Legal + Finance | LEGAL | Medium | GO | proposed |
+| DOC-STORE-1 | External object storage | Filestore / S3 | Filestore first | IT | TECH | Medium | Scale | proposed |
+| DOC-BK-1 | Filestore+DB backup & restore drills | IT standard | Define with IT | IT | TECH | High | P0 / GO | open |
+| KI-027 | Document archive policy unapproved | — | Block production archive claims | Finance / Legal / IT | PRODUCT | Medium | P4 / GO | open |
+
 ### 4.12 Runtime / environment known issues (blockers)
 
 | Stable ID | Description | Options | Working recommendation | Owner | Class | Risk | Blocks | Approval |
@@ -400,6 +416,9 @@
 | Community `bank_statements_source` selection | Confirmed = `undefined` only | `account_journal._get_bank_statements_available_sources` |
 | QIF/OFX import / online sync in Community tree | Confirmed **absent** (upsell flags only) | `res_config_settings` `upgrade_boolean` |
 | Live liquidity codes 101401 Bank / 402 Suspense / 403 OR / 404 OP / 701 Transit | **Re-confirmed SQL 2026-11-28** (ids 46/47/49/50/48; unchanged since 2026-11-23) | Prior CoA draft Bank@101404 was docs-only error |
+| `ir.attachment` + mail.thread/activity; account.move inherits both | Confirmed | `ir_attachment.py`, `account_move.py` |
+| Enterprise Documents app in Community tree | Confirmed **absent** | No `documents*` under addons |
+| Commercial Code Art. 19 (10y books); Labor Art. 91 (≥1y employee file) | Framework cited | parliament.gov.sy / WIPO; ASAS e-archive still UNVERIFIED |
 
 These are **not** finance approvals.
 
@@ -409,6 +428,7 @@ These are **not** finance approvals.
 
 | Date | Change |
 |------|--------|
+| 2026-11-28 | Added §4.11a document management decisions (ADR-023, DOC-*, KI-027); linked TAX-RET-1. No items newly approved; no retention durations invented beyond cited Art. 19 / Art. 91. |
 | 2026-11-28 | Liquidity SQL QA: corrected live map to **101401**=Bank / **101404**=OP; evidence row + reminder updated. No items newly approved. |
 | 2026-11-28 | Added §4.13a treasury decisions (ADR-022, TREAS-*, KI-026); Community banking evidence rows; live CoA liquidity reminder. No items newly approved. |
 | 2026-11-26 | Added §4.1a tax/statutory decisions (ADR-021, TAX-*, GATE-TAX-LEGAL-1); linked C-TAX-* / RPT-TAX-1 / KI-004 to [SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md](SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md). No items newly approved; no rates invented. |
