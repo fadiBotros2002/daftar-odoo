@@ -3,7 +3,7 @@
 **Feature:** F00 / DOC-BK-1 (جزئي)  
 **Date:** 2026-11-28  
 **Owner permission:** «موافق — تمرين نسخ على قاعدة تجريبية فقط»  
-**Result:** **PASS** (مسار قاعدة البيانات)  
+**Result:** **PASS** (قاعدة بيانات + filestore لاحقاً في نفس المجلد — اكتمل 2026-11-28)  
 
 ---
 
@@ -32,20 +32,20 @@
 | استعادة → `odoo_f00_drill` | exit 0 (~3.7s) |
 | استعادة → `odoo_f00_drill_b` | exit 0 (~3.8s) |
 | `ir_module_module` count | `odoo_20` = `odoo_f00_drill` = `odoo_f00_drill_b` = **684** |
-| Filestore نسخة كاملة | **لم تُنفَّذ في هذا التمرين** (توثيق المسار فقط؛ تقليل مخاطرة القرص) |
+| Filestore نسخة كاملة | **PASS** — 147→147 ملف؛ عيّنات `store_fname` 5/5 موجودة في النسخة |
+| سكربت نسخ مقترن | `scripts/backup-odoo.bat` — تشغيل ناجح |
 
-Filestore المصدر موجود تحت `data_dir/filestore/odoo_20` (موثّق في `filestore_pair_note.txt` داخل مجلد النسخة).
+Filestore المصدر: `data_dir/filestore/odoo_20` → نسخة داخل مجلد التمرين `filestore_odoo_20/` + `PAIR_MANIFEST.txt`.
 
 ---
 
-## ما الذي ما زال مفتوحاً؟
+## ما الذي ما زال مفتوحاً؟ (إنتاج فقط)
 
 | بند | ملاحظة |
 |-----|--------|
-| نسخ filestore كامل + فتح مرفق بعد الاستعادة | مطلوب لاكتمال DOC-BK-1 / T-BDR-04 |
 | تشفير النسخ / نسخة offsite | INFRA-OFFSITE-1 |
-| RPO / RTO معتمدة | قرارات إدارة |
-| تنظيف القواعد التجريبية | يمكن حذف `odoo_f00_drill*` لاحقاً |
+| RPO / RTO / استضافة إنتاج | قرارات إدارة — انظر `F00_COMPLETION.md` |
+| تنظيف القواعد التجريبية | اختياري: حذف `odoo_f00_drill*` |
 
 ---
 

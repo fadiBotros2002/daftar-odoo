@@ -28,11 +28,11 @@
 
 ## F00 — Infrastructure, environments, backup & DR
 
-- **Status**: IN_PROGRESS
-- **Last completed action**: Scratch DB backup/restore drill PASS — dump `odoo_20` (read) → restore `odoo_f00_drill` → dump → restore `odoo_f00_drill_b`; module counts 684/684/684; `odoo_20` not written
-- **Evidence**: `05-infrastructure/F00_BACKUP_DRILL.md`; local `backups/f00_drill/20261128_161903/` (gitignored); launch SOP + env verify prior steps
-- **Open blockers**: Full filestore pair + attachment open (DOC-BK-1 remaining); INFRA-HOST-1; INFRA-RPO-1/RTO-1
-- **Next action**: Optional filestore copy drill (owner OK) OR record F00 residual as GO-gated; cleanup scratch DBs when desired
+- **Status**: TESTED (local DEV scope complete; not production-approved)
+- **Last completed action**: Filestore pair copy 147=147 + 5/5 attachment samples; `scripts/backup-odoo.*` run OK; completion report written
+- **Evidence**: `F00_COMPLETION.md`, `F00_BACKUP_DRILL.md`, `F00_ENV_VERIFICATION.md`, `F00_DEV_LAUNCH_SOP.md`, `scripts/start-odoo.*`, `scripts/backup-odoo.*`, `config/odoo.conf.example`, `backups/f00_drill/20261128_161903/`, `backups/dev/20261128_163328/`
+- **Open blockers (GO only)**: INFRA-HOST-1, INFRA-RPO-1, INFRA-RTO-1, INFRA-OFFSITE-1 — deferred to production prep
+- **Next action**: None for F00 DEV; owner may delete scratch DBs; next feature F01 when CoA approved
 - **Date updated**: 2026-11-28
 
 ## F01 — CoA, journals, USD/SYP & tax

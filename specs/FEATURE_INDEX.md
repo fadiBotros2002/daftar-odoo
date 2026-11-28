@@ -45,7 +45,7 @@ Never mark `IMPLEMENTED` without code/config evidence and tests.
 | **Dependencies** | None (first executable feature) |
 | **Open decisions** | INFRA-HOST-1, INFRA-RESIDE-1, INFRA-PY-1, INFRA-RPO-1, INFRA-RTO-1, INFRA-OFFSITE-1, DOC-BK-1, KI-001, KI-002, KI-008, KI-028 |
 | **Tests** | T-INFRA-01..10; T-BDR-01..12 ([END_TO_END_TEST_PLAN.md](06-delivery/END_TO_END_TEST_PLAN.md)) |
-| **Readiness** | **IN_PROGRESS** (env verify + conf.example done); full PROD hardening **BLOCKED** on INFRA-* / drills |
+| **Readiness** | **TESTED** (local DEV: launch + paired backup/restore + scripts); PROD hardening still **open** (INFRA-HOST/RPO/RTO/offsite) |
 | **ADR** | ADR-024 |
 
 ---

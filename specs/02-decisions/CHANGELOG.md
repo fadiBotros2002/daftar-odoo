@@ -8,6 +8,13 @@ Format: newest first.
 
 ## 2026-11-28
 
+### F00 DEV completion — filestore pair + backup script (TESTED)
+
+- **What**: Completed local F00: copied filestore (147 files) into drill backup set; verified 5/5 attachment `store_fname` samples; added `scripts/backup-odoo.ps1`/`.bat` and ran successfully to `backups/dev/…`; wrote `F00_COMPLETION.md`. Marked F00 **TESTED** for DEV (not production-approved). Open INFRA-HOST/RPO/RTO/offsite remain GO-only.
+- **Why**: Owner asked to finish F00 fully for local infrastructure readiness.
+- **Affected files**: `F00_COMPLETION.md`, `F00_BACKUP_DRILL.md`, `scripts/backup-odoo.*`, `PROJECT_CONTROL.md`, `FEATURE_PROGRESS.md`, `FEATURE_INDEX.md`, `CHANGELOG.md`, `NAVIGATION.md`
+- **Compatibility**: local DEV ops only; `odoo_20` not mutated
+
 ### F00 scratch backup/restore drill (DOC-BK-1 partial PASS)
 
 - **What**: With owner permission for experimental DBs only: created `odoo_f00_drill` / `odoo_f00_drill_b`; `pg_dump -Fc` of `odoo_20` (read-only); restored into scratch; second dump/restore to `odoo_f00_drill_b`; verified `ir_module_module` count **684** on all three. Filestore full copy deferred. Dumps under gitignored `custom_addons/backups/`. Evidence `F00_BACKUP_DRILL.md`. **Did not mutate `odoo_20`.**

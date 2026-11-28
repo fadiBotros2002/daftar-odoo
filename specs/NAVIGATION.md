@@ -101,8 +101,9 @@ specs/
 - [F00_ENV_VERIFICATION.md](05-infrastructure/F00_ENV_VERIFICATION.md) — سجل تحقق DEV
 - [F00_DEV_LAUNCH_SOP.md](05-infrastructure/F00_DEV_LAUNCH_SOP.md) — كيف تشغّل أودو (عربي)
 - [F00_BACKUP_DRILL.md](05-infrastructure/F00_BACKUP_DRILL.md) — تمرين نسخ/استعادة تجريبي
+- [F00_COMPLETION.md](05-infrastructure/F00_COMPLETION.md) — إغلاق F00 لنطاق DEV
 - قالب الإعداد: [`../config/odoo.conf.example`](../config/odoo.conf.example)
-- سكربت التشغيل: `scripts/start-odoo.bat` (من جذر odoo-20.0)
+- تشغيل: `scripts/start-odoo.bat` — نسخ: `scripts/backup-odoo.bat`
 
 ---
 
