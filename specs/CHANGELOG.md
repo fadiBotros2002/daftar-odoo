@@ -8,6 +8,18 @@ Format: newest first.
 
 ## 2026-11-28
 
+### Infrastructure, environments, backup & disaster recovery design (documentation only)
+
+- **What**: Designed ASAS Ventures deployment environments (DEV/UAT/PROD isolation), production hosting options for Odoo 20 Community (Linux VM recommended; Windows = DEV only), configuration/secret management, release promotion, paired PostgreSQL + filestore backup architecture, verification/retention/offsite, and disaster-recovery playbooks with RPO/RTO as open management decisions. Read-only env inspection recorded (Odoo 20.0 FINAL; Python 3.10.11 vs MIN_PY 3.12; PG 18.4; local filestore; nested `custom_addons` Git). ADR-024 / KI-028. **Not** IT/finance/production-approved; **not** production-ready; no installs/config/DB/commits; no credentials in docs; `asas_account_base` not restored.
+- **Why**: Close Phase 1 ops gap (DOC-BK-1 / env promotion) before any production accounting GO without claiming readiness.
+- **Affected files**:
+  - `INFRASTRUCTURE_AND_DEPLOYMENT_DESIGN.md` (new), `BACKUP_AND_DISASTER_RECOVERY_DESIGN.md` (new)
+  - `DECISIONS.md` (ADR-024), `DECISION_AND_BLOCKER_REGISTER.md` (§4.11b), `IMPLEMENTATION_BLUEPRINT.md` (P0), `END_TO_END_TEST_PLAN.md` (T-INFRA/T-BDR)
+  - `SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md`, `DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md` (DOC-BK-1)
+  - `ACCOUNTING_ROADMAP.md`, `KNOWN_ISSUES.md` (KI-028), `README.md`, `FINAL_SPEC_AUDIT.md`, `CHANGELOG.md`
+- **Affected workflows**: Blueprint P0; release/rollback; restore drills; attachment recoverability
+- **Compatibility**: documentation-only
+
 ### Document management & accounting archive design (documentation only)
 
 - **What**: Designed ASAS Ventures document management and accounting archive on Odoo 20 Community: native-first `ir.attachment` + `mail.thread` / `mail.activity` (source-verified; Enterprise Documents **absent**); category taxonomy for invoices, payments, bank, PO, advances, payroll (confidential), assets, inventory, projects, tax, migration; lifecycle/version SOP; security (parent ACL, delete restrictions, backup); retention research — Commercial Code Law **33/2007** Art. **19** (10 years commercial books; conditional Ministry e-copy) and Labor Law **17/2010** Art. **91** (≥1 year employee files) with confidence tags; tax retention remains **UNVERIFIED** (TAX-RET-1). Optional thin `asas_document_archive` only if DOC-MOD-1. ADR-023 proposed. **Not** finance/legal-approved; no modules/DB/code/commits; `asas_account_base` not restored.

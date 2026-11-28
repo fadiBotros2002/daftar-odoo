@@ -49,6 +49,8 @@
 | T-SEC-07 | S | Own advance only (employee) | Cannot read peers | Record rule |
 | T-SEC-* | S | Full pack T-SEC-01..16 from security design | Pass or waive with reason | Checklist |
 | T-DOC-01..12 | mixed | Attachment/archive suite | Per [DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md](DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md) §9 | Checklist |
+| T-INFRA-01..10 | Ops | Env isolation, TLS, secrets, Python/PG mins, rollback dry-run | Per [INFRASTRUCTURE_AND_DEPLOYMENT_DESIGN.md](INFRASTRUCTURE_AND_DEPLOYMENT_DESIGN.md) §7 | Checklist |
+| T-BDR-01..12 | Ops | Paired DB+filestore backup/restore, alerts, RTO measure | Per [BACKUP_AND_DISASTER_RECOVERY_DESIGN.md](BACKUP_AND_DISASTER_RECOVERY_DESIGN.md) §6 | Checklist |
 
 ### 2.3 Core AR/AP/bank / treasury
 
@@ -270,5 +272,6 @@ Store under a UAT evidence folder (outside or inside repo per KI-002 — **no se
 
 | Date | Change |
 |------|--------|
+| 2026-11-28 | Added T-INFRA-01..10 and T-BDR-01..12 pointers (ADR-024). Not executed; not production-ready. |
 | 2026-11-26 | Added §2.10 migration tests T-MIG-01..14, negative N-11..13, entry/exit links to ADR-020. Not executed. |
 | 2026-11-26 | Initial cross-module E2E test plan and sample lifecycle. Not executed. |

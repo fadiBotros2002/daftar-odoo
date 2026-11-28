@@ -22,7 +22,7 @@
 
 | Phase | Name | Nature |
 |-------|------|--------|
-| P0 | Infrastructure & environment (incl. filestore backup DOC-BK-1) | Config / verify |
+| P0 | Infrastructure & environment (DEV/UAT/PROD; backup & DR — DOC-BK-1 / ADR-024) | Config / verify |
 | P1 | CoA, journals, USD/SYP | Config + finance approval |
 | P2 | Security & accounting access | Config ± thin custom |
 | P3 | Analytic departments & projects | Config ± thin custom + native installs |
@@ -46,23 +46,30 @@ Phases may overlap slightly after gates (e.g. P10 design scaffolding while P4 pi
 ### Prerequisites
 - Access to Odoo 20 Community source install and PostgreSQL  
 - Local `odoo20.conf` with `custom_addons` on `addons_path` (KI-001)  
-- Secrets kept out of git (KI-002)
+- Secrets kept out of git (KI-002)  
+- Designs: [INFRASTRUCTURE_AND_DEPLOYMENT_DESIGN.md](INFRASTRUCTURE_AND_DEPLOYMENT_DESIGN.md), [BACKUP_AND_DISASTER_RECOVERY_DESIGN.md](BACKUP_AND_DISASTER_RECOVERY_DESIGN.md) (ADR-024)
 
 ### Work
 1. Confirm `addons_path` on all environments.  
-2. Confirm DB `odoo_20` (or promote path: copy → UAT → prod later).  
+2. Confirm DB `odoo_20` (or promote path: copy → UAT → prod later) with **separate** filestores per env.  
 3. Document collation practice for new DBs (KI-008).  
 4. Verify installed modules vs source availability (do not install in this doc task).  
-5. Establish backup procedure before any future CoA mutation — include **PostgreSQL + filestore** (DOC-BK-1; [DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md](DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md)).
+5. Establish backup procedure before any future CoA mutation — **paired PostgreSQL + filestore** (DOC-BK-1; BDR design).  
+6. Raise runtime Python to ≥3.12 on UAT/PROD (and prefer DEV) — INFRA-PY-1 / KI-028.  
+7. Decide PROD host model (INFRA-HOST-1) and data residency (INFRA-RESIDE-1).  
+8. Set management RPO/RTO (INFRA-RPO-1 / INFRA-RTO-1); schedule first restore drill.
 
 ### Module dependencies
 - None custom.
 
 ### Completion gate
 - [ ] `addons_path` verified on target env  
-- [ ] Backup/restore drill documented (DB + `ir.attachment` filestore)  
+- [ ] Backup/restore drill **executed** and signed (DB + filestore pair; DOC-BK-1)  
 - [ ] Runtime inventory of installed modules recorded  
+- [ ] Python/PG versions meet Odoo 20 mins on UAT/PROD targets  
 - [ ] KI-010 currency verification scheduled for P1  
+- [ ] INFRA-HOST-1 / INFRA-RPO-1 / INFRA-RTO-1 decided or explicitly deferred with risk acceptance  
+- [ ] Explicit: infrastructure **not** production-ready until gates above pass
 
 ---
 
@@ -454,6 +461,7 @@ P12 wraps go-live
 
 | Date | Change |
 |------|--------|
+| 2026-11-28 | Linked P0 to infrastructure & BDR designs (ADR-024): DEV/UAT/PROD isolation, paired backups, RPO/RTO opens, Python ≥3.12, DOC-BK-1 drill gate. Not executed; not production-ready. |
 | 2026-11-26 | Linked P1/GO to Syrian tax design (ADR-021): GATE-TAX-LEGAL-1, CV-* checklist, native-only tax until TAX-MOD-1. Not executed; no rates activated. |
 | 2026-11-26 | Linked P12 to opening-balances migration design (ADR-020); added dry-run/recon/A-MIG gates. Not executed. |
 | 2026-11-26 | Initial design-only implementation blueprint from final spec audit. Not executed. |

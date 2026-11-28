@@ -1,7 +1,7 @@
 # Accounting Roadmap — ASAS Ventures (Odoo 20 Community)
 
 **Current phase**: **Phase 1 — Accounting Foundation Design** (documentation only; no custom modules implemented)  
-**Design complete**: Community accounting audit (2026-11-23); flexible departments/projects analytic design (2026-11-25); **core accounting workflows** (2026-11-26); **CoA design proposal** (2026-11-26, not finance-approved); **advances & prepayments** (2026-11-26); **fixed assets & depreciation** (2026-11-26); **inventory & project costing** (2026-11-26); **payroll & employee accounting** (2026-11-26, not finance/legal/HR-approved); **budget management & financial controls** (2026-11-26, not finance/legal-approved); **financial reports & management dashboards** (2026-11-26, not finance/legal-approved); **security, permissions & audit controls** (2026-11-26, not finance/legal/HR/IT-security-approved); **final cross-spec audit & blueprint** (2026-11-26, not production approval); **opening balances & data migration** (2026-11-26, not finance-approved); **Syrian tax & statutory** (2026-11-26, not finance/legal-approved); **bank reconciliation & treasury** (2026-11-28, not finance/legal-approved); **document management & archiving** (2026-11-28, not finance/legal-approved)  
+**Design complete**: Community accounting audit (2026-11-23); flexible departments/projects analytic design (2026-11-25); **core accounting workflows** (2026-11-26); **CoA design proposal** (2026-11-26, not finance-approved); **advances & prepayments** (2026-11-26); **fixed assets & depreciation** (2026-11-26); **inventory & project costing** (2026-11-26); **payroll & employee accounting** (2026-11-26, not finance/legal/HR-approved); **budget management & financial controls** (2026-11-26, not finance/legal-approved); **financial reports & management dashboards** (2026-11-26, not finance/legal-approved); **security, permissions & audit controls** (2026-11-26, not finance/legal/HR/IT-security-approved); **final cross-spec audit & blueprint** (2026-11-26, not production approval); **opening balances & data migration** (2026-11-26, not finance-approved); **Syrian tax & statutory** (2026-11-26, not finance/legal-approved); **bank reconciliation & treasury** (2026-11-28, not finance/legal-approved); **document management & archiving** (2026-11-28, not finance/legal-approved); **infrastructure, environments, backup & DR** (2026-11-28, not IT/production-approved; not production-ready)  
 **Constraint**: Community only; no Enterprise; no paid Accounting subscription; no core patches.  
 **Deprecated**: `asas_account_base` — intentionally deleted; **do not restore** (ADR-010).
 
@@ -126,7 +126,8 @@ reports + analytic ──► asas_financial_dashboard (late)
 | 1 / 0N | Syrian tax & statutory accounting design | **done (proposal)** (2026-11-26) | [SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md](SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md) — ADR-021; GATE-TAX-LEGAL-1; **not** finance/legal-approved; **no rates activated** |
 | 1 / 0O | Bank reconciliation & treasury design | **done (proposal)** (2026-11-28) | [BANK_RECONCILIATION_AND_TREASURY_DESIGN.md](BANK_RECONCILIATION_AND_TREASURY_DESIGN.md) — ADR-022; live **101401–404/701**; **not** finance/legal-approved; `asas_cash_bank` conditional |
 | 1 / 0P | Document management & archiving design | **done (proposal)** (2026-11-28) | [DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md](DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md) — ADR-023; native `ir.attachment` first; `asas_document_archive` conditional; **not** finance/legal-approved |
-| 1 | Accounting Foundation Design (overall) | **in progress (docs)** | Remaining: CoA/tax **approval** (design exists), domain policy sign-offs, SEC-* / TREAS-* / DOC-* thresholds, access path, project+stock+HR install decisions, runtime config, MIG-* cutover decisions — **no custom module code**; execution order → blueprint P0+ |
+| 1 / 0Q | Infrastructure, environments, backup & DR design | **done (proposal)** (2026-11-28) | [INFRASTRUCTURE_AND_DEPLOYMENT_DESIGN.md](INFRASTRUCTURE_AND_DEPLOYMENT_DESIGN.md), [BACKUP_AND_DISASTER_RECOVERY_DESIGN.md](BACKUP_AND_DISASTER_RECOVERY_DESIGN.md) — ADR-024; **not** IT/production-approved; **not** production-ready; drills open (DOC-BK-1) |
+| 1 | Accounting Foundation Design (overall) | **in progress (docs)** | Remaining: CoA/tax **approval** (design exists), domain policy sign-offs, SEC-* / TREAS-* / DOC-* / INFRA-* thresholds, access path, project+stock+HR install decisions, runtime config, MIG-* cutover decisions — **no custom module code**; execution order → blueprint P0+ |
 | — | `asas_account_base` | **deprecated** | Do not restore; historical only |
 | 1b | `asas_security_access` (thin) | design → early when approved | Role packs / grant UX / approval matrix / optional lock UI — before or with first domain module |
 | 2 | `asas_analytic_accounting` | design → implementation when approved | Seed Departments plan; optional auto-create/validation/UX; prefer native project→dept column |
@@ -177,6 +178,7 @@ Former `asas_account_base` scope that remains **unsolved as design/config**:
 | Opening balances & migration (MIG-*, ADR-020) | Cutover date; BS vs history; AR/AP counterpart; inventory GL source; dry-runs; native vs scripts | **proposed** design; not finance-approved |
 | Bank recon & treasury (TREAS-*, ADR-022) | Native outstanding/statement path; cashboxes; import; `asas_cash_bank` gate | **proposed** design; not finance/legal-approved |
 | Document management & archive (DOC-*, ADR-023) | Native attachments vs thin `asas_document_archive`; retention/legal e-archive | **proposed** design; not finance/legal-approved |
+| Infrastructure / backup / DR (INFRA-*, ADR-024) | DEV/UAT/PROD; paired DB+filestore; RPO/RTO; host model | **proposed** design; not IT/production-approved; not production-ready |
 
 ---
 
@@ -207,5 +209,8 @@ Former `asas_account_base` scope that remains **unsolved as design/config**:
 - [BUDGET_MANAGEMENT_DESIGN.md](BUDGET_MANAGEMENT_DESIGN.md) (budgets & financial controls)
 - [FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md](FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md) (statements & dashboards)
 - [SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md](SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md) (roles, SoD, audit)
+- [DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md](DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md) (attachments & archive)
+- [INFRASTRUCTURE_AND_DEPLOYMENT_DESIGN.md](INFRASTRUCTURE_AND_DEPLOYMENT_DESIGN.md) (DEV/UAT/PROD)
+- [BACKUP_AND_DISASTER_RECOVERY_DESIGN.md](BACKUP_AND_DISASTER_RECOVERY_DESIGN.md) (paired backups & DR)
 - [MODULE_REGISTRY.md](MODULE_REGISTRY.md)
 - [DECISIONS.md](DECISIONS.md)

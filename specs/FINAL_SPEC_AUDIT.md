@@ -62,6 +62,8 @@ Phase 1 design documentation is substantially complete. Implementation must not 
 | **OPENING_BALANCES_AND_DATA_MIGRATION_DESIGN.md** | Cutover, opening TB, subledgers, recon | WF-MIG-001..010 | Native + scripts (no module by default) | **design** (2026-11-26) | ADR-020, MIG-* | CoA, currency, domain policies | Was audit gap §6 — now designed; **not** approved | A-MIG-*; T-MIG-* |
 | **BANK_RECONCILIATION_AND_TREASURY_DESIGN.md** | Bank recon & treasury | WF-ACC-004/006/015; WF-TREAS-* | Native; `asas_cash_bank` conditional | **design** (2026-11-28) | ADR-022, TREAS-*, KI-006/026 | `account` banking; live **101401–404/701** | Not finance-approved; ENT widget/import absent | T-TREAS-*; T-BNK-* |
 | **DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md** | Attachments & archive | WF-DOC-*; BR-SEC-08 | Native `ir.attachment`; optional `asas_document_archive` | **design** (2026-11-28) | ADR-023, DOC-*, KI-027 | `ir.attachment`, `mail`; Law 33/2007 Art.19; Labor 17/2010 Art.91 | Not finance/legal-approved; ENT Documents absent; e-archive UNVERIFIED | T-DOC-* |
+| **INFRASTRUCTURE_AND_DEPLOYMENT_DESIGN.md** | DEV/UAT/PROD, hosting, release | Blueprint P0 | Ops / config | **design** (2026-11-28) | ADR-024, INFRA-*, KI-028 | Odoo Community; Linux PROD preferred | Not IT/production-approved; Python 3.10 below 3.12 on DEV | T-INFRA-* |
+| **BACKUP_AND_DISASTER_RECOVERY_DESIGN.md** | Backup, DR, RPO/RTO | DOC-BK-1; GO | Ops | **design** (2026-11-28) | ADR-024, INFRA-RPO/RTO, DOC-BK-1 | Paired PG + filestore | Drills not executed; not production-ready | T-BDR-* |
 
 ### 2.2 Module specifications (`modules/`)
 
@@ -249,8 +251,8 @@ None material found beyond already-documented gaps. Re-verification 2026-11-26 c
 | Opening balances / historical trial balance load | **Design proposed** 2026-11-26 ([OPENING_BALANCES_AND_DATA_MIGRATION_DESIGN.md](OPENING_BALANCES_AND_DATA_MIGRATION_DESIGN.md), ADR-020); MIG-* decisions & real balances still open; **not** finance-approved | High before GO (execution) |
 | Bank recon UX acceptance (Community forms) | KI-006 UNVERIFIED | Medium |
 | Detailed credit/debit note & multi-partial FX settlement cookbook | Partial | Medium |
-| Document management / retention policy | Not designed | Medium |
-| Backup, DR, environment promotion (dev→uat→prod) | Ops outside Phase 1 | Medium for GO |
+| Document management / retention policy | **Designed** 2026-11-28 (ADR-023); legal/e-archive/TAX-RET still open | Medium for GO claims |
+| Backup, DR, environment promotion (dev→uat→prod) | **Designed** 2026-11-28 (ADR-024); drills/RPO/RTO/host open; **not** production-ready | High before GO |
 | Multi-company / intercompany | Explicitly single-company first | Deferred |
 | Manufacturing / MRP | Out of pilot | Deferred |
 | Landed costs | Deferred | Low |
@@ -293,6 +295,7 @@ None material found beyond already-documented gaps. Re-verification 2026-11-26 c
 
 | Date | Change |
 |------|--------|
+| 2026-11-28 | Closing prior gap: infrastructure & BDR designs (ADR-024); inventory rows + §6 backup/DR update; KI-028. Spec count increases; **not** production-ready; drills not executed. Documentation only. |
 | 2026-11-26 | Closing prior gap: Syrian tax & statutory accounting design (ADR-021); inventory row + §6 tax gap update; KI-025. Spec count increases; **no** rates approved/activated. Documentation only. |
 | 2026-11-26 | Closing prior gap: opening balances / migration design added (ADR-020); inventory row + §4/§6 updates. Spec count increases; policies still unapproved. Documentation only. |
 | 2026-11-26 | Initial final cross-specification audit; inventory of 30 specs; consistency/accounting/native matrices; corrections AUD-01..05 applied in companion files. Documentation only. |

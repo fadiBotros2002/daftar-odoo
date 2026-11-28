@@ -596,7 +596,9 @@ account.move / account.payment / analytic (unchanged engines)
 | [ACCOUNTING_ROADMAP.md](ACCOUNTING_ROADMAP.md) | Phase 1/0k + `asas_security_access` |
 | [DECISIONS.md](DECISIONS.md) | ADR-019 proposed; ADR-007 preserved |
 | Domain designs | Module-specific groups/SoD remain authoritative for that domain |
-| [KNOWN_ISSUES.md](KNOWN_ISSUES.md) | KI-005, KI-022 |
+| [KNOWN_ISSUES.md](KNOWN_ISSUES.md) | KI-005, KI-022, KI-028 |
+| [INFRASTRUCTURE_AND_DEPLOYMENT_DESIGN.md](INFRASTRUCTURE_AND_DEPLOYMENT_DESIGN.md) | Env isolation, HTTPS, `list_db`, admin break-glass (SEC-ADMIN-1), secrets |
+| [BACKUP_AND_DISASTER_RECOVERY_DESIGN.md](BACKUP_AND_DISASTER_RECOVERY_DESIGN.md) | Encrypted backups; payroll/accounting dump access restrictions |
 
 ---
 
@@ -604,6 +606,7 @@ account.move / account.payment / analytic (unchanged engines)
 
 | Date | Change | Why |
 |------|--------|-----|
+| 2026-11-28 | Cross-link ADR-024 infra/BDR designs; SEC-ADMIN-1 ↔ PROD Settings; backup dump ACL | Align security with environments and restore controls |
 | 2026-11-28 | Cross-link document archive design (ADR-023); BR-SEC-08 points to attachment/checklist design | Align attachments/SoD with [DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md](DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md) |
 | 2026-11-28 | Cross-link treasury design; add SoD-BANK-1; SoD-PAY-* note ADR-022 | Align cash/bank SoD with [BANK_RECONCILIATION_AND_TREASURY_DESIGN.md](BANK_RECONCILIATION_AND_TREASURY_DESIGN.md) |
 | 2026-11-26 | Initial design: roles, matrices, SoD, native capability audit, thin `asas_security_access`, test cases, open SEC-* | Phase 1 foundation; documentation only |

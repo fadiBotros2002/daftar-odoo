@@ -55,7 +55,7 @@
 | Layer | Status |
 |-------|--------|
 | Source models/ACL | Verified in Community tree |
-| Filestore path / backup practice on ASAS servers | **Runtime UNVERIFIED** (DOC-BK-1) |
+| Filestore path / backup practice on ASAS servers | Filestore path **observed** under local AppData `data_dir` for `odoo_20` (2026-11-28 read-only); **formal backup/restore drills still open** (DOC-BK-1 → [BACKUP_AND_DISASTER_RECOVERY_DESIGN.md](BACKUP_AND_DISASTER_RECOVERY_DESIGN.md)) |
 | Which domain models currently inherit `mail.thread` on `odoo_20` install set | Partially known (`account` yes; HR/stock/purchase often **uninstalled** — KI-012/KI-019) |
 
 ---
@@ -370,7 +370,7 @@ All operational reports remain **management**; legal archive certification is ou
 | DOC-NUM-1 | Separate DMS numbering | No / yes | **No** default | Low |
 | DOC-HOLD-1 | Legal hold feature | SOP / custom | SOP until litigation volume | Low |
 | DOC-STORE-1 | External object storage | Filestore / S3 | Filestore first | Scale |
-| DOC-BK-1 | Backup RPO/RTO + restore drills | IT standard | Define with IT | P0 / GO |
+| DOC-BK-1 | Backup RPO/RTO + restore drills | IT standard | Design in [BACKUP_AND_DISASTER_RECOVERY_DESIGN.md](BACKUP_AND_DISASTER_RECOVERY_DESIGN.md); **drills not yet executed** | P0 / GO |
 | TAX-RET-1 | Tax retention years | Adviser | Open — do not invent | GO |
 | SEC-AUDIT-1 | Legal weight of trails | Adviser | Do not claim tamper-proof | GO |
 
@@ -378,7 +378,7 @@ All operational reports remain **management**; legal archive certification is ou
 
 ## 11. Implementation notes (later — not executed)
 
-1. P0: document filestore path + backup with DB (DOC-BK-1).  
+1. P0: document filestore path + paired DB backup (DOC-BK-1 / ADR-024 BDR design); execute restore drills.  
 2. P2/P4: SOP checklists + activities; optional matrix `require_attachment`.  
 3. After pilot: DOC-MOD-1 decision for `asas_document_archive`.  
 4. GO: DOC-LEGAL-1 / TAX-RET-1 / DOC-ELEC-1 signed.  
@@ -390,4 +390,5 @@ All operational reports remain **management**; legal archive certification is ou
 
 | Date | Change |
 |------|--------|
+| 2026-11-28 | Cross-link ADR-024 BDR design for DOC-BK-1; note observed local filestore path; drills still open. |
 | 2026-11-28 | Initial design: Community attachment/mail source audit; document taxonomy & workflows; security; retention research (Law 33/2007 Art. 19; Labor 17/2010 Art. 91) with UNVERIFIED gaps; native-first + conditional `asas_document_archive`; tests. **Not** finance/legal-approved. Documentation only. |

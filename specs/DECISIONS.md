@@ -4,6 +4,19 @@ Architecture and product decisions (lightweight ADR style). Newest first.
 
 ---
 
+## ADR-024 — Infrastructure, environments, backup & disaster recovery design
+
+| Field | Value |
+|-------|-------|
+| **Date** | 2026-11-28 |
+| **Status** | proposed (design documented; **not** IT/finance/production-approved; **not** production-ready) |
+| **Context** | ASAS runs Odoo 20 Community from source on a Windows workstation (`odoo_20`, nested `custom_addons` Git, local AppData filestore). Read-only inspection 2026-11-28 found Python **3.10.11** below Odoo 20 `MIN_PY` **3.12**, PostgreSQL **18.4** (≥16 OK), `list_db=True` / `proxy_mode=False` suitable only for local bind, secrets in untracked conf (KI-002), and no prior INFRA/BDR specs. Windows DEV must not be assumed as PROD. Git is not an operational backup of DB/filestore. DOC-BK-1 remains open until paired restore drills succeed. |
+| **Decision** | Adopt [INFRASTRUCTURE_AND_DEPLOYMENT_DESIGN.md](INFRASTRUCTURE_AND_DEPLOYMENT_DESIGN.md) and [BACKUP_AND_DISASTER_RECOVERY_DESIGN.md](BACKUP_AND_DISASTER_RECOVERY_DESIGN.md): (1) separate DEV / UAT / PROD databases, filestores, configs, secrets; (2) recommend Linux single-node Community + reverse-proxy TLS for PROD (INFRA-HOST-1); (3) paired PostgreSQL + filestore backups with encryption, offsite, verification, retention; (4) RPO/RTO as management decisions (INFRA-RPO-1 / INFRA-RTO-1); (5) HA deferred; (6) release promotion via Git review → UAT → pre-PROD backup → deploy → verify/rollback; (7) never restore `asas_account_base`; (8) do **not** claim infrastructure production-ready until INFRA-* / DOC-BK-1 gates pass. |
+| **Alternatives considered** | Windows Server as PROD; Git-only “backup”; shared filestore across envs; HA before tested restore; restore `asas_account_base` |
+| **Consequences** | New KI-028; INFRA-* in decision register; DOC-BK-1 points to BDR design; blueprint P0 references both designs; open host/residency/RPO/RTO/Python upgrade decisions |
+
+---
+
 ## ADR-023 — Document management & accounting archive design (native attachments first)
 
 | Field | Value |

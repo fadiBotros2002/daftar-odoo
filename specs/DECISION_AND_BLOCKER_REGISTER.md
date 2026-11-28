@@ -76,6 +76,7 @@
 | ADR-021 | Syrian tax & statutory accounting | Legal / Finance | P1 / GO | proposed — **not** finance/legal-approved; no rates activated |
 | ADR-022 | Bank reconciliation & treasury | Finance / Treasury | P4 | proposed — **not** finance/legal-approved |
 | ADR-023 | Document management & archiving | Finance / Legal / IT | P2 / P4 / GO | proposed — **not** finance/legal-approved |
+| ADR-024 | Infrastructure, environments, backup & DR | IT / Management | P0 / GO | proposed — **not** IT/finance/production-approved; **not** production-ready |
 
 ---
 
@@ -304,15 +305,35 @@
 | DOC-NUM-1 | Separate DMS numbering | No / yes | **No** default | Finance | PRODUCT | Low | — | proposed |
 | DOC-HOLD-1 | Legal hold | SOP / custom | SOP until volume | Legal + Finance | LEGAL | Medium | GO | proposed |
 | DOC-STORE-1 | External object storage | Filestore / S3 | Filestore first | IT | TECH | Medium | Scale | proposed |
-| DOC-BK-1 | Filestore+DB backup & restore drills | IT standard | Define with IT | IT | TECH | High | P0 / GO | open |
+| DOC-BK-1 | Filestore+DB backup & restore drills | IT standard | Follow [BACKUP_AND_DISASTER_RECOVERY_DESIGN.md](BACKUP_AND_DISASTER_RECOVERY_DESIGN.md); drills still open | IT | TECH | High | P0 / GO | open |
 | KI-027 | Document archive policy unapproved | — | Block production archive claims | Finance / Legal / IT | PRODUCT | Medium | P4 / GO | open |
+
+### 4.11b Infrastructure, environments, backup & DR (ADR-024)
+
+| Stable ID | Description | Options | Working recommendation | Owner | Class | Risk | Blocks | Approval |
+|-----------|-------------|---------|------------------------|-------|-------|------|--------|----------|
+| ADR-024 | Infra + BDR design | Accept / edit / reject | DEV/UAT/PROD isolation; paired DB+filestore backups; Linux PROD preferred | IT + Management | TECH | High — continuity | P0 / GO | proposed |
+| INFRA-HOST-1 | PROD host model | Linux VM / Compose / managed PG / Windows | **Linux VM** default | IT | TECH | High | P0 / GO | open |
+| INFRA-RESIDE-1 | Data residency / hosting location | On-prem / regional cloud | Legal + management | Legal + Management | LEGAL | High | GO | open |
+| INFRA-PY-1 | Python runtime vs Odoo 20 min 3.12 | Stay 3.10 / upgrade ≥3.12 | **Upgrade ≥3.12** on UAT/PROD | IT | TECH | High | P0 | open |
+| INFRA-COMPAT-1 | Pin Odoo SHA + PG major | Document matrix | Required per env | IT | TECH | Medium | P0 | open |
+| INFRA-SANITIZE-1 | PROD→UAT scrub procedure | Define / forbid clones | Define before first PROD clone | IT + Finance | TECH | High | UAT | open |
+| INFRA-RPO-1 | Recovery Point Objective | Management | Set before GO | Management | PRODUCT | High | GO | open |
+| INFRA-RTO-1 | Recovery Time Objective | Management | Set before GO | Management | PRODUCT | High | GO | open |
+| INFRA-OFFSITE-1 | Offsite backup location | TBD | Encrypted offsite | IT | TECH | High | GO | open |
+| INFRA-PITR-1 | WAL point-in-time recovery | Dump-only / PITR | Dump-only first; PITR optional | IT | TECH | Medium | Scale | proposed |
+| INFRA-HA-1 | High availability | Restore-only / HA | **Restore-only** Phase 1 | IT | TECH | Medium | Later | proposed |
+| INFRA-PATCH-1 | Patch cadence | Monthly + emergency | Working recommendation | IT | TECH | Medium | GO | proposed |
+| DOC-BK-1 | Paired restore drills | — | Quarterly + pre-GO | IT | TECH | High | P0 / GO | open |
+| KI-028 | Infra/BDR design not approved/implemented | — | Block production-ready claims | IT | TECH | High | P0 / GO | open |
 
 ### 4.12 Runtime / environment known issues (blockers)
 
 | Stable ID | Description | Options | Working recommendation | Owner | Class | Risk | Blocks | Approval |
 |-----------|-------------|---------|------------------------|-------|-------|------|--------|----------|
 | KI-001 | `addons_path` includes `custom_addons` | Mirror all envs | Confirm other envs | Technical | TECH | Medium | P0 | mitigated locally |
-| KI-002 | Conf/secrets untracked | Keep local | Do not commit secrets | Technical | TECH | High if leaked | — | open (hygiene) |
+| KI-002 | Conf/secrets untracked | Keep local | Do not commit secrets; use conf.example | Technical | TECH | High if leaked | — | open (hygiene) |
+| KI-028 | Infra/BDR not production-ready | Implement ADR-024 | Designs exist; drills/host/RPO open | IT | TECH | High | P0 / GO | open |
 | KI-006 | Bank recon widget ENT | Trial Community UX / custom | Trial before `asas_cash_bank` (TREAS-UX-1) | Finance + Technical | PRODUCT | Medium | P4 | open |
 | KI-026 | Treasury design not finance-approved | Accept / edit ADR-022 | Design exists; policies open | Finance | FINANCE | Medium | P4 / GO | open |
 | KI-008 | Windows/Postgres collation | Explicit DB create | Match `odoo_20` collation | Technical | TECH | Medium | P0 | open |
@@ -388,7 +409,8 @@
 8. **SEC-THRESH-1 / SEC-AUDIT-1** — Approval thresholds & audit legal weight.  
 9. **KI-010** — Runtime USD company currency UNVERIFIED.  
 10. **KI-012 / D8 / KI-019** — Project/stock/HR apps uninstalled on `odoo_20`.  
-11. **ADR-020 / MIG-*** — Opening balances cutover date, YTD P&L treatment, AR/AP counterpart, and inventory GL source undecided; production migration blocked until signed.
+11. **ADR-020 / MIG-*** — Opening balances cutover date, YTD P&L treatment, AR/AP counterpart, and inventory GL source undecided; production migration blocked until signed.  
+12. **ADR-024 / DOC-BK-1 / INFRA-*** — Infrastructure & backup designed but not implemented; RPO/RTO/host/residency/Python ≥3.12 and paired restore drills open; **not** production-ready.
 
 ---
 
@@ -419,8 +441,13 @@
 | `ir.attachment` + mail.thread/activity; account.move inherits both | Confirmed | `ir_attachment.py`, `account_move.py` |
 | Enterprise Documents app in Community tree | Confirmed **absent** | No `documents*` under addons |
 | Commercial Code Art. 19 (10y books); Labor Art. 91 (≥1y employee file) | Framework cited | parliament.gov.sy / WIPO; ASAS e-archive still UNVERIFIED |
+| Odoo 20.0 FINAL; MIN_PY 3.12–3.14; MIN_PG 16 | Confirmed | `odoo/release.py` (2026-11-28) |
+| Workstation Python 3.10.11 | Confirmed below MIN_PY | `python --version` (2026-11-28) |
+| PostgreSQL 18.4; DB `odoo_20` UTF8 | Confirmed | `psql` (2026-11-28) |
+| Local `data_dir` filestore `odoo_20` exists; HTTP 127.0.0.1:8069 | Confirmed | conf + path check (secrets redacted) |
+| `custom_addons` nested Git (specs only); root = upstream odoo | Confirmed | remotes / tree (2026-11-28) |
 
-These are **not** finance approvals.
+These are **not** finance or production approvals.
 
 ---
 
@@ -428,6 +455,7 @@ These are **not** finance approvals.
 
 | Date | Change |
 |------|--------|
+| 2026-11-28 | Added §4.11b infrastructure/BDR decisions (ADR-024, INFRA-*, KI-028); updated DOC-BK-1; env evidence rows; blocker #12. No items newly approved; not production-ready. |
 | 2026-11-28 | Added §4.11a document management decisions (ADR-023, DOC-*, KI-027); linked TAX-RET-1. No items newly approved; no retention durations invented beyond cited Art. 19 / Art. 91. |
 | 2026-11-28 | Liquidity SQL QA: corrected live map to **101401**=Bank / **101404**=OP; evidence row + reminder updated. No items newly approved. |
 | 2026-11-28 | Added §4.13a treasury decisions (ADR-022, TREAS-*, KI-026); Community banking evidence rows; live CoA liquidity reminder. No items newly approved. |
