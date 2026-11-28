@@ -2,7 +2,7 @@
 
 **Status**: design test plan — **not executed** in this documentation task  
 **Date**: 2026-11-26  
-**Related**: [IMPLEMENTATION_BLUEPRINT.md](IMPLEMENTATION_BLUEPRINT.md), [FINAL_SPEC_AUDIT.md](FINAL_SPEC_AUDIT.md), [DECISION_AND_BLOCKER_REGISTER.md](DECISION_AND_BLOCKER_REGISTER.md), domain designs  
+**Related**: [IMPLEMENTATION_BLUEPRINT.md](IMPLEMENTATION_BLUEPRINT.md), [FINAL_SPEC_AUDIT.md](FINAL_SPEC_AUDIT.md), [DESIGN_CLOSURE_REPORT.md](DESIGN_CLOSURE_REPORT.md), [DECISION_AND_BLOCKER_REGISTER.md](DECISION_AND_BLOCKER_REGISTER.md), domain designs  
 
 **Rules**: Do not invent tax rates. Skip or watermark tests that require unapproved statutory policies. Evidence required for GO.
 
@@ -272,6 +272,7 @@ Store under a UAT evidence folder (outside or inside repo per KI-002 — **no se
 
 | Date | Change |
 |------|--------|
+| 2026-11-28 | Design closure: tests remain the acceptance backbone for blueprint P0–P12; linked DESIGN_CLOSURE_REPORT. Still not executed; not production-ready. |
 | 2026-11-28 | Added T-INFRA-01..10 and T-BDR-01..12 pointers (ADR-024). Not executed; not production-ready. |
 | 2026-11-26 | Added §2.10 migration tests T-MIG-01..14, negative N-11..13, entry/exit links to ADR-020. Not executed. |
 | 2026-11-26 | Initial cross-module E2E test plan and sample lifecycle. Not executed. |

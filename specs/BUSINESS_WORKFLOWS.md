@@ -446,7 +446,7 @@ Lifecycle control points for all posting flows: **WF-ACC-017**.
   | Customer receipt / vendor payment | Accountant / Treasury | Payment linked to invoice/bill or standalone (SoD-PAY-1) |
   | Internal transfer | Accountant / Treasury | Two-leg movement via **101701** (TREAS-XFER-1); WF-TREAS-003 |
   | Statement encode & match | Accountant (`group_account_basic`) | `account.bank.statement` / lines; manual `reconcile()` |
-  | Period review | Finance Controller | WF-TREAS-001: unreconciled **101402/402/403/701** |
+  | Period review | Finance Controller | WF-TREAS-001: unreconciled **101402/403/404/701** |
 - **Native models / capabilities**:
   - `account.journal` types `bank`, `cash`, `credit`
   - `account.payment` / `account.payment.register` (inbound → **101403**; outbound → **101404**)

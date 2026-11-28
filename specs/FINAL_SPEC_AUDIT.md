@@ -1,15 +1,17 @@
 # Final Cross-Specification Audit — ASAS Ventures Accounting
 
-**Audit date**: 2026-11-26  
+**Audit date**: 2026-11-26 (initial); **closure re-audit 2026-11-28**  
 **Scope**: Documentation quality audit of all specs under `custom_addons/specs/`  
 **Constraint**: Documentation only — no code, installs, DB changes, or commits  
 **Company**: ASAS Ventures (Syria); Odoo 20 Community; DB `odoo_20`; company currency policy USD + SYP txns  
-**Non-claims**: System is **not** production-ready; CoA/policies are **not** finance/legal-approved; `asas_account_base` must **not** be restored
+**Non-claims**: System is **not** production-ready; CoA/policies are **not** finance/legal-approved; `asas_account_base` must **not** be restored  
+**Design closure**: see [DESIGN_CLOSURE_REPORT.md](DESIGN_CLOSURE_REPORT.md) — **DESIGN COMPLETE** (documentation package); approvals and production remain open
 
 **Companion deliverables**:
 - [DECISION_AND_BLOCKER_REGISTER.md](DECISION_AND_BLOCKER_REGISTER.md)
 - [IMPLEMENTATION_BLUEPRINT.md](IMPLEMENTATION_BLUEPRINT.md)
 - [END_TO_END_TEST_PLAN.md](END_TO_END_TEST_PLAN.md)
+- [DESIGN_CLOSURE_REPORT.md](DESIGN_CLOSURE_REPORT.md)
 
 ---
 
@@ -17,31 +19,35 @@
 
 | Dimension | Assessment |
 |-----------|------------|
-| **Documentation completeness** | **High** for Phase 1 foundation design — core AR/AP, CoA proposal, analytic, advances, assets, inventory/project costing, payroll, budgets, reports, security, opening balances, and Syrian tax/statutory architecture all have dedicated designs |
-| **Implementation readiness** | **Low** — zero installable custom modules; CoA/taxes unapproved; Project/stock/HR **uninstalled**; runtime USD currency UNVERIFIED; accountant access path open |
-| **Production / financial approval** | **Not approved** — explicitly blocked by KI-004, KI-015, statutory/tax, and domain policy opens |
+| **Functional design completeness** | **Complete** — Phase 1 domain designs present (incl. treasury, tax architecture, migration, documents, infra/BDR) |
+| **Technical architecture completeness** | **Complete** — Community-first stack, module graph, DEV/UAT/PROD + backup/DR designed |
+| **Accounting policy approval** | **Not approved** |
+| **Legal / tax approval** | **Not approved** — GATE-TAX-LEGAL-1 open; no rates activated |
+| **Implementation readiness** | **Low** — zero installable custom modules; Project/stock/HR **uninstalled**; runtime USD UNVERIFIED; Python 3.10 on DEV vs Odoo min 3.12 |
+| **Production / financial approval** | **Not approved** — KI-004, KI-015, statutory/tax, domain policies, DOC-BK-1 drills |
 
-Phase 1 design documentation is substantially complete. Implementation must not start until CoA/tax and critical FINANCE/LEGAL decisions clear the gates in the blueprint.
+**Design-phase recommendation:** **DESIGN COMPLETE** (see closure report). Implementation may begin only behind blueprint gates (P0+); do not invent finance/legal approvals.
 
 ---
 
 ## 2. Specification inventory
 
-**Specs reviewed**: **31+** Markdown files under `custom_addons/specs/` (excluding `.gitkeep`; includes post-audit additions ADR-020/021 designs).
+**Specs reviewed (2026-11-28 closure)**: **41** Markdown files under `custom_addons/specs/` (30 root + 11 `modules/`).
 
 ### 2.1 Root specifications
 
 | Filename | Purpose | Related workflows | Proposed modules | Maturity | Open decisions | Dependencies | Missing / gaps | Testing coverage in doc |
 |----------|---------|-------------------|------------------|----------|----------------|--------------|----------------|-------------------------|
 | README.md | Specs index & agent rules | — | — | maintained | — | all specs | Must index new audit deliverables | — |
-| PROJECT_OVERVIEW.md | Company domains, scope, phase | All | All planned | design-phase | CoA/tax/app installs | ADR-005..019 | Ops/DR not in scope | — |
+| PROJECT_OVERVIEW.md | Company domains, scope, phase | All | All planned | design-phase | CoA/tax/app installs | ADR-005..024 | Infra/BDR designed (ADR-024); still not production-ready | — |
 | ARCHITECTURE.md | Layering, accounting stack | All | Full stack | design | Localization packaging | Community apps | Multi-company TBD | — |
 | MODULE_REGISTRY.md | Custom module inventory | — | All | accurate (design) | — | native list | Missing `asas_analytic_accounting.md` pointer file (corrected this audit) | — |
 | BUSINESS_WORKFLOWS.md | End-to-end process catalog | WF-ACC/ANA/PUR/INV/PROJ/BUD/SEC/HR | Mixed native/custom | design | W-*/D*/ADV*/PAY* | CoA, access, installs | Some HR workflows thin | Illustrative JE; UAT in domain docs |
 | DATA_MODELS.md | Proposed custom models | Cross | All design modules | design | — | domain designs | No coded models | — |
 | CHANGELOG.md | Chronological changes | — | — | maintained | — | — | — | — |
-| DECISIONS.md | ADR-001..019 | Cross | Cross | ADR set | ADR-011..019 proposed | — | — | — |
-| KNOWN_ISSUES.md | KI-001..022 | Cross | Cross | maintained | Many open KI | — | — | — |
+| DECISIONS.md | ADR-001..024 | Cross | Cross | ADR set | ADR-011..024 proposed (010 accepted deprecate) | — | — | — |
+| KNOWN_ISSUES.md | KI-001..028 | Cross | Cross | maintained | Many open KI | — | — | — |
+| **DESIGN_CLOSURE_REPORT.md** | Design-phase closure verdict | Cross | Cross | **new** 2026-11-28 | A/B/C/D classes | All specs | — | Points to register §9 |
 | ACCOUNTING_CORE_AUDIT.md | Community source audit | Engine | — | done 2026-11-23 | — | `account`/`analytic` | Runtime UI UNVERIFIED items remain | Source evidence |
 | ACCOUNTING_FEATURE_MATRIX.md | Feature vs Community/custom | All features | Mapping table | updated 2026-11-26 | — | audit | Stale UNVERIFIED § corrected this audit | Matrix notes |
 | ACCOUNTING_ROADMAP.md | Module order & phases | All | Roadmap modules | design | §5 opens | ADR set | Align with blueprint phases | Success criteria later |
@@ -284,10 +290,12 @@ None material found beyond already-documented gaps. Re-verification 2026-11-26 c
 | Question | Answer |
 |----------|--------|
 | Are Phase 1 domain designs present? | **Yes** |
+| Is the design phase closable? | **Yes — DESIGN COMPLETE** ([DESIGN_CLOSURE_REPORT.md](DESIGN_CLOSURE_REPORT.md)) |
 | Are they finance/legal approved? | **No** |
-| Can implementation start tomorrow? | **Only** behind blueprint Phase 0–1 gates (currency verify, CoA approval, installs) — not full stack |
+| Can implementation start tomorrow? | **Only** behind blueprint Phase 0–1 gates (env, Python ≥3.12, currency verify, CoA approval, installs) — not full stack; no invented rates |
 | Is the system production-ready? | **No** |
 | Should `asas_account_base` be restored? | **No** |
+| Class A design blockers remaining? | **None** |
 
 ---
 
@@ -295,6 +303,7 @@ None material found beyond already-documented gaps. Re-verification 2026-11-26 c
 
 | Date | Change |
 |------|--------|
+| 2026-11-28 | Design closure re-audit: inventory 41 files; separate readiness statuses; link DESIGN_CLOSURE_REPORT; fix stale Ops/DR / ADR-KI ranges; verdict **DESIGN COMPLETE** (docs) / not approved / not production-ready. Documentation only. |
 | 2026-11-28 | Closing prior gap: infrastructure & BDR designs (ADR-024); inventory rows + §6 backup/DR update; KI-028. Spec count increases; **not** production-ready; drills not executed. Documentation only. |
 | 2026-11-26 | Closing prior gap: Syrian tax & statutory accounting design (ADR-021); inventory row + §6 tax gap update; KI-025. Spec count increases; **no** rates approved/activated. Documentation only. |
 | 2026-11-26 | Closing prior gap: opening balances / migration design added (ADR-020); inventory row + §4/§6 updates. Spec count increases; policies still unapproved. Documentation only. |

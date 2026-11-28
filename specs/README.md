@@ -8,7 +8,7 @@ It documents business scenarios, architecture, modules, data models, workflows, 
 
 1. **Before development**: read this README, then `PROJECT_OVERVIEW.md`, `ARCHITECTURE.md`, `MODULE_REGISTRY.md`, and the relevant `modules/<module_name>.md`.
 2. **For accounting work**: also read `ACCOUNTING_CORE_AUDIT.md`, `ACCOUNTING_FEATURE_MATRIX.md`, `ACCOUNTING_ROADMAP.md`, `ANALYTIC_ACCOUNTING_DESIGN.md`, `BUSINESS_WORKFLOWS.md`, `CHART_OF_ACCOUNTS_DESIGN.md`, `ADVANCES_AND_PREPAYMENTS_DESIGN.md`, `ASSET_MANAGEMENT_DESIGN.md`, `INVENTORY_AND_PROJECT_COSTING_DESIGN.md`, `PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md`, `BUDGET_MANAGEMENT_DESIGN.md`, `FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md`, `SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md`, `OPENING_BALANCES_AND_DATA_MIGRATION_DESIGN.md`, `SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md`, `BANK_RECONCILIATION_AND_TREASURY_DESIGN.md`, `DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md`, `INFRASTRUCTURE_AND_DEPLOYMENT_DESIGN.md`, and `BACKUP_AND_DISASTER_RECOVERY_DESIGN.md`.
-3. **Before implementation**: read `FINAL_SPEC_AUDIT.md`, `DECISION_AND_BLOCKER_REGISTER.md`, `IMPLEMENTATION_BLUEPRINT.md`, and `END_TO_END_TEST_PLAN.md`.
+3. **Before implementation**: read `DESIGN_CLOSURE_REPORT.md`, `FINAL_SPEC_AUDIT.md`, `DECISION_AND_BLOCKER_REGISTER.md`, `IMPLEMENTATION_BLUEPRINT.md`, and `END_TO_END_TEST_PLAN.md`.
 4. **Verify against code**: treat current code under `custom_addons/` as the authority if docs and code disagree; fix the docs.
 5. **After every code change**: update the affected specs automatically — do not wait for a documentation request.
 
@@ -36,7 +36,8 @@ It documents business scenarios, architecture, modules, data models, workflows, 
 | [BUDGET_MANAGEMENT_DESIGN.md](BUDGET_MANAGEMENT_DESIGN.md) | Budgets & financial controls (not finance/legal-approved) |
 | [FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md](FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md) | Financial statements & dashboards (not finance/legal-approved) |
 | [SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md](SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md) | Roles, SoD, approvals, audit controls (not finance/legal/HR/IT-security-approved) |
-| [FINAL_SPEC_AUDIT.md](FINAL_SPEC_AUDIT.md) | Cross-specification quality audit (2026-11-26); not production approval |
+| [DESIGN_CLOSURE_REPORT.md](DESIGN_CLOSURE_REPORT.md) | Phase 1 design closure verdict (**DESIGN COMPLETE**; not production approval) |
+| [FINAL_SPEC_AUDIT.md](FINAL_SPEC_AUDIT.md) | Cross-specification quality audit (2026-11-26; closure 2026-11-28); not production approval |
 | [DECISION_AND_BLOCKER_REGISTER.md](DECISION_AND_BLOCKER_REGISTER.md) | Consolidated open decisions & blockers |
 | [IMPLEMENTATION_BLUEPRINT.md](IMPLEMENTATION_BLUEPRINT.md) | Phased implementation roadmap (design only — not executed) |
 | [END_TO_END_TEST_PLAN.md](END_TO_END_TEST_PLAN.md) | Cross-module test matrix & sample lifecycle UAT |
@@ -60,7 +61,7 @@ It documents business scenarios, architecture, modules, data models, workflows, 
 
 ## Current Snapshot
 
-- **Phase**: **Phase 1 — Accounting Foundation Design** (documentation only; no custom modules implemented). Final cross-spec audit & implementation blueprint completed 2026-11-26 — **not** finance/legal-approved; **not** production-ready.
+- **Phase**: **Phase 1 — Accounting Foundation Design** — **DESIGN COMPLETE** 2026-11-28 ([DESIGN_CLOSURE_REPORT.md](DESIGN_CLOSURE_REPORT.md)); documentation only; no custom modules implemented — **not** finance/legal-approved; **not** production-ready; implementation readiness **low**.
 - **Odoo version**: 20 Community
 - **Company**: ASAS Ventures (Syria); company currency **USD**; **SYP** for transactions (ADR-008)
 - **Custom modules**: none installable; `asas_account_base` **deprecated / intentionally deleted — do not restore**; designs only: `asas_security_access`, `asas_analytic_accounting`, `asas_employee_advances`, `asas_asset_management`, `asas_project_costing` (thin/deferred), `asas_payroll_accounting`, `asas_budget_management`, `asas_account_reports`
@@ -82,4 +83,5 @@ It documents business scenarios, architecture, modules, data models, workflows, 
 - **Bank reconciliation & treasury**: design proposal 2026-11-28 ([BANK_RECONCILIATION_AND_TREASURY_DESIGN.md](BANK_RECONCILIATION_AND_TREASURY_DESIGN.md)); ADR-022; live liquidity **101401–101404/101701**; **not** finance/legal-approved; `asas_cash_bank` still conditional
 - **Document management & archiving**: design proposal 2026-11-28 ([DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md](DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md)); ADR-023; native attachments first; optional `asas_document_archive`; **not** finance/legal-approved
 - **Infrastructure, environments, backup & DR**: design proposal 2026-11-28 ([INFRASTRUCTURE_AND_DEPLOYMENT_DESIGN.md](INFRASTRUCTURE_AND_DEPLOYMENT_DESIGN.md), [BACKUP_AND_DISASTER_RECOVERY_DESIGN.md](BACKUP_AND_DISASTER_RECOVERY_DESIGN.md)); ADR-024; **not** IT/production-approved; **not** production-ready; DOC-BK-1 drills open
+- **Design closure**: 2026-11-28 — [DESIGN_CLOSURE_REPORT.md](DESIGN_CLOSURE_REPORT.md); Class A blockers none; Class B/C/D remain
 - **Specs initialized**: 2026-11-16

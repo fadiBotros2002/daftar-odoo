@@ -40,7 +40,7 @@ Custom ERP for **ASAS Ventures**, a Syrian company spanning:
 
 ## Current phase
 
-**Phase 1 — Accounting Foundation Design** (documentation only). No custom accounting modules are implemented. `asas_account_base` is **deprecated** and must **not** be restored (ADR-010).
+**Phase 1 — Accounting Foundation Design** — **DESIGN COMPLETE** (documentation package closed 2026-11-28; see [DESIGN_CLOSURE_REPORT.md](DESIGN_CLOSURE_REPORT.md)). No custom accounting modules are implemented. Policies are **not** finance/legal-approved; system is **not** production-ready. `asas_account_base` is **deprecated** and must **not** be restored (ADR-010).
 
 ## Runtime Baseline (as of 2026-11-26)
 
@@ -92,11 +92,12 @@ Details: [ACCOUNTING_CORE_AUDIT.md](ACCOUNTING_CORE_AUDIT.md), [ACCOUNTING_ROADM
 10. ~~Budget management & financial controls design~~ (done 2026-11-26; awaiting finance/legal approval).
 11. ~~Financial reports & management dashboards design~~ (done 2026-11-26; awaiting finance/legal approval).
 12. ~~Final cross-specification audit & implementation blueprint~~ (done 2026-11-26; docs only — **not** production approval).
-13. **Phase 1 (current)**: CoA/tax approval, advances/assets/inventory/payroll/budget/reports/security policy sign-offs, `project`+`stock`+HR install decisions, accountant access, workflow sign-offs — see [IMPLEMENTATION_BLUEPRINT.md](IMPLEMENTATION_BLUEPRINT.md) and [DECISION_AND_BLOCKER_REGISTER.md](DECISION_AND_BLOCKER_REGISTER.md).
-14. **Later (not started)**: implement `asas_analytic_accounting` from the preserved design when approved.
-15. Implement Community financial reports pack (`asas_account_reports`) when approved.
-16. Native stock/purchase/project pilot, then thin `asas_project_costing` if needed; advances, assets, budgets, payroll, dashboard (blueprint P5–P11).
-17. HR processes tied to project delivery and timesheets.
+13. ~~Treasury, document archive, infrastructure/BDR designs + design closure~~ (done 2026-11-28; **DESIGN COMPLETE** — not finance/legal/production approval).
+14. **Next (approvals & P0)**: CoA/tax and domain policy sign-offs; blueprint P0 (Python ≥3.12, DEV/UAT/PROD, paired backup drills); `project`+`stock`+HR install decisions; accountant access — see [IMPLEMENTATION_BLUEPRINT.md](IMPLEMENTATION_BLUEPRINT.md), [DECISION_AND_BLOCKER_REGISTER.md](DECISION_AND_BLOCKER_REGISTER.md), [DESIGN_CLOSURE_REPORT.md](DESIGN_CLOSURE_REPORT.md).
+15. **Later (not started)**: implement `asas_analytic_accounting` from the preserved design when approved.
+16. Implement Community financial reports pack (`asas_account_reports`) when approved.
+17. Native stock/purchase/project pilot, then thin `asas_project_costing` if needed; advances, assets, budgets, payroll, dashboard (blueprint P5–P11).
+18. HR processes tied to project delivery and timesheets.
 
 `asas_account_base` is **out of roadmap** (deprecated / do not restore).
 

@@ -1,8 +1,9 @@
 # Decision and Blocker Register — ASAS Ventures Accounting
 
-**Status**: living register — **updated 2026-11-28** (treasury design)  
+**Status**: living register — **updated 2026-11-28** (design closure A/B/C/D)  
 **Scope**: Collects open decisions from ADRs, known issues, and domain designs.  
-**Rules**: Do **not** mark unresolved items approved. Do **not** invent Syrian legal/tax rates. Do **not** restore `asas_account_base`.
+**Rules**: Do **not** mark unresolved items approved. Do **not** invent Syrian legal/tax rates. Do **not** restore `asas_account_base`.  
+**Design closure**: [DESIGN_CLOSURE_REPORT.md](DESIGN_CLOSURE_REPORT.md) — **DESIGN COMPLETE**; Class A = none.
 
 **Related**: [FINAL_SPEC_AUDIT.md](FINAL_SPEC_AUDIT.md), [IMPLEMENTATION_BLUEPRINT.md](IMPLEMENTATION_BLUEPRINT.md), [DECISIONS.md](DECISIONS.md), [KNOWN_ISSUES.md](KNOWN_ISSUES.md)
 
@@ -347,7 +348,7 @@
 
 | Stable ID | Description | Options | Working recommendation | Owner | Class | Risk | Blocks | Approval |
 |-----------|-------------|---------|------------------------|-------|-------|------|--------|----------|
-| ADR-022 | Treasury & bank recon design | Accept / edit / reject | Native Community first; live CoA **101402–404/701** | Finance + Treasury | FINANCE | High — liquidity integrity | P4 | proposed |
+| ADR-022 | Treasury & bank recon design | Accept / edit / reject | Native Community first; live CoA **101401–404/701** | Finance + Treasury | FINANCE | High — liquidity integrity | P4 | proposed |
 | TREAS-UX-1 | Community recon UX sufficient? | Defer custom / build `asas_cash_bank` | **Trial in P4** then decide | Finance + Technical | PRODUCT | Medium | P4 | open |
 | TREAS-IMP-1 | Statement file import | Manual / CSV helper / OCA | **Manual** first; no Enterprise QIF | Technical | PRODUCT | Medium | P4 | proposed |
 | TREAS-XFER-1 | Internal transfer UX | Two-leg SOP / custom wizard | Confirm runtime; **SOP + 101701** first | Technical | TECH | Medium | P4 | open |
@@ -451,10 +452,68 @@ These are **not** finance or production approvals.
 
 ---
 
-## 8. Document history
+## 8. Design closure classification (2026-11-28)
+
+Legend used for Phase 1 **design-phase closure** (distinct from FINANCE/LEGAL/TECH owner classes in §1):
+
+| Class | Meaning |
+|-------|---------|
+| **A** | Design blocker — specs incomplete without it |
+| **B** | Implementation blocker — design may close; coding/config waits |
+| **C** | Production/legal blocker — isolated impl OK; go-live needs approval |
+| **D** | Deferred enhancement |
+
+### 8.1 Class A — Design blockers
+
+**None.** All Phase 1 design packages exist as proposals.
+
+### 8.2 Class B — Implementation blockers (representative)
+
+| IDs | Notes |
+|-----|-------|
+| KI-010 | Verify company currency USD on `odoo_20` |
+| KI-005, SEC-MOD-1, ADR-019 | Accountant access path / thin security module |
+| INFRA-PY-1, KI-028 (runtime) | Python ≥3.12 on UAT/PROD |
+| KI-001, KI-008 | Env addons_path / collation on new DBs |
+| KI-012, KI-019, D8 | Install project/stock/purchase/HR before those pilots |
+| C-PACK-1 | CoA packaging procedure/name (never `asas_account_base`) |
+| TREAS-UX-1, DOC-MOD-1, PC-MOD-1, TAX-MOD-1, MIG-TOOL-1 | Build-vs-native decisions after trial/gap proof |
+| ADV-PAY-1, ADV-CUST-1 | Bridges/config at module/config time |
+
+### 8.3 Class C — Production / legal blockers (representative)
+
+| IDs | Notes |
+|-----|-------|
+| ADR-012, KI-015, C-NUM-1, C-* (policy) | CoA not finance-approved |
+| GATE-TAX-LEGAL-1, C-TAX-*, TAX-*, KI-004, KI-025, RPT-TAX-1 | Tax/statutory unapproved; no rates invented |
+| MIG-*, KI-024, ADR-020 | Cutover decisions & real balances |
+| ADV-LEGAL-1, ADV-TAX-1, FA-LIFE-1, FA-TAX-1, FA-CAP-1, INV-VAL-1, INV-COST-1, C-REV-1 | Domain accounting policies |
+| PAY statutory / PAY-CUR-1 / PAY-TERM-1, KI-016..019 | Payroll/HR legal |
+| RPT-CF-*, RPT-CLOSE-1, SEC-THRESH-1, SEC-AUDIT-1, SEC-APPR-1 | Reports/audit weight |
+| DOC-LEGAL-1, DOC-ELEC-1, TAX-RET-1, KI-027 | Archive legality |
+| INFRA-HOST-1, INFRA-RESIDE-1, INFRA-RPO-1, INFRA-RTO-1, INFRA-OFFSITE-1, DOC-BK-1 | Continuity before GO |
+| TREAS-LIMIT-1, TREAS-COUNT-1, TREAS-FX-1 | Treasury policy at GO |
+
+### 8.4 Class D — Deferred enhancements (representative)
+
+| IDs / topics | Notes |
+|--------------|-------|
+| Multi-company / MRP / landed costs | Out of pilot |
+| INFRA-HA-1, INFRA-PITR-1, INFRA-IMMUT-1, INFRA-SCALE-1 | Continuity depth later |
+| `asas_cash_bank` if Community UX OK; `asas_document_archive` if SOP OK | Conditional modules |
+| `asas_financial_dashboard` wireframes | Late P11 |
+| Ideal full CoA renumber | Only if C-NUM-1 chooses migrate |
+| Detailed multi-partial FX cookbook expansion | Partial coverage acceptable for design close |
+
+**No item in this section was newly finance/legal-approved.**
+
+---
+
+## 9. Document history
 
 | Date | Change |
 |------|--------|
+| 2026-11-28 | Added §8 design-closure A/B/C/D classification; Class A = none; linked DESIGN_CLOSURE_REPORT. No items newly approved. |
 | 2026-11-28 | Added §4.11b infrastructure/BDR decisions (ADR-024, INFRA-*, KI-028); updated DOC-BK-1; env evidence rows; blocker #12. No items newly approved; not production-ready. |
 | 2026-11-28 | Added §4.11a document management decisions (ADR-023, DOC-*, KI-027); linked TAX-RET-1. No items newly approved; no retention durations invented beyond cited Art. 19 / Art. 91. |
 | 2026-11-28 | Liquidity SQL QA: corrected live map to **101401**=Bank / **101404**=OP; evidence row + reminder updated. No items newly approved. |

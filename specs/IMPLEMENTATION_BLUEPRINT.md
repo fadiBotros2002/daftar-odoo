@@ -1,9 +1,9 @@
 # Implementation Blueprint — ASAS Ventures Accounting (Design Only)
 
 **Status**: design roadmap — **NOT executed**  
-**Date**: 2026-11-26  
+**Date**: 2026-11-26; **design closure 2026-11-28**  
 **Constraint**: Documentation only in this task. Do **not** implement, install, configure DB, or restore `asas_account_base`.  
-**Authority**: Execution order for future work. Module-centric history remains in [ACCOUNTING_ROADMAP.md](ACCOUNTING_ROADMAP.md). Open items: [DECISION_AND_BLOCKER_REGISTER.md](DECISION_AND_BLOCKER_REGISTER.md). Audit: [FINAL_SPEC_AUDIT.md](FINAL_SPEC_AUDIT.md).
+**Authority**: Execution order for future work. Module-centric history remains in [ACCOUNTING_ROADMAP.md](ACCOUNTING_ROADMAP.md). Open items: [DECISION_AND_BLOCKER_REGISTER.md](DECISION_AND_BLOCKER_REGISTER.md). Audit: [FINAL_SPEC_AUDIT.md](FINAL_SPEC_AUDIT.md). Closure: [DESIGN_CLOSURE_REPORT.md](DESIGN_CLOSURE_REPORT.md) — **DESIGN COMPLETE**; implementation still gated.
 
 ---
 
@@ -14,7 +14,10 @@
 3. No Enterprise dependencies.  
 4. Never mark `implemented` without code under `custom_addons/`.  
 5. Each phase has **prerequisites**, **work**, **module deps**, and a **completion gate**.  
-6. Finance/legal approvals are hard gates — technical work may prepare configs but must not invent rates/policies.
+6. Finance/legal approvals are hard gates — technical work may prepare configs but must not invent rates/policies.  
+7. Odoo 20 requires **Python ≥3.12** (INFRA-PY-1) on UAT/PROD.  
+8. Separate DEV / UAT / PROD databases and filestores (ADR-024).  
+9. Pre-change **paired DB + filestore** backup and tested rollback (DOC-BK-1).
 
 ---
 
@@ -461,6 +464,7 @@ P12 wraps go-live
 
 | Date | Change |
 |------|--------|
+| 2026-11-28 | Design closure: linked DESIGN_CLOSURE_REPORT; principles 7–9 (Python ≥3.12, env isolation, paired backup/rollback). Design package complete; phases still not executed; not production-ready. |
 | 2026-11-28 | Linked P0 to infrastructure & BDR designs (ADR-024): DEV/UAT/PROD isolation, paired backups, RPO/RTO opens, Python ≥3.12, DOC-BK-1 drill gate. Not executed; not production-ready. |
 | 2026-11-26 | Linked P1/GO to Syrian tax design (ADR-021): GATE-TAX-LEGAL-1, CV-* checklist, native-only tax until TAX-MOD-1. Not executed; no rates activated. |
 | 2026-11-26 | Linked P12 to opening-balances migration design (ADR-020); added dry-run/recon/A-MIG gates. Not executed. |

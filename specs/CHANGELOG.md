@@ -8,6 +8,18 @@ Format: newest first.
 
 ## 2026-11-28
 
+### Final design closure & readiness audit (documentation only)
+
+- **What**: Cross-specification design-phase closure audit of **41** Markdown files under `custom_addons/specs/`. Consistency re-check: liquidity **101401–404/701**, USD/SYP, Community-only, no `asas_account_base` restore, module graph, backup/filestore, double-posting safeguards. Open decisions classified A/B/C/D — **Class A = none**. Separate statuses: functional/technical design **complete**; accounting/legal **not approved**; implementation readiness **low**; production readiness **no**. Verdict **DESIGN COMPLETE** (documentation package). Post-closure QA fixed shorthand typos that repeated **101402** and omitted **101404** in a few clearing lists, plus TREAS-OROP-1 **101403/404**. No invented approvals; no code/DB/config/commits.
+- **Why**: Close Phase 1 design without conflating design completeness with implementation or go-live approval.
+- **Affected files**:
+  - `DESIGN_CLOSURE_REPORT.md` (new)
+  - `FINAL_SPEC_AUDIT.md`, `DECISION_AND_BLOCKER_REGISTER.md` (§8 A/B/C/D), `IMPLEMENTATION_BLUEPRINT.md`, `END_TO_END_TEST_PLAN.md`
+  - `ACCOUNTING_ROADMAP.md`, `KNOWN_ISSUES.md` (KI-023), `README.md`, `PROJECT_OVERVIEW.md`, `CHANGELOG.md`
+  - Typo fixes: `BUSINESS_WORKFLOWS.md`, `CHART_OF_ACCOUNTS_DESIGN.md`, `BANK_RECONCILIATION_AND_TREASURY_DESIGN.md`, `DECISION_AND_BLOCKER_REGISTER.md` (ADR-022 cell)
+- **Affected workflows**: Blueprint entry (P0+); policy approval tracks remain open
+- **Compatibility**: documentation-only
+
 ### Infrastructure, environments, backup & disaster recovery design (documentation only)
 
 - **What**: Designed ASAS Ventures deployment environments (DEV/UAT/PROD isolation), production hosting options for Odoo 20 Community (Linux VM recommended; Windows = DEV only), configuration/secret management, release promotion, paired PostgreSQL + filestore backup architecture, verification/retention/offsite, and disaster-recovery playbooks with RPO/RTO as open management decisions. Read-only env inspection recorded (Odoo 20.0 FINAL; Python 3.10.11 vs MIN_PY 3.12; PG 18.4; local filestore; nested `custom_addons` Git). ADR-024 / KI-028. **Not** IT/finance/production-approved; **not** production-ready; no installs/config/DB/commits; no credentials in docs; `asas_account_base` not restored.

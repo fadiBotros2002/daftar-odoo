@@ -185,7 +185,7 @@ Inventory basis: **§2.3 list**, subsequently **re-verified live** on `odoo_20` 
 |---------|----------|------------|
 | Deferred revenue / customer prepayments | Existing 212000 + proposed 213000 | Use **212000 only** until migration; 213000 reserved as *optional* C-NUM-1 target, not a second live account |
 | Bank USD | Existing 101401 + proposed 101100 | **Preserve 101401** as Bank — USD (rename). 101100 optional *additional* USD bank only if needed (free code) |
-| Liquidity clearing | Existing 101402/402/403/701 + proposed 101900/910/920/800 | **Preserve existing codes**; renumber targets are migration-only |
+| Liquidity clearing | Existing 101402/403/404/701 + proposed 101900/910/920/800 | **Preserve existing codes**; renumber targets are migration-only |
 | FX gain/loss | Existing 441000/641000 + proposed 710000/720000 | **Preserve 441000/641000** as company defaults until C-NUM-1 |
 
 #### D. Questionable `account_type` / tags (policy — not code collisions)

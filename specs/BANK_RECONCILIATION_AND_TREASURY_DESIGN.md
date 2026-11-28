@@ -179,7 +179,7 @@ Do **not** infer role from code order alone; always confirm journal `default_acc
 
 - One liquidity GL account ↔ one primary journal (avoid shared `default_account_id` across journals).  
 - Payment methods: Manual inbound/outbound with outstanding accounts for bank journals; petty cash may use liquidity account directly (payment then “reconciled” without statement suspense — document SOP).  
-- Opening balances: liquidity on opening move + native “Opening balance” statement lines (WF-MIG-008). Prefer **zero** 101402/402/403/701 at cutover.  
+- Opening balances: liquidity on opening move + native “Opening balance” statement lines (WF-MIG-008). Prefer **zero** 101402/403/404/701 at cutover.  
 - Bank master data (`res.partner.bank`) changes require `group_validate_bank_account` / Approver (SoD-BANK-1).
 
 #### Cash and bank controls (policy — open)
@@ -399,7 +399,7 @@ Opening move includes Dr **101401** 10,000 (and other BS). On post, Community cr
 | After go-live activity | `balance_end_real` tracks bank/cash truth |
 | Month-end | GL 101401 (and SYP/cash accounts) = statement ending + uncleared timing items explained |
 
-Prefer cutover with **zero** 101402/402/403/701 (OPENING design).
+Prefer cutover with **zero** 101402/403/404/701 (OPENING design).
 
 ---
 
@@ -495,7 +495,7 @@ Native assist: Cashflow Analysis (statement lines); Partner Ledger / AML filters
 
 1. Freeze statement entry for period.  
 2. Match all possible statement lines.  
-3. Export: GL vs statement; aged 101402/402/403/701; fees; FX.  
+3. Export: GL vs statement; aged 101402/403/404/701; fees; FX.  
 4. Controller sign-off; unresolved items listed with owners.  
 5. Soft-close liquidity review before fiscal lock.
 
@@ -546,7 +546,7 @@ Native assist: Cashflow Analysis (statement lines); Partner Ledger / AML filters
 | TREAS-IMP-1 | Statement file import | Manual only / CSV helper / OCA | Manual first | Volume scale |
 | TREAS-XFER-1 | Internal transfer UX completeness | Two-leg SOP / custom wizard | Confirm runtime; SOP first | P4 |
 | TREAS-SUSP-1 | Shared vs per-journal suspense | Shared 101402 / per bank | Shared pilot; split if confusion | P1 |
-| TREAS-OROP-1 | Shared vs per-journal OR/OP | Shared 101403/403 / split | Shared pilot | P1 |
+| TREAS-OROP-1 | Shared vs per-journal OR/OP | Shared 101403/404 / split | Shared pilot | P1 |
 | TREAS-CASH-1 | Number of cashboxes | One / many | Start one **101510** | P1 |
 | TREAS-LIMIT-1 | Cashbox limits | Amounts | Finance | GO |
 | TREAS-COUNT-1 | Count frequency / dual custody | Policy | Finance | GO |
