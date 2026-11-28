@@ -11,7 +11,7 @@
 - **Related modules**: Later `asas_financial_dashboard` (KPI boards); analytic seed; CoA design; inventory/budget/payroll/asset designs for management columns
 - **Do not depend on / restore**: `asas_account_base` (ADR-010); Enterprise `account_reports` (absent from Community)
 
-Full design: [../FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md](../FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md) (ADR-018).
+Full design: [../FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md](../04-domains/FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md) (ADR-018).
 
 ## B. Business Scenarios
 

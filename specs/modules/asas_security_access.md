@@ -9,7 +9,7 @@
 - **Version**: —
 - **Dependencies** (`depends`): `base`, `account` (proposed); soft links to domain modules when installed
 - **Related modules**: All planned accounting custom modules consume role packs / matrix; native `account` / `hr` / `purchase` / `stock` / `project` remain ACL owners for their models
-- **Design doc**: [SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md](../SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md) (ADR-019 proposed)
+- **Design doc**: [SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md](../04-domains/SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md) (ADR-019 proposed)
 
 ## B. Business Scenarios
 

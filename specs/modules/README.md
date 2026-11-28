@@ -8,16 +8,16 @@ Module specs:
 
 Design docs (no module folder yet):
 
-- [asas_analytic_accounting.md](asas_analytic_accounting.md) — status **design**; full design [../ANALYTIC_ACCOUNTING_DESIGN.md](../ANALYTIC_ACCOUNTING_DESIGN.md)
-- [../ADVANCES_AND_PREPAYMENTS_DESIGN.md](../ADVANCES_AND_PREPAYMENTS_DESIGN.md) — advances/prepayments; module [asas_employee_advances.md](asas_employee_advances.md) status **design**
-- [../ASSET_MANAGEMENT_DESIGN.md](../ASSET_MANAGEMENT_DESIGN.md) — fixed assets & depreciation; module [asas_asset_management.md](asas_asset_management.md) status **design**
-- [../INVENTORY_AND_PROJECT_COSTING_DESIGN.md](../INVENTORY_AND_PROJECT_COSTING_DESIGN.md) — inventory & project costing; module [asas_project_costing.md](asas_project_costing.md) status **design** (thin; after native pilot)
-- [../PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md](../PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md) — payroll & employee accounting; module [asas_payroll_accounting.md](asas_payroll_accounting.md) status **design**
-- [../BUDGET_MANAGEMENT_DESIGN.md](../BUDGET_MANAGEMENT_DESIGN.md) — budgets & financial controls; module [asas_budget_management.md](asas_budget_management.md) status **design**
-- [../FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md](../FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md) — financial statements & dashboards; module [asas_account_reports.md](asas_account_reports.md) status **design**
-- [../SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md](../SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md) — roles, SoD, audit; module [asas_security_access.md](asas_security_access.md) status **design**
+- [asas_analytic_accounting.md](asas_analytic_accounting.md) — status **design**; full design [../ANALYTIC_ACCOUNTING_DESIGN.md](../03-accounting/ANALYTIC_ACCOUNTING_DESIGN.md)
+- [../ADVANCES_AND_PREPAYMENTS_DESIGN.md](../04-domains/ADVANCES_AND_PREPAYMENTS_DESIGN.md) — advances/prepayments; module [asas_employee_advances.md](asas_employee_advances.md) status **design**
+- [../ASSET_MANAGEMENT_DESIGN.md](../04-domains/ASSET_MANAGEMENT_DESIGN.md) — fixed assets & depreciation; module [asas_asset_management.md](asas_asset_management.md) status **design**
+- [../INVENTORY_AND_PROJECT_COSTING_DESIGN.md](../04-domains/INVENTORY_AND_PROJECT_COSTING_DESIGN.md) — inventory & project costing; module [asas_project_costing.md](asas_project_costing.md) status **design** (thin; after native pilot)
+- [../PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md](../04-domains/PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md) — payroll & employee accounting; module [asas_payroll_accounting.md](asas_payroll_accounting.md) status **design**
+- [../BUDGET_MANAGEMENT_DESIGN.md](../04-domains/BUDGET_MANAGEMENT_DESIGN.md) — budgets & financial controls; module [asas_budget_management.md](asas_budget_management.md) status **design**
+- [../FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md](../04-domains/FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md) — financial statements & dashboards; module [asas_account_reports.md](asas_account_reports.md) status **design**
+- [../SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md](../04-domains/SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md) — roles, SoD, audit; module [asas_security_access.md](asas_security_access.md) status **design**
 
-Other modules: [../MODULE_REGISTRY.md](../MODULE_REGISTRY.md), [../ACCOUNTING_ROADMAP.md](../ACCOUNTING_ROADMAP.md).
+Other modules: [../MODULE_REGISTRY.md](../01-overview/MODULE_REGISTRY.md), [../ACCOUNTING_ROADMAP.md](../03-accounting/ACCOUNTING_ROADMAP.md).
 
 Phase: **Phase 1 — Accounting Foundation Design**. No custom modules are `implemented`.
 

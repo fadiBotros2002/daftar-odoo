@@ -29,8 +29,11 @@ Confirmed policy:
 custom_addons/
 ├── PROJECT_CONTROL.md     # Arabic owner board (Feature IDs)
 ├── AGENTS.md              # Agent protocol pointer
-├── specs/                 # Source of truth (design + feature index)
-├── README.md              # This file
+├── specs/
+│   ├── FEATURE_INDEX.md / NAVIGATION.md / README.md
+│   ├── 01-overview/ … 06-delivery/   # designs by role
+│   └── modules/                      # asas_* stubs
+├── README.md
 └── .gitignore
 ```
 

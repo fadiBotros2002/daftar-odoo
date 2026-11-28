@@ -11,7 +11,7 @@
 - **Related modules**: `asas_analytic_accounting` (dept plan seed); `asas_budget_management` (budgets); `asas_account_reports` (legal statements); native stock/purchase stack
 - **Do not depend on / restore**: `asas_account_base` (ADR-010); Enterprise profitability / `account_budget`
 
-Full design: [../INVENTORY_AND_PROJECT_COSTING_DESIGN.md](../INVENTORY_AND_PROJECT_COSTING_DESIGN.md) (ADR-015).
+Full design: [../INVENTORY_AND_PROJECT_COSTING_DESIGN.md](../04-domains/INVENTORY_AND_PROJECT_COSTING_DESIGN.md) (ADR-015).
 
 ## B. Business Scenarios
 

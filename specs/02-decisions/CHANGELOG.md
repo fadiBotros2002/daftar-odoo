@@ -1,0 +1,374 @@
+# Changelog
+
+Project-level chronological log of meaningful custom ERP changes (code and specs).
+
+Format: newest first.
+
+---
+
+## 2026-11-28
+
+### Specs folder reorganization (documentation only)
+
+- **What**: Moved flat `specs/*.md` designs into role folders: `01-overview/`, `02-decisions/`, `03-accounting/`, `04-domains/`, `05-infrastructure/`, `06-delivery/` (+ existing `modules/`). Root keeps only `README.md`, `NAVIGATION.md`, `FEATURE_INDEX.md`, `FEATURE_PROGRESS.md`. Relative links rewritten; `PROJECT_CONTROL` / `AGENTS` / cursor rules updated. No accounting policy changes; no code/DB.
+- **Why**: Make the library scannable for humans and agents.
+- **Affected files**: all moved specs; indexes; `PROJECT_CONTROL.md`; `.cursor/rules/odoo-specs.mdc`
+- **Compatibility**: documentation-only; prefer new paths
+
+### Feature execution system — owner board & Feature IDs (documentation only)
+
+- **What**: Reorganized documentation navigation for human-friendly execution: Arabic owner board `PROJECT_CONTROL.md` with stable Feature IDs **F00–F12** aligned to blueprint P0–P12/P12a; technical `FEATURE_INDEX.md` (specs/deps/tests/decisions); `FEATURE_PROGRESS.md`; `NAVIGATION.md`; workspace `AGENTS.md` + `.cursor/rules/feature-execution.mdc` protocol for `نفذ Fxx` / `وين وصلنا؟` / `كمل الميزة الحالية`. No file moves (links only). No implementation; no approvals invented; `asas_account_base` not restored.
+- **Why**: Let the project owner drive progress by Feature ID without reading the full specs library each time.
+- **Affected files**:
+  - `custom_addons/PROJECT_CONTROL.md`, `custom_addons/AGENTS.md` (new)
+  - `specs/FEATURE_INDEX.md`, `FEATURE_PROGRESS.md`, `NAVIGATION.md` (new)
+  - `AGENTS.md` (workspace root), `.cursor/rules/feature-execution.mdc`
+  - `IMPLEMENTATION_BLUEPRINT.md`, `specs/README.md`, `custom_addons/README.md`, `ACCOUNTING_ROADMAP.md`, `CHANGELOG.md`
+- **Compatibility**: documentation-only
+
+### Final design closure & readiness audit (documentation only)
+
+- **What**: Cross-specification design-phase closure audit of **41** Markdown files under `custom_addons/specs/`. Consistency re-check: liquidity **101401–404/701**, USD/SYP, Community-only, no `asas_account_base` restore, module graph, backup/filestore, double-posting safeguards. Open decisions classified A/B/C/D — **Class A = none**. Separate statuses: functional/technical design **complete**; accounting/legal **not approved**; implementation readiness **low**; production readiness **no**. Verdict **DESIGN COMPLETE** (documentation package). Post-closure QA fixed shorthand typos that repeated **101402** and omitted **101404** in a few clearing lists, plus TREAS-OROP-1 **101403/404**. No invented approvals; no code/DB/config/commits.
+- **Why**: Close Phase 1 design without conflating design completeness with implementation or go-live approval.
+- **Affected files**:
+  - `DESIGN_CLOSURE_REPORT.md` (new)
+  - `FINAL_SPEC_AUDIT.md`, `DECISION_AND_BLOCKER_REGISTER.md` (§8 A/B/C/D), `IMPLEMENTATION_BLUEPRINT.md`, `END_TO_END_TEST_PLAN.md`
+  - `ACCOUNTING_ROADMAP.md`, `KNOWN_ISSUES.md` (KI-023), `README.md`, `PROJECT_OVERVIEW.md`, `CHANGELOG.md`
+  - Typo fixes: `BUSINESS_WORKFLOWS.md`, `CHART_OF_ACCOUNTS_DESIGN.md`, `BANK_RECONCILIATION_AND_TREASURY_DESIGN.md`, `DECISION_AND_BLOCKER_REGISTER.md` (ADR-022 cell)
+- **Affected workflows**: Blueprint entry (P0+); policy approval tracks remain open
+- **Compatibility**: documentation-only
+
+### Infrastructure, environments, backup & disaster recovery design (documentation only)
+
+- **What**: Designed ASAS Ventures deployment environments (DEV/UAT/PROD isolation), production hosting options for Odoo 20 Community (Linux VM recommended; Windows = DEV only), configuration/secret management, release promotion, paired PostgreSQL + filestore backup architecture, verification/retention/offsite, and disaster-recovery playbooks with RPO/RTO as open management decisions. Read-only env inspection recorded (Odoo 20.0 FINAL; Python 3.10.11 vs MIN_PY 3.12; PG 18.4; local filestore; nested `custom_addons` Git). ADR-024 / KI-028. **Not** IT/finance/production-approved; **not** production-ready; no installs/config/DB/commits; no credentials in docs; `asas_account_base` not restored.
+- **Why**: Close Phase 1 ops gap (DOC-BK-1 / env promotion) before any production accounting GO without claiming readiness.
+- **Affected files**:
+  - `INFRASTRUCTURE_AND_DEPLOYMENT_DESIGN.md` (new), `BACKUP_AND_DISASTER_RECOVERY_DESIGN.md` (new)
+  - `DECISIONS.md` (ADR-024), `DECISION_AND_BLOCKER_REGISTER.md` (§4.11b), `IMPLEMENTATION_BLUEPRINT.md` (P0), `END_TO_END_TEST_PLAN.md` (T-INFRA/T-BDR)
+  - `SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md`, `DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md` (DOC-BK-1)
+  - `ACCOUNTING_ROADMAP.md`, `KNOWN_ISSUES.md` (KI-028), `README.md`, `FINAL_SPEC_AUDIT.md`, `CHANGELOG.md`
+- **Affected workflows**: Blueprint P0; release/rollback; restore drills; attachment recoverability
+- **Compatibility**: documentation-only
+
+### Document management & accounting archive design (documentation only)
+
+- **What**: Designed ASAS Ventures document management and accounting archive on Odoo 20 Community: native-first `ir.attachment` + `mail.thread` / `mail.activity` (source-verified; Enterprise Documents **absent**); category taxonomy for invoices, payments, bank, PO, advances, payroll (confidential), assets, inventory, projects, tax, migration; lifecycle/version SOP; security (parent ACL, delete restrictions, backup); retention research — Commercial Code Law **33/2007** Art. **19** (10 years commercial books; conditional Ministry e-copy) and Labor Law **17/2010** Art. **91** (≥1 year employee files) with confidence tags; tax retention remains **UNVERIFIED** (TAX-RET-1). Optional thin `asas_document_archive` only if DOC-MOD-1. ADR-023 proposed. **Not** finance/legal-approved; no modules/DB/code/commits; `asas_account_base` not restored.
+- **Why**: Close Phase 1 gap for supporting-document controls without inventing statutory periods or claiming immutable legal archive.
+- **Affected files**:
+  - `DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md` (new)
+  - `DECISIONS.md` (ADR-023), `DECISION_AND_BLOCKER_REGISTER.md` (§4.11a), `IMPLEMENTATION_BLUEPRINT.md` (P0 DOC-BK-1), `END_TO_END_TEST_PLAN.md` (T-DOC-*)
+  - `SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md`, `SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md` (retention cross-link), `BUSINESS_WORKFLOWS.md`
+  - `ACCOUNTING_ROADMAP.md`, `MODULE_REGISTRY.md`, `KNOWN_ISSUES.md` (KI-027), `README.md`, `FINAL_SPEC_AUDIT.md`, `CHANGELOG.md`
+- **Affected workflows**: WF-DOC-*; period close evidence; migration A-MIG packs; payroll confidentiality
+- **Compatibility**: documentation-only
+
+### Treasury liquidity code QA — live SQL re-verification (documentation only)
+
+- **What**: Strictly read-only PostgreSQL query on `odoo_20` (UTC ~2026-11-28 08:08) for codes **101401–101404** and **101701**, plus Bank journal BNK1 and company/xmlid roles. **Actual live map:** id 46 **101401** Bank `asset_cash`; id 47 **101402** Bank Suspense; id 49 **101403** Outstanding Receipts; id 50 **101404** Outstanding Payments; id 48 **101701** Funds in Transit. Journal default=**101401**, suspense=**101402**. OR/OP xmlids → 101403/101404; payment method `payment_account_id` NULL. `create_date`=`write_date`=2026-11-23 10:18:18 for all five — **no DB change** since chart load. Prior CoA/treasury draft that placed Bank on 101404 was a **documentation reconstruction error**. Specs and JE examples corrected to live evidence (cyclic remap + narrative QA). Still **not** finance-approved. No accounting/DB/code/commits.
+- **Why**: Resolve contradiction between prior Odoo Shell capture and morning treasury draft; evidence before further design trust.
+- **Affected files**: `BANK_RECONCILIATION_AND_TREASURY_DESIGN.md` §1; `CHART_OF_ACCOUNTS_DESIGN.md` §2.3/§2.3a; advances/assets/payroll/inventory/migration/workflows/reports/blueprint/tests/ADR-022/register/KI-015/KI-026/CHANGELOG; related examples using bank **101401** and OP **101404**.
+- **Compatibility**: documentation-only; read-only DB access
+
+### Bank reconciliation & treasury management design (documentation only)
+
+- **What**: Designed ASAS Ventures bank reconciliation and treasury on Odoo 20 Community: multi-currency bank/cash journals; customer receipts and vendor/employee payments via outstanding **101403/101404**; statement matching via suspense **101402** onto bank **101401**; internal transfers via **101701**; petty cash counts (**442000/642000**); bank fees **620000**; FX **441000/641000**. Source-verified Community capabilities vs Enterprise gaps. Eleven balanced USD JE examples; treasury SoD; `asas_cash_bank` conditional; T-TREAS-* tests. ADR-022 proposed. Liquidity codes later confirmed by afternoon SQL QA (see entry above). **Not** finance/legal-approved; no modules/DB/code/commits; `asas_account_base` not restored.
+- **Why**: Close Phase 1 gap for treasury/bank recon before P4 pilot; prefer Community engine without Enterprise banking dependencies.
+- **Affected files**:
+  - `BANK_RECONCILIATION_AND_TREASURY_DESIGN.md` (new)
+  - `DECISIONS.md` (ADR-022), `DECISION_AND_BLOCKER_REGISTER.md` (§4.13a), `IMPLEMENTATION_BLUEPRINT.md` (P4), `END_TO_END_TEST_PLAN.md` (T-BNK/T-TREAS)
+  - `BUSINESS_WORKFLOWS.md` (WF-ACC-004/006/015 + WF-TREAS-001..003), `CHART_OF_ACCOUNTS_DESIGN.md`, `FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md`
+  - `ACCOUNTING_ROADMAP.md`, `MODULE_REGISTRY.md`, `KNOWN_ISSUES.md` (KI-006 update, KI-026), `README.md`, `CHANGELOG.md`
+- **Affected workflows**: WF-ACC-004/006/015/016; WF-TREAS-001..003; WF-MIG-008; P4 pilot gates
+- **Compatibility**: documentation-only
+
+## 2026-11-26
+
+### Syrian tax & statutory accounting design (documentation only)
+
+- **What**: Designed ASAS Ventures Syrian tax & statutory accounting architecture on Odoo 20 Community: research of potentially applicable frameworks (income tax Law 24/2003 + Decree 30/2023; consumption duty Decree 11/2015 + Law 15/2024; payroll tax Title IV; GESS Law 92/1959; stamp Decree 44/2005; e-invoice linking notices) with sources, applicability conditions, and confidence tags — **ASAS rates/applicability not assumed**. Source-verified Community tax engine (`account.tax` / groups / repartition / tags / fiscal positions / exigibility / locks; Generic Tax Report **definitions** only; no Enterprise `account_reports`; no `l10n_sy*`). Architecture: native-first configurable taxes; CoA placeholders 131/251/252/230xxx; hypothetical illustrative JEs; management tax reports + REC-TAX-*; CV-* compliance checklist; **GATE-TAX-LEGAL-1** legal sign-off gate. TAX-MOD-1 defers speculative localization. ADR-021 proposed. **Not** finance/legal-approved; no tax activation; `asas_account_base` not restored. No modules/DB/code/commits.
+- **Why**: Close critical audit gap (Syrian tax rates/fiscal/filing) with a design that prefers Community tax engine and blocks unverified statutory claims.
+- **Affected files**:
+  - `SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md` (new)
+  - `DECISIONS.md` (ADR-021), `DECISION_AND_BLOCKER_REGISTER.md` (§4.1a), `IMPLEMENTATION_BLUEPRINT.md` (P1/GO), `FINAL_SPEC_AUDIT.md`
+  - `CHART_OF_ACCOUNTS_DESIGN.md`, `FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md`, `ACCOUNTING_ROADMAP.md`
+  - `KNOWN_ISSUES.md` (KI-004 update, KI-025), `README.md`, `CHANGELOG.md`
+- **Affected workflows**: Invoice/bill tax (when approved); payroll statutory; period close tax lock; P12 MIG-TAX-1; GO compliance
+- **Compatibility**: documentation-only
+
+### Opening balances & accounting data migration design (documentation only)
+
+- **What**: Designed ASAS Ventures cutover and opening-balance migration on Odoo 20 Community: cutover date \(D\) / opening move \(D-1\); BS + open-subledger mode; AR/AP by open invoice/bill without dual summary GL; bank/cash by currency; advances/prepayments; inventory quants vs GL; per-asset FA opening; payroll liabilities; RE/CYE (**999998**/**999999**); WIP/project advances; FX rate evidence; INT-* integrity rules; native opening move / CoA & invoice & AML import / opening bank statements vs gaps; templates, import order, dry-run, approvals, rollback, recon pack, A-MIG-* acceptance. Source-verified Community opening APIs. ADR-020 proposed. **No** real ASAS balances assumed; **not** finance-approved; no new migration module by default; `asas_account_base` not restored. No modules/DB/code/imports/commits.
+- **Why**: Close final-audit gap for company-wide opening TB / migration before any go-live execution (blueprint P12).
+- **Affected files**:
+  - `OPENING_BALANCES_AND_DATA_MIGRATION_DESIGN.md` (new)
+  - `DECISIONS.md` (ADR-020), `IMPLEMENTATION_BLUEPRINT.md` (P12), `DECISION_AND_BLOCKER_REGISTER.md` (§4.13), `END_TO_END_TEST_PLAN.md` (T-MIG-*), `FINAL_SPEC_AUDIT.md`
+  - `ACCOUNTING_ROADMAP.md`, `KNOWN_ISSUES.md` (KI-024), `README.md`, `BUSINESS_WORKFLOWS.md` (WF-MIG pointer), `CHANGELOG.md`
+- **Affected workflows**: WF-MIG-001..010; P12 cutover; links to AR/AP/bank/advances/assets/inventory/payroll/reports
+- **Compatibility**: documentation-only
+
+### Final cross-specification audit & implementation blueprint (documentation only)
+
+- **What**: Completed Phase 1 cross-spec quality audit across all specs under `custom_addons/specs/`. Produced inventory of **30** Markdown specs; consistency/accounting-integrity/native-vs-custom review; consolidated decision/blocker register; ordered implementation blueprint (P0–P12, not executed); cross-module E2E test plan with sample procurement→close lifecycle. Source-reverified Community gaps (`account_reports`, `account_budget`, `account_asset`, `hr_payroll*`, no SVL, wage on `hr.version`, manager↛account_user, no `l10n_sy*`). Justified doc corrections: feature-matrix UNVERIFIED staleness; CoA §10 C-INV-1 + §12 working vs migrate-only split; added `modules/asas_analytic_accounting.md` stub. New KI-023. Policies remain **not** finance/legal-approved; system **not** production-ready; `asas_account_base` not restored. No modules/DB/code/installs/commits.
+- **Why**: Gate Phase 1 design before any implementation; surface contradictions and blockers without inventing finance/legal choices.
+- **Affected files**:
+  - `FINAL_SPEC_AUDIT.md`, `DECISION_AND_BLOCKER_REGISTER.md`, `IMPLEMENTATION_BLUEPRINT.md`, `END_TO_END_TEST_PLAN.md` (new)
+  - `modules/asas_analytic_accounting.md` (new stub)
+  - `ACCOUNTING_FEATURE_MATRIX.md`, `CHART_OF_ACCOUNTS_DESIGN.md` (corrections)
+  - `README.md`, `modules/README.md`, `MODULE_REGISTRY.md`, `PROJECT_OVERVIEW.md`, `ACCOUNTING_ROADMAP.md`, `KNOWN_ISSUES.md` (KI-023), `CHANGELOG.md`
+- **Affected workflows**: Cross-cutting; blueprint maps WF-* to phases P0–P12
+- **Compatibility**: documentation-only
+
+### Security, permissions & audit controls design (documentation only)
+
+- **What**: Designed ASAS Ventures security on Odoo 20 Community: twelve business roles (System Admin through Internal Auditor); role–permission matrices for native accounting and designed custom modules; SoD conflict matrix (technical vs workflow vs policy); configurable approval matrix placeholders; period lock ownership; audit/chatter/hash controls with explicit **non**-claim of legal tamper-proof status; confidentiality (wage, own advances, project/dept scope); access test cases T-SEC-01..16. Source-verified native groups/`ir.access`/locks/`review_state`/restrictive audit; gaps: no maker-checker ACL on post, no Closing Lock Dates UI, no Enterprise Approvals/Studio/auditlog; `group_account_manager` ≠ full accountant (ADR-007). Proposed thin `asas_security_access` (role packs/matrix/lock UI) — **not** a security-engine rebuild; **do not** restore `asas_account_base`. ADR-019 proposed. Policies **not** finance/legal/HR/IT-security-approved. No modules/DB/code.
+- **Why**: Close Phase 1 gap for access control and audit before implementation; keep Community-native first and avoid over-privileged finance users.
+- **Affected files**:
+  - `custom_addons/specs/SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md` (new)
+  - `custom_addons/specs/modules/asas_security_access.md` (new)
+  - `BUSINESS_WORKFLOWS.md` (actors; WF-SEC-001..003; W-APPR-1/W-LOCK-1/SEC-* links), `DECISIONS.md` (ADR-019), `ACCOUNTING_ROADMAP.md`
+  - `MODULE_REGISTRY.md`, `DATA_MODELS.md`, `ACCOUNTING_FEATURE_MATRIX.md` (#20)
+  - `KNOWN_ISSUES.md` (KI-005/KI-022), `README.md`, `modules/README.md`, `ARCHITECTURE.md`, `PROJECT_OVERVIEW.md`
+  - `CHANGELOG.md`
+- **Affected workflows**: WF-ACC-017; WF-SEC-001..003; cross-links to advances/payroll/budget/asset SoD
+- **Compatibility**: documentation-only
+
+### Financial reports & management dashboards design (documentation only)
+
+- **What**: Designed ASAS Ventures financial statements and management dashboards on Odoo 20 Community: BS, P&L, TB, GL, Journal Report, Partner Ledger, Aged AR/AP, Cash Flow Statement (indirect pilot), bank/cash extracts, tax (legal review pending), management profitability/budget/WIP/advances/assets/inventory/FX reports with explicit GL vs analytic vs commitment vs forecast vs timesheet layers; statement engine reading posted AML (no GL duplicate); careful **999998**/**999999** equity treatment; role dashboards deferred to late `asas_financial_dashboard`; cross-check budget \(Avail = B - A - C - R - V\) and Path 1/2 anti double-count. Source-verified **no** Enterprise `account_reports`; Community pivots/`account.report` defs/Cashflow Analysis ≠ statutory pack. Proposed `asas_account_reports`. ADR-018 proposed. Policies **not** finance/legal-approved. No modules/DB/code; `asas_account_base` not restored.
+- **Why**: Close Phase 1 gap for reporting (KI-003) before implementation; avoid Enterprise report assumptions and cash-flow prefix/tag fallacies.
+- **Affected files**:
+  - `custom_addons/specs/FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md` (new)
+  - `custom_addons/specs/modules/asas_account_reports.md` (new)
+  - `BUSINESS_WORKFLOWS.md` (WF-ACC-007 detail; WF-ACC-017 links), `DECISIONS.md` (ADR-018), `ACCOUNTING_ROADMAP.md`
+  - `MODULE_REGISTRY.md`, `DATA_MODELS.md`, `ACCOUNTING_FEATURE_MATRIX.md` (#11)
+  - `KNOWN_ISSUES.md` (KI-003/KI-011/KI-021), `README.md`, `modules/README.md`, `ARCHITECTURE.md`, `PROJECT_OVERVIEW.md`
+  - `CHANGELOG.md`
+- **Affected workflows**: WF-ACC-007, WF-ACC-017; management cross-links to budget/project/inventory designs
+- **Compatibility**: documentation-only
+
+### Budget management & financial controls design (documentation only)
+
+- **What**: Designed ASAS Ventures budgeting and financial controls on Odoo 20 Community: company/department/project operating and capital budgets; periods/revisions; original vs current approved; states draft→submit→approve→activate→revise→close; multi-currency inputs with USD control totals; formulas for Actual / Commitment / Received-not-billed / Reserved / Available / Variance / FAC with anti double-counting across PO→receipt→bill→payment→analytic; warn/block controls, exceptions, SoD, access rules; budgets never post GL. Source-verified **no** `account_budget` (Enterprise upsell only). Proposed `asas_budget_management`. ADR-017 proposed. Policies **not** finance/legal-approved. No modules/DB/code; `asas_account_base` not restored.
+- **Why**: Close Phase 1 gap for budgets before implementation; keep Community-native actuals/PO sources and avoid Enterprise Budget assumptions.
+- **Affected files**:
+  - `custom_addons/specs/BUDGET_MANAGEMENT_DESIGN.md` (new)
+  - `custom_addons/specs/modules/asas_budget_management.md` (new)
+  - `BUSINESS_WORKFLOWS.md` (WF-BUD-001..005; WF-PROJ-004 link), `DECISIONS.md` (ADR-017), `ACCOUNTING_ROADMAP.md`
+  - `MODULE_REGISTRY.md`, `DATA_MODELS.md`, `ACCOUNTING_FEATURE_MATRIX.md` (#19)
+  - `KNOWN_ISSUES.md` (KI-007/KI-020), `README.md`, `modules/README.md`, `ARCHITECTURE.md`, `PROJECT_OVERVIEW.md`
+  - `CHANGELOG.md`
+- **Affected workflows**: WF-BUD-001..005; cross-links WF-PROJ-004, WF-PUR-001, WF-ACC-001/008/011
+- **Compatibility**: documentation-only
+
+### Payroll & employee accounting design (documentation only)
+
+- **What**: Designed ASAS Ventures payroll and employee accounting on Odoo 20 Community: employee master/confidential wage (`hr.version`; **no** separate `hr_contract`), salary structure components, monthly cycle (inputs→calc→approve→GL post→pay→reconcile), settlements (advances/reimbursements/termination), and project labor dual-layer (timesheet analytic ≠ GL). Source-verified **no** `hr_payroll*`; HR/timesheet/expense apps **uninstalled** on `odoo_20`. Ten illustrative USD journals mapped to EXISTING **230000/230100/230200/630000** + NEW **512000/612100/111500/214xxx**. Proposed `asas_payroll_accounting` with calc/posting separation and Pay-Split anti-duplication. ADR-016 proposed. Policies **not** finance/legal/HR-approved. No modules/DB/code; `asas_account_base` not restored.
+- **Why**: Close Phase 1 gap for payroll before implementation; keep Community-native HR masters and avoid Enterprise payroll assumptions.
+- **Affected files**:
+  - `custom_addons/specs/PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md` (new)
+  - `custom_addons/specs/modules/asas_payroll_accounting.md` (new)
+  - `BUSINESS_WORKFLOWS.md` (WF-ACC-011 detail), `DECISIONS.md` (ADR-016), `ACCOUNTING_ROADMAP.md`
+  - `MODULE_REGISTRY.md`, `DATA_MODELS.md`, `ACCOUNTING_FEATURE_MATRIX.md` (#15)
+  - `KNOWN_ISSUES.md` (KI-007/KI-019), `CHART_OF_ACCOUNTS_DESIGN.md`, `README.md`, `modules/README.md`, `ARCHITECTURE.md`, `PROJECT_OVERVIEW.md`
+  - `ADVANCES_AND_PREPAYMENTS_DESIGN.md`, `INVENTORY_AND_PROJECT_COSTING_DESIGN.md` (cross-links)
+  - `CHANGELOG.md`
+- **Affected workflows**: WF-ACC-011 / 011-ACC / 011-REV; WF-HR-PAY-TERM; cross-links WF-ACC-008/009, WF-PROJ-003/LAB
+- **Compatibility**: documentation-only
+
+### Inventory management & project cost accounting design (documentation only)
+
+- **What**: Designed ASAS Ventures inventory lifecycle (masters, warehouses, receipts/issues/returns/adjustments/scrap), Odoo 20 Community valuation (periodic/perpetual; AVCO/FIFO/standard; **no** `stock.valuation.layer` — move values), project material Path 1/2 with anti double-costing, project cost categories (materials/labor/subcon/OH), WIP/billing/margin distinctions, and 10 illustrative USD journals mapped to EXISTING **110100/110200/110500** + NEW **511xxx/511500**. Source-verified stock/purchase/project bridges; runtime **uninstalled** on `odoo_20`. Justified thin deferred `asas_project_costing` (margin/WIP helpers only). ADR-015 proposed. Policies **not** finance-approved. No modules/DB/code; `asas_account_base` not restored.
+- **Why**: Close Phase 1 gap for inventory and project costing before implementation; keep Community-native first.
+- **Affected files**:
+  - `custom_addons/specs/INVENTORY_AND_PROJECT_COSTING_DESIGN.md` (new)
+  - `custom_addons/specs/modules/asas_project_costing.md` (new)
+  - `BUSINESS_WORKFLOWS.md`, `DECISIONS.md` (ADR-015), `ACCOUNTING_ROADMAP.md`
+  - `MODULE_REGISTRY.md`, `DATA_MODELS.md`, `ACCOUNTING_FEATURE_MATRIX.md` (#17–18)
+  - `KNOWN_ISSUES.md` (KI-012/KI-018), `CHART_OF_ACCOUNTS_DESIGN.md`, `README.md`, `modules/README.md`, `ARCHITECTURE.md`, `PROJECT_OVERVIEW.md`
+  - `CHANGELOG.md`
+- **Affected workflows**: WF-PUR-001, WF-INV-001..004, WF-PROJ-003..005; cross-links WF-ACC-001/002/014/016/019, WF-ANA-005
+- **Compatibility**: documentation-only
+
+### Fixed asset management & depreciation design (documentation only)
+
+- **What**: Designed ASAS Ventures PPE lifecycle on Odoo 20 Community: registration, capitalization (bill/opening), straight-line depreciation, assignment/transfer, improvements, impairment, disposal/sale/write-off, and reporting. Source-verified **no** `account_asset` in Community (only `asset_fixed` / `expense_depreciation` account types + manual JE/bills). Documented GL mapping to working CoA **151xxx / 152xxx / 619000** plus NEW free **451000 / 619100 / 619200**, illustrative USD journals, IAS 16/36 vs Syrian statutory split (no invented tax lives), proposed `asas.asset*` data model, UI/menus, security/SoD, cron/posting controls, tests/UAT, and open FA-* decisions. ADR-014 proposed. Policies remain **not** finance/legal-approved. No modules/DB/code; `asas_account_base` not restored.
+- **Why**: Close Phase 1 foundation gap for fixed assets before any implementation; keep Community-first and CoA collision-free numbering.
+- **Affected files**:
+  - `custom_addons/specs/ASSET_MANAGEMENT_DESIGN.md` (new)
+  - `custom_addons/specs/modules/asas_asset_management.md` (new)
+  - `custom_addons/specs/BUSINESS_WORKFLOWS.md` (WF-ACC-010 detail), `DECISIONS.md` (ADR-014), `ACCOUNTING_ROADMAP.md`
+  - `custom_addons/specs/MODULE_REGISTRY.md`, `DATA_MODELS.md`, `ACCOUNTING_FEATURE_MATRIX.md`
+  - `custom_addons/specs/KNOWN_ISSUES.md` (KI-007/KI-017), `CHART_OF_ACCOUNTS_DESIGN.md`, `README.md`, `modules/README.md`, `ARCHITECTURE.md`
+  - `custom_addons/specs/CHANGELOG.md`
+- **Affected workflows**: WF-ACC-010 / 010-A..F; cross-links WF-ACC-001 (capex vs expense), WF-ACC-016 (FX on bills)
+- **Compatibility**: documentation-only
+
+### Advances & prepayments design (documentation only)
+
+- **What**: Designed ASAS Ventures treatment for (A) salary advances, (B) employee expense advances, (C) supplier advances, (D) customer advances/prepayments. Documented GL mapping to working CoA (**111500**, **112000**, **212000**, **214000**), journal examples (USD + SYP/FX notes), controls/SoD, native vs custom matrix, proposed `asas.employee.advance` data model, workflows WF-ACC-009/018/019, and open finance/legal decisions (ADV-*). Commercial flows = native-first (`sale` DP + prepaid supplier payments); employee lifecycle = custom `asas_employee_advances`. ADR-013 proposed. Policies remain **not** finance/legal-approved. No modules/DB/code; `asas_account_base` not restored.
+- **Why**: Close Phase 1 foundation gap for advances before any implementation; preserve CoA collision resolutions and Community-first approach.
+- **Affected files**:
+  - `custom_addons/specs/ADVANCES_AND_PREPAYMENTS_DESIGN.md` (new)
+  - `custom_addons/specs/modules/asas_employee_advances.md` (new)
+  - `custom_addons/specs/BUSINESS_WORKFLOWS.md`, `DECISIONS.md` (ADR-013), `ACCOUNTING_ROADMAP.md`
+  - `custom_addons/specs/MODULE_REGISTRY.md`, `DATA_MODELS.md`, `ACCOUNTING_FEATURE_MATRIX.md`
+  - `custom_addons/specs/KNOWN_ISSUES.md` (KI-007/KI-016), `CHART_OF_ACCOUNTS_DESIGN.md`, `README.md`, `modules/README.md`
+  - `custom_addons/specs/CHANGELOG.md`
+- **Affected workflows**: WF-ACC-009-A/B, WF-ACC-018, WF-ACC-019; cross-links WF-ACC-008/011/001/002
+- **Compatibility**: documentation-only
+
+### CoA live inventory verification (documentation only)
+
+- **What**: Recorded a fresh read-only verification of `odoo_20`: `account.account` = **50** records; codes, names, and types match the documented inventory (samples include `101300`, `101402`, `212000`, `302000`, `611000`, `612000`, `630000`, `999998`). Updated KI-015 accordingly. Working numbering recommendation remains **Preserve + Add**, pending formal approval. CoA design stays **NOT finance-approved**. No DB/module/config changes.
+- **Why**: Close the inventory-freshness gap before any future migration planning; keep design status honest.
+- **Affected files**: `CHART_OF_ACCOUNTS_DESIGN.md`, `KNOWN_ISSUES.md` (KI-015), `CHANGELOG.md`
+- **Compatibility**: documentation-only
+
+### CoA QA — code conflict resolution (documentation only)
+
+- **What**: Validated proposed CoA against the **documented** 50-account inventory (not a fresh `odoo_20` DB export). Fixed hard collisions: `101300` PoS AR vs proposed SYP cash → cash **101510**; `212000` deferred revenue vs employee payables → employee **214000/214100**; blocked RE→`302000` while Dividends lives there; blocked rent/salary swaps onto `611000`/`612000`. Working design now **preserves existing codes** + adds free NEW codes; ideal renumber map is C-NUM-1 only. Still **not finance-approved**.
+- **Why**: Prevent implementing colliding account codes; separate migration from additive design.
+- **Affected files**: `CHART_OF_ACCOUNTS_DESIGN.md`, `BUSINESS_WORKFLOWS.md`, `CHANGELOG.md`
+- **Compatibility**: documentation-only
+
+### Chart of Accounts design — ASAS management CoA (documentation only)
+
+- **What**: Designed proposed ASAS Ventures Chart of Accounts from the existing `generic_coa` inventory on `odoo_20` (50 accounts, zero moves — reconstructed from Community template + liquidity/utility accounts). Classified each existing account KEEP/REVIEW/RENAME/RECLASSIFY/ARCHIVE; proposed full bilingual CoA (cash/bank, AR/AP, advances, inventory/WIP, fixed assets & accum. dep., tax/payroll placeholders, capital, AE/construction/IT revenue, direct costs, opex, FX). Separated GL from analytic dimensions. Flagged Syrian tax/payroll/depreciation/legal assumptions for accountant approval. **Not finance-approved.** No DB/module/core changes; `asas_account_base` not restored.
+- **Why**: ADR-003 requires an explicit CoA design before production; workflows need real account targets.
+- **Affected files**:
+  - `custom_addons/specs/CHART_OF_ACCOUNTS_DESIGN.md` (new)
+  - `custom_addons/specs/DECISIONS.md` (ADR-012 proposed)
+  - `custom_addons/specs/ACCOUNTING_ROADMAP.md`, `README.md`, `KNOWN_ISSUES.md`, `BUSINESS_WORKFLOWS.md`
+  - `custom_addons/specs/CHANGELOG.md`
+- **Affected workflows**: WF-ACC-* account shorthand aligned to proposed codes
+- **Compatibility**: documentation-only
+
+### Core accounting workflows design (documentation only)
+
+- **What**: Designed and documented ASAS Ventures core accounting workflows on Odoo 20 Community: customer invoices/credit notes/receipts; vendor bills/refunds/payments; direct project expenses & reimbursements; cash/bank payments/receipts/internal transfers; revenue & direct-cost analytic allocation; shared overhead allocation; USD/SYP multi-currency & exchange differences; draft→review→post→reconcile→report lifecycle. Each workflow specifies actors/approvals, Community models, GL/analytic needs, illustrative journal entries, exceptions/controls, and native vs custom split. Preserved ADR-005/008/009/010; did not restore `asas_account_base`; no modules, installs, DB changes, or commits.
+- **Why**: Complete Phase 1 foundation design so finance can approve process before any custom code.
+- **Affected files**:
+  - `custom_addons/specs/BUSINESS_WORKFLOWS.md` (primary)
+  - `custom_addons/specs/ANALYTIC_ACCOUNTING_DESIGN.md` (cross-links / history)
+  - `custom_addons/specs/ACCOUNTING_ROADMAP.md`
+  - `custom_addons/specs/DECISIONS.md` (ADR-011 proposed workflow decisions)
+  - `custom_addons/specs/README.md`
+  - `custom_addons/specs/KNOWN_ISSUES.md` (KI-014)
+  - `custom_addons/specs/CHANGELOG.md`
+- **Affected workflows**: WF-ACC-001..017, WF-ANA-001..006 (detail expanded)
+- **Compatibility**: documentation-only; no Odoo core/module/DB changes
+
+---
+
+## 2026-11-25
+
+### Project / project_account source verification (analytic design correction)
+
+- **What**: Source-reviewed Community `project` and `project_account` against `ANALYTIC_ACCOUNTING_DESIGN.md`. Confirmed architecture is feasible **without core patches**. Corrected overstated custom needs: optional responsible department is **native** via `analytic.plan.fields.mixin` / `x_plan{id}_id` once a Departments plan exists; `_get_analytic_distribution()` already combines project + department for SO/PO helpers. Clarified `project_account` Community code = Analytic Items + partner context only (no profitability pack). Clarified project analytic auto-create is not universal (mainly `hr_timesheet` / manual). Revised D3; added D9; ADR-009 amended.
+- **Why**: Avoid building a redundant custom department Many2one; keep Phase 2 scope honest before implementation.
+- **Affected files**:
+  - `custom_addons/specs/ANALYTIC_ACCOUNTING_DESIGN.md`
+  - `custom_addons/specs/DECISIONS.md` (ADR-009)
+  - `custom_addons/specs/DATA_MODELS.md`, `BUSINESS_WORKFLOWS.md`
+  - `custom_addons/specs/ACCOUNTING_CORE_AUDIT.md`, `ACCOUNTING_FEATURE_MATRIX.md`, `ACCOUNTING_ROADMAP.md`
+  - `custom_addons/specs/MODULE_REGISTRY.md`, `KNOWN_ISSUES.md` (KI-012/KI-013)
+  - `custom_addons/specs/CHANGELOG.md`
+- **Affected workflows**: WF-PROJ-001, WF-ANA-002
+- **Compatibility**: documentation-only; no installs, no DB changes, no `asas_account_base` restore, no commit/push
+
+### Specs consistency review — Phase 1 foundation design
+
+- **What**: Documentation-only consistency pass after analytic design. Corrected false claims that `asas_account_base` is implemented/installed; marked it **deprecated / do not restore** (ADR-010). Aligned module statuses (`design` / `planned` / `deprecated`). Reframed roadmap around **Phase 1 — Accounting Foundation Design** (no custom modules implemented). Ensured USD company + SYP transaction currency wording. Preserved analytic design; added `project` app verification notes (KI-012). Updated root `custom_addons/README.md`.
+- **Why**: Specs must match the empty custom-module tree and confirmed product decisions.
+- **Affected files**:
+  - `custom_addons/README.md`
+  - `custom_addons/specs/README.md`, `PROJECT_OVERVIEW.md`, `ARCHITECTURE.md`, `MODULE_REGISTRY.md`
+  - `custom_addons/specs/ACCOUNTING_ROADMAP.md`, `ACCOUNTING_CORE_AUDIT.md`, `ACCOUNTING_FEATURE_MATRIX.md`
+  - `custom_addons/specs/BUSINESS_WORKFLOWS.md`, `DATA_MODELS.md`, `KNOWN_ISSUES.md`, `DECISIONS.md`
+  - `custom_addons/specs/ANALYTIC_ACCOUNTING_DESIGN.md` (status/dependency clarifications only)
+  - `custom_addons/specs/modules/asas_account_base.md`, `modules/README.md`
+  - `custom_addons/specs/CHANGELOG.md`
+- **Affected workflows**: WF-ACC-005 ownership note; WF-ANA-002 project verification
+- **Compatibility**: documentation-only; no code, DB, or Odoo config changes; no module restore; no commit
+
+### Analytic accounting design — flexible departments & projects (design only)
+
+- **What**: Documented proposed department/project analytic architecture for ASAS Ventures. Departments = dynamic `account.analytic.account` records under a **Departments** root plan (create/rename/archive without code). Projects = native `project.project` + Project Plan analytics, with optional responsible department (custom field planned). Documented native allocation patterns for revenue, direct cost, and shared overhead; separated Community capabilities from custom work for `asas_analytic_accounting`. Adopted **USD company currency** with **SYP** (and other) transaction currencies (ADR-008). No modules created, no installs, no DB changes, `asas_account_base` not recreated.
+- **Why**: Provide an agreed design before Phase 2 implementation; correct prior “four fixed departments in code” framing and SYP-as-company-currency assumption.
+- **Affected files**:
+  - `custom_addons/specs/ANALYTIC_ACCOUNTING_DESIGN.md` (new)
+  - `custom_addons/specs/README.md`
+  - `custom_addons/specs/PROJECT_OVERVIEW.md`
+  - `custom_addons/specs/ARCHITECTURE.md`
+  - `custom_addons/specs/MODULE_REGISTRY.md`
+  - `custom_addons/specs/BUSINESS_WORKFLOWS.md`
+  - `custom_addons/specs/DATA_MODELS.md`
+  - `custom_addons/specs/DECISIONS.md` (ADR-008, ADR-009)
+  - `custom_addons/specs/ACCOUNTING_ROADMAP.md`
+  - `custom_addons/specs/KNOWN_ISSUES.md`
+  - `custom_addons/specs/CHANGELOG.md`
+- **Affected workflows**: WF-PROJ-001, WF-ACC-003, WF-HR-003; new WF-ANA-001..006 (documented in design + workflows)
+- **Compatibility**: documentation-only; no impact on running Odoo databases
+
+---
+
+## 2026-11-23
+
+### asas_account_base Phase 1A (TASK 02) — historical; later deleted
+
+- **What**: Briefly implemented installable `custom_addons/asas_account_base` — foundation only: company/settings markers, ASAS accountant groups, grant-access wizard, chart template hooks, automated tests. No CoA/taxes, no move posting, no currency overwrite. Did not change global `group_account_manager` implications (ADR-007). **Superseded**: module intentionally deleted 2026-11-24 (`8c83f20`); status **deprecated / do not restore** (ADR-010). This changelog entry is retained as history only.
+- **Why**: Provide a safe Community foundation and deliberate accountant access path before localization content.
+- **Affected files**:
+  - `custom_addons/asas_account_base/**` (new module)
+  - `odoo20.conf` (`addons_path` += `custom_addons`)
+  - `odoo20_asas_test.conf` (disposable test DB config)
+  - `custom_addons/specs/modules/asas_account_base.md`
+  - `custom_addons/specs/MODULE_REGISTRY.md`, `ACCOUNTING_ROADMAP.md`, `ARCHITECTURE.md`, `DECISIONS.md`, `KNOWN_ISSUES.md`, `DATA_MODELS.md`, `PROJECT_OVERVIEW.md`, `CHANGELOG.md`
+- **Affected workflows**: WF-ACC-005 access path; localization state tracking
+- **Compatibility**: Install/upgrade verified on disposable DB `asas_account_base_test`; 11/11 tagged tests passed
+- **UNVERIFIED**: UI menu visibility on interactive login; install onto existing company DB `odoo_20` (intentionally not done)
+
+### Accounting core source audit (TASK 01)
+
+- **What**: Completed a source-only technical audit of Odoo 20 Community accounting (`account`, `analytic`, `contacts`, `hr`, `hr_expense`, related). Documented feature matrix, custom module recommendations, dependency map, development order, and proposed `asas_account_base` scope. No custom modules coded; no DB mutations; no journal posts.
+- **Why**: Establish factual Community baseline before building ASAS accounting modules.
+- **Affected files**:
+  - `custom_addons/specs/ACCOUNTING_CORE_AUDIT.md` (new)
+  - `custom_addons/specs/ACCOUNTING_FEATURE_MATRIX.md` (new)
+  - `custom_addons/specs/ACCOUNTING_ROADMAP.md` (new)
+  - `custom_addons/specs/README.md`
+  - `custom_addons/specs/PROJECT_OVERVIEW.md`
+  - `custom_addons/specs/MODULE_REGISTRY.md`
+  - `custom_addons/specs/BUSINESS_WORKFLOWS.md`
+  - `custom_addons/specs/ARCHITECTURE.md`
+  - `custom_addons/specs/DECISIONS.md` (ADR-003..006)
+  - `custom_addons/specs/KNOWN_ISSUES.md` (KI-003..007)
+  - `custom_addons/specs/CHANGELOG.md`
+- **Affected workflows**: documented Community baselines WF-ACC-001..011 as planned
+- **Compatibility**: documentation-only; no impact on running Odoo databases
+- **UNVERIFIED**: runtime install state, menu visibility, end-to-end posting flows
+
+---
+
+## 2026-11-16
+
+### Specs & Cursor memory bootstrap
+
+- **What**: Created `custom_addons/specs/` knowledge base and always-applied Cursor rule `.cursor/rules/odoo-specs.mdc`. Allowed `.cursor` in `.gitignore` so project rules can be versioned.
+- **Why**: Establish mandatory, self-updating documentation as the source of truth before custom module development.
+- **Affected files**:
+  - `.gitignore` (`!.cursor` exception)
+  - `.cursor/rules/odoo-specs.mdc`
+  - `custom_addons/specs/README.md`
+  - `custom_addons/specs/PROJECT_OVERVIEW.md`
+  - `custom_addons/specs/ARCHITECTURE.md`
+  - `custom_addons/specs/MODULE_REGISTRY.md`
+  - `custom_addons/specs/BUSINESS_WORKFLOWS.md`
+  - `custom_addons/specs/DATA_MODELS.md`
+  - `custom_addons/specs/CHANGELOG.md`
+  - `custom_addons/specs/DECISIONS.md`
+  - `custom_addons/specs/KNOWN_ISSUES.md`
+  - `custom_addons/specs/modules/.gitkeep`
+  - `custom_addons/specs/modules/README.md`
+- **Affected workflows**: none (no business modules yet)
+- **Compatibility**: documentation-only; no impact on running Odoo databases

@@ -98,6 +98,6 @@
 ## روابط سريعة
 
 - فهرس الميزات التقني: [`specs/FEATURE_INDEX.md`](specs/FEATURE_INDEX.md)  
-- خريطة التنفيذ: [`specs/IMPLEMENTATION_BLUEPRINT.md`](specs/IMPLEMENTATION_BLUEPRINT.md)  
-- القرارات المفتوحة: [`specs/DECISION_AND_BLOCKER_REGISTER.md`](specs/DECISION_AND_BLOCKER_REGISTER.md)  
-- فهرس المواصفات: [`specs/NAVIGATION.md`](specs/NAVIGATION.md)
+- خريطة التنفيذ: [`specs/06-delivery/IMPLEMENTATION_BLUEPRINT.md`](specs/06-delivery/IMPLEMENTATION_BLUEPRINT.md)  
+- القرارات المفتوحة: [`specs/02-decisions/DECISION_AND_BLOCKER_REGISTER.md`](specs/02-decisions/DECISION_AND_BLOCKER_REGISTER.md)  
+- فهرس المواصفات (بالمجلدات): [`specs/NAVIGATION.md`](specs/NAVIGATION.md)

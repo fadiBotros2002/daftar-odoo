@@ -11,7 +11,7 @@
 - **Related modules**: Analytic seed/design; inventory/project costing (commitments / Path 1–2); payroll & assets for labor/capex actuals; later `asas_account_reports` / `asas_financial_dashboard`
 - **Do not depend on / restore**: `asas_account_base` (ADR-010); Enterprise `account_budget` / Approvals (absent from Community)
 
-Full design: [../BUDGET_MANAGEMENT_DESIGN.md](../BUDGET_MANAGEMENT_DESIGN.md) (ADR-017).
+Full design: [../BUDGET_MANAGEMENT_DESIGN.md](../04-domains/BUDGET_MANAGEMENT_DESIGN.md) (ADR-017).
 
 ## B. Business Scenarios
 

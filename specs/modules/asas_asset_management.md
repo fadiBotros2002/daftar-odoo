@@ -11,7 +11,7 @@
 - **Related modules**: CoA configuration (native); later `asas_account_reports` for legal BS presentation; analytic seed `asas_analytic_accounting` if dept distribution on depreciation is mandatory
 - **Do not depend on / restore**: `asas_account_base` (ADR-010); Enterprise `account_asset` / Assets app (absent from Community)
 
-Full design: [../ASSET_MANAGEMENT_DESIGN.md](../ASSET_MANAGEMENT_DESIGN.md) (ADR-014).
+Full design: [../ASSET_MANAGEMENT_DESIGN.md](../04-domains/ASSET_MANAGEMENT_DESIGN.md) (ADR-014).
 
 ## B. Business Scenarios
 

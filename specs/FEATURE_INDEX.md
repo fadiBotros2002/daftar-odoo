@@ -4,7 +4,7 @@
 **Date locked**: 2026-11-28  
 **Owner control (Arabic)**: [`../PROJECT_CONTROL.md`](../PROJECT_CONTROL.md)  
 **Progress log**: [FEATURE_PROGRESS.md](FEATURE_PROGRESS.md)  
-**Blueprint authority**: [IMPLEMENTATION_BLUEPRINT.md](IMPLEMENTATION_BLUEPRINT.md)  
+**Blueprint authority**: [IMPLEMENTATION_BLUEPRINT.md](06-delivery/IMPLEMENTATION_BLUEPRINT.md)  
 
 **Stability rule:** Feature IDs **F00–F12** are permanent. Do **not** renumber. Add new work as F13+ only if a new blueprint phase is formally added.
 
@@ -39,12 +39,12 @@ Never mark `IMPLEMENTED` without code/config evidence and tests.
 |-------|-------|
 | **Phase** | P0 |
 | **Scope** | DEV/UAT/PROD isolation; Python ≥3.12; addons_path; paired DB+filestore backup; restore drills; release hygiene |
-| **Primary spec** | [INFRASTRUCTURE_AND_DEPLOYMENT_DESIGN.md](INFRASTRUCTURE_AND_DEPLOYMENT_DESIGN.md) |
-| **Supporting** | [BACKUP_AND_DISASTER_RECOVERY_DESIGN.md](BACKUP_AND_DISASTER_RECOVERY_DESIGN.md), [DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md](DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md) (DOC-BK-1), [ARCHITECTURE.md](ARCHITECTURE.md) |
+| **Primary spec** | [INFRASTRUCTURE_AND_DEPLOYMENT_DESIGN.md](05-infrastructure/INFRASTRUCTURE_AND_DEPLOYMENT_DESIGN.md) |
+| **Supporting** | [BACKUP_AND_DISASTER_RECOVERY_DESIGN.md](05-infrastructure/BACKUP_AND_DISASTER_RECOVERY_DESIGN.md), [DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md](04-domains/DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md) (DOC-BK-1), [ARCHITECTURE.md](01-overview/ARCHITECTURE.md) |
 | **Modules** | None custom; OS/Odoo/PostgreSQL ops |
 | **Dependencies** | None (first executable feature) |
 | **Open decisions** | INFRA-HOST-1, INFRA-RESIDE-1, INFRA-PY-1, INFRA-RPO-1, INFRA-RTO-1, INFRA-OFFSITE-1, DOC-BK-1, KI-001, KI-002, KI-008, KI-028 |
-| **Tests** | T-INFRA-01..10; T-BDR-01..12 ([END_TO_END_TEST_PLAN.md](END_TO_END_TEST_PLAN.md)) |
+| **Tests** | T-INFRA-01..10; T-BDR-01..12 ([END_TO_END_TEST_PLAN.md](06-delivery/END_TO_END_TEST_PLAN.md)) |
 | **Readiness** | **READY** (safe verify/docs/config templates); full PROD hardening **BLOCKED** on INFRA-* / drills |
 | **ADR** | ADR-024 |
 
@@ -56,8 +56,8 @@ Never mark `IMPLEMENTED` without code/config evidence and tests.
 |-------|-------|
 | **Phase** | P1 |
 | **Scope** | Management CoA Preserve+Add; journals; company currency USD + SYP txns; tax engine placeholders; **no invented rates** |
-| **Primary spec** | [CHART_OF_ACCOUNTS_DESIGN.md](CHART_OF_ACCOUNTS_DESIGN.md) |
-| **Supporting** | [SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md](SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md), [BUSINESS_WORKFLOWS.md](BUSINESS_WORKFLOWS.md), [ACCOUNTING_CORE_AUDIT.md](ACCOUNTING_CORE_AUDIT.md), [ACCOUNTING_FEATURE_MATRIX.md](ACCOUNTING_FEATURE_MATRIX.md) |
+| **Primary spec** | [CHART_OF_ACCOUNTS_DESIGN.md](03-accounting/CHART_OF_ACCOUNTS_DESIGN.md) |
+| **Supporting** | [SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md](03-accounting/SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md), [BUSINESS_WORKFLOWS.md](01-overview/BUSINESS_WORKFLOWS.md), [ACCOUNTING_CORE_AUDIT.md](03-accounting/ACCOUNTING_CORE_AUDIT.md), [ACCOUNTING_FEATURE_MATRIX.md](03-accounting/ACCOUNTING_FEATURE_MATRIX.md) |
 | **Modules** | Native `account`; packaging per C-PACK-1 (**never** `asas_account_base`) |
 | **Dependencies** | F00 recommended first |
 | **Open decisions** | ADR-012, C-*, KI-015, KI-010, GATE-TAX-LEGAL-1, C-TAX-*, TAX-*, KI-004, KI-025 |
@@ -75,8 +75,8 @@ Never mark `IMPLEMENTED` without code/config evidence and tests.
 |-------|-------|
 | **Phase** | P2 |
 | **Scope** | Role packs, SoD, locks, audit visibility; thin `asas_security_access` if SEC-MOD-1 |
-| **Primary spec** | [SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md](SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md) |
-| **Supporting** | [modules/asas_security_access.md](modules/asas_security_access.md), [BUSINESS_WORKFLOWS.md](BUSINESS_WORKFLOWS.md) WF-SEC-* |
+| **Primary spec** | [SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md](04-domains/SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md) |
+| **Supporting** | [modules/asas_security_access.md](modules/asas_security_access.md), [BUSINESS_WORKFLOWS.md](01-overview/BUSINESS_WORKFLOWS.md) WF-SEC-* |
 | **Modules** | Native groups; optional `asas_security_access` |
 | **Dependencies** | F00; F01 for meaningful accounting ACL pilot |
 | **Open decisions** | SEC-*, KI-005, KI-022, ADR-007, ADR-019 |
@@ -92,8 +92,8 @@ Never mark `IMPLEMENTED` without code/config evidence and tests.
 |-------|-------|
 | **Phase** | P3 |
 | **Scope** | Flexible analytic plans; project↔department; seed/validation via thin custom |
-| **Primary spec** | [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md) |
-| **Supporting** | [modules/asas_analytic_accounting.md](modules/asas_analytic_accounting.md), [BUSINESS_WORKFLOWS.md](BUSINESS_WORKFLOWS.md) WF-ANA-* |
+| **Primary spec** | [ANALYTIC_ACCOUNTING_DESIGN.md](03-accounting/ANALYTIC_ACCOUNTING_DESIGN.md) |
+| **Supporting** | [modules/asas_analytic_accounting.md](modules/asas_analytic_accounting.md), [BUSINESS_WORKFLOWS.md](01-overview/BUSINESS_WORKFLOWS.md) WF-ANA-* |
 | **Modules** | Native `analytic`, `project` / `project_account`; `asas_analytic_accounting` |
 | **Dependencies** | F01; KI-012 project install |
 | **Open decisions** | D4/D5/D7–D9, D8, KI-012 |
@@ -109,8 +109,8 @@ Never mark `IMPLEMENTED` without code/config evidence and tests.
 |-------|-------|
 | **Phase** | P4 |
 | **Scope** | Customer/vendor invoices; payments via OR/OP; bank statements; transfers via 101701; attachment SOP |
-| **Primary spec** | [BANK_RECONCILIATION_AND_TREASURY_DESIGN.md](BANK_RECONCILIATION_AND_TREASURY_DESIGN.md) |
-| **Supporting** | [BUSINESS_WORKFLOWS.md](BUSINESS_WORKFLOWS.md) WF-ACC-001..017 / WF-TREAS-*, [DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md](DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md), [CHART_OF_ACCOUNTS_DESIGN.md](CHART_OF_ACCOUNTS_DESIGN.md) |
+| **Primary spec** | [BANK_RECONCILIATION_AND_TREASURY_DESIGN.md](04-domains/BANK_RECONCILIATION_AND_TREASURY_DESIGN.md) |
+| **Supporting** | [BUSINESS_WORKFLOWS.md](01-overview/BUSINESS_WORKFLOWS.md) WF-ACC-001..017 / WF-TREAS-*, [DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md](04-domains/DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md), [CHART_OF_ACCOUNTS_DESIGN.md](03-accounting/CHART_OF_ACCOUNTS_DESIGN.md) |
 | **Modules** | Native `account`; conditional `asas_cash_bank` (TREAS-UX-1); conditional `asas_document_archive` (DOC-MOD-1) |
 | **Dependencies** | F01, F02; F03 recommended for analytic on postings |
 | **Open decisions** | TREAS-*, KI-006, KI-026, DOC-*, KI-027, W-APPR-1, W-FX-1 |
@@ -126,8 +126,8 @@ Never mark `IMPLEMENTED` without code/config evidence and tests.
 |-------|-------|
 | **Phase** | P5 |
 | **Scope** | Employee advances (custom); commercial DP/prepaid (native config) |
-| **Primary spec** | [ADVANCES_AND_PREPAYMENTS_DESIGN.md](ADVANCES_AND_PREPAYMENTS_DESIGN.md) |
-| **Supporting** | [modules/asas_employee_advances.md](modules/asas_employee_advances.md), [BUSINESS_WORKFLOWS.md](BUSINESS_WORKFLOWS.md) WF-ACC-009/018/019 |
+| **Primary spec** | [ADVANCES_AND_PREPAYMENTS_DESIGN.md](04-domains/ADVANCES_AND_PREPAYMENTS_DESIGN.md) |
+| **Supporting** | [modules/asas_employee_advances.md](modules/asas_employee_advances.md), [BUSINESS_WORKFLOWS.md](01-overview/BUSINESS_WORKFLOWS.md) WF-ACC-009/018/019 |
 | **Modules** | `asas_employee_advances`; native sale/purchase DP → 212000 / 112000 |
 | **Dependencies** | F04; HR for employee advances; F08 bridge ADV-PAY-1 |
 | **Open decisions** | ADV-*, KI-016, C-EMP-1 |
@@ -143,7 +143,7 @@ Never mark `IMPLEMENTED` without code/config evidence and tests.
 |-------|-------|
 | **Phase** | P6 |
 | **Scope** | Asset register, depreciation moves, dispose/impair (no Community `account_asset`) |
-| **Primary spec** | [ASSET_MANAGEMENT_DESIGN.md](ASSET_MANAGEMENT_DESIGN.md) |
+| **Primary spec** | [ASSET_MANAGEMENT_DESIGN.md](04-domains/ASSET_MANAGEMENT_DESIGN.md) |
 | **Supporting** | [modules/asas_asset_management.md](modules/asas_asset_management.md) |
 | **Modules** | `asas_asset_management` |
 | **Dependencies** | F01 (NEW GL codes); F04 for bill capitalization path |
@@ -160,8 +160,8 @@ Never mark `IMPLEMENTED` without code/config evidence and tests.
 |-------|-------|
 | **Phase** | P7 |
 | **Scope** | Stock valuation (no SVL in Odoo 20); project material cost; anti double-count Path 1/2 |
-| **Primary spec** | [INVENTORY_AND_PROJECT_COSTING_DESIGN.md](INVENTORY_AND_PROJECT_COSTING_DESIGN.md) |
-| **Supporting** | [modules/asas_project_costing.md](modules/asas_project_costing.md), [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md) |
+| **Primary spec** | [INVENTORY_AND_PROJECT_COSTING_DESIGN.md](04-domains/INVENTORY_AND_PROJECT_COSTING_DESIGN.md) |
+| **Supporting** | [modules/asas_project_costing.md](modules/asas_project_costing.md), [ANALYTIC_ACCOUNTING_DESIGN.md](03-accounting/ANALYTIC_ACCOUNTING_DESIGN.md) |
 | **Modules** | Native `stock`/`purchase`/`project_*`; thin `asas_project_costing` if PC-MOD-1 |
 | **Dependencies** | F03; KI-012 installs; F01 inventory GL |
 | **Open decisions** | INV-*, C-REV-1, PC-*, KI-018 |
@@ -177,8 +177,8 @@ Never mark `IMPLEMENTED` without code/config evidence and tests.
 |-------|-------|
 | **Phase** | P8 |
 | **Scope** | Payroll run/GL (no `hr_payroll*` in Community); statutory placeholders until legal rates |
-| **Primary spec** | [PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md](PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md) |
-| **Supporting** | [modules/asas_payroll_accounting.md](modules/asas_payroll_accounting.md), [SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md](SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md) |
+| **Primary spec** | [PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md](04-domains/PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md) |
+| **Supporting** | [modules/asas_payroll_accounting.md](modules/asas_payroll_accounting.md), [SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md](03-accounting/SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md) |
 | **Modules** | Native `hr*`; `asas_payroll_accounting` |
 | **Dependencies** | F02; F05 advances bridge; KI-019 HR install |
 | **Open decisions** | PAY-*, ADV-LEGAL-1, KI-019, statutory tax |
@@ -194,7 +194,7 @@ Never mark `IMPLEMENTED` without code/config evidence and tests.
 |-------|-------|
 | **Phase** | P9 |
 | **Scope** | Budgets, commitments, Avail = B−A−C−R−V; no GL on budget approve |
-| **Primary spec** | [BUDGET_MANAGEMENT_DESIGN.md](BUDGET_MANAGEMENT_DESIGN.md) |
+| **Primary spec** | [BUDGET_MANAGEMENT_DESIGN.md](04-domains/BUDGET_MANAGEMENT_DESIGN.md) |
 | **Supporting** | [modules/asas_budget_management.md](modules/asas_budget_management.md) |
 | **Modules** | `asas_budget_management` (no Enterprise `account_budget`) |
 | **Dependencies** | F03; purchase/project for live controls |
@@ -211,8 +211,8 @@ Never mark `IMPLEMENTED` without code/config evidence and tests.
 |-------|-------|
 | **Phase** | P10 |
 | **Scope** | BS, P&L, TB, GL, Partner Ledger, Aged AR/AP, CFS pilot; AML source; no Enterprise `account_reports` |
-| **Primary spec** | [FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md](FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md) |
-| **Supporting** | [modules/asas_account_reports.md](modules/asas_account_reports.md), [CHART_OF_ACCOUNTS_DESIGN.md](CHART_OF_ACCOUNTS_DESIGN.md) (999998/999999) |
+| **Primary spec** | [FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md](04-domains/FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md) |
+| **Supporting** | [modules/asas_account_reports.md](modules/asas_account_reports.md), [CHART_OF_ACCOUNTS_DESIGN.md](03-accounting/CHART_OF_ACCOUNTS_DESIGN.md) (999998/999999) |
 | **Modules** | `asas_account_reports` |
 | **Dependencies** | Posted pilot data from F04+; F01 CoA maps |
 | **Open decisions** | RPT-*, KI-003, KI-021 |
@@ -228,8 +228,8 @@ Never mark `IMPLEMENTED` without code/config evidence and tests.
 |-------|-------|
 | **Phase** | P11 |
 | **Scope** | Executive views consuming report services |
-| **Primary spec** | [FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md](FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md) (dashboard sections) |
-| **Supporting** | [ACCOUNTING_ROADMAP.md](ACCOUNTING_ROADMAP.md) (`asas_financial_dashboard`) |
+| **Primary spec** | [FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md](04-domains/FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md) (dashboard sections) |
+| **Supporting** | [ACCOUNTING_ROADMAP.md](03-accounting/ACCOUNTING_ROADMAP.md) (`asas_financial_dashboard`) |
 | **Modules** | `asas_financial_dashboard` (planned) |
 | **Dependencies** | F10 |
 | **Open decisions** | Dashboard UX (deferred wireframes) |
@@ -245,8 +245,8 @@ Never mark `IMPLEMENTED` without code/config evidence and tests.
 |-------|-------|
 | **Phase** | P12 + P12a |
 | **Scope** | Cross-module E2E; opening TB; cutover; GO checklist; paired restore evidence |
-| **Primary spec** | [OPENING_BALANCES_AND_DATA_MIGRATION_DESIGN.md](OPENING_BALANCES_AND_DATA_MIGRATION_DESIGN.md) |
-| **Supporting** | [END_TO_END_TEST_PLAN.md](END_TO_END_TEST_PLAN.md), [IMPLEMENTATION_BLUEPRINT.md](IMPLEMENTATION_BLUEPRINT.md) P12, [BACKUP_AND_DISASTER_RECOVERY_DESIGN.md](BACKUP_AND_DISASTER_RECOVERY_DESIGN.md), [DESIGN_CLOSURE_REPORT.md](DESIGN_CLOSURE_REPORT.md) |
+| **Primary spec** | [OPENING_BALANCES_AND_DATA_MIGRATION_DESIGN.md](04-domains/OPENING_BALANCES_AND_DATA_MIGRATION_DESIGN.md) |
+| **Supporting** | [END_TO_END_TEST_PLAN.md](06-delivery/END_TO_END_TEST_PLAN.md), [IMPLEMENTATION_BLUEPRINT.md](06-delivery/IMPLEMENTATION_BLUEPRINT.md) P12, [BACKUP_AND_DISASTER_RECOVERY_DESIGN.md](05-infrastructure/BACKUP_AND_DISASTER_RECOVERY_DESIGN.md), [DESIGN_CLOSURE_REPORT.md](06-delivery/DESIGN_CLOSURE_REPORT.md) |
 | **Modules** | Native opening/import; scripts only if MIG-TOOL-1 |
 | **Dependencies** | Prior features in scope for GO; F00 backup drills |
 | **Open decisions** | MIG-*, KI-024, GATE-TAX-LEGAL-1, domain Class C IDs |
@@ -271,7 +271,7 @@ Never mark `IMPLEMENTED` without code/config evidence and tests.
 1. Read [`../PROJECT_CONTROL.md`](../PROJECT_CONTROL.md).  
 2. Open this file’s section for the requested Feature ID.  
 3. Read **Primary spec** + only listed **Supporting** files as needed.  
-4. Check **Open decisions** in [DECISION_AND_BLOCKER_REGISTER.md](DECISION_AND_BLOCKER_REGISTER.md).  
+4. Check **Open decisions** in [DECISION_AND_BLOCKER_REGISTER.md](02-decisions/DECISION_AND_BLOCKER_REGISTER.md).  
 5. Enforce **Dependencies** before coding.  
 6. Update [FEATURE_PROGRESS.md](FEATURE_PROGRESS.md) and `PROJECT_CONTROL.md` after verified work.
 

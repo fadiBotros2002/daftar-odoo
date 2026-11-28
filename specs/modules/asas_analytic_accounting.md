@@ -9,7 +9,7 @@
 - **Version**: —
 - **Dependencies** (`depends`): `analytic`, `account`, `project` (proposed)
 - **Related modules**: Consumed by reports, budgets, project costing, payroll analytic; does **not** depend on deprecated `asas_account_base`
-- **Design doc**: [ANALYTIC_ACCOUNTING_DESIGN.md](../ANALYTIC_ACCOUNTING_DESIGN.md) (ADR-009 accepted design)
+- **Design doc**: [ANALYTIC_ACCOUNTING_DESIGN.md](../03-accounting/ANALYTIC_ACCOUNTING_DESIGN.md) (ADR-009 accepted design)
 
 ## B. Business Scenarios
 

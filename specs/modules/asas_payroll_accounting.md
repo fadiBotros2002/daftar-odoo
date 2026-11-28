@@ -11,7 +11,7 @@
 - **Related modules**: `asas_employee_advances` (recoveries); thin `asas_project_costing` (labor reconcile views later); native `hr_expense` for reimbursements (not payroll)
 - **Do not depend on / restore**: `asas_account_base` (ADR-010); do **not** depend on Enterprise `hr_payroll*`
 
-Full design: [../PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md](../PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md) (ADR-016).
+Full design: [../PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md](../04-domains/PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md) (ADR-016).
 
 ## B. Business Scenarios
 
