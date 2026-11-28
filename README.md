@@ -6,11 +6,12 @@ This repository directory is the `custom_addons` root on the Odoo `addons_path`.
 
 ## Current phase
 
-**Phase 1 — Accounting Foundation Design** (documentation only).
+**Design complete** (2026-11-28). Implementation not started. Owner board: [`PROJECT_CONTROL.md`](PROJECT_CONTROL.md) (Arabic Feature IDs **F00–F12**).
 
 | Area | Status |
 |------|--------|
 | Specs knowledge base | Active |
+| Feature control system | [`PROJECT_CONTROL.md`](PROJECT_CONTROL.md) + [`specs/FEATURE_INDEX.md`](specs/FEATURE_INDEX.md) |
 | Community accounting audit | Done (source review) |
 | Flexible departments & project analytic design | Done — see [`specs/ANALYTIC_ACCOUNTING_DESIGN.md`](specs/ANALYTIC_ACCOUNTING_DESIGN.md) |
 | Custom accounting modules in this tree | **None implemented** |
@@ -26,18 +27,22 @@ Confirmed policy:
 
 ```text
 custom_addons/
-├── specs/                 # Source of truth (read before any development)
+├── PROJECT_CONTROL.md     # Arabic owner board (Feature IDs)
+├── AGENTS.md              # Agent protocol pointer
+├── specs/                 # Source of truth (design + feature index)
 ├── README.md              # This file
 └── .gitignore
 ```
 
-Installable custom module folders will appear here when implementation phases start. Until then, only specs (and this README) should be expected.
+Installable custom module folders will appear here when implementation phases start. Until then, only specs (and control files) should be expected.
 
-## Specs — start here
+## Start here
 
-1. [`specs/README.md`](specs/README.md) — index and how to use the knowledge base  
-2. [`specs/PROJECT_OVERVIEW.md`](specs/PROJECT_OVERVIEW.md) — company scope and goals  
-3. [`specs/ARCHITECTURE.md`](specs/ARCHITECTURE.md) — layering and conventions  
+1. **Owner:** [`PROJECT_CONTROL.md`](PROJECT_CONTROL.md) — progress & `نفذ Fxx`  
+2. **Cursor/devs:** [`specs/FEATURE_INDEX.md`](specs/FEATURE_INDEX.md) + [`specs/NAVIGATION.md`](specs/NAVIGATION.md)  
+3. [`specs/README.md`](specs/README.md) — full specs index  
+4. [`specs/PROJECT_OVERVIEW.md`](specs/PROJECT_OVERVIEW.md) — company scope  
+5. [`specs/ARCHITECTURE.md`](specs/ARCHITECTURE.md) — layering and conventions  
 4. [`specs/MODULE_REGISTRY.md`](specs/MODULE_REGISTRY.md) — custom module inventory and statuses  
 5. [`specs/ANALYTIC_ACCOUNTING_DESIGN.md`](specs/ANALYTIC_ACCOUNTING_DESIGN.md) — departments & projects design  
 6. [`specs/ACCOUNTING_ROADMAP.md`](specs/ACCOUNTING_ROADMAP.md) — accounting build order  

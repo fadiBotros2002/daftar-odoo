@@ -3,7 +3,8 @@
 **Status**: design roadmap — **NOT executed**  
 **Date**: 2026-11-26; **design closure 2026-11-28**  
 **Constraint**: Documentation only in this task. Do **not** implement, install, configure DB, or restore `asas_account_base`.  
-**Authority**: Execution order for future work. Module-centric history remains in [ACCOUNTING_ROADMAP.md](ACCOUNTING_ROADMAP.md). Open items: [DECISION_AND_BLOCKER_REGISTER.md](DECISION_AND_BLOCKER_REGISTER.md). Audit: [FINAL_SPEC_AUDIT.md](FINAL_SPEC_AUDIT.md). Closure: [DESIGN_CLOSURE_REPORT.md](DESIGN_CLOSURE_REPORT.md) — **DESIGN COMPLETE**; implementation still gated.
+**Authority**: Execution order for future work. Module-centric history remains in [ACCOUNTING_ROADMAP.md](ACCOUNTING_ROADMAP.md). Open items: [DECISION_AND_BLOCKER_REGISTER.md](DECISION_AND_BLOCKER_REGISTER.md). Audit: [FINAL_SPEC_AUDIT.md](FINAL_SPEC_AUDIT.md). Closure: [DESIGN_CLOSURE_REPORT.md](DESIGN_CLOSURE_REPORT.md) — **DESIGN COMPLETE**; implementation still gated.  
+**Feature IDs**: Stable **F00–F12** map 1:1 to P0–P12/P12a — see [FEATURE_INDEX.md](FEATURE_INDEX.md) and owner board [`../PROJECT_CONTROL.md`](../PROJECT_CONTROL.md).
 
 ---
 
@@ -23,22 +24,22 @@
 
 ## Phase map (ordered)
 
-| Phase | Name | Nature |
-|-------|------|--------|
-| P0 | Infrastructure & environment (DEV/UAT/PROD; backup & DR — DOC-BK-1 / ADR-024) | Config / verify |
-| P1 | CoA, journals, USD/SYP | Config + finance approval |
-| P2 | Security & accounting access | Config ± thin custom |
-| P3 | Analytic departments & projects | Config ± thin custom + native installs |
-| P4 | Core invoices / payments / bank | Native pilot |
-| P5 | Advances & prepayments | Config + custom employee advances |
-| P6 | Fixed assets | Custom |
-| P7 | Inventory & project costing | Native install/pilot ± thin custom |
-| P8 | Payroll accounting | Native HR + custom |
-| P9 | Budget management | Custom |
-| P10 | Financial reports | Custom |
-| P11 | Dashboards | Custom late |
-| P12 | Testing, migration, go-live readiness | Cross-cutting |
-| P12a | Opening balances & data migration (design → execute at GO) | Cutover (see [OPENING_BALANCES_AND_DATA_MIGRATION_DESIGN.md](OPENING_BALANCES_AND_DATA_MIGRATION_DESIGN.md)) |
+| Phase | Feature ID | Name | Nature |
+|-------|------------|------|--------|
+| P0 | **F00** | Infrastructure & environment (DEV/UAT/PROD; backup & DR — DOC-BK-1 / ADR-024) | Config / verify |
+| P1 | **F01** | CoA, journals, USD/SYP | Config + finance approval |
+| P2 | **F02** | Security & accounting access | Config ± thin custom |
+| P3 | **F03** | Analytic departments & projects | Config ± thin custom + native installs |
+| P4 | **F04** | Core invoices / payments / bank | Native pilot |
+| P5 | **F05** | Advances & prepayments | Config + custom employee advances |
+| P6 | **F06** | Fixed assets | Custom |
+| P7 | **F07** | Inventory & project costing | Native install/pilot ± thin custom |
+| P8 | **F08** | Payroll accounting | Native HR + custom |
+| P9 | **F09** | Budget management | Custom |
+| P10 | **F10** | Financial reports | Custom |
+| P11 | **F11** | Dashboards | Custom late |
+| P12 | **F12** | Testing, migration, go-live readiness | Cross-cutting |
+| P12a | **F12** | Opening balances & data migration (design → execute at GO) | Cutover (see [OPENING_BALANCES_AND_DATA_MIGRATION_DESIGN.md](OPENING_BALANCES_AND_DATA_MIGRATION_DESIGN.md)) |
 
 Phases may overlap slightly after gates (e.g. P10 design scaffolding while P4 pilot runs) but **must not** skip hard finance gates for posting production data. **Production opening-balance load is forbidden** before P1 CoA/currency gates and signed MIG-* decisions.
 
@@ -464,6 +465,7 @@ P12 wraps go-live
 
 | Date | Change |
 |------|--------|
+| 2026-11-28 | Mapped phases to stable Feature IDs F00–F12; linked FEATURE_INDEX / PROJECT_CONTROL. Docs only. |
 | 2026-11-28 | Design closure: linked DESIGN_CLOSURE_REPORT; principles 7–9 (Python ≥3.12, env isolation, paired backup/rollback). Design package complete; phases still not executed; not production-ready. |
 | 2026-11-28 | Linked P0 to infrastructure & BDR designs (ADR-024): DEV/UAT/PROD isolation, paired backups, RPO/RTO opens, Python ≥3.12, DOC-BK-1 drill gate. Not executed; not production-ready. |
 | 2026-11-26 | Linked P1/GO to Syrian tax design (ADR-021): GATE-TAX-LEGAL-1, CV-* checklist, native-only tax until TAX-MOD-1. Not executed; no rates activated. |

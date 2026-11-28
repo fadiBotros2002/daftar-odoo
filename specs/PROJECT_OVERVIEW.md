@@ -93,7 +93,7 @@ Details: [ACCOUNTING_CORE_AUDIT.md](ACCOUNTING_CORE_AUDIT.md), [ACCOUNTING_ROADM
 11. ~~Financial reports & management dashboards design~~ (done 2026-11-26; awaiting finance/legal approval).
 12. ~~Final cross-specification audit & implementation blueprint~~ (done 2026-11-26; docs only — **not** production approval).
 13. ~~Treasury, document archive, infrastructure/BDR designs + design closure~~ (done 2026-11-28; **DESIGN COMPLETE** — not finance/legal/production approval).
-14. **Next (approvals & P0)**: CoA/tax and domain policy sign-offs; blueprint P0 (Python ≥3.12, DEV/UAT/PROD, paired backup drills); `project`+`stock`+HR install decisions; accountant access — see [IMPLEMENTATION_BLUEPRINT.md](IMPLEMENTATION_BLUEPRINT.md), [DECISION_AND_BLOCKER_REGISTER.md](DECISION_AND_BLOCKER_REGISTER.md), [DESIGN_CLOSURE_REPORT.md](DESIGN_CLOSURE_REPORT.md).
+14. **Next (approvals & F00/P0)**: Use owner board [`../PROJECT_CONTROL.md`](../PROJECT_CONTROL.md) (`نفذ F00`); CoA/tax and domain policy sign-offs; Python ≥3.12, DEV/UAT/PROD, paired backup drills; app installs; accountant access — see [FEATURE_INDEX.md](FEATURE_INDEX.md), [IMPLEMENTATION_BLUEPRINT.md](IMPLEMENTATION_BLUEPRINT.md), [DECISION_AND_BLOCKER_REGISTER.md](DECISION_AND_BLOCKER_REGISTER.md).
 15. **Later (not started)**: implement `asas_analytic_accounting` from the preserved design when approved.
 16. Implement Community financial reports pack (`asas_account_reports`) when approved.
 17. Native stock/purchase/project pilot, then thin `asas_project_costing` if needed; advances, assets, budgets, payroll, dashboard (blueprint P5–P11).

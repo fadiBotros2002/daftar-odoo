@@ -8,6 +8,17 @@ Format: newest first.
 
 ## 2026-11-28
 
+### Feature execution system — owner board & Feature IDs (documentation only)
+
+- **What**: Reorganized documentation navigation for human-friendly execution: Arabic owner board `PROJECT_CONTROL.md` with stable Feature IDs **F00–F12** aligned to blueprint P0–P12/P12a; technical `FEATURE_INDEX.md` (specs/deps/tests/decisions); `FEATURE_PROGRESS.md`; `NAVIGATION.md`; workspace `AGENTS.md` + `.cursor/rules/feature-execution.mdc` protocol for `نفذ Fxx` / `وين وصلنا؟` / `كمل الميزة الحالية`. No file moves (links only). No implementation; no approvals invented; `asas_account_base` not restored.
+- **Why**: Let the project owner drive progress by Feature ID without reading the full specs library each time.
+- **Affected files**:
+  - `custom_addons/PROJECT_CONTROL.md`, `custom_addons/AGENTS.md` (new)
+  - `specs/FEATURE_INDEX.md`, `FEATURE_PROGRESS.md`, `NAVIGATION.md` (new)
+  - `AGENTS.md` (workspace root), `.cursor/rules/feature-execution.mdc`
+  - `IMPLEMENTATION_BLUEPRINT.md`, `specs/README.md`, `custom_addons/README.md`, `ACCOUNTING_ROADMAP.md`, `CHANGELOG.md`
+- **Compatibility**: documentation-only
+
 ### Final design closure & readiness audit (documentation only)
 
 - **What**: Cross-specification design-phase closure audit of **41** Markdown files under `custom_addons/specs/`. Consistency re-check: liquidity **101401–404/701**, USD/SYP, Community-only, no `asas_account_base` restore, module graph, backup/filestore, double-posting safeguards. Open decisions classified A/B/C/D — **Class A = none**. Separate statuses: functional/technical design **complete**; accounting/legal **not approved**; implementation readiness **low**; production readiness **no**. Verdict **DESIGN COMPLETE** (documentation package). Post-closure QA fixed shorthand typos that repeated **101402** and omitted **101404** in a few clearing lists, plus TREAS-OROP-1 **101403/404**. No invented approvals; no code/DB/config/commits.

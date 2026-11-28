@@ -5,7 +5,7 @@
 **Rules**: Do **not** mark unresolved items approved. Do **not** invent Syrian legal/tax rates. Do **not** restore `asas_account_base`.  
 **Design closure**: [DESIGN_CLOSURE_REPORT.md](DESIGN_CLOSURE_REPORT.md) — **DESIGN COMPLETE**; Class A = none.
 
-**Related**: [FINAL_SPEC_AUDIT.md](FINAL_SPEC_AUDIT.md), [IMPLEMENTATION_BLUEPRINT.md](IMPLEMENTATION_BLUEPRINT.md), [DECISIONS.md](DECISIONS.md), [KNOWN_ISSUES.md](KNOWN_ISSUES.md)
+**Related**: [FINAL_SPEC_AUDIT.md](FINAL_SPEC_AUDIT.md), [IMPLEMENTATION_BLUEPRINT.md](IMPLEMENTATION_BLUEPRINT.md), [FEATURE_INDEX.md](FEATURE_INDEX.md), [`../PROJECT_CONTROL.md`](../PROJECT_CONTROL.md), [DECISIONS.md](DECISIONS.md), [KNOWN_ISSUES.md](KNOWN_ISSUES.md)
 
 ---
 

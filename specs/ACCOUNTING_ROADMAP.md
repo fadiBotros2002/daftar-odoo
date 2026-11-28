@@ -1,6 +1,6 @@
 # Accounting Roadmap — ASAS Ventures (Odoo 20 Community)
 
-**Current phase**: **Phase 1 — Accounting Foundation Design** — **DESIGN COMPLETE** (documentation package closed 2026-11-28; no custom modules implemented; not finance/legal/production-approved)  
+**Current phase**: **DESIGN COMPLETE** (2026-11-28); implementation not started. Owner Feature IDs **F00–F12** → [FEATURE_INDEX.md](FEATURE_INDEX.md) / [`../PROJECT_CONTROL.md`](../PROJECT_CONTROL.md). Not finance/legal/production-approved.  
 **Design complete**: Community accounting audit (2026-11-23); flexible departments/projects analytic design (2026-11-25); **core accounting workflows** (2026-11-26); **CoA design proposal** (2026-11-26, not finance-approved); **advances & prepayments** (2026-11-26); **fixed assets & depreciation** (2026-11-26); **inventory & project costing** (2026-11-26); **payroll & employee accounting** (2026-11-26, not finance/legal/HR-approved); **budget management & financial controls** (2026-11-26, not finance/legal-approved); **financial reports & management dashboards** (2026-11-26, not finance/legal-approved); **security, permissions & audit controls** (2026-11-26, not finance/legal/HR/IT-security-approved); **final cross-spec audit & blueprint** (2026-11-26, not production approval); **opening balances & data migration** (2026-11-26, not finance-approved); **Syrian tax & statutory** (2026-11-26, not finance/legal-approved); **bank reconciliation & treasury** (2026-11-28, not finance/legal-approved); **document management & archiving** (2026-11-28, not finance/legal-approved); **infrastructure, environments, backup & DR** (2026-11-28, not IT/production-approved; not production-ready); **design closure report** (2026-11-28)  
 **Constraint**: Community only; no Enterprise; no paid Accounting subscription; no core patches.  
 **Deprecated**: `asas_account_base` — intentionally deleted; **do not restore** (ADR-010).
@@ -213,5 +213,6 @@ Former `asas_account_base` scope that remains **unsolved as design/config**:
 - [INFRASTRUCTURE_AND_DEPLOYMENT_DESIGN.md](INFRASTRUCTURE_AND_DEPLOYMENT_DESIGN.md) (DEV/UAT/PROD)
 - [BACKUP_AND_DISASTER_RECOVERY_DESIGN.md](BACKUP_AND_DISASTER_RECOVERY_DESIGN.md) (paired backups & DR)
 - [DESIGN_CLOSURE_REPORT.md](DESIGN_CLOSURE_REPORT.md) (Phase 1 design closure)
+- [FEATURE_INDEX.md](FEATURE_INDEX.md) / [`../PROJECT_CONTROL.md`](../PROJECT_CONTROL.md) (F00–F12)
 - [MODULE_REGISTRY.md](MODULE_REGISTRY.md)
 - [DECISIONS.md](DECISIONS.md)

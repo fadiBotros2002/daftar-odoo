@@ -7,7 +7,7 @@ Standard Odoo modules are not listed here unless customized via a dedicated cust
 ## Current reality (2026-11-26)
 
 - **No custom module folders are installable** in this tree.
-- Project phase: **Phase 1 — Accounting Foundation Design** (docs only).
+- Project phase: **Design complete**; implementation not started. Feature IDs: [FEATURE_INDEX.md](FEATURE_INDEX.md).
 - `asas_account_base` was **intentionally deleted** and **must not be restored**.
 - `asas_analytic_accounting` has a completed **design** document only.
 - `asas_budget_management` has a completed **design** document only (2026-11-26); Enterprise `account_budget` absent.

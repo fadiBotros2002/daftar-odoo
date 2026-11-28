@@ -1,0 +1,152 @@
+# Feature Progress Log — ASAS Ventures
+
+**Purpose**: Single technical progress ledger per Feature ID.  
+**Human summary**: [`../PROJECT_CONTROL.md`](../PROJECT_CONTROL.md)  
+**Catalog**: [FEATURE_INDEX.md](FEATURE_INDEX.md)  
+
+**Rules**
+- One section per Feature ID (F00–F12).  
+- Update after **verified** work only.  
+- `IMPLEMENTED` / `TESTED` require evidence paths (PR, commit, test log, screenshot note — no secrets).  
+- Do not invent finance/legal **APPROVED**.
+
+---
+
+## Template (copy when starting a feature)
+
+```text
+### Fxx — <name>
+- Status:
+- Last completed action:
+- Evidence:
+- Open blockers:
+- Next action:
+- Date updated:
+```
+
+---
+
+## F00 — Infrastructure, environments, backup & DR
+
+- **Status**: READY (design DESIGNED; safe prep allowed)
+- **Last completed action**: Design docs ADR-024 + design closure (docs only)
+- **Evidence**: `INFRASTRUCTURE_AND_DEPLOYMENT_DESIGN.md`, `BACKUP_AND_DISASTER_RECOVERY_DESIGN.md`, `DESIGN_CLOSURE_REPORT.md`
+- **Open blockers**: INFRA-PY-1 (Python ≥3.12), INFRA-HOST-1, INFRA-RPO-1/RTO-1, DOC-BK-1 restore drills not executed
+- **Next action**: With owner permission — verify addons_path / plan Python upgrade / draft conf.example (no secrets; no `odoo_20` mutation without explicit OK)
+- **Date updated**: 2026-11-28
+
+## F01 — CoA, journals, USD/SYP & tax
+
+- **Status**: BLOCKED (DESIGNED)
+- **Last completed action**: CoA + tax architecture designs; liquidity SQL QA
+- **Evidence**: `CHART_OF_ACCOUNTS_DESIGN.md`, `SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md`
+- **Open blockers**: KI-015, GATE-TAX-LEGAL-1, KI-010
+- **Next action**: Finance/legal review; no rate invention
+- **Date updated**: 2026-11-28
+
+## F02 — Security
+
+- **Status**: BLOCKED (DESIGNED)
+- **Last completed action**: Security design ADR-019
+- **Evidence**: `SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md`
+- **Open blockers**: SEC-MOD-1, KI-005, SEC-THRESH-1
+- **Next action**: After F00/F01 path — decide manual grants vs thin module
+- **Date updated**: 2026-11-28
+
+## F03 — Analytic departments & projects
+
+- **Status**: BLOCKED (DESIGNED)
+- **Last completed action**: Analytic design ADR-009
+- **Evidence**: `ANALYTIC_ACCOUNTING_DESIGN.md`
+- **Open blockers**: KI-012 / D8 project install
+- **Next action**: Product decision + install plan (permission required)
+- **Date updated**: 2026-11-28
+
+## F04 — Core AR/AP / treasury / documents SOP
+
+- **Status**: BLOCKED (DESIGNED)
+- **Last completed action**: Treasury + document archive designs
+- **Evidence**: `BANK_RECONCILIATION_AND_TREASURY_DESIGN.md`, `DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md`
+- **Open blockers**: F01/F02; TREAS-UX-1; KI-006
+- **Next action**: After predecessors — Community payment/statement pilot on UAT
+- **Date updated**: 2026-11-28
+
+## F05 — Advances & prepayments
+
+- **Status**: BLOCKED (DESIGNED)
+- **Last completed action**: Advances design ADR-013
+- **Evidence**: `ADVANCES_AND_PREPAYMENTS_DESIGN.md`
+- **Open blockers**: ADV-LEGAL-1; F04
+- **Next action**: Policy sign-off then module scaffold (future)
+- **Date updated**: 2026-11-28
+
+## F06 — Fixed assets
+
+- **Status**: BLOCKED (DESIGNED)
+- **Last completed action**: Asset design ADR-014
+- **Evidence**: `ASSET_MANAGEMENT_DESIGN.md`
+- **Open blockers**: FA-LIFE-1, FA-CAP-1, FA-GL-NEW
+- **Next action**: Finance lives/threshold then module
+- **Date updated**: 2026-11-28
+
+## F07 — Inventory & project costing
+
+- **Status**: BLOCKED (DESIGNED)
+- **Last completed action**: Inventory/project costing design ADR-015
+- **Evidence**: `INVENTORY_AND_PROJECT_COSTING_DESIGN.md`
+- **Open blockers**: INV-VAL-1, INV-COST-1, KI-012
+- **Next action**: Valuation method + stock/project install decision
+- **Date updated**: 2026-11-28
+
+## F08 — Payroll accounting
+
+- **Status**: BLOCKED (DESIGNED)
+- **Last completed action**: Payroll design ADR-016
+- **Evidence**: `PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md`
+- **Open blockers**: Statutory rates; KI-019
+- **Next action**: Legal/HR rates then HR install + module
+- **Date updated**: 2026-11-28
+
+## F09 — Budgets
+
+- **Status**: BLOCKED (DESIGNED)
+- **Last completed action**: Budget design ADR-017
+- **Evidence**: `BUDGET_MANAGEMENT_DESIGN.md`
+- **Open blockers**: BUD-* matrices; F03
+- **Next action**: Threshold matrix then module
+- **Date updated**: 2026-11-28
+
+## F10 — Financial reports
+
+- **Status**: BLOCKED (DESIGNED)
+- **Last completed action**: Reports design ADR-018
+- **Evidence**: `FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md`
+- **Open blockers**: RPT-*; posted pilot data; KI-003
+- **Next action**: After F04 pilot data — scaffold `asas_account_reports`
+- **Date updated**: 2026-11-28
+
+## F11 — Dashboards
+
+- **Status**: BLOCKED (DESIGNED / late)
+- **Last completed action**: Dashboard consumer described in reports design
+- **Evidence**: `FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md`
+- **Open blockers**: F10
+- **Next action**: After F10 TESTED
+- **Date updated**: 2026-11-28
+
+## F12 — Testing, migration & GO
+
+- **Status**: BLOCKED (DESIGNED)
+- **Last completed action**: Migration design + E2E test plan + design closure
+- **Evidence**: `OPENING_BALANCES_AND_DATA_MIGRATION_DESIGN.md`, `END_TO_END_TEST_PLAN.md`
+- **Open blockers**: MIG-*; Class C approvals; DOC-BK-1 drills
+- **Next action**: After in-scope features TESTED — dry-run on UAT
+- **Date updated**: 2026-11-28
+
+---
+
+## Log
+
+| Date | Feature | Note |
+|------|---------|------|
+| 2026-11-28 | — | Progress ledger initialized; all features DESIGNED; none IMPLEMENTED |

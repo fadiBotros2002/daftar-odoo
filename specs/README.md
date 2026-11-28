@@ -6,16 +6,21 @@ It documents business scenarios, architecture, modules, data models, workflows, 
 
 ## How Agents and Developers Must Use This
 
-1. **Before development**: read this README, then `PROJECT_OVERVIEW.md`, `ARCHITECTURE.md`, `MODULE_REGISTRY.md`, and the relevant `modules/<module_name>.md`.
-2. **For accounting work**: also read `ACCOUNTING_CORE_AUDIT.md`, `ACCOUNTING_FEATURE_MATRIX.md`, `ACCOUNTING_ROADMAP.md`, `ANALYTIC_ACCOUNTING_DESIGN.md`, `BUSINESS_WORKFLOWS.md`, `CHART_OF_ACCOUNTS_DESIGN.md`, `ADVANCES_AND_PREPAYMENTS_DESIGN.md`, `ASSET_MANAGEMENT_DESIGN.md`, `INVENTORY_AND_PROJECT_COSTING_DESIGN.md`, `PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md`, `BUDGET_MANAGEMENT_DESIGN.md`, `FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md`, `SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md`, `OPENING_BALANCES_AND_DATA_MIGRATION_DESIGN.md`, `SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md`, `BANK_RECONCILIATION_AND_TREASURY_DESIGN.md`, `DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md`, `INFRASTRUCTURE_AND_DEPLOYMENT_DESIGN.md`, and `BACKUP_AND_DISASTER_RECOVERY_DESIGN.md`.
-3. **Before implementation**: read `DESIGN_CLOSURE_REPORT.md`, `FINAL_SPEC_AUDIT.md`, `DECISION_AND_BLOCKER_REGISTER.md`, `IMPLEMENTATION_BLUEPRINT.md`, and `END_TO_END_TEST_PLAN.md`.
-4. **Verify against code**: treat current code under `custom_addons/` as the authority if docs and code disagree; fix the docs.
-5. **After every code change**: update the affected specs automatically — do not wait for a documentation request.
+1. **Feature work**: read [`../PROJECT_CONTROL.md`](../PROJECT_CONTROL.md) → [FEATURE_INDEX.md](FEATURE_INDEX.md) for the Feature ID → only that feature’s primary/supporting specs. See [NAVIGATION.md](NAVIGATION.md) and workspace `AGENTS.md`.
+2. **Before development**: read this README, then `PROJECT_OVERVIEW.md`, `ARCHITECTURE.md`, `MODULE_REGISTRY.md`, and the relevant `modules/<module_name>.md`.
+3. **For accounting work**: use FEATURE_INDEX (not the whole library). Domain designs remain under this folder; full list is in [NAVIGATION.md](NAVIGATION.md).
+4. **Before implementation**: read `DESIGN_CLOSURE_REPORT.md`, `FINAL_SPEC_AUDIT.md`, `DECISION_AND_BLOCKER_REGISTER.md`, `IMPLEMENTATION_BLUEPRINT.md`, and `END_TO_END_TEST_PLAN.md`.
+5. **Verify against code**: treat current code under `custom_addons/` as the authority if docs and code disagree; fix the docs.
+6. **After every code change**: update the affected specs, `FEATURE_PROGRESS.md`, and `PROJECT_CONTROL.md` — do not wait for a documentation request.
 
 ## Document Index
 
 | File | Purpose |
 |------|---------|
+| [../PROJECT_CONTROL.md](../PROJECT_CONTROL.md) | Arabic owner board (Feature IDs F00–F12) |
+| [FEATURE_INDEX.md](FEATURE_INDEX.md) | Feature ID → specs / deps / tests |
+| [FEATURE_PROGRESS.md](FEATURE_PROGRESS.md) | Per-feature progress ledger |
+| [NAVIGATION.md](NAVIGATION.md) | Spec library navigation by role |
 | [PROJECT_OVERVIEW.md](PROJECT_OVERVIEW.md) | Company domains, ERP goals, scope |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Technical architecture and module layering |
 | [MODULE_REGISTRY.md](MODULE_REGISTRY.md) | Inventory of all custom modules |
@@ -84,4 +89,5 @@ It documents business scenarios, architecture, modules, data models, workflows, 
 - **Document management & archiving**: design proposal 2026-11-28 ([DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md](DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md)); ADR-023; native attachments first; optional `asas_document_archive`; **not** finance/legal-approved
 - **Infrastructure, environments, backup & DR**: design proposal 2026-11-28 ([INFRASTRUCTURE_AND_DEPLOYMENT_DESIGN.md](INFRASTRUCTURE_AND_DEPLOYMENT_DESIGN.md), [BACKUP_AND_DISASTER_RECOVERY_DESIGN.md](BACKUP_AND_DISASTER_RECOVERY_DESIGN.md)); ADR-024; **not** IT/production-approved; **not** production-ready; DOC-BK-1 drills open
 - **Design closure**: 2026-11-28 — [DESIGN_CLOSURE_REPORT.md](DESIGN_CLOSURE_REPORT.md); Class A blockers none; Class B/C/D remain
+- **Feature execution system**: 2026-11-28 — [`../PROJECT_CONTROL.md`](../PROJECT_CONTROL.md), [FEATURE_INDEX.md](FEATURE_INDEX.md) (F00–F12); next recommended **F00**
 - **Specs initialized**: 2026-11-16
