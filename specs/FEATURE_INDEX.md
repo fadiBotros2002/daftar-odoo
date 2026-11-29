@@ -111,12 +111,13 @@ Never mark `IMPLEMENTED` without code/config evidence and tests.
 | **Scope** | Customer/vendor invoices; payments via OR/OP; bank statements; transfers via 101701; attachment SOP |
 | **Primary spec** | [BANK_RECONCILIATION_AND_TREASURY_DESIGN.md](04-domains/BANK_RECONCILIATION_AND_TREASURY_DESIGN.md) |
 | **Supporting** | [BUSINESS_WORKFLOWS.md](01-overview/BUSINESS_WORKFLOWS.md) WF-ACC-001..017 / WF-TREAS-*, [DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md](04-domains/DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md), [CHART_OF_ACCOUNTS_DESIGN.md](03-accounting/CHART_OF_ACCOUNTS_DESIGN.md) |
-| **Modules** | Native `account`; conditional `asas_cash_bank` (TREAS-UX-1); conditional `asas_document_archive` (DOC-MOD-1) |
+| **Modules** | Native `account`; **`asas_accounting_ui`** (F04-UI-1 draft invoice UI); conditional `asas_cash_bank` (TREAS-UX-1); conditional `asas_document_archive` (DOC-MOD-1) |
 | **Dependencies** | F01, F02; F03 recommended for analytic on postings |
 | **Open decisions** | TREAS-*, KI-006, KI-026, DOC-*, KI-027, W-APPR-1, W-FX-1 |
-| **Tests** | T-AR-*, T-AP-*, T-BNK-*, T-TREAS-01..16, T-DOC-* |
-| **Readiness** | **BLOCKED** until F01/F02 gates |
+| **Tests** | T-AR-*, T-AP-*, T-BNK-*, T-TREAS-01..16, T-DOC-*; UI: see `asas_accounting_ui/INSTALL_AND_UI_TEST.md` |
+| **Readiness** | **BLOCKED** for full F04; **F04-UI-1** draft create/save **PASS** (owner); ASAS post/pay untested; UX still native-like → simplify gradually |
 | **ADR** | ADR-011, ADR-022, ADR-023 |
+| **UI sub-track** | UI-1/UI-2 owner PASS; **F04-UI-3** code **20.0.1.2.0** ready / not DB-upgraded — [modules/asas_accounting_ui.md](modules/asas_accounting_ui.md) |
 
 ---
 

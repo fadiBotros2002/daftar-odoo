@@ -4,20 +4,18 @@ Inventory of all **custom** Odoo modules under `custom_addons/`.
 
 Standard Odoo modules are not listed here unless customized via a dedicated custom module.
 
-## Current reality (2026-11-26)
+## Current reality (2026-11-29)
 
-- **No custom module folders are installable** in this tree.
-- Project phase: **Design complete**; implementation not started. Feature IDs: [FEATURE_INDEX.md](../FEATURE_INDEX.md).
+- First installable custom UI module scaffolded: **`asas_accounting_ui`** (code present; **not installed** on `odoo_20` yet).
+- Feature IDs: [FEATURE_INDEX.md](../FEATURE_INDEX.md). DEV DB: **`odoo_20`**.
 - `asas_account_base` was **intentionally deleted** and **must not be restored**.
-- `asas_analytic_accounting` has a completed **design** document only.
-- `asas_budget_management` has a completed **design** document only (2026-11-26); Enterprise `account_budget` absent.
-- `asas_account_reports` has a completed **design** document only (2026-11-26); Enterprise `account_reports` absent.
-- `asas_security_access` has a completed **design** document only (2026-11-26); thin role/SoD/audit layer — does not restore `asas_account_base`.
+- Other domain modules remain design-only unless listed below as in_progress/implemented.
 
 ## Registry
 
 | Technical name | Display name | Status | Version | Depends on | Spec |
 |----------------|--------------|--------|---------|------------|------|
+| `asas_accounting_ui` | ASAS Accounting UI | **in_progress** (20.0.1.1.0 on `odoo_20`; F04-UI-2 design test pending) | 20.0.1.1.0 | `account` | [modules/asas_accounting_ui.md](../modules/asas_accounting_ui.md), F04-UI-1/2 |
 | `asas_account_base` | ASAS Accounting Base | **deprecated** (intentionally deleted; do not restore) | — | — | [modules/asas_account_base.md](../modules/asas_account_base.md) |
 | `asas_security_access` | ASAS Security, Permissions & Audit Access | **design** | — | `base`, `account` (proposed) | [SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md](../04-domains/SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md), [modules/asas_security_access.md](../modules/asas_security_access.md), ADR-019 |
 | `asas_analytic_accounting` | ASAS Analytic Accounting | **design** | — | `analytic`, `account`, `project` (proposed) | [ANALYTIC_ACCOUNTING_DESIGN.md](../03-accounting/ANALYTIC_ACCOUNTING_DESIGN.md), [modules/asas_analytic_accounting.md](../modules/asas_analytic_accounting.md) |

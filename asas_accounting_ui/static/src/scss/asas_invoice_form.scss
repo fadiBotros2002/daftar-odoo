@@ -1,0 +1,117 @@
+/* F04-UI-3 — clearer draft save + denser lines (backend CSS only; no OWL) */
+/* Logical properties for Odoo RTL (ar) */
+
+.o_asas_simple_invoice {
+    text-align: start;
+
+    .o_asas_save_draft_btn {
+        font-weight: 700;
+        min-inline-size: 8.5rem;
+    }
+
+    .o_asas_draft_banner {
+        padding: 0.35rem 0.65rem;
+        margin-block-end: 0.5rem;
+        font-size: 0.9rem;
+        line-height: 1.35;
+    }
+
+    .o_form_sheet {
+        max-width: 960px;
+        margin-inline: auto;
+        padding-block: 0.85rem 1.1rem;
+    }
+
+    .o_asas_header_row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 0.5rem 1rem;
+        margin-block-end: 0.35rem;
+    }
+
+    .o_asas_doc_title {
+        flex: 1 1 14rem;
+        min-width: 12rem;
+
+        label {
+            font-weight: 600;
+            margin-block-end: 0.1rem;
+        }
+    }
+
+    .o_asas_doc_name {
+        font-size: 1.1rem;
+        font-weight: 600;
+    }
+
+    .o_asas_state_wrap {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    /* Clearer inputs on New / draft */
+    .o_asas_input_emphasis {
+        margin-block-end: 0.15rem;
+
+        .o_wrap_label,
+        .o_form_label {
+            font-weight: 700;
+        }
+
+        .o_input,
+        .o_field_widget input.o_input,
+        .o_field_many2one .o_input {
+            min-block-size: 2.15rem;
+            padding-block: 0.25rem;
+            padding-inline: 0.5rem;
+        }
+    }
+
+    .o_asas_invoice_lines {
+        margin-block: 0.15rem 0.35rem;
+    }
+
+    /* Reduce empty lines table height */
+    .o_asas_lines_list,
+    .o_asas_invoice_lines .o_list_renderer,
+    .o_asas_invoice_lines .o_list_table {
+        min-block-size: 0 !important;
+    }
+
+    .o_asas_invoice_lines .o_list_view .table-responsive {
+        min-block-size: 0;
+    }
+
+    .o_asas_invoice_lines .o_list_table tbody tr {
+        block-size: auto;
+    }
+
+    .o_asas_invoice_lines .o_list_renderer .o_list_table {
+        --o-list-row-height: 2.15rem;
+    }
+
+    .o_asas_invoice_lines .o_field_x2many_list_row_add,
+    .o_asas_invoice_lines .o_field_x2many_list_row_add a {
+        padding-block: 0.2rem;
+    }
+
+    .o_asas_totals {
+        margin-block-start: 0.35rem;
+        max-width: 22rem;
+        margin-inline-start: auto;
+
+        .o_asas_grand_total .o_field_widget,
+        .o_asas_grand_total {
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+    }
+}
+
+/* List view: keep start alignment under RTL */
+.o_asas_invoice_list {
+    text-align: start;
+}

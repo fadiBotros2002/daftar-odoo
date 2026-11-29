@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Root app menu (independent from native Accounting app) -->
+    <menuitem id="menu_asas_accounting_root"
+              name="ASAS Accounting"
+              sequence="45"
+              groups="account.group_account_invoice"/>
+
+    <menuitem id="menu_asas_accounting_customer_invoices"
+              name="فواتير العملاء"
+              parent="menu_asas_accounting_root"
+              action="action_asas_customer_invoice"
+              sequence="10"
+              groups="account.group_account_invoice"/>
+</odoo>

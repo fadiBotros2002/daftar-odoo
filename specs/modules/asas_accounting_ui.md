@@ -1,0 +1,47 @@
+# Module: asas_accounting_ui
+
+## A. Module Overview
+
+| Field | Value |
+|-------|--------|
+| Technical name | `asas_accounting_ui` |
+| Business purpose | Arabic simplified UI to create **draft** customer invoices on native `account.move` |
+| Current status | **in_progress** (DB **20.0.1.1.0**; code has F04-UI-3 **20.0.1.2.0** + Apps category **20.0.1.3.0**, not upgraded — ASAS post/pay not tested) |
+| Dependencies | `account` only (Community) |
+| Related modules | Native Accounting; Feature **F04** / sub-track **F04-UI-1**; WF-ACC-002 |
+| Related Feature IDs | F04 (parent). Does **not** renumber F00–F12. |
+
+## B. Business Scenarios
+
+- Actor: user with `account.group_account_invoice`
+- Goal: open **ASAS Accounting → فواتير العملاء**, create a draft `out_invoice`, save
+- Out of scope (this version): post, payment, bank reconciliation, OWL/JS
+
+## C. Technical Architecture
+
+- Models: **none new** — uses `account.move` / `account.move.line`
+- Views: new list + form (priority 99), bound only to ASAS action
+- Menus: independent root `ASAS Accounting`
+- No inherit of native primary form; no core patches; no Enterprise
+
+## D. Implemented Features
+
+| Feature | Status | Notes |
+|---------|--------|-------|
+| F04-UI-1 Draft customer invoice UI | draft create/save PASS; post/pay not tested | Owner: Test Company / 500 USD / tax 0 / draft |
+| F04-UI-2 Compact Arabic UX | upgraded + owner visual PASS | Owner 2026-11-29; `F04_UI2_UPGRADE.md` |
+| F04-UI-3 UX polish | code ready / not upgraded | `F04_UI3_REVIEW.md`; `special=save` + SCSS |
+
+## E. Change History
+
+| Date | Change | Why | Files |
+|------|--------|-----|-------|
+| 2026-11-29 | Scaffold module + ASAS menu + simplified draft form/list | First Build+Learn UI on Community `account.move` | `asas_accounting_ui/*` |
+| 2026-11-29 | Installed on `odoo_20` after backup `20261129_122543` | Owner-approved install; no sample invoice | `F04_UI1_INSTALL.md` |
+| 2026-11-29 | Owner open-UI PASS (New form fields visible) | Manual smoke on `:8069` | progress/control docs only |
+| 2026-11-29 | Owner draft create/save PASS (Test Company, 500 USD, tax 0, draft) | Manual test; UX still close to native Odoo — simplify gradually | progress/control docs only |
+| 2026-11-29 | F04-UI-2 compact form + SCSS (v20.0.1.1.0) — review only | Reduce empty space; clearer draft save; no OWL | `account_move_views.xml`, `asas_invoice_form.scss`, manifest |
+| 2026-11-29 | Upgraded module on `odoo_20` after backup `20261129_151259` | Owner-approved `-u`; data counts unchanged | `F04_UI2_UPGRADE.md` |
+| 2026-11-29 | Owner visual PASS for F04-UI-2; F04-UI-3 backlog recorded | Banner/layout/lines/totals OK; 500 USD draft kept | progress/control docs only |
+| 2026-11-29 | F04-UI-3 code v20.0.1.2.0 (review only) | Save-as-draft button; denser lines; shorter banner; RTL CSS | views + scss + manifest |
+| 2026-11-29 | Apps category `ASAS Custom Modules` (v20.0.1.3.0, review only) | Filter asas_* in Apps search panel; keep `application=True` | `__manifest__.py`, `APPS_CATEGORY_REVIEW.md` |

@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        F04-UI-3: clearer draft save + denser lines + shorter banner (XML/CSS only).
+        New views only — do NOT inherit/replace native account.move form/list.
+        Bound exclusively to action_asas_customer_invoice.
+    -->
+
+    <record id="view_asas_out_invoice_list" model="ir.ui.view">
+        <field name="name">asas.account.move.out.invoice.list</field>
+        <field name="model">account.move</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <list string="فواتير العملاء"
+                  decoration-info="state == 'draft'"
+                  decoration-muted="state == 'cancel'"
+                  create="1" delete="1"
+                  class="o_asas_invoice_list">
+                <field name="partner_id" string="العميل"/>
+                <field name="invoice_date" string="التاريخ"/>
+                <field name="name" string="الرقم"/>
+                <field name="currency_id" string="العملة" optional="show"/>
+                <field name="amount_total" string="الإجمالي" sum="الإجمالي"/>
+                <field name="amount_tax" string="الضريبة" sum="الضريبة" optional="hide"/>
+                <field name="state" string="الحالة" widget="badge"
+                          decoration-info="state == 'draft'"
+                          decoration-success="state == 'posted'"/>
+                <field name="move_type" column_invisible="1"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_asas_out_invoice_form" model="ir.ui.view">
+        <field name="name">asas.account.move.out.invoice.form</field>
+        <field name="model">account.move</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <form string="مسودة فاتورة عميل" class="o_asas_simple_invoice">
+                <!-- Technical fields required by account.move computes / constraints -->
+                <field name="move_type" invisible="1"/>
+                <field name="company_id" invisible="1"/>
+                <field name="journal_id" invisible="1"/>
+                <field name="commercial_partner_id" invisible="1"/>
+                <field name="country_code" invisible="1"/>
+                <field name="company_currency_id" invisible="1"/>
+                <field name="quick_edit_mode" invisible="1"/>
+                <field name="tax_country_id" invisible="1"/>
+                <field name="tax_calculation_rounding_method" invisible="1"/>
+
+                <!-- Native Odoo save — special="save" does not bypass form validation -->
+                <header>
+                    <button string="حفظ كمسودة"
+                            special="save"
+                            class="btn-primary o_asas_save_draft_btn"
+                            invisible="state != 'draft'"
+                            data-hotkey="s"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft" readonly="1"/>
+                </header>
+
+                <sheet>
+                    <div class="alert alert-info o_asas_draft_banner mb-2" role="status">
+                        <strong>مسودة</strong>
+                        — احفظ بالزر أعلاه. لا ترحيل من هنا.
+                    </div>
+
+                    <div class="o_asas_header_row mb-2">
+                        <div class="o_asas_doc_title">
+                            <label for="name" string="رقم المستند"/>
+                            <field name="name" readonly="1" nolabel="1" class="o_asas_doc_name"
+                                   placeholder="مسودة — الرقم بعد الترحيل لاحقاً"/>
+                        </div>
+                        <div class="o_asas_state_wrap">
+                            <field name="payment_state" string="الدفع" readonly="1" invisible="state == 'draft'"/>
+                        </div>
+                    </div>
+
+                    <group col="3" class="o_asas_meta_group o_asas_input_emphasis">
+                        <group colspan="1">
+                            <field name="partner_id"
+                                   string="العميل"
+                                   widget="res_partner_many2one"
+                                   context="{
+                                       'res_partner_search_mode': 'customer',
+                                       'default_is_company': True,
+                                   }"
+                                   options="{'no_quick_create': True}"
+                                   required="1"
+                                   readonly="state != 'draft'"
+                                   placeholder="اختر العميل"/>
+                        </group>
+                        <group colspan="1">
+                            <field name="invoice_date"
+                                   string="تاريخ الفاتورة"
+                                   required="1"
+                                   readonly="state != 'draft'"/>
+                        </group>
+                        <group colspan="1">
+                            <field name="currency_id"
+                                   string="العملة"
+                                   readonly="state != 'draft'"/>
+                        </group>
+                    </group>
+
+                    <separator string="بنود الخدمة / المنتج"/>
+                    <field name="invoice_line_ids"
+                           mode="list"
+                           class="o_asas_invoice_lines"
+                           readonly="state != 'draft'"
+                           context="{
+                               'default_move_type': 'out_invoice',
+                               'default_partner_id': partner_id,
+                               'from_invoice_tab': True,
+                           }">
+                        <list editable="bottom"
+                              string="البنود"
+                              class="o_asas_lines_list">
+                            <control>
+                                <create name="add_product_control" string="إضافة بند"/>
+                            </control>
+                            <field name="display_type" column_invisible="1"/>
+                            <field name="product_id" string="الخدمة / المنتج" placeholder="اختر خدمة أو منتج"/>
+                            <field name="name" string="الوصف" required="1" placeholder="وصف البند"/>
+                            <field name="quantity" string="الكمية"/>
+                            <field name="product_uom_id" string="الوحدة" optional="hide" groups="uom.group_uom"/>
+                            <field name="price_unit" string="السعر"/>
+                            <field name="tax_ids"
+                                   string="الضريبة"
+                                   widget="many2many_tags"
+                                   optional="show"
+                                   options="{'no_create': True}"/>
+                            <field name="price_subtotal" string="المجموع" readonly="1" sum="مجموع البنود"/>
+                            <field name="account_id" column_invisible="1"/>
+                            <field name="currency_id" column_invisible="1"/>
+                            <field name="company_id" column_invisible="1"/>
+                            <field name="partner_id" column_invisible="1"/>
+                        </list>
+                    </field>
+
+                    <group class="oe_subtotal_footer o_asas_totals" colspan="2">
+                        <field name="amount_untaxed" string="قبل الضريبة" readonly="1"/>
+                        <field name="amount_tax" string="الضريبة" readonly="1"/>
+                        <field name="amount_total" string="الإجمالي" class="oe_subtotal_footer_separator o_asas_grand_total" readonly="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_asas_customer_invoice" model="ir.actions.act_window">
+        <field name="name">فواتير العملاء</field>
+        <field name="res_model">account.move</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('move_type', '=', 'out_invoice')]</field>
+        <field name="context">{
+            'default_move_type': 'out_invoice',
+            'move_type': 'out_invoice',
+            'display_account_trust_warning': False,
+        }</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                أنشئ مسودة فاتورة عميل
+            </p>
+            <p>
+                استخدم زر <b>حفظ كمسودة</b>. الترحيل والدفع ليسا من هذه الواجهة حالياً.
+            </p>
+        </field>
+    </record>
+
+    <record id="action_asas_customer_invoice_view_list" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_asas_out_invoice_list"/>
+        <field name="act_window_id" ref="action_asas_customer_invoice"/>
+    </record>
+
+    <record id="action_asas_customer_invoice_view_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_asas_out_invoice_form"/>
+        <field name="act_window_id" ref="action_asas_customer_invoice"/>
+    </record>
+</odoo>

@@ -70,12 +70,20 @@
 
 ## F04 — Core AR/AP / treasury / documents SOP
 
-- **Status**: BLOCKED (DESIGNED)
-- **Last completed action**: Treasury + document archive designs
-- **Evidence**: `04-domains/BANK_RECONCILIATION_AND_TREASURY_DESIGN.md`, `04-domains/DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md`
-- **Open blockers**: F01/F02; TREAS-UX-1; KI-006
-- **Next action**: After predecessors — Community payment/statement pilot on UAT
-- **Date updated**: 2026-11-28
+- **Status**: BLOCKED (full scope); UI-1/UI-2 owner PASS; **F04-UI-3** code ready **`20.0.1.2.0`** — **not upgraded** on DB / not TESTED
+- **Last completed action**: F04-UI-3 code ready; also set Apps **`category = ASAS Custom Modules`** (manifest v**20.0.1.3.0**) for reusable `asas_*` filter — **no `-u` yet**
+- **Evidence**: `asas_accounting_ui/APPS_CATEGORY_REVIEW.md`, `F04_UI3_REVIEW.md`; manifest category change; prior UI-2 visual PASS
+- **Open blockers**: F01/F02 for full F04; upgrade awaits owner OK + backup; ASAS post/pay untested; TREAS-UX-1; KI-006
+- **Next action**: Owner reviews → approve backup + `-u asas_accounting_ui` → check Apps panel filter **ASAS Custom Modules** + UI-3; do not auto-advance
+- **Date updated**: 2026-11-29
+
+### F04-UI-3 backlog (addressed in code 20.0.1.2.0 — pending DB upgrade)
+
+1. Clear **«حفظ كمسودة»** — done in XML (`special=save`).
+2. Reduce empty lines table height — done in SCSS.
+3. Clearer New inputs — done (placeholders + input emphasis CSS).
+4. Shorter draft banner — done.
+5. Arabic/RTL consistency — done (logical CSS + `text-align: start`).
 
 ## F05 — Advances & prepayments
 

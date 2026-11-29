@@ -8,6 +8,69 @@ Format: newest first.
 
 ## 2026-11-29
 
+### Apps category — `ASAS Custom Modules` (code only)
+
+- **What**: Set `asas_accounting_ui` manifest `category` to **`ASAS Custom Modules`** (v20.0.1.3.0) so Apps search panel can filter ASAS modules; kept `application=True` after evaluation (root ASAS Accounting menu). Documented reuse for future `asas_*`. **No `-u` / no DB mutate.**
+- **Why**: Owner asked for a clear Apps category for custom ASAS modules.
+- **Affected files**: `asas_accounting_ui/__manifest__.py`, `APPS_CATEGORY_REVIEW.md`, control/progress docs
+- **Compatibility**: filesystem only until upgrade
+
+### F04-UI-3 — UX polish code ready (not DB-upgraded)
+
+- **What**: Bumped module to **20.0.1.2.0**: header button **حفظ كمسودة** via native `special=save`, shorter draft banner, denser empty lines table (CSS), clearer New field placeholders/emphasis, RTL/`text-align:start`. No OWL/JS. **Did not** run `-u` on `odoo_20`. Review: `F04_UI3_REVIEW.md`.
+- **Why**: Owner said «يلا» to start F04-UI-3 backlog after UI-2 visual PASS.
+- **Affected files**: `account_move_views.xml`, `asas_invoice_form.scss`, `__manifest__.py`, `F04_UI3_REVIEW.md`, control/progress docs
+- **Compatibility**: filesystem only until owner approves upgrade
+
+### F04-UI-2 — owner visual PASS + F04-UI-3 backlog (docs only)
+
+- **What**: Recorded owner confirmation that compact UI is visible (draft banner, field layout, lines, totals; 500 USD draft still present). Captured F04-UI-3 UX backlog; **no code**, **no module upgrade**, **no DB changes**, did not start UI-3.
+- **Why**: Owner completed visual check after upgrade.
+- **Affected files**: `PROJECT_CONTROL.md`, `FEATURE_PROGRESS.md`, `FEATURE_INDEX.md`, `modules/asas_accounting_ui.md`, `F04_UI2_UPGRADE.md`, `CHANGELOG.md`
+- **Compatibility**: documentation only
+
+### F04-UI-2 — upgraded `asas_accounting_ui` to 20.0.1.1.0 on `odoo_20`
+
+- **What**: Fresh paired backup `20261129_151259` PASS; `-u asas_accounting_ui` only; version **20.0.1.1.0**; existing draft invoice (500 USD) and 50 accounts unchanged; upgrade log no ERROR; SCSS still declared on `web.assets_backend`. Evidence `F04_UI2_UPGRADE.md`. **Did not** start F04-UI-3; no agent invoices.
+- **Why**: Owner approved applying compact UX to DEV DB.
+- **Affected files**: `F04_UI2_UPGRADE.md`, `PROJECT_CONTROL.md`, `FEATURE_PROGRESS.md`, module/registry/index docs; DB module metadata/views/assets declaration
+- **Compatibility**: `odoo_20` only
+
+### F04-UI-2 — compact draft invoice UX code (not DB-upgraded)
+
+- **What**: Bumped `asas_accounting_ui` to **20.0.1.1.0**: denser Arabic form (draft-save banner, customer/date/currency row, lines without notebook, clearer totals) + backend SCSS. No OWL/JS. **Did not** run `-u` / mutate `odoo_20`. Review: `F04_UI2_REVIEW.md`.
+- **Why**: Owner asked to simplify UX after successful draft save; keep native `account.move`.
+- **Affected files**: `asas_accounting_ui/views/account_move_views.xml`, `static/src/scss/asas_invoice_form.scss`, `__manifest__.py`, `F04_UI2_REVIEW.md`, control/progress docs
+- **Compatibility**: filesystem only until owner approves upgrade
+
+### F04-UI-1 — owner draft create/save PASS (docs only)
+
+- **What**: Recorded owner manual test on `odoo_20`: draft customer invoice saved via ASAS UI (Test Company, 500 USD, tax 0, state draft). ASAS post/pay **not** tested. UX note: still too close to native Odoo look — gradual simplification planned. No code/DB agent changes.
+- **Why**: Owner completed create/save smoke after open-UI PASS.
+- **Affected files**: `PROJECT_CONTROL.md`, `FEATURE_PROGRESS.md`, `FEATURE_INDEX.md`, `modules/asas_accounting_ui.md`, `F04_UI1_INSTALL.md`, `CHANGELOG.md`
+- **Compatibility**: documentation status only
+
+### F04-UI-1 — owner open-UI PASS (docs only)
+
+- **What**: Recorded owner manual smoke: ASAS Accounting → Customer Invoices → New shows simplified form fields. Create/save invoice still open. Planned gradual UX simplification after owner save test. No code/DB changes.
+- **Why**: Owner reported successful UI open on `localhost:8069` / `odoo_20`.
+- **Affected files**: `PROJECT_CONTROL.md`, `FEATURE_PROGRESS.md`, `FEATURE_INDEX.md`, `modules/asas_accounting_ui.md`, `F04_UI1_INSTALL.md`, `CHANGELOG.md`
+- **Compatibility**: documentation status only
+
+### F04-UI-1 — installed `asas_accounting_ui` on `odoo_20`
+
+- **What**: Paired backup `20261129_122543` (dump+filestore PASS); installed module **installed/20.0.1.0.0**; verified menus ASAS Accounting → customer invoices action (`out_invoice` domain); 0 moves/payments created; install log without ERROR. Evidence `F04_UI1_INSTALL.md`.
+- **Why**: Owner approved install step for Build+Learn UI; owner will create drafts in the UI.
+- **Affected files**: `F04_UI1_INSTALL.md`, `PROJECT_CONTROL.md`, `FEATURE_PROGRESS.md`, module/registry/index docs; DB metadata for module/menus only
+- **Compatibility**: `odoo_20` only; no learn-lab; no core edits
+
+### F04-UI-1 — scaffold `asas_accounting_ui` (code only, not installed)
+
+- **What**: Added Community module `asas_accounting_ui`: root menu **ASAS Accounting**, action/list/form for draft customer invoices on native `account.move` (`out_invoice`). No Python models; no core view inherit; no auto-post/payments; no Enterprise. Install/test deferred pending owner approval + backup.
+- **Why**: First Build+Learn UI layer for WF-ACC-002 without parallel invoice engine.
+- **Affected files**: `custom_addons/asas_accounting_ui/**`, `modules/asas_accounting_ui.md`, `MODULE_REGISTRY.md`, `FEATURE_INDEX.md`, `FEATURE_PROGRESS.md`, `PROJECT_CONTROL.md`, `CHANGELOG.md`, `NAVIGATION.md`
+- **Compatibility**: filesystem only — **`odoo_20` not mutated**; `odoo_asas_learn` unused
+
 ### Policy — primary DEV DB locked to `odoo_20` (docs only)
 
 - **What**: Official Build+Learn policy: develop on **`odoo_20`** only; keep but do not use `odoo_asas_learn`; no auto data copy from learn lab; backup before impactful DEV writes; owner UI tests on `:8069`. Updated `PROJECT_CONTROL.md`, `FEATURE_PROGRESS.md`, root/`custom_addons` `AGENTS.md`, `.cursor/rules/feature-execution.mdc`.
