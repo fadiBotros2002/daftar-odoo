@@ -70,11 +70,11 @@
 
 ## F04 — Core AR/AP / treasury / documents SOP
 
-- **Status**: BLOCKED (full scope); UI-1/UI-2 owner PASS; **UI-3 + Apps category** upgraded on **`odoo_20`** (`20.0.1.3.0`); **F04-UI-4** full-width modern RTL UI ready in code (`20.0.1.4.0`) and not DB-upgraded
-- **Last completed action**: Implemented **F04-UI-4** code-only refactor (XML + SCSS): full-width cards, modern title, clearer inputs, larger draft button, responsive layout; preserved native `account.move` and draft-only behavior (`special="save"`); no DB updates
+- **Status**: BLOCKED (full scope); UI-1/UI-2 owner PASS; **UI-3 + Apps category** upgraded on **`odoo_20`** (`20.0.1.3.0`); **F04-UI-4/4b/4c** full-width modern RTL UI + action-589 Kanban with denser layout ready in code (`20.0.1.6.0`) and not DB-upgraded
+- **Last completed action**: Implemented **F04-UI-4c** code-only visual density enhancement for `action-589`: responsive Kanban grid columns (`auto-fill minmax`) + full-width records to reduce empty space; no business logic changes and no DB updates
 - **Evidence**: `asas_accounting_ui/F04_UI4_REVIEW.md`; `asas_accounting_ui/views/account_move_views.xml`; `asas_accounting_ui/static/src/scss/asas_invoice_form.scss`; `asas_accounting_ui/__manifest__.py`
-- **Open blockers**: F01/F02 for full F04; UI-4 still awaiting `-u` + owner visual confirm; ASAS post/pay untested; TREAS-UX-1; KI-006
-- **Next action**: Owner approval → backup → `-u asas_accounting_ui` on `odoo_20` → owner visual test for UI-4 full-width flow; do not auto-advance
+- **Open blockers**: F01/F02 for full F04; UI-4/4b/4c still awaiting `-u` + owner visual confirm on `action-589`; ASAS post/pay untested; TREAS-UX-1; KI-006
+- **Next action**: Owner approval → backup → `-u asas_accounting_ui` on `odoo_20` → owner visual test for action-589 (denser Kanban/List) + full-width form; do not auto-advance
 - **Date updated**: 2026-11-29
 
 ### F04-UI-3 backlog (loaded on DB with 20.0.1.3.0 upgrade)

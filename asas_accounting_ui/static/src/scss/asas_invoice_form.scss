@@ -184,3 +184,96 @@
 .o_asas_invoice_list {
     text-align: start;
 }
+
+/* action-589 list/kanban visual polish */
+.o_asas_invoice_list {
+    .o_list_renderer .o_list_table {
+        --o-list-row-height: 2.35rem;
+    }
+
+    .o_list_table thead th {
+        background: #f7faff;
+        color: #1e3a8a;
+        font-weight: 700;
+    }
+}
+
+.o_asas_invoice_kanban {
+    direction: rtl;
+    text-align: start;
+
+    .o_kanban_renderer {
+        padding: 0.4rem;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+        gap: 0.75rem;
+        align-items: stretch;
+    }
+
+    .o_kanban_record {
+        margin: 0 !important;
+        width: 100% !important;
+        max-width: none !important;
+    }
+
+    .o_asas_kb_card {
+        border: 1px solid #dbe3f1;
+        border-radius: 0.8rem;
+        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+        padding: 0.8rem 0.9rem;
+        background: #fff;
+    }
+
+    .o_asas_kb_head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 0.5rem;
+        margin-block-end: 0.55rem;
+    }
+
+    .o_asas_kb_doc {
+        color: #0f172a;
+        font-size: 0.96rem;
+    }
+
+    .o_asas_kb_label {
+        color: #334155;
+        font-weight: 600;
+    }
+
+    .o_asas_kb_partner {
+        margin-block-end: 0.4rem;
+    }
+
+    .o_asas_kb_meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem 1rem;
+        margin-block-end: 0.45rem;
+        color: #1f2937;
+        font-size: 0.9rem;
+    }
+
+    .o_asas_kb_total {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-top: 1px dashed #d8e2f0;
+        padding-top: 0.45rem;
+        color: #0f172a;
+    }
+
+    @media (max-width: 992px) {
+        .o_kanban_renderer {
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        }
+    }
+
+    @media (max-width: 640px) {
+        .o_kanban_renderer {
+            grid-template-columns: 1fr;
+            gap: 0.55rem;
+        }
+    }
+}

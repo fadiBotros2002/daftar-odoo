@@ -15,6 +15,20 @@ Format: newest first.
 - **Affected files**: `asas_accounting_ui/views/account_move_views.xml`, `asas_accounting_ui/static/src/scss/asas_invoice_form.scss`, `asas_accounting_ui/__manifest__.py`, `asas_accounting_ui/F04_UI4_REVIEW.md`, control/progress/module docs
 - **Compatibility**: filesystem only until owner approves `-u asas_accounting_ui`; no accounting data mutations
 
+### F04-UI-4b — `action-589` visual upgrade (code only)
+
+- **What**: Added modern customer-invoice **Kanban** view for action `589` and made it first in `view_mode` (`kanban,list,form`), with additional list styling polish; module bumped to **20.0.1.5.0**. No accounting logic changes.
+- **Why**: Owner requested better look for `http://localhost:8069/odoo/action-589`.
+- **Affected files**: `asas_accounting_ui/views/account_move_views.xml`, `asas_accounting_ui/static/src/scss/asas_invoice_form.scss`, `asas_accounting_ui/__manifest__.py`, `asas_accounting_ui/F04_UI4_REVIEW.md`, control/progress/module docs
+- **Compatibility**: filesystem only until owner approves `-u asas_accounting_ui`; no invoice/payment mutations
+
+### F04-UI-4c — `action-589` denser Kanban layout (code only)
+
+- **What**: Improved Kanban density to reduce empty page space: responsive grid columns via `auto-fill minmax`, full-width record cards, and mobile breakpoints. Module bumped to **20.0.1.6.0**.
+- **Why**: Owner asked for better visual fill after previewing `action-589`.
+- **Affected files**: `asas_accounting_ui/static/src/scss/asas_invoice_form.scss`, `asas_accounting_ui/__manifest__.py`, `asas_accounting_ui/F04_UI4_REVIEW.md`, control/progress/module docs
+- **Compatibility**: filesystem only until owner approves `-u asas_accounting_ui`; no accounting logic/data changes
+
 ### Apps category — `ASAS Custom Modules` upgraded on `odoo_20`
 
 - **What**: Fresh paired backup `20261129_153558` PASS; `-u asas_accounting_ui` only (exit 0); created/linked `ir.module.category` **ASAS Custom Modules** (id=87); module `category_id=87`, version **20.0.1.3.0**; invoice/payment/account counts unchanged. Evidence `F04_APPS_CATEGORY_UPGRADE.md`.

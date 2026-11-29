@@ -2,7 +2,7 @@
 
 **Status:** code ready only — no `-u` yet on `odoo_20`  
 **Module:** `asas_accounting_ui`  
-**Version in code:** `20.0.1.4.0`
+**Version in code:** `20.0.1.6.0`
 
 ---
 
@@ -37,16 +37,18 @@ Move from a centered paper-like form to a modern full-width RTL layout with clea
   - Added explicit modern title/subtitle area
   - Preserved required hidden technical fields
   - Preserved invoice lines and totals fields
+  - Added modern **Kanban** view for customer invoices (action `589`) and made it the first view
 
 - `static/src/scss/asas_invoice_form.scss`
   - Full-width sheet styles
   - Card styling, spacing, stronger input visibility
   - Larger draft button
   - RTL-friendly logical layout and responsive behavior
+  - UI-4c: denser responsive Kanban grid to reduce empty screen space
 
 - `__manifest__.py`
-  - Version bump to `20.0.1.4.0`
-  - Description updated for UI-4
+  - Version bump to `20.0.1.6.0`
+  - Description updated for UI-4/4b/4c
 
 ---
 
