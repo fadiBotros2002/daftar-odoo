@@ -8,6 +8,13 @@ Format: newest first.
 
 ## 2026-11-29
 
+### Apps category — `ASAS Custom Modules` upgraded on `odoo_20`
+
+- **What**: Fresh paired backup `20261129_153558` PASS; `-u asas_accounting_ui` only (exit 0); created/linked `ir.module.category` **ASAS Custom Modules** (id=87); module `category_id=87`, version **20.0.1.3.0**; invoice/payment/account counts unchanged. Evidence `F04_APPS_CATEGORY_UPGRADE.md`.
+- **Why**: Owner approved completing Apps category organization on DEV DB.
+- **Affected files**: DB module metadata only (no invoice edits); control/progress/`CHANGELOG`; `05-infrastructure/F04_APPS_CATEGORY_UPGRADE.md`
+- **Compatibility**: reusable category string for future `asas_*`; UI-3 views also loaded with this upgrade
+
 ### Apps category — `ASAS Custom Modules` (code only)
 
 - **What**: Set `asas_accounting_ui` manifest `category` to **`ASAS Custom Modules`** (v20.0.1.3.0) so Apps search panel can filter ASAS modules; kept `application=True` after evaluation (root ASAS Accounting menu). Documented reuse for future `asas_*`. **No `-u` / no DB mutate.**

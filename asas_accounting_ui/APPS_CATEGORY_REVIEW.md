@@ -1,8 +1,9 @@
 # مراجعة — تصنيف Apps: ASAS Custom Modules
 
-**Status:** تعديل كود فقط — **لم يُحدَّث** على `odoo_20`.  
-**Version in code:** **20.0.1.3.0**  
-**Module:** `asas_accounting_ui`
+**Status:** **مُحدَّث على `odoo_20`** (2026-11-29) — category id=87.  
+**Version:** **20.0.1.3.0**  
+**Module:** `asas_accounting_ui`  
+**Evidence:** `specs/05-infrastructure/F04_APPS_CATEGORY_UPGRADE.md`
 
 ---
 
@@ -48,7 +49,6 @@
 
 - لا تعديل على موديولات Odoo الأصلية  
 - لا موديولات وهمية  
-- لا `-u` على `odoo_20` قبل موافقتك  
-- لا فواتير / بيانات محاسبية  
+- لا فواتير / بيانات محاسبية أثناء التحديث  
 
-بعد الموافقة: backup ثم `-u asas_accounting_ui` (ويمكن Apps → Update Apps List) لظهور التصنيف في اللوحة.
+تم: backup `20261129_153558` + `-u asas_accounting_ui` — التصنيف ظاهر في `ir.module.category`.

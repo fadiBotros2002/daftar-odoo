@@ -64,6 +64,7 @@ specs/
 - [F04_UI1_INSTALL.md](05-infrastructure/F04_UI1_INSTALL.md) — دليل تثبيت على `odoo_20` (2026-11-29)
 - [`asas_accounting_ui/F04_UI2_REVIEW.md`](../../asas_accounting_ui/F04_UI2_REVIEW.md) — مراجعة كود تبسيط UX
 - [F04_UI2_UPGRADE.md](05-infrastructure/F04_UI2_UPGRADE.md) — تحديث 20.0.1.1.0 على `odoo_20` (2026-11-29)
+- [F04_APPS_CATEGORY_UPGRADE.md](05-infrastructure/F04_APPS_CATEGORY_UPGRADE.md) — تصنيف Apps ASAS Custom Modules على `odoo_20` (2026-11-29)
 - [`asas_accounting_ui/F04_UI3_REVIEW.md`](../../asas_accounting_ui/F04_UI3_REVIEW.md) — مراجعة كود UI-3 (قبل `-u`)
 
 ## 4. قرارات — `02-decisions/`

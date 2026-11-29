@@ -70,16 +70,16 @@
 
 ## F04 — Core AR/AP / treasury / documents SOP
 
-- **Status**: BLOCKED (full scope); UI-1/UI-2 owner PASS; **F04-UI-3** code ready **`20.0.1.2.0`** — **not upgraded** on DB / not TESTED
-- **Last completed action**: F04-UI-3 code ready; also set Apps **`category = ASAS Custom Modules`** (manifest v**20.0.1.3.0**) for reusable `asas_*` filter — **no `-u` yet**
-- **Evidence**: `asas_accounting_ui/APPS_CATEGORY_REVIEW.md`, `F04_UI3_REVIEW.md`; manifest category change; prior UI-2 visual PASS
-- **Open blockers**: F01/F02 for full F04; upgrade awaits owner OK + backup; ASAS post/pay untested; TREAS-UX-1; KI-006
-- **Next action**: Owner reviews → approve backup + `-u asas_accounting_ui` → check Apps panel filter **ASAS Custom Modules** + UI-3; do not auto-advance
+- **Status**: BLOCKED (full scope); UI-1/UI-2 owner PASS; **UI-3 + Apps category** upgraded on **`odoo_20`** (`20.0.1.3.0`) — technical verify **PASS**; owner Apps/UI visual confirm pending
+- **Last completed action**: Paired backup **`20261129_153558`** PASS; `-u asas_accounting_ui` only (exit 0); `ir.module.category` **ASAS Custom Modules** id=**87**; module `category_id=87`; invoice data unchanged (1 draft 500 USD; 0 payments; 50 accounts)
+- **Evidence**: `05-infrastructure/F04_APPS_CATEGORY_UPGRADE.md`; `backups/dev/20261129_153558/` (`PAIR_MANIFEST.txt`, `upgrade_asas_accounting_ui.log`, `post_upgrade_verify.txt`); `asas_accounting_ui/APPS_CATEGORY_REVIEW.md`
+- **Open blockers**: F01/F02 for full F04; owner visual confirm of Apps filter + UI-3; ASAS post/pay untested; TREAS-UX-1; KI-006
+- **Next action**: Owner opens Apps → category **ASAS Custom Modules** → opens ASAS Accounting UI form and confirms UI-3; do not auto-advance
 - **Date updated**: 2026-11-29
 
-### F04-UI-3 backlog (addressed in code 20.0.1.2.0 — pending DB upgrade)
+### F04-UI-3 backlog (loaded on DB with 20.0.1.3.0 upgrade)
 
-1. Clear **«حفظ كمسودة»** — done in XML (`special=save`).
+1. Clear **«حفظ كمسودة»** — done in XML (`special=save`); present in DB view.
 2. Reduce empty lines table height — done in SCSS.
 3. Clearer New inputs — done (placeholders + input emphasis CSS).
 4. Shorter draft banner — done.
