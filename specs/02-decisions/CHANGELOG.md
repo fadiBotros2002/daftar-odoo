@@ -8,6 +8,13 @@ Format: newest first.
 
 ## 2026-11-29
 
+### F04-UI-5 — customer invoice list/kanban usability polish (code only)
+
+- **What**: Implemented UI-only improvements for customer invoices (`action-589`) and bumped module to **20.0.1.7.0**: stronger RTL kanban ordering, responsive card fill behavior, clearer customer name/amount/date/state presentation, control-panel search/actions styling, and disabled confusing Kanban quick-create via `quick_create="0"` while keeping New (`create="1"`). No OWL/JS and no accounting logic changes.
+- **Why**: Owner requested practical readability and navigation improvements without touching Odoo core or invoice engine.
+- **Affected files**: `asas_accounting_ui/views/account_move_views.xml`, `asas_accounting_ui/static/src/scss/asas_invoice_form.scss`, `asas_accounting_ui/__manifest__.py`, `asas_accounting_ui/F04_UI5_REVIEW.md`, control/progress/module docs
+- **Compatibility**: filesystem only until owner approves backup + `-u asas_accounting_ui` on `odoo_20`; no invoice/payment mutations
+
 ### F04-UI-4 — Modern Full-Width ASAS Invoice UI (code only)
 
 - **What**: Implemented modern full-width RTL invoice draft layout on native `account.move` (module **20.0.1.4.0**): clear page title, customer card, invoice-details card, lines card, financial-summary card, larger **حفظ كمسودة** button, stronger input visibility, responsive behavior. XML + SCSS only; no OWL; no DB upgrade.

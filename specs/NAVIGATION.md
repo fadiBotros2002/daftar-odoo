@@ -67,6 +67,7 @@ specs/
 - [F04_APPS_CATEGORY_UPGRADE.md](05-infrastructure/F04_APPS_CATEGORY_UPGRADE.md) — تصنيف Apps ASAS Custom Modules على `odoo_20` (2026-11-29)
 - [`asas_accounting_ui/F04_UI3_REVIEW.md`](../../asas_accounting_ui/F04_UI3_REVIEW.md) — مراجعة كود UI-3 (قبل `-u`)
 - [`asas_accounting_ui/F04_UI4_REVIEW.md`](../../asas_accounting_ui/F04_UI4_REVIEW.md) — مراجعة كود UI-4 Full-Width حديث (قبل `-u`)
+- [`asas_accounting_ui/F04_UI5_REVIEW.md`](../../asas_accounting_ui/F04_UI5_REVIEW.md) — مراجعة كود UI-5 (RTL/Responsive وتحسين القائمة/البطاقات) قبل `-u`
 
 ## 4. قرارات — `02-decisions/`
 

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <!--
-        F04-UI-3: clearer draft save + denser lines + shorter banner (XML/CSS only).
+        F04-UI-5: customer invoice list/kanban usability polish (XML/CSS only).
         New views only — do NOT inherit/replace native account.move form/list.
         Bound exclusively to action_asas_customer_invoice.
     -->
@@ -38,7 +38,8 @@
         <field name="arch" type="xml">
             <kanban class="o_asas_invoice_kanban"
                     default_group_by="state"
-                    create="1">
+                    create="1"
+                    quick_create="0">
                 <field name="name"/>
                 <field name="partner_id"/>
                 <field name="invoice_date"/>
@@ -58,9 +59,9 @@
                                     <field name="state" widget="badge"/>
                                 </div>
                             </div>
-                            <div class="o_asas_kb_partner">
+                            <div class="o_asas_kb_partner" t-att-title="record.partner_id.value">
                                 <span class="o_asas_kb_label">العميل:</span>
-                                <field name="partner_id"/>
+                                <span class="o_asas_kb_partner_name"><field name="partner_id"/></span>
                             </div>
                             <div class="o_asas_kb_meta">
                                 <span><span class="o_asas_kb_label">التاريخ:</span> <field name="invoice_date"/></span>
@@ -68,7 +69,7 @@
                             </div>
                             <div class="o_asas_kb_total">
                                 <span class="o_asas_kb_label">الإجمالي:</span>
-                                <strong><field name="amount_total"/></strong>
+                                <strong class="o_asas_kb_amount"><field name="amount_total"/></strong>
                             </div>
                         </div>
                     </t>

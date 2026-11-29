@@ -202,12 +202,35 @@
     direction: rtl;
     text-align: start;
 
+    .o_control_panel {
+        .o_cp_searchview {
+            min-inline-size: min(100%, 28rem);
+            border: 1px solid #bfdbfe;
+            border-radius: 0.7rem;
+            background: #fff;
+        }
+
+        .o_searchview_input {
+            min-block-size: 2.3rem;
+        }
+
+        .o_cp_action_menus .btn,
+        .o_cp_switch_buttons .btn,
+        .o-kanban-button-new,
+        .o_list_button_add {
+            border-radius: 0.6rem;
+            min-block-size: 2.2rem;
+            font-weight: 600;
+        }
+    }
+
     .o_kanban_renderer {
         padding: 0.4rem;
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
         gap: 0.75rem;
         align-items: stretch;
+        direction: rtl;
     }
 
     .o_kanban_record {
@@ -235,6 +258,7 @@
     .o_asas_kb_doc {
         color: #0f172a;
         font-size: 0.96rem;
+        line-height: 1.3;
     }
 
     .o_asas_kb_label {
@@ -244,6 +268,17 @@
 
     .o_asas_kb_partner {
         margin-block-end: 0.4rem;
+        display: grid;
+        gap: 0.15rem;
+    }
+
+    .o_asas_kb_partner_name {
+        font-weight: 700;
+        color: #0f172a;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        max-inline-size: 100%;
     }
 
     .o_asas_kb_meta {
@@ -264,6 +299,11 @@
         color: #0f172a;
     }
 
+    .o_asas_kb_amount {
+        font-size: 1.05rem;
+        color: #111827;
+    }
+
     @media (max-width: 992px) {
         .o_kanban_renderer {
             grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -274,6 +314,10 @@
         .o_kanban_renderer {
             grid-template-columns: 1fr;
             gap: 0.55rem;
+        }
+
+        .o_control_panel .o_cp_searchview {
+            min-inline-size: 100%;
         }
     }
 }
