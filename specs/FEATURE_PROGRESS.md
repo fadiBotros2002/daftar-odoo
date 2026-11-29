@@ -10,6 +10,12 @@
 - `IMPLEMENTED` / `TESTED` require evidence paths (PR, commit, test log, screenshot note — no secrets).  
 - Do not invent finance/legal **APPROVED**.
 
+**DEV database policy (locked 2026-11-29)**  
+- Primary development DB: **`odoo_20`** only (Build + Learn; owner UI tests on `localhost:8069`).  
+- **`odoo_asas_learn`**: do **not** use again; do **not** delete for now (archived lab).  
+- Do **not** auto-copy learn pilot data into `odoo_20`.  
+- Before impactful writes to `odoo_20`: restorable backup (e.g. `scripts/backup-odoo.*`), explain step first, one small step, then stop.
+
 ---
 
 ## Template (copy when starting a feature)
@@ -28,21 +34,21 @@
 
 ## F00 — Infrastructure, environments, backup & DR
 
-- **Status**: TESTED (local DEV scope complete; not production-approved)
-- **Last completed action**: Filestore pair copy 147=147 + 5/5 attachment samples; `scripts/backup-odoo.*` run OK; completion report written
-- **Evidence**: `F00_COMPLETION.md`, `F00_BACKUP_DRILL.md`, `F00_ENV_VERIFICATION.md`, `F00_DEV_LAUNCH_SOP.md`, `scripts/start-odoo.*`, `scripts/backup-odoo.*`, `config/odoo.conf.example`, `backups/f00_drill/20261128_161903/`, `backups/dev/20261128_163328/`
+- **Status**: TESTED (local DEV)
+- **Last completed action**: **Policy lock** — primary DEV DB is **`odoo_20`**; `odoo_asas_learn` archived (keep, do not use); docs/AGENTS/Cursor rules updated (docs-only; no DB mutation this step)
+- **Evidence**: `../PROJECT_CONTROL.md` (DEV DB section), root `AGENTS.md`, `.cursor/rules/feature-execution.mdc`; prior lab `F00_BUILD_LEARN_LAB.md` (historical)
 - **Open blockers (GO only)**: INFRA-HOST-1, INFRA-RPO-1, INFRA-RTO-1, INFRA-OFFSITE-1 — deferred to production prep
-- **Next action**: None for F00 DEV; owner may delete scratch DBs; next feature F01 when CoA approved
-- **Date updated**: 2026-11-28
+- **Next action**: Use `scripts/backup-odoo.*` before impactful `odoo_20` changes; optional later cleanup of scratch DBs only with owner OK
+- **Date updated**: 2026-11-29
 
 ## F01 — CoA, journals, USD/SYP & tax
 
-- **Status**: BLOCKED (DESIGNED)
-- **Last completed action**: CoA + tax architecture designs; liquidity SQL QA
-- **Evidence**: `03-accounting/CHART_OF_ACCOUNTS_DESIGN.md`, `03-accounting/SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md`
-- **Open blockers**: KI-015, GATE-TAX-LEGAL-1, KI-010
-- **Next action**: Finance/legal review; no rate invention
-- **Date updated**: 2026-11-28
+- **Status**: IN_PROGRESS (Build+Learn continues on **`odoo_20`**)
+- **Last completed action**: Docs-only policy switch — stop using `odoo_asas_learn` for new work; prior learn invoice/payment evidence remains historical and must **not** be auto-migrated
+- **Evidence (historical lab, do not copy)**: `F01_LEARN_FIRST_PAYMENT.md`, `F01_LEARN_FIRST_INVOICE.md`, `F01_LEARN_BNK1_CUSTOMER.md`, `F01_LEARN_INSPECT.md`
+- **Open blockers**: GATE-TAX-LEGAL-1 (no invented rates); next config/pilot steps must be re-done or re-decided on `odoo_20` with backup-first
+- **Next action**: Owner-approved small F01 step on **`odoo_20`** after backup + Arabic explain; owner UI verify on `:8069`; do not auto-advance
+- **Date updated**: 2026-11-29
 
 ## F02 — Security
 

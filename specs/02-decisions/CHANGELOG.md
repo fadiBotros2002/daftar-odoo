@@ -6,6 +6,57 @@ Format: newest first.
 
 ---
 
+## 2026-11-29
+
+### Policy — primary DEV DB locked to `odoo_20` (docs only)
+
+- **What**: Official Build+Learn policy: develop on **`odoo_20`** only; keep but do not use `odoo_asas_learn`; no auto data copy from learn lab; backup before impactful DEV writes; owner UI tests on `:8069`. Updated `PROJECT_CONTROL.md`, `FEATURE_PROGRESS.md`, root/`custom_addons` `AGENTS.md`, `.cursor/rules/feature-execution.mdc`.
+- **Why**: Owner formal change of development database strategy.
+- **Affected files**: `PROJECT_CONTROL.md`, `FEATURE_PROGRESS.md`, `AGENTS.md`, `custom_addons/AGENTS.md`, `feature-execution.mdc`, `CHANGELOG.md`
+- **Compatibility**: documentation only — **no DB create/drop/mutate**, learn DB not deleted
+
+### F01 Build+Learn — first inbound payment 100 USD (no bank rec)
+
+- **What**: On `odoo_asas_learn` only: paid existing **INV/2026/00001** via BNK1 Manual inbound → **PBNK1/2026/00001**; lines Dr **101403** / Cr **121000**; `payment_state` **not_paid→paid**; Community fallback confirmed (PML NULL). No bank statement/reconciliation. **`odoo_20` untouched.**
+- **Why**: Complete customer-side settlement of the learn invoice before bank matching.
+- **Affected files**: `F01_LEARN_FIRST_PAYMENT.md`, `PROJECT_CONTROL.md`, `FEATURE_PROGRESS.md`, `NAVIGATION.md`, `CHANGELOG.md`; evidence `backups/f01_learn_payment/20261129/`
+- **Compatibility**: learn DB only
+
+### F01 Build+Learn — first untaxed customer invoice 100 USD
+
+- **What**: On `odoo_asas_learn` only: created service **Consulting Service** (income **400000**, no taxes); draft then posted **INV/2026/00001** for **ASAS Test Customer** via journal **INV**; lines Dr 121000 / Cr 400000; balanced; `payment_state=not_paid`; no payments. **`odoo_20` still 0 moves.**
+- **Why**: Owner Build+Learn first accounting cycle (invoice only, stop before payment).
+- **Affected files**: `F01_LEARN_FIRST_INVOICE.md`, `PROJECT_CONTROL.md`, `FEATURE_PROGRESS.md`, `NAVIGATION.md`, `CHANGELOG.md`; evidence `backups/f01_learn_invoice/20261129/`
+- **Compatibility**: learn DB only
+
+### F01 Build+Learn — BNK1 outstanding fallback + test customer
+
+- **What**: On `odoo_asas_learn` only: verified Odoo 20 Community uses chart xmlids **101403/101404** when BNK1 `payment_account_id` is NULL (`_get_invoice_in_payment_state()==paid`); left PML unchanged; created **ASAS Test Customer** with receivable **121000**. No invoices/moves/payments/taxes. `odoo_20` untouched.
+- **Why**: Owner asked to validate outstanding wiring before inventing config, then add the minimum partner for a later USD cycle.
+- **Affected files**: `F01_LEARN_BNK1_CUSTOMER.md`, `PROJECT_CONTROL.md`, `FEATURE_PROGRESS.md`, `NAVIGATION.md`, `CHANGELOG.md`; evidence under `backups/f01_learn_bnk1/20261129/`
+- **Compatibility**: learn DB only; reversible by archiving/deleting the test partner
+
+### F01 Build+Learn — read-only inspect on `odoo_asas_learn`
+
+- **What**: Inspected company/currency/journals/50 accounts/taxes/partners on learn DB only; wrote `F01_LEARN_INSPECT.md` with Account vs Journal vs Entry explainer and minimum gaps for first USD untaxed cycle. **No creates, no moves, no tax changes, `odoo_20` untouched.**
+- **Why**: Owner started F01 Build+Learn; understand current Odoo state before changing anything.
+- **Affected files**: `F01_LEARN_INSPECT.md`, `PROJECT_CONTROL.md`, `FEATURE_PROGRESS.md`, `FEATURE_INDEX.md`, `NAVIGATION.md`, `CHANGELOG.md`; raw SQL under `backups/f01_learn_inspect/20261129/`
+- **Compatibility**: documentation + read-only QA
+
+### F00 Build+Learn — scratch lab DB `odoo_asas_learn`
+
+- **What**: One small F00 learning step: read-only `pg_dump` of `odoo_20` → create/restore **`odoo_asas_learn`**; verified 684 modules / 50 accounts / USD; local `odoo20_asas_learn.conf`. Evidence `F00_BUILD_LEARN_LAB.md`. **`odoo_20` not mutated.**
+- **Why**: Owner chose Build+Learn; need a safe playground separate from live DEV DB before accounting config.
+- **Affected files**: `F00_BUILD_LEARN_LAB.md`, `PROJECT_CONTROL.md`, `FEATURE_PROGRESS.md`, `NAVIGATION.md`, `CHANGELOG.md`; local (gitignored-ish) dump under `backups/f00_learn/`, `odoo20_asas_learn.conf`
+- **Compatibility**: reversible via `DROP DATABASE odoo_asas_learn`
+
+### F01 first step — KI-010 company currency verified (read-only)
+
+- **What**: Started **F01** with the only safe technical step: confirmed `odoo_20` company currency is **USD** (ASAS Ventures); SYP currency active; **0** FX rate rows; still 50 accounts / 0 moves. Evidence `F01_CURRENCY_VERIFY.md`. **Did not mutate `odoo_20`.** CoA/tax remain **BLOCKED** (KI-015 / ADR-012 / GATE-TAX-LEGAL-1).
+- **Why**: Owner asked to proceed on F01; currency verify unlocks the ADR-008 runtime gate without inventing rates or approving CoA.
+- **Affected files**: `F01_CURRENCY_VERIFY.md`, `PROJECT_CONTROL.md`, `FEATURE_PROGRESS.md`, `FEATURE_INDEX.md`, `DECISION_AND_BLOCKER_REGISTER.md`, `NAVIGATION.md`, `CHANGELOG.md`
+- **Compatibility**: documentation + read-only QA only
+
 ## 2026-11-28
 
 ### F00 DEV completion — filestore pair + backup script (TESTED)

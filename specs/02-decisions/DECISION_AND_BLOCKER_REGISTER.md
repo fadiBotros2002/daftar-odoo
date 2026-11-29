@@ -54,7 +54,7 @@
 | ADR-005 | Reuse Community engine; no Enterprise | accepted | |
 | ADR-006 | Custom accounting module set | accepted (amended ADR-010) | No `asas_account_base` dependency |
 | ADR-007 | Do not globally imply `group_account_user` | accepted | |
-| ADR-008 | Company currency USD; SYP transactions | accepted | Runtime still UNVERIFIED (KI-010) |
+| ADR-008 | Company currency USD; SYP transactions | accepted | Runtime currency **verified USD** 2026-11-29 (KI-010); FX rates still empty |
 | ADR-009 | Flexible analytic departments & projects | accepted (design) | Module not coded |
 | ADR-010 | Do not restore `asas_account_base` | accepted | Permanent |
 
@@ -129,7 +129,7 @@
 | Stable ID | Description | Options | Working recommendation | Owner | Class | Risk | Blocks | Approval |
 |-----------|-------------|---------|------------------------|-------|-------|------|--------|----------|
 | ADR-008 | USD books + SYP txns | — | Accepted policy | Finance | FINANCE | — | — | accepted |
-| KI-010 | Runtime company currency on `odoo_20` | Verify USD / correct | Verify before posting pilot | Technical | TECH | High if wrong | P0 / P4 | open (UNVERIFIED) |
+| KI-010 | Runtime company currency on `odoo_20` | Verify USD / correct | Verify before posting pilot | Technical | TECH | High if wrong | P0 / P4 | **verified 2026-11-29** — USD (`F01_CURRENCY_VERIFY.md`); FX rates still empty |
 | W-FX-1 | Analytic on FX gain/loss | Blank / Admin-Shared / project | Blank or Admin/Shared — **not** project | Finance | FINANCE | Medium — costing distortion | P4 | proposed |
 | SEC-FX-1 | FX rate change approval | Manager+SOP / dual approve | Manager + chatter | Finance | FINANCE | Medium | P2 / P4 | proposed |
 | BUD-FX-1 | Budget entry rate | Entry date / period avg | Open | Finance | FINANCE | Medium | P9 | open |
@@ -408,7 +408,7 @@
 6. **FA-LIFE-1 / FA-TAX-1** — Asset lives & tax depreciation.  
 7. **RPT-CF-*** / **RPT-CLOSE-1** — Cash flow & equity close procedures.  
 8. **SEC-THRESH-1 / SEC-AUDIT-1** — Approval thresholds & audit legal weight.  
-9. **KI-010** — Runtime USD company currency UNVERIFIED.  
+9. **KI-010** — Runtime USD company currency **verified 2026-11-29**; SYP rate table still empty before multi-currency posting.  
 10. **KI-012 / D8 / KI-019** — Project/stock/HR apps uninstalled on `odoo_20`.  
 11. **ADR-020 / MIG-*** — Opening balances cutover date, YTD P&L treatment, AR/AP counterpart, and inventory GL source undecided; production migration blocked until signed.  
 12. **ADR-024 / DOC-BK-1 / INFRA-*** — Infrastructure & backup designed but not implemented; RPO/RTO/host/residency/Python ≥3.12 and paired restore drills open; **not** production-ready.
@@ -471,7 +471,7 @@ Legend used for Phase 1 **design-phase closure** (distinct from FINANCE/LEGAL/TE
 
 | IDs | Notes |
 |-----|-------|
-| KI-010 | Verify company currency USD on `odoo_20` |
+| KI-010 | ~~Verify company currency USD~~ → **done 2026-11-29** (USD); rates config still open before SYP posting |
 | KI-005, SEC-MOD-1, ADR-019 | Accountant access path / thin security module |
 | INFRA-PY-1, KI-028 (runtime) | Python ≥3.12 on UAT/PROD |
 | KI-001, KI-008 | Env addons_path / collation on new DBs |

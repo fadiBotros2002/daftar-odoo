@@ -60,9 +60,9 @@ Never mark `IMPLEMENTED` without code/config evidence and tests.
 | **Supporting** | [SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md](03-accounting/SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md), [BUSINESS_WORKFLOWS.md](01-overview/BUSINESS_WORKFLOWS.md), [ACCOUNTING_CORE_AUDIT.md](03-accounting/ACCOUNTING_CORE_AUDIT.md), [ACCOUNTING_FEATURE_MATRIX.md](03-accounting/ACCOUNTING_FEATURE_MATRIX.md) |
 | **Modules** | Native `account`; packaging per C-PACK-1 (**never** `asas_account_base`) |
 | **Dependencies** | F00 recommended first |
-| **Open decisions** | ADR-012, C-*, KI-015, KI-010, GATE-TAX-LEGAL-1, C-TAX-*, TAX-*, KI-004, KI-025 |
-| **Tests** | Currency verify; CoA mapping QA; T-TAX-* when rates approved |
-| **Readiness** | **BLOCKED** (finance/legal approval); watermarked pilot only with explicit owner permission |
+| **Open decisions** | ADR-012, C-*, KI-015, GATE-TAX-LEGAL-1, C-TAX-*, TAX-*, KI-004, KI-025 (**KI-010 verified 2026-11-29** — company currency USD) |
+| **Tests** | Currency verify (**PASS**); CoA mapping QA; T-TAX-* when rates approved |
+| **Readiness** | **IN_PROGRESS** — continue on primary DEV **`odoo_20`** (Build+Learn); `odoo_asas_learn` archived lab only; tax rates still gated |
 | **ADR** | ADR-012, ADR-021, ADR-008 |
 
 **Liquidity authority:** 101401 Bank · 101402 Suspense · 101403 OR · 101404 OP · 101701 Transit.

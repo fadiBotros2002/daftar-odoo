@@ -10,3 +10,10 @@ This directory is the custom addons root and the nested project docs repo.
 **Navigation:** [`specs/NAVIGATION.md`](specs/NAVIGATION.md)
 
 When the user says `نفذ Fxx`, `وين وصلنا؟`, or `كمل الميزة الحالية`, follow the Feature execution protocol in the root `AGENTS.md`.
+
+## DEV database (summary)
+
+- Develop on **`odoo_20`** only.
+- Do **not** use `odoo_asas_learn` for new work; do **not** delete it for now.
+- Build + Learn: explain → one small step → stop for owner UI check on `localhost:8069`.
+- Backup before impactful `odoo_20` changes; never auto-copy learn-lab data into `odoo_20`.
