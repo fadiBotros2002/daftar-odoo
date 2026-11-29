@@ -6,7 +6,7 @@
 |-------|--------|
 | Technical name | `asas_accounting_ui` |
 | Business purpose | Arabic simplified UI to create **draft** customer invoices on native `account.move` |
-| Current status | **in_progress** (DB **20.0.1.1.0**; code has F04-UI-3 **20.0.1.2.0** + Apps category **20.0.1.3.0**, not upgraded — ASAS post/pay not tested) |
+| Current status | **in_progress** (DB **20.0.1.3.0** includes UI-3 + Apps category; code has F04-UI-4 **20.0.1.4.0** not upgraded — ASAS post/pay not tested) |
 | Dependencies | `account` only (Community) |
 | Related modules | Native Accounting; Feature **F04** / sub-track **F04-UI-1**; WF-ACC-002 |
 | Related Feature IDs | F04 (parent). Does **not** renumber F00–F12. |
@@ -30,7 +30,8 @@
 |---------|--------|-------|
 | F04-UI-1 Draft customer invoice UI | draft create/save PASS; post/pay not tested | Owner: Test Company / 500 USD / tax 0 / draft |
 | F04-UI-2 Compact Arabic UX | upgraded + owner visual PASS | Owner 2026-11-29; `F04_UI2_UPGRADE.md` |
-| F04-UI-3 UX polish | code ready / not upgraded | `F04_UI3_REVIEW.md`; `special=save` + SCSS |
+| F04-UI-3 UX polish | upgraded on DB | `special=save`, denser lines, shorter banner |
+| F04-UI-4 Modern Full-Width UX | code ready / not upgraded | `F04_UI4_REVIEW.md`; full-width cards + responsive RTL + bigger draft button |
 
 ## E. Change History
 
@@ -45,3 +46,4 @@
 | 2026-11-29 | Owner visual PASS for F04-UI-2; F04-UI-3 backlog recorded | Banner/layout/lines/totals OK; 500 USD draft kept | progress/control docs only |
 | 2026-11-29 | F04-UI-3 code v20.0.1.2.0 (review only) | Save-as-draft button; denser lines; shorter banner; RTL CSS | views + scss + manifest |
 | 2026-11-29 | Apps category `ASAS Custom Modules` (v20.0.1.3.0, review only) | Filter asas_* in Apps search panel; keep `application=True` | `__manifest__.py`, `APPS_CATEGORY_REVIEW.md` |
+| 2026-11-29 | F04-UI-4 code v20.0.1.4.0 (review only) | Modern full-width card UI, responsive RTL, bigger save-draft button, clearer inputs | `views/account_move_views.xml`, `static/src/scss/asas_invoice_form.scss`, `__manifest__.py`, `F04_UI4_REVIEW.md` |

@@ -70,11 +70,11 @@
 
 ## F04 — Core AR/AP / treasury / documents SOP
 
-- **Status**: BLOCKED (full scope); UI-1/UI-2 owner PASS; **UI-3 + Apps category** upgraded on **`odoo_20`** (`20.0.1.3.0`) — technical verify **PASS**; owner Apps/UI visual confirm pending
-- **Last completed action**: Paired backup **`20261129_153558`** PASS; `-u asas_accounting_ui` only (exit 0); `ir.module.category` **ASAS Custom Modules** id=**87**; module `category_id=87`; invoice data unchanged (1 draft 500 USD; 0 payments; 50 accounts)
-- **Evidence**: `05-infrastructure/F04_APPS_CATEGORY_UPGRADE.md`; `backups/dev/20261129_153558/` (`PAIR_MANIFEST.txt`, `upgrade_asas_accounting_ui.log`, `post_upgrade_verify.txt`); `asas_accounting_ui/APPS_CATEGORY_REVIEW.md`
-- **Open blockers**: F01/F02 for full F04; owner visual confirm of Apps filter + UI-3; ASAS post/pay untested; TREAS-UX-1; KI-006
-- **Next action**: Owner opens Apps → category **ASAS Custom Modules** → opens ASAS Accounting UI form and confirms UI-3; do not auto-advance
+- **Status**: BLOCKED (full scope); UI-1/UI-2 owner PASS; **UI-3 + Apps category** upgraded on **`odoo_20`** (`20.0.1.3.0`); **F04-UI-4** full-width modern RTL UI ready in code (`20.0.1.4.0`) and not DB-upgraded
+- **Last completed action**: Implemented **F04-UI-4** code-only refactor (XML + SCSS): full-width cards, modern title, clearer inputs, larger draft button, responsive layout; preserved native `account.move` and draft-only behavior (`special="save"`); no DB updates
+- **Evidence**: `asas_accounting_ui/F04_UI4_REVIEW.md`; `asas_accounting_ui/views/account_move_views.xml`; `asas_accounting_ui/static/src/scss/asas_invoice_form.scss`; `asas_accounting_ui/__manifest__.py`
+- **Open blockers**: F01/F02 for full F04; UI-4 still awaiting `-u` + owner visual confirm; ASAS post/pay untested; TREAS-UX-1; KI-006
+- **Next action**: Owner approval → backup → `-u asas_accounting_ui` on `odoo_20` → owner visual test for UI-4 full-width flow; do not auto-advance
 - **Date updated**: 2026-11-29
 
 ### F04-UI-3 backlog (loaded on DB with 20.0.1.3.0 upgrade)

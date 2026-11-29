@@ -117,7 +117,7 @@ Never mark `IMPLEMENTED` without code/config evidence and tests.
 | **Tests** | T-AR-*, T-AP-*, T-BNK-*, T-TREAS-01..16, T-DOC-*; UI: see `asas_accounting_ui/INSTALL_AND_UI_TEST.md` |
 | **Readiness** | **BLOCKED** for full F04; **F04-UI-1** draft create/save **PASS** (owner); ASAS post/pay untested; UX still native-like → simplify gradually |
 | **ADR** | ADR-011, ADR-022, ADR-023 |
-| **UI sub-track** | UI-1/UI-2 owner PASS; **F04-UI-3** code **20.0.1.2.0** ready / not DB-upgraded — [modules/asas_accounting_ui.md](modules/asas_accounting_ui.md) |
+| **UI sub-track** | UI-1/UI-2 owner PASS + UI-3/App category on DB (**20.0.1.3.0**); **F04-UI-4** code **20.0.1.4.0** ready / not DB-upgraded — [modules/asas_accounting_ui.md](modules/asas_accounting_ui.md) |
 
 ---
 

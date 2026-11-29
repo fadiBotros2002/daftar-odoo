@@ -36,7 +36,7 @@
         <field name="model">account.move</field>
         <field name="priority">99</field>
         <field name="arch" type="xml">
-            <form string="مسودة فاتورة عميل" class="o_asas_simple_invoice">
+            <form string="مسودة فاتورة عميل" class="o_asas_simple_invoice o_asas_fullwidth_invoice">
                 <!-- Technical fields required by account.move computes / constraints -->
                 <field name="move_type" invisible="1"/>
                 <field name="company_id" invisible="1"/>
@@ -59,89 +59,107 @@
                 </header>
 
                 <sheet>
-                    <div class="alert alert-info o_asas_draft_banner mb-2" role="status">
-                        <strong>مسودة</strong>
-                        — احفظ بالزر أعلاه. لا ترحيل من هنا.
-                    </div>
-
-                    <div class="o_asas_header_row mb-2">
-                        <div class="o_asas_doc_title">
-                            <label for="name" string="رقم المستند"/>
-                            <field name="name" readonly="1" nolabel="1" class="o_asas_doc_name"
-                                   placeholder="مسودة — الرقم بعد الترحيل لاحقاً"/>
+                    <div class="o_asas_page_wrap">
+                        <div class="alert alert-info o_asas_draft_banner" role="status">
+                            <strong>مسودة</strong>
+                            — احفظ بالزر أعلاه. لا ترحيل من هنا.
                         </div>
-                        <div class="o_asas_state_wrap">
-                            <field name="payment_state" string="الدفع" readonly="1" invisible="state == 'draft'"/>
-                        </div>
-                    </div>
 
-                    <group col="3" class="o_asas_meta_group o_asas_input_emphasis">
-                        <group colspan="1">
-                            <field name="partner_id"
-                                   string="العميل"
-                                   widget="res_partner_many2one"
-                                   context="{
-                                       'res_partner_search_mode': 'customer',
-                                       'default_is_company': True,
-                                   }"
-                                   options="{'no_quick_create': True}"
-                                   required="1"
+                        <div class="o_asas_page_title_wrap">
+                            <h1 class="o_asas_page_title">فاتورة عميل جديدة</h1>
+                            <p class="o_asas_page_subtitle">واجهة ASAS الحديثة لإدخال فاتورة خدمة/منتج بسرعة ووضوح.</p>
+                        </div>
+
+                        <div class="o_asas_cards_grid">
+                            <div class="o_asas_card o_asas_card_client">
+                                <h3 class="o_asas_card_title">بيانات العميل</h3>
+                                <group col="1" class="o_asas_input_emphasis">
+                                    <field name="partner_id"
+                                           string="العميل"
+                                           widget="res_partner_many2one"
+                                           context="{
+                                               'res_partner_search_mode': 'customer',
+                                               'default_is_company': True,
+                                           }"
+                                           options="{'no_quick_create': True}"
+                                           required="1"
+                                           readonly="state != 'draft'"
+                                           placeholder="اختر العميل"/>
+                                </group>
+                            </div>
+
+                            <div class="o_asas_card o_asas_card_details">
+                                <h3 class="o_asas_card_title">تفاصيل الفاتورة</h3>
+                                <group col="2" class="o_asas_input_emphasis">
+                                    <group>
+                                        <field name="invoice_date"
+                                               string="تاريخ الفاتورة"
+                                               required="1"
+                                               readonly="state != 'draft'"/>
+                                        <field name="currency_id"
+                                               string="العملة"
+                                               readonly="state != 'draft'"/>
+                                    </group>
+                                    <group>
+                                        <field name="name"
+                                               string="رقم المستند"
+                                               readonly="1"
+                                               placeholder="مسودة — الرقم بعد الترحيل لاحقاً"/>
+                                        <field name="state" string="الحالة" readonly="1"/>
+                                    </group>
+                                </group>
+                                <div class="o_asas_payment_state_wrap">
+                                    <field name="payment_state" string="الدفع" readonly="1" invisible="state == 'draft'"/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="o_asas_card o_asas_card_lines">
+                            <h3 class="o_asas_card_title">الخدمات والمنتجات</h3>
+                            <field name="invoice_line_ids"
+                                   mode="list"
+                                   class="o_asas_invoice_lines"
                                    readonly="state != 'draft'"
-                                   placeholder="اختر العميل"/>
-                        </group>
-                        <group colspan="1">
-                            <field name="invoice_date"
-                                   string="تاريخ الفاتورة"
-                                   required="1"
-                                   readonly="state != 'draft'"/>
-                        </group>
-                        <group colspan="1">
-                            <field name="currency_id"
-                                   string="العملة"
-                                   readonly="state != 'draft'"/>
-                        </group>
-                    </group>
+                                   context="{
+                                       'default_move_type': 'out_invoice',
+                                       'default_partner_id': partner_id,
+                                       'from_invoice_tab': True,
+                                   }">
+                                <list editable="bottom"
+                                      string="البنود"
+                                      class="o_asas_lines_list">
+                                    <control>
+                                        <create name="add_product_control" string="إضافة بند"/>
+                                    </control>
+                                    <field name="display_type" column_invisible="1"/>
+                                    <field name="product_id" string="الخدمة / المنتج" placeholder="اختر خدمة أو منتج"/>
+                                    <field name="name" string="الوصف" required="1" placeholder="وصف البند"/>
+                                    <field name="quantity" string="الكمية"/>
+                                    <field name="product_uom_id" string="الوحدة" optional="hide" groups="uom.group_uom"/>
+                                    <field name="price_unit" string="السعر"/>
+                                    <field name="tax_ids"
+                                           string="الضريبة"
+                                           widget="many2many_tags"
+                                           optional="show"
+                                           options="{'no_create': True}"/>
+                                    <field name="price_subtotal" string="المجموع" readonly="1" sum="مجموع البنود"/>
+                                    <field name="account_id" column_invisible="1"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="company_id" column_invisible="1"/>
+                                    <field name="partner_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </div>
 
-                    <separator string="بنود الخدمة / المنتج"/>
-                    <field name="invoice_line_ids"
-                           mode="list"
-                           class="o_asas_invoice_lines"
-                           readonly="state != 'draft'"
-                           context="{
-                               'default_move_type': 'out_invoice',
-                               'default_partner_id': partner_id,
-                               'from_invoice_tab': True,
-                           }">
-                        <list editable="bottom"
-                              string="البنود"
-                              class="o_asas_lines_list">
-                            <control>
-                                <create name="add_product_control" string="إضافة بند"/>
-                            </control>
-                            <field name="display_type" column_invisible="1"/>
-                            <field name="product_id" string="الخدمة / المنتج" placeholder="اختر خدمة أو منتج"/>
-                            <field name="name" string="الوصف" required="1" placeholder="وصف البند"/>
-                            <field name="quantity" string="الكمية"/>
-                            <field name="product_uom_id" string="الوحدة" optional="hide" groups="uom.group_uom"/>
-                            <field name="price_unit" string="السعر"/>
-                            <field name="tax_ids"
-                                   string="الضريبة"
-                                   widget="many2many_tags"
-                                   optional="show"
-                                   options="{'no_create': True}"/>
-                            <field name="price_subtotal" string="المجموع" readonly="1" sum="مجموع البنود"/>
-                            <field name="account_id" column_invisible="1"/>
-                            <field name="currency_id" column_invisible="1"/>
-                            <field name="company_id" column_invisible="1"/>
-                            <field name="partner_id" column_invisible="1"/>
-                        </list>
-                    </field>
-
-                    <group class="oe_subtotal_footer o_asas_totals" colspan="2">
-                        <field name="amount_untaxed" string="قبل الضريبة" readonly="1"/>
-                        <field name="amount_tax" string="الضريبة" readonly="1"/>
-                        <field name="amount_total" string="الإجمالي" class="oe_subtotal_footer_separator o_asas_grand_total" readonly="1"/>
-                    </group>
+                        <div class="o_asas_card o_asas_card_summary">
+                            <h3 class="o_asas_card_title">الملخص المالي</h3>
+                            <group class="oe_subtotal_footer o_asas_totals" colspan="2">
+                                <field name="amount_untaxed" string="قبل الضريبة" readonly="1"/>
+                                <field name="amount_tax" string="الضريبة" readonly="1"/>
+                                <field name="amount_total" string="الإجمالي" class="oe_subtotal_footer_separator o_asas_grand_total" readonly="1"/>
+                            </group>
+                        </div>
+                    </div>
                 </sheet>
             </form>
         </field>

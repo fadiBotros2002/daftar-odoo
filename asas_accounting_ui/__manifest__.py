@@ -1,9 +1,9 @@
 # ASAS Ventures — simplified Accounting UI (Community)
-# Feature link: F04 / F04-UI-1..3 (WF-ACC-002 draft UX)
+# Feature link: F04 / F04-UI-1..4 (WF-ACC-002 draft UX)
 # Apps filter: use the same category string on every future asas_* module.
 {
     'name': 'ASAS Accounting UI',
-    'version': '20.0.1.3.0',
+    'version': '20.0.1.4.0',
     'category': 'ASAS Custom Modules',
     'summary': 'Arabic simplified UI for draft customer invoices (native account.move)',
     'description': """
@@ -13,7 +13,7 @@ Thin presentation layer over Odoo Community ``account.move``.
 
 * Apps category: ASAS Custom Modules (shared by all asas_* modules)
 * Independent menu: ASAS Accounting → Customer Invoices
-* F04-UI-3: explicit «حفظ كمسودة» (special=save), shorter banner, denser lines
+* F04-UI-4: modern full-width card layout (RTL), clearer inputs and responsive spacing
 * No auto-post, no payments, no core overrides, no Enterprise
     """,
     'author': 'ASAS Ventures',

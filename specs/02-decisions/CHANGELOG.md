@@ -8,6 +8,13 @@ Format: newest first.
 
 ## 2026-11-29
 
+### F04-UI-4 — Modern Full-Width ASAS Invoice UI (code only)
+
+- **What**: Implemented modern full-width RTL invoice draft layout on native `account.move` (module **20.0.1.4.0**): clear page title, customer card, invoice-details card, lines card, financial-summary card, larger **حفظ كمسودة** button, stronger input visibility, responsive behavior. XML + SCSS only; no OWL; no DB upgrade.
+- **Why**: Owner approved UI direction to replace centered paper-like form with modern full-screen card UX.
+- **Affected files**: `asas_accounting_ui/views/account_move_views.xml`, `asas_accounting_ui/static/src/scss/asas_invoice_form.scss`, `asas_accounting_ui/__manifest__.py`, `asas_accounting_ui/F04_UI4_REVIEW.md`, control/progress/module docs
+- **Compatibility**: filesystem only until owner approves `-u asas_accounting_ui`; no accounting data mutations
+
 ### Apps category — `ASAS Custom Modules` upgraded on `odoo_20`
 
 - **What**: Fresh paired backup `20261129_153558` PASS; `-u asas_accounting_ui` only (exit 0); created/linked `ir.module.category` **ASAS Custom Modules** (id=87); module `category_id=87`, version **20.0.1.3.0**; invoice/payment/account counts unchanged. Evidence `F04_APPS_CATEGORY_UPGRADE.md`.
