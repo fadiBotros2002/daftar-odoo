@@ -39,7 +39,7 @@
             <kanban class="o_asas_invoice_kanban"
                     default_group_by="state"
                     create="1"
-                    quick_create="0">
+                    quick_create="false">
                 <field name="name"/>
                 <field name="partner_id"/>
                 <field name="invoice_date"/>
@@ -59,7 +59,7 @@
                                     <field name="state" widget="badge"/>
                                 </div>
                             </div>
-                            <div class="o_asas_kb_partner" t-att-title="record.partner_id.value">
+                            <div class="o_asas_kb_partner">
                                 <span class="o_asas_kb_label">العميل:</span>
                                 <span class="o_asas_kb_partner_name"><field name="partner_id"/></span>
                             </div>

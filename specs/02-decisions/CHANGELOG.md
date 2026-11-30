@@ -8,6 +8,13 @@ Format: newest first.
 
 ## 2026-11-29
 
+### F04-UI-5 hotfix — fix UI composition regression on `odoo_20`
+
+- **What**: After owner-reported visual composition failure, applied a minimal safe hotfix and upgraded `asas_accounting_ui` to **20.0.1.7.1** on `odoo_20`: changed Kanban `quick_create` to boolean (`false`) and removed dynamic partner title expression from card template. Upgrade completed after fresh paired backup `20261129_163759`.
+- **Why**: Stabilize customer invoice list/Kanban rendering and remove risky template expression path.
+- **Affected files**: `asas_accounting_ui/views/account_move_views.xml`, `asas_accounting_ui/__manifest__.py`, `asas_accounting_ui/F04_UI5_REVIEW.md`, `PROJECT_CONTROL.md`, `FEATURE_PROGRESS.md`, `modules/asas_accounting_ui.md`
+- **Compatibility**: DB-upgraded on `odoo_20`; no `ERROR`/`Traceback` in upgrade log; existing invoices (500/30 USD), payment count, and account count unchanged
+
 ### F04-UI-5 — customer invoice list/kanban usability polish (code only)
 
 - **What**: Implemented UI-only improvements for customer invoices (`action-589`) and bumped module to **20.0.1.7.0**: stronger RTL kanban ordering, responsive card fill behavior, clearer customer name/amount/date/state presentation, control-panel search/actions styling, and disabled confusing Kanban quick-create via `quick_create="0"` while keeping New (`create="1"`). No OWL/JS and no accounting logic changes.

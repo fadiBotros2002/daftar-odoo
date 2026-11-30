@@ -3,7 +3,7 @@
 # Apps filter: use the same category string on every future asas_* module.
 {
     'name': 'ASAS Accounting UI',
-    'version': '20.0.1.7.0',
+    'version': '20.0.1.7.1',
     'category': 'ASAS Custom Modules',
     'summary': 'Arabic simplified UI for draft customer invoices (native account.move)',
     'description': """

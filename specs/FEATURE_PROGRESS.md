@@ -70,11 +70,11 @@
 
 ## F04 — Core AR/AP / treasury / documents SOP
 
-- **Status**: BLOCKED (full scope); UI-1/UI-2 owner PASS; **UI-3 + Apps category** upgraded on **`odoo_20`** (`20.0.1.3.0`); **F04-UI-4/4b/4c + UI-5** code ready (`20.0.1.7.0`) and not DB-upgraded
-- **Last completed action**: Implemented **F04-UI-5** code-only customer-invoice list/kanban usability polish for `action-589`: stronger RTL ordering, responsive card filling, clearer customer/amount/date/state display, improved search/action buttons styling, and disabled Kanban quick-create (`quick_create="0"`) while keeping New button (`create="1"`); no business logic changes and no DB updates
-- **Evidence**: `asas_accounting_ui/F04_UI5_REVIEW.md`; `asas_accounting_ui/views/account_move_views.xml`; `asas_accounting_ui/static/src/scss/asas_invoice_form.scss`; `asas_accounting_ui/__manifest__.py`
-- **Open blockers**: F01/F02 for full F04; UI-4/4b/4c/UI-5 still awaiting `-u` + owner visual confirm on `action-589`; ASAS post/pay untested; TREAS-UX-1; KI-006
-- **Next action**: Owner approval → backup → `-u asas_accounting_ui` on `odoo_20` → owner visual test for action-589 (RTL/responsive cards + clearer control panel + no Kanban quick-add) and List/Kanban switch; do not auto-advance
+- **Status**: BLOCKED (full scope); UI-1/UI-2 owner PASS; **F04-UI-5 + hotfix** upgraded on **`odoo_20`** (`20.0.1.7.1`)
+- **Last completed action**: After owner reported UI composition failure, applied F04-UI-5 hotfix (safe Kanban attributes) then executed `-u asas_accounting_ui` after fresh paired backup **`20261129_163759`**. Upgrade result: module state `installed`, version `20.0.1.7.1`, no `ERROR`/`Traceback` in upgrade log. Data integrity check PASS: customer invoices unchanged (`500.0` and `30.0` USD drafts), `account_move` count `2`, `account_payment` count `0`, `account_account` count `50`.
+- **Evidence**: `custom_addons/backups/dev/20261129_163759/PAIR_MANIFEST.txt`; `custom_addons/backups/dev/20261129_163759/upgrade_asas_accounting_ui_ui5_hotfix.log`; `asas_accounting_ui/F04_UI5_REVIEW.md`; `asas_accounting_ui/views/account_move_views.xml`; `asas_accounting_ui/static/src/scss/asas_invoice_form.scss`; `asas_accounting_ui/__manifest__.py`
+- **Open blockers**: F01/F02 for full F04; owner visual confirm pending on `action-589`; ASAS post/pay untested; TREAS-UX-1; KI-006
+- **Next action**: owner manual visual test لـ List/Kanban بعد UI-5 على `action-589`; ثم خطوة F04 التالية فقط بطلب صريح (لا بدء UI-6 تلقائياً)
 - **Date updated**: 2026-11-29
 
 ### F04-UI-3 backlog (loaded on DB with 20.0.1.3.0 upgrade)
