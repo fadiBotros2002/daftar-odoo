@@ -43,30 +43,30 @@
 
 ## F01 — CoA, journals, USD/SYP & tax
 
-- **Status**: IN_PROGRESS — **ACTIVE priority** (owner 2026-11-30: finish F01 A→Z on **`odoo_20`** before F02/F03; stop treating F04-UI as the main track)
-- **Last completed action**: Owner re-ordered execution: **F01 → F02 → F03**, each feature end-to-end. Prior learn-lab evidence remains historical and must **not** be auto-migrated.
-- **Evidence (historical lab, do not copy)**: `F01_LEARN_FIRST_PAYMENT.md`, `F01_LEARN_FIRST_INVOICE.md`, `F01_LEARN_BNK1_CUSTOMER.md`, `F01_LEARN_INSPECT.md`
-- **Open blockers**: GATE-TAX-LEGAL-1 (no invented rates); CoA/journals/currency steps must be completed/verified on `odoo_20` with backup-first
-- **Next action**: On `نفذ F01`: explain first small F01 step in Arabic → backup if impactful → one step on `odoo_20` → stop for owner check; continue until F01 A→Z done, then F02
+- **Status**: **IMPLEMENTED** (DEV / management scope on **`odoo_20`**)
+- **Last completed action**: Closed F01 DEV after backup **`20261130_154605`**: SYP FX watermark **1 USD = 10 000 SYP** (`rate=10000`, conversion verified); company defaults spot-check PASS (101701/101402/441000/641000/EXCH); template taxes renamed with **DEV-WATERMARK — NOT Syrian statutory** (amounts unchanged); liquidity 101200/BNKS + 101510/CSHS already in place. Package: `F01_CLOSE_DEV.md`.
+- **Evidence**: `F01_CLOSE_DEV.md`, `F01_BASELINE_odoo20.md`, `F01_ADD_101200.md`, `F01_JOURNAL_BNKS.md`, `F01_ADD_101510.md`, `F01_CURRENCY_VERIFY.md`; backups `20261130_153418` / `_153820` / `_154220` / `_154605`
+- **Open for GO only**: GATE-TAX-LEGAL-1 / C-TAX-* / full finance CoA approval — **do not block F02**
+- **Next action**: Complete (DEV). GO tax/CoA gates remain separate.
 - **Date updated**: 2026-11-30
 
 ## F02 — Security
 
-- **Status**: BLOCKED (DESIGNED)
-- **Last completed action**: Security design ADR-019
-- **Evidence**: `04-domains/SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md`
-- **Open blockers**: SEC-MOD-1, KI-005, SEC-THRESH-1
-- **Next action**: After F00/F01 path — decide manual grants vs thin module
-- **Date updated**: 2026-11-28
+- **Status**: **IMPLEMENTED** (DEV / management scope on **`odoo_20`**)
+- **Last completed action**: Built & installed thin `asas_security_access` **20.0.1.1.0** after backup `20261130_155442`: 7 role packs (KI-005 dual grant; ADR-007 preserved), grant wizard, Controller lock wizard, approval matrix skeleton + 4 interim SOP rows (`threshold_set=False`), pilot SoD SOP. Unit tests **13/13 PASS**.
+- **Evidence**: `04-domains/F02_DEV_PACKAGE.md`, `modules/asas_security_access.md`, `asas_security_access/F02_SOD_PILOT_SOP.md`, `tests/test_role_packs.py`
+- **Open for GO only**: SEC-THRESH-1 amounts, SEC-AUDIT-1, KI-022 policy approval, full T-SEC-01..16 needing HR/domain apps — **do not block F03 design work**
+- **Next action**: Owner UI smoke (Grant pack / Lock dates menus); then F03 when project-install blocker cleared
+- **Date updated**: 2026-11-30
 
 ## F03 — Analytic departments & projects
 
-- **Status**: BLOCKED (DESIGNED)
-- **Last completed action**: Analytic design ADR-009
-- **Evidence**: `03-accounting/ANALYTIC_ACCOUNTING_DESIGN.md`
-- **Open blockers**: KI-012 / D8 project install
-- **Next action**: Product decision + install plan (permission required)
-- **Date updated**: 2026-11-28
+- **Status**: **IN_PROGRESS**
+- **Last completed action**: F03-1 — After backup `20261130_160709`, installed native `project` + `project_account` on `odoo_20`. **D8 = Yes (DEV)**. Project Plan intact; 0 projects; Departments plan not created yet.
+- **Evidence**: `03-accounting/F03_STEP1_PROJECT_INSTALL.md`
+- **Open blockers**: Departments seed still pending; D4/D9 open; KI-012 stock/purchase/HR still uninstalled
+- **Next action**: Create Departments analytic plan + starter departments
+- **Date updated**: 2026-11-30
 
 ## F04 — Core AR/AP / treasury / documents SOP
 

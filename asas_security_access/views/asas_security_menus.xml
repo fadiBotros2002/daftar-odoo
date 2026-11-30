@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Under Accounting → Configuration (manager path already exists).
+         Controller pack implies account.group_account_manager so menus are reachable. -->
+    <menuitem id="menu_asas_security_root"
+              name="ASAS Security"
+              parent="account.menu_finance_configuration"
+              sequence="90"
+              groups="asas_security_access.group_asas_controller,asas_security_access.group_asas_accounting_admin,base.group_system"/>
+
+    <menuitem id="menu_asas_role_grant"
+              name="Grant Role Pack"
+              parent="menu_asas_security_root"
+              action="action_asas_role_grant_wizard"
+              sequence="10"
+              groups="asas_security_access.group_asas_controller,base.group_system"/>
+
+    <menuitem id="menu_asas_lock_dates"
+              name="Period Lock Dates"
+              parent="menu_asas_security_root"
+              action="action_asas_lock_date_wizard"
+              sequence="20"
+              groups="asas_security_access.group_asas_controller,base.group_system"/>
+
+    <menuitem id="menu_asas_approval_matrix"
+              name="Approval Matrix"
+              parent="menu_asas_security_root"
+              action="action_asas_approval_matrix"
+              sequence="30"
+              groups="asas_security_access.group_asas_controller,asas_security_access.group_asas_accounting_admin,asas_security_access.group_asas_auditor,base.group_system"/>
+</odoo>

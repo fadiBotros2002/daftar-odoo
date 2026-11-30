@@ -39,10 +39,10 @@ Standard Odoo models appear only when customized or central to a documented work
 | `asas.financial.report.line` | `asas_account_reports` | New (proposed) | Hierarchical report lines / formulas | **design** (not coded) |
 | `asas.financial.report.line.map` | `asas_account_reports` | New (proposed) | Account / type / domain mappings | **design** (not coded) |
 | `asas.financial.report.run` | `asas_account_reports` | New (proposed, optional) | Run snapshot / export audit | **design** (not coded) |
-| `asas.approval.matrix` (+ lines) | `asas_security_access` | New (proposed) | Configurable approval thresholds by document type | **design** (not coded) |
-| `asas.audit.event` | `asas_security_access` | New (proposed, optional) | Structured security/audit events if chatter insufficient | **design** (not coded; SEC-EVT-1) |
-| `asas.grant.role.pack.wizard` | `asas_security_access` | New (proposed, transient) | Grant ASAS role packs without Settings for clerks | **design** (not coded) |
-| `asas.lock.date.wizard` | `asas_security_access` | New (proposed, transient) | Controller lock-date UI (SEC-LOCK-UI-1) | **design** (not coded) |
+| `asas.approval.matrix` | `asas_security_access` | New | Configurable approval thresholds by document type | **implemented** (skeleton; SEC-THRESH-1 amounts unset) |
+| `asas.audit.event` | `asas_security_access` | New (optional) | Structured security/audit events if chatter insufficient | **design** (not coded; SEC-EVT-1) |
+| `asas.role.grant.wizard` | `asas_security_access` | Transient | Grant ASAS role packs without Settings for clerks | **implemented** |
+| `asas.lock.date.wizard` | `asas_security_access` | Transient | Controller lock-date UI (SEC-LOCK-UI-1) | **implemented** |
 | `asas.grant.accounting.access.wizard` | `asas_account_base` | New (transient) | Historical only | **deprecated** (module deleted) |
 
 ## Inherited / Extended Models

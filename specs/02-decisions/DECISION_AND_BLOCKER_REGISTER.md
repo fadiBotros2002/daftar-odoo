@@ -65,7 +65,7 @@
 | ID | Domain | Owner | Blocking | Status |
 |----|--------|-------|----------|--------|
 | ADR-011 | Core accounting workflows | Finance | P4 | proposed |
-| ADR-012 | Management CoA from `generic_coa` | Finance / Legal | P1 / GO | proposed — **not finance-approved** |
+| ADR-012 | Management CoA from `generic_coa` | Finance / Legal | P1 / GO | **DEV baseline accepted 2026-11-30** (Preserve+Add); GO/legal still open |
 | ADR-013 | Advances & prepayments | Finance / Legal / HR | P5 | proposed |
 | ADR-014 | Fixed assets & depreciation | Finance / Legal | P6 | proposed |
 | ADR-015 | Inventory & project costing | Finance | P7 | proposed |
@@ -146,8 +146,8 @@
 | W-LOCK-1 | Period lock ownership | Accountant / Controller | **Controller** owns locks | Finance | FINANCE | High — close integrity | P2 / P4 | proposed (lean accepted in security design) |
 | SEC-APPR-1 | Dual-control before post | SOP / custom matrix | Pilot SOP+`review_state`; matrix for high-risk docs | Finance | FINANCE | High | P2 | proposed |
 | SEC-THRESH-1 | USD approval thresholds | Finance sets numbers | Placeholders only until set | Finance | FINANCE | High | P2 / GO | open |
-| SEC-LOCK-UI-1 | Lock wizard vs Settings | Custom thin UI / Settings-only | Custom wizard in `asas_security_access` | Technical + Finance | PRODUCT | Medium | P2 | proposed |
-| SEC-MOD-1 | Build thin security module | Build / SOP-only | **Build thin** | Management + Technical | PRODUCT | Medium | P2 | proposed |
+| SEC-LOCK-UI-1 | Lock wizard vs Settings | Custom thin UI / Settings-only | Custom wizard in `asas_security_access` | Technical + Finance | PRODUCT | Medium | P2 | **accepted (DEV)** — wizard shipped 2026-11-30 |
+| SEC-MOD-1 | Build thin security module | Build / SOP-only | **Build thin** | Management + Technical | PRODUCT | Medium | P2 | **accepted (DEV)** — module installed 2026-11-30 |
 
 ### 4.4 Analytic / departments / projects
 
@@ -158,9 +158,9 @@
 | D4 | Department applicability | Optional pilot / mandatory day 1 | Optional → then mandatory | Finance | FINANCE | Medium | P3 / P4 | proposed |
 | D5 | Shared-cost engine | Native A–C / custom drivers | Native first; revisit after 1–2 closes | Finance | PRODUCT | Medium | P4 | proposed |
 | D7 | Report ownership | Pivots only / early custom P&L | Pivots first; structured with reports | Finance | PRODUCT | Medium | P10 | proposed |
-| D8 | Use Odoo `project` app | Install & use / analytic-only | **Must decide**; native bridges need Project (KI-012) | Management | PRODUCT | High | P3 / P7 | open |
+| D8 | Use Odoo `project` app | Install & use / analytic-only | **Install & use** | Management | PRODUCT | High | P3 / P7 | **accepted (DEV 2026-11-30)** |
 | D9 | Project analytic auto-create | Manual/timesheets / thin custom | Decide with D8 | Technical | TECH | Low | P3 | open |
-| KI-012 | Project/stock/purchase uninstalled | Install / defer | Install before inventory/project costing | Technical + Mgmt | TECH | High | P3 / P7 | open |
+| KI-012 | Project/stock/purchase uninstalled | Install / defer | Install before inventory/project costing | Technical + Mgmt | TECH | High | P3 / P7 | **partial** — `project`/`project_account` installed; stock/purchase/HR still open |
 
 ### 4.5 Advances & prepayments
 
@@ -283,7 +283,7 @@
 
 | Stable ID | Description | Options | Working recommendation | Owner | Class | Risk | Blocks | Approval |
 |-----------|-------------|---------|------------------------|-------|-------|------|--------|----------|
-| ADR-019 | Security design | Accept / edit / reject | Native-first + thin `asas_security_access` | IT + Finance | PRODUCT | High | P2 | proposed |
+| ADR-019 | Security design | Accept / edit / reject | Native-first + thin `asas_security_access` | IT + Finance | PRODUCT | High | P2 | **accepted (DEV implementation)**; finance/legal GO still open |
 | SEC-AUDIT-1 | Legal weight of audit trail/hash | Adviser opinion | **Do not claim tamper-proof** | Legal | LEGAL | High | GO | open |
 | SEC-EVT-1 | Structured audit events | Extra model / chatter | Chatter first | Technical | TECH | Low | P2 | proposed |
 | SEC-JRNL-1 | Journal-level record rules | Yes / No | **No** single-company pilot | Technical | TECH | Low | P2 | proposed |
@@ -291,7 +291,7 @@
 | SEC-DUAL-1 | Controller also posting | Dual-hat / pure oversight | Dual-hat OK small team + Auditor | Management | PRODUCT | Medium | P2 | proposed |
 | SEC-CFO-1 | Separate CFO role | Separate / Controller=CFO | Controller until scale | Management | PRODUCT | Low | P2 | proposed |
 | SEC-ADMIN-1 | Production Settings access | Named admins only | 1–2 System Admins | IT | PRODUCT | High | P0 / GO | proposed |
-| KI-005 | Accountant access path | Manual grants / role packs | Design via ADR-019; not coded | Technical | TECH | High | P2 / P4 | open |
+| KI-005 | Accountant access path | Manual grants / role packs | Role packs via `asas_security_access` | Technical | TECH | High | P2 / P4 | **mitigated (DEV 2026-11-30)** |
 | KI-022 | Security policy unapproved | — | Block production SoD claims | IT / Finance | PRODUCT | Medium | P2 / GO | open |
 
 ### 4.11a Document management & archiving (ADR-023)
@@ -472,7 +472,7 @@ Legend used for Phase 1 **design-phase closure** (distinct from FINANCE/LEGAL/TE
 | IDs | Notes |
 |-----|-------|
 | KI-010 | ~~Verify company currency USD~~ → **done 2026-11-29** (USD); rates config still open before SYP posting |
-| KI-005, SEC-MOD-1, ADR-019 | Accountant access path / thin security module |
+| ~~KI-005, SEC-MOD-1, ADR-019~~ | Accountant access path / thin security module → **DEV done 2026-11-30** (`asas_security_access`); GO policy still open |
 | INFRA-PY-1, KI-028 (runtime) | Python ≥3.12 on UAT/PROD |
 | KI-001, KI-008 | Env addons_path / collation on new DBs |
 | KI-012, KI-019, D8 | Install project/stock/purchase/HR before those pilots |

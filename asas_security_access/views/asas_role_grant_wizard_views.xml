@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_asas_role_grant_wizard_form" model="ir.ui.view">
+        <field name="name">asas.role.grant.wizard.form</field>
+        <field name="model">asas.role.grant.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Grant ASAS Role Pack">
+                <group>
+                    <field name="privilege_id" invisible="1"/>
+                    <field name="user_id"/>
+                    <field name="role_pack_id"/>
+                    <field name="clear_other_packs"/>
+                </group>
+                <group string="Current ASAS packs on user" invisible="not user_id">
+                    <field name="current_pack_ids" widget="many2many_tags" readonly="1" nolabel="1"/>
+                </group>
+                <group string="Native groups this pack implies" invisible="not role_pack_id">
+                    <field name="implied_preview" nolabel="1" readonly="1"/>
+                </group>
+                <footer>
+                    <button name="action_apply" type="object" string="Apply Pack" class="btn-primary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_asas_role_grant_wizard" model="ir.actions.act_window">
+        <field name="name">Grant ASAS Role Pack</field>
+        <field name="res_model">asas.role.grant.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

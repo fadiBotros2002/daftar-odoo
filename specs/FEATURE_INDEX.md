@@ -62,7 +62,7 @@ Never mark `IMPLEMENTED` without code/config evidence and tests.
 | **Dependencies** | F00 recommended first |
 | **Open decisions** | ADR-012, C-*, KI-015, GATE-TAX-LEGAL-1, C-TAX-*, TAX-*, KI-004, KI-025 (**KI-010 verified 2026-11-29** — company currency USD) |
 | **Tests** | Currency verify (**PASS**); CoA mapping QA; T-TAX-* when rates approved |
-| **Readiness** | **IN_PROGRESS** — continue on primary DEV **`odoo_20`** (Build+Learn); `odoo_asas_learn` archived lab only; tax rates still gated |
+| **Readiness** | **IMPLEMENTED** (DEV management scope 2026-11-30) — see `F01_CLOSE_DEV.md`; GATE-TAX-LEGAL-1 remains for GO only |
 | **ADR** | ADR-012, ADR-021, ADR-008 |
 
 **Liquidity authority:** 101401 Bank · 101402 Suspense · 101403 OR · 101404 OP · 101701 Transit.
@@ -79,10 +79,11 @@ Never mark `IMPLEMENTED` without code/config evidence and tests.
 | **Supporting** | [modules/asas_security_access.md](modules/asas_security_access.md), [BUSINESS_WORKFLOWS.md](01-overview/BUSINESS_WORKFLOWS.md) WF-SEC-* |
 | **Modules** | Native groups; optional `asas_security_access` |
 | **Dependencies** | F00; F01 for meaningful accounting ACL pilot |
-| **Open decisions** | SEC-*, KI-005, KI-022, ADR-007, ADR-019 |
-| **Tests** | T-SEC-01..16 |
-| **Readiness** | **BLOCKED** pending access-path decision; manual grants possible with care |
+| **Open decisions** | SEC-THRESH-1, SEC-AUDIT-1, KI-022 (GO); SEC-MOD-1/KI-005 mitigated in DEV |
+| **Tests** | Unit imply/ACL **13/13 PASS**; full T-SEC-01..16 multi-app still deferred |
+| **Readiness** | **IMPLEMENTED** (DEV on `odoo_20` — `asas_security_access` 20.0.1.1.0); not finance/legal GO |
 | **ADR** | ADR-019 |
+| **Evidence** | [F02_DEV_PACKAGE.md](04-domains/F02_DEV_PACKAGE.md) |
 
 ---
 
@@ -96,10 +97,11 @@ Never mark `IMPLEMENTED` without code/config evidence and tests.
 | **Supporting** | [modules/asas_analytic_accounting.md](modules/asas_analytic_accounting.md), [BUSINESS_WORKFLOWS.md](01-overview/BUSINESS_WORKFLOWS.md) WF-ANA-* |
 | **Modules** | Native `analytic`, `project` / `project_account`; `asas_analytic_accounting` |
 | **Dependencies** | F01; KI-012 project install |
-| **Open decisions** | D4/D5/D7–D9, D8, KI-012 |
+| **Open decisions** | D4/D5/D7/D9; D8 **accepted DEV (install project)**; KI-012 project slice mitigated |
 | **Tests** | Analytic distribution on invoice/bill; dept/project pivots |
-| **Readiness** | **BLOCKED** (install + product decisions) |
+| **Readiness** | **IN_PROGRESS** — Step 1 project install done; Departments plan next |
 | **ADR** | ADR-009 |
+| **Evidence** | [F03_STEP1_PROJECT_INSTALL.md](03-accounting/F03_STEP1_PROJECT_INSTALL.md) |
 
 ---
 

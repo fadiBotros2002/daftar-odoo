@@ -8,6 +8,55 @@ Format: newest first.
 
 ## 2026-11-30
 
+### F03-1 — install native Project on `odoo_20` (D8)
+
+- **What**: After backup `20261130_160709`, installed `project` + `project_account` (also pulled rating/portal_rating/project_sms/project_todo). Recorded **D8 = Yes (DEV)**. Project Plan intact; no Departments plan yet; 0 projects.
+- **Why**: Owner go-ahead to start F03; unblock KI-012 project slice.
+- **Affected files**: live `odoo_20` modules; `F03_STEP1_PROJECT_INSTALL.md`; control/progress/FEATURE_INDEX; decision register D8/KI-012
+- **Compatibility**: stock/purchase/HR still uninstalled; Departments seed = next step
+
+### F02 DEV close — thin `asas_security_access` installed on `odoo_20`
+
+- **What**: After backup `20261130_155442`, implemented and installed `asas_security_access` **20.0.1.1.0**: 7 ASAS role packs composing native account groups (KI-005 dual grant; ADR-007 native manager imply unchanged; no pack implies `base.group_system`), grant wizard, Controller lock-date wizard, approval matrix skeleton with 4 interim SOP rows (`threshold_set=False`), pilot SoD SOP. Unit tests **13/13 PASS**. Marked F02 **IMPLEMENTED** (DEV).
+- **Why**: Owner `نفذ F02 كامل`; SEC-MOD-1 working lean = build thin; do not invent SEC-THRESH-1 amounts.
+- **Affected files**: `custom_addons/asas_security_access/**`; `F02_DEV_PACKAGE.md`; `modules/asas_security_access.md`; MODULE_REGISTRY; DATA_MODELS; BUSINESS_WORKFLOWS WF-SEC-*; FEATURE_*; PROJECT_CONTROL; KNOWN_ISSUES KI-005; decision register notes
+- **Compatibility**: Community-only; SEC-THRESH-1 / SEC-AUDIT-1 / KI-022 remain open for GO; full T-SEC multi-app deferred
+
+### F01 DEV close — FX watermark + tax labels + unlock F02
+
+- **What**: After backup `20261130_154605`, set SYP technical rate **10000** (1 USD = 10000 SYP DEV watermark; conversion verified), confirmed company FX/liquidity defaults, tagged template taxes `[DEV-WATERMARK — NOT Syrian statutory]` without changing amounts. Marked F01 **IMPLEMENTED** (DEV); F02 **READY**.
+- **Why**: Owner requested finish F01 A→Z for development scope without inventing Syrian legal tax rates.
+- **Affected files**: live `odoo_20` rates/taxes; `F01_CLOSE_DEV.md`; control/progress/FEATURE_INDEX
+- **Compatibility**: GATE-TAX-LEGAL-1 still open for GO; not production statutory approval
+
+### F01-4 — add `101510` Cash SYP + journal `CSHS`
+
+- **What**: After backup `20261130_154220`, created GL **101510** and cash journal **CSHS** (SYP). Avoided native auto-journal alias clash via `chart_template_load` + manual journal.
+- **Why**: Complete SYP petty-cash side of F01 liquidity setup.
+- **Affected files**: live `odoo_20`; `F01_ADD_101510.md`; control/progress docs
+- **Compatibility**: no FX/tax; accounts now 52
+
+### F01-3 — configure Bank SYP journal `BNKS`
+
+- **What**: After backup `20261130_153820`, set auto journal on 101200 to code **BNKS**, currency **SYP**, Arabic name. BNK1 unchanged (USD/company → 101401).
+- **Why**: Complete Bank SYP liquidity journal side of Preserve+Add first ADD.
+- **Affected files**: live `odoo_20` `account.journal` id=8; `F01_JOURNAL_BNKS.md`; control/progress docs
+- **Compatibility**: no FX/tax/cash journal this step
+
+### F01-2 — owner DEV CoA accept + create `101200` Bank SYP
+
+- **What**: Owner accepted Preserve+Add as DEV baseline (ADR-012). After backup `20261130_153418`, created `account.account` **101200** Bank — SYP Operating (`asset_cash`, id=51). Accounts 51; moves/payments unchanged.
+- **Why**: First concrete Preserve+Add step toward USD books + SYP liquidity.
+- **Affected files**: live `odoo_20`; `F01_ADD_101200.md`; `DECISIONS.md` ADR-012 note; control/progress docs
+- **Compatibility**: no journal/FX/tax this step; GO/legal CoA still open
+
+### F01-1 — live baseline inspect on `odoo_20` (read-only)
+
+- **What**: Re-verified F01 starting state: USD company currency, SYP active/no rates, 50 accounts, journal set, US fiscal country + template 15% taxes; wrote A→Z checklist.
+- **Why**: Resume F01 end-to-end after owner priority lock; evidence before any CoA/journal writes.
+- **Affected files**: `specs/03-accounting/F01_BASELINE_odoo20.md`, `PROJECT_CONTROL.md`, `FEATURE_PROGRESS.md`
+- **Compatibility**: read-only; no rates invented; no CoA mutation
+
 ### Owner priority lock — F01→F02→F03 A→Z; pause F04-UI track
 
 - **What**: Owner directed strict sequence: finish each feature end-to-end; current order **F01 then F02 then F03**; stop treating invoice UI/posting as the active track. Updated `PROJECT_CONTROL.md` / `FEATURE_PROGRESS.md` accordingly. UI-6 code remains filesystem-only and paused.

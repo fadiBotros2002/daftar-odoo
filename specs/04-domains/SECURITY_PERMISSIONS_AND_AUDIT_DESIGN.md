@@ -1,8 +1,8 @@
 # Security, Permissions & Audit Controls Design — ASAS Ventures
 
-**Status**: `design` proposal — **NOT finance/legal/HR/IT-security-approved**  
-**Date**: 2026-11-26  
-**Scope**: Documentation only. No modules, no database changes, no restore of `asas_account_base`.  
+**Status**: `design` + **DEV implemented** (`asas_security_access` on `odoo_20` 2026-11-30) — **NOT finance/legal/HR/IT-security GO-approved**  
+**Date**: 2026-11-26 (design); 2026-11-30 (DEV module)  
+**Scope**: Design + thin module. Evidence: [F02_DEV_PACKAGE.md](F02_DEV_PACKAGE.md). No restore of `asas_account_base`.  
 **Company**: ASAS Ventures (Syria)  
 **Books currency**: USD (ADR-008); SYP for transactions  
 **Engine**: Odoo 20 Community native security (`res.groups`, `ir.access`, field `groups=`, `mail.thread`) + planned custom module groups  
@@ -492,12 +492,13 @@ Automate as HTTP case / `TransactionCase` with multiple `env` users when modules
 
 **Decision (proposed ADR-019):** adopt **Option C** — thin modular layer **only** for cross-cutting concerns. Do **not** recreate `ir.access` / rule engines. Feature modules keep their model ACLs/groups.
 
-### 9.2 `asas_security_access` (design — not implemented)
+### 9.2 `asas_security_access` (DEV implemented 2026-11-30)
 
 | Item | Spec |
 |------|------|
-| Status | `design` |
-| Depends | `base`, `account` (mail optional) |
+| Status | `implemented` (DEV); GO policy gates open |
+| Depends | `account`, `mail` |
+| Version on `odoo_20` | `20.0.1.1.0` |
 | Must not depend on | deprecated `asas_account_base` |
 | Contains | ASAS privilege/role groups that **imply** native packs; grant wizard/UI; approval matrix model; optional lock-date wizard; optional structured audit event; security test helpers |
 | Does not contain | CoA data, invoices engine, report engine, payroll calc |
@@ -606,6 +607,7 @@ account.move / account.payment / analytic (unchanged engines)
 
 | Date | Change | Why |
 |------|--------|-----|
+| 2026-11-30 | DEV implement thin `asas_security_access` (packs/grant/lock/matrix skeleton); F02 DEV close | SEC-MOD-1 lean; KI-005 mitigated without changing native manager imply |
 | 2026-11-28 | Cross-link ADR-024 infra/BDR designs; SEC-ADMIN-1 ↔ PROD Settings; backup dump ACL | Align security with environments and restore controls |
 | 2026-11-28 | Cross-link document archive design (ADR-023); BR-SEC-08 points to attachment/checklist design | Align attachments/SoD with [DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md](DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md) |
 | 2026-11-28 | Cross-link treasury design; add SoD-BANK-1; SoD-PAY-* note ADR-022 | Align cash/bank SoD with [BANK_RECONCILIATION_AND_TREASURY_DESIGN.md](BANK_RECONCILIATION_AND_TREASURY_DESIGN.md) |

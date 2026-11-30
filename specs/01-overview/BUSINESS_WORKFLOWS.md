@@ -136,9 +136,9 @@ Lifecycle control points for all posting flows: **WF-ACC-017**.
 | WF-TREAS-002 | Petty cash count & replenishment | Cashier, Controller | design (native) | `account` |
 | WF-TREAS-003 | Liquidity transfer (incl. FX conversion) | Treasury, Accountant | design (native) | `account` — via **101701** |
 | WF-DOC-INV..MIG | Supporting document attach / retain / missing-docs — see [DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md](../04-domains/DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md) | All finance/HR actors | design (native attachments; optional `asas_document_archive`) | `ir.attachment`, `mail` |
-| WF-SEC-001 | Role pack grant & access verification | System Admin, Controller | design | `asas_security_access` |
-| WF-SEC-002 | Period lock / unlock & lock exceptions | Finance Controller | design (native engine ± custom UI) | `account` + optional `asas_security_access` |
-| WF-SEC-003 | SoD exception & detective review | Controller, Internal Auditor | design | reports + domain modules |
+| WF-SEC-001 | Role pack grant & access verification | System Admin, Controller | implemented (DEV) | `asas_security_access` |
+| WF-SEC-002 | Period lock / unlock & lock exceptions | Finance Controller | implemented (DEV lock UI; native engine) | `account` + `asas_security_access` |
+| WF-SEC-003 | SoD exception & detective review | Controller, Internal Auditor | design (pilot SOP published; detective reports later) | reports + domain modules |
 | WF-MIG-001..010 | Opening balances & cutover migration — see detail below | Finance, Accountant, IT, Treasurer, Warehouse, HR | design (native-first) | `account`, `base_import`, domain apps as scoped |
 
 ---
@@ -696,12 +696,13 @@ Lifecycle control points for all posting flows: **WF-ACC-017**.
 
 ### WF-SEC-001 / WF-SEC-002 / WF-SEC-003 — Security & period controls
 
-- **Status**: design (documentation only; ADR-019)
+- **Status**: WF-SEC-001/002 **implemented** (DEV on `odoo_20`, module `asas_security_access` 20.0.1.1.0); WF-SEC-003 pilot SOP only
 - **Business intent**: Consistent role grants without Settings privilege for clerks; Controller-owned period locks; detective SoD review.
 - **Actors**: System Admin (packs), Finance Controller (locks/exceptions), Internal Auditor (read-only review).
 - **Native**: `res.groups`, `ir.access`, company lock fields, `account.lock_exception`, audit trail menu, `review_state`.
-- **Custom**: thin `asas_security_access` (role packs, approval matrix, optional lock UI); domain module SoD for advances/payroll/budget/assets.
-- **Spec links**: [SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md](../04-domains/SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md); W-APPR-1; W-LOCK-1; KI-005; KI-022
+- **Custom**: thin `asas_security_access` (role packs, grant wizard, lock UI, approval matrix skeleton); domain module SoD for advances/payroll/budget/assets when those ship.
+- **Evidence**: [F02_DEV_PACKAGE.md](../04-domains/F02_DEV_PACKAGE.md); `asas_security_access/F02_SOD_PILOT_SOP.md`
+- **Spec links**: [SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md](../04-domains/SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md); W-APPR-1; W-LOCK-1; KI-005 mitigated in DEV; KI-022 / SEC-THRESH-1 open for GO
 
 ---
 

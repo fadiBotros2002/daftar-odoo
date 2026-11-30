@@ -74,11 +74,12 @@ Architecture and product decisions (lightweight ADR style). Newest first.
 | Field | Value |
 |-------|-------|
 | **Date** | 2026-11-26 |
-| **Status** | proposed (design documented; **not** finance/legal/HR/IT-security-approved) |
+| **Status** | accepted for **DEV implementation** 2026-11-30 (`asas_security_access` on `odoo_20`); **not** finance/legal/HR/IT-security GO-approved |
 | **Context** | ASAS needs roles, SoD, approval thresholds, period locks, audit visibility, and confidentiality across AR/AP, cash, advances, assets, inventory, payroll, budgets, and reports on Odoo 20 Community. Native `res.groups` / `ir.access` / field `groups=` / multi-company domains / lock-date engine / chatter / restrictive audit trail / hash exist. Community gaps: `group_account_manager` does not imply `group_account_user` (ADR-007/KI-005); no maker-checker ACL split on post; no Closing Lock Dates UI; no Enterprise Approvals/Studio/auditlog. Former grant wizard lived in deleted `asas_account_base` — must not restore (ADR-010). |
-| **Decision** | Adopt [SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md](../04-domains/SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md): (1) **Native-first** security; (2) twelve business roles with privilege packs — never grant `base.group_system` to normal accounting users; (3) SoD via ACL + record rules + state machines + constraints where modules exist, else SOP/detective for core AR/AP pilot (align W-APPR-1); (4) configurable approval matrix with finance-owned thresholds (SEC-THRESH-1); (5) Controller owns locks (W-LOCK-1); (6) thin optional **`asas_security_access`** for role packs/grant UX, matrix, optional lock UI — does **not** reimplement Odoo security engines; (7) do not claim audit trail/hash legally tamper-proof without SEC-AUDIT-1; (8) do not restore `asas_account_base`. Open SEC-* items remain. |
+| **Decision** | Adopt [SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md](../04-domains/SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md): (1) **Native-first** security; (2) twelve business roles with privilege packs — never grant `base.group_system` to normal accounting users; (3) SoD via ACL + record rules + state machines + constraints where modules exist, else SOP/detective for core AR/AP pilot (align W-APPR-1); (4) configurable approval matrix with finance-owned thresholds (SEC-THRESH-1); (5) Controller owns locks (W-LOCK-1); (6) thin **`asas_security_access`** for role packs/grant UX, matrix, lock UI — does **not** reimplement Odoo security engines; (7) do not claim audit trail/hash legally tamper-proof without SEC-AUDIT-1; (8) do not restore `asas_account_base`. |
 | **Alternatives considered** | SOP + native groups only; duplicate role logic only inside each feature module; restore `asas_account_base` grant wizard; depend on Enterprise Approvals/Studio |
-| **Consequences** | Roadmap gains security design phase; KI-005 mitigation path clarified without forbidden global imply; matrix #20 added; implementation blocked on SEC-MOD-1/thresholds and domain modules; policies remain unapproved |
+| **Consequences** | DEV: module installed; KI-005 mitigated via packs; SEC-THRESH-1 / SEC-AUDIT-1 / KI-022 still block GO claims; domain SoD waits on later modules |
+| **Evidence** | [F02_DEV_PACKAGE.md](../04-domains/F02_DEV_PACKAGE.md) |
 
 ---
 
@@ -164,12 +165,12 @@ Architecture and product decisions (lightweight ADR style). Newest first.
 
 | Field | Value |
 |-------|-------|
-| **Date** | 2026-11-26 |
-| **Status** | proposed (design documented; **not finance-approved**) |
-| **Context** | `odoo_20` has 50 GL accounts from Community `generic_coa` and zero moves. `generic_coa` is US-oriented and too coarse for ASAS lines (architecture, construction, IT). ADR-003 forbids assuming Syrian legal compliance from generic/neighbor charts. Departments/projects must stay analytic (ADR-009). |
-| **Decision** | Adopt [CHART_OF_ACCOUNTS_DESIGN.md](../03-accounting/CHART_OF_ACCOUNTS_DESIGN.md) as the **working management CoA proposal**: **preserve existing account codes** (rename in place), archive placeholders only after impact analysis (e.g. PoS AR `101300`), and add ASAS accounts only on **free** codes. Full renumbering to ideal ASAS bands is optional and requires explicit C-NUM-1 approval (QA 2026-11-26 resolved collisions with cash/employee/RE/rent ranges). Tax, payroll statutory, depreciation lives, and construction recognition remain for a qualified Syrian accountant. Package later under a new data module name if needed — **do not restore** `asas_account_base`. |
+| **Date** | 2026-11-26 (DEV accept note 2026-11-30) |
+| **Status** | **DEV working baseline accepted by owner 2026-11-30** (Preserve+Add). Still **not** legal/GO finance-approved for production statutory claims. |
+| **Context** | `odoo_20` started with 50 GL accounts from Community `generic_coa`. `generic_coa` is US-oriented and too coarse for ASAS lines (architecture, construction, IT). ADR-003 forbids assuming Syrian legal compliance from generic/neighbor charts. Departments/projects must stay analytic (ADR-009). |
+| **Decision** | Adopt [CHART_OF_ACCOUNTS_DESIGN.md](../03-accounting/CHART_OF_ACCOUNTS_DESIGN.md) as the **working management CoA**: **preserve existing account codes** (rename in place), archive placeholders only after impact analysis (e.g. PoS AR `101300`), and add ASAS accounts only on **free** codes. Full renumbering to ideal ASAS bands is optional and requires explicit C-NUM-1 approval. Tax/statutory remain gated (GATE-TAX-LEGAL-1). Package later under a new data module name if needed — **do not restore** `asas_account_base`. First ADD executed: **101200** Bank SYP (`F01_ADD_101200.md`). |
 | **Alternatives considered** | Immediate full renumber while empty; adopt `l10n_lb`/`l10n_jo` as Syrian proxy; encode departments in GL |
-| **Consequences** | Working design is preserve+add; renumber map is migration-only; finance approval still required; KI-004 remains open; no DB changes in this ADR’s task |
+| **Consequences** | DEV may add free NEW accounts step-by-step; renumber map is migration-only; GO still needs formal finance/legal; KI-004 remains open |
 
 ---
 
