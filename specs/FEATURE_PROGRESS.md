@@ -43,12 +43,12 @@
 
 ## F01 — CoA, journals, USD/SYP & tax
 
-- **Status**: IN_PROGRESS (Build+Learn continues on **`odoo_20`**)
-- **Last completed action**: Docs-only policy switch — stop using `odoo_asas_learn` for new work; prior learn invoice/payment evidence remains historical and must **not** be auto-migrated
+- **Status**: IN_PROGRESS — **ACTIVE priority** (owner 2026-11-30: finish F01 A→Z on **`odoo_20`** before F02/F03; stop treating F04-UI as the main track)
+- **Last completed action**: Owner re-ordered execution: **F01 → F02 → F03**, each feature end-to-end. Prior learn-lab evidence remains historical and must **not** be auto-migrated.
 - **Evidence (historical lab, do not copy)**: `F01_LEARN_FIRST_PAYMENT.md`, `F01_LEARN_FIRST_INVOICE.md`, `F01_LEARN_BNK1_CUSTOMER.md`, `F01_LEARN_INSPECT.md`
-- **Open blockers**: GATE-TAX-LEGAL-1 (no invented rates); next config/pilot steps must be re-done or re-decided on `odoo_20` with backup-first
-- **Next action**: Owner-approved small F01 step on **`odoo_20`** after backup + Arabic explain; owner UI verify on `:8069`; do not auto-advance
-- **Date updated**: 2026-11-29
+- **Open blockers**: GATE-TAX-LEGAL-1 (no invented rates); CoA/journals/currency steps must be completed/verified on `odoo_20` with backup-first
+- **Next action**: On `نفذ F01`: explain first small F01 step in Arabic → backup if impactful → one step on `odoo_20` → stop for owner check; continue until F01 A→Z done, then F02
+- **Date updated**: 2026-11-30
 
 ## F02 — Security
 
@@ -73,8 +73,8 @@
 - **Status**: BLOCKED (full scope); UI-1/UI-2 owner PASS; F04-UI-5 visual PASS on DB (`20.0.1.7.2`); **F04-UI-6 code ready for review** (`20.0.1.8.0` filesystem only — **not** DB-upgraded, **not** TESTED)
 - **Last completed action**: Implemented F04-UI-6 post button on ASAS customer invoice form: native `account.move.action_post` with `groups=account.group_account_invoice`, same analytic/abnormal context as core form, Odoo `confirm=` ConfirmationDialog, visible only when saved draft (`id` + not `hide_post_button`). Added unit tests under `tests/test_asas_post_invoice.py`. **No** `-u` on `odoo_20`; **no** agent-created/posted invoices on DEV DB.
 - **Evidence**: `asas_accounting_ui/views/account_move_views.xml`; `asas_accounting_ui/__manifest__.py` (`20.0.1.8.0`); `asas_accounting_ui/tests/test_asas_post_invoice.py`; `asas_accounting_ui/F04_UI6_REVIEW.md`
-- **Open blockers**: F01/F02 for full F04; UI-6 awaits owner code review + backup + `-u` + manual post test; payment UI not started; TREAS-UX-1; KI-006
-- **Next action**: owner review `F04_UI6_REVIEW.md`; if OK → backup → `-u asas_accounting_ui` → manual post of a **new** test invoice; do not mark UI-6 TESTED until then
+- **Open blockers**: F01/F02/F03 predecessors; full F04 after core path; UI-6 code parked (no `-u` unless owner explicitly resumes); payment UI not started; TREAS-UX-1; KI-006
+- **Next action**: **Paused as priority.** Resume only on explicit owner request after F01–F03 path. Do not auto-offer UI/post upgrades.
 - **Date updated**: 2026-11-30
 
 ### F04-UI-3 backlog (loaded on DB with 20.0.1.3.0 upgrade)

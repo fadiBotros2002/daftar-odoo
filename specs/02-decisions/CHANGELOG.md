@@ -8,6 +8,13 @@ Format: newest first.
 
 ## 2026-11-30
 
+### Owner priority lock — F01→F02→F03 A→Z; pause F04-UI track
+
+- **What**: Owner directed strict sequence: finish each feature end-to-end; current order **F01 then F02 then F03**; stop treating invoice UI/posting as the active track. Updated `PROJECT_CONTROL.md` / `FEATURE_PROGRESS.md` accordingly. UI-6 code remains filesystem-only and paused.
+- **Why**: Avoid jumping between UI polish and core accounting setup.
+- **Affected files**: `PROJECT_CONTROL.md`, `FEATURE_PROGRESS.md`, `CHANGELOG.md`
+- **Compatibility**: docs/priority only; no DB mutation
+
 ### F04-UI-6 — native post button (code review only)
 
 - **What**: Added ASAS form button «ترحيل الفاتورة» calling native `account.move.action_post` with invoice-group rights, native confirm dialog, saved-draft visibility; unit tests; bumped filesystem module to **20.0.1.8.0**. **No** `-u` on `odoo_20`; **no** agent posting of existing drafts.
