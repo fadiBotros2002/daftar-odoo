@@ -8,6 +8,13 @@ Format: newest first.
 
 ## 2026-11-30
 
+### F04-UI-5 visual verify PASS on `action-589`
+
+- **What**: Confirmed on live `odoo_20` UI (`:8069`) that Style/CSS error is gone after `20.0.1.7.2`: Kanban Draft(2), List (`view_type=list`), Form (`/1`) all render without «خطأ في الشكل» / `o_scss_error_dialog`.
+- **Why**: Close the post-fix visual gate before any UI-6 work.
+- **Affected files**: `PROJECT_CONTROL.md`, `FEATURE_PROGRESS.md`, `asas_accounting_ui/F04_UI5_REVIEW.md` (docs only; no code/DB mutation)
+- **Compatibility**: No accounting changes; push-notification toast unrelated
+
 ### F04-UI-5 SCSS fix — libsass `min()` compile error on `odoo_20`
 
 - **What**: Fixed Style/CSS compilation failure (`خطأ في الشكل`) by escaping CSS `min(100%, 28rem)` as `#{"min(100%, 28rem)"}` in `asas_invoice_form.scss`; bumped module to **20.0.1.7.2**; upgraded on `odoo_20` after backup `20261130_112456`; regenerated `web.assets_web` LTR/RTL without `css_error`.

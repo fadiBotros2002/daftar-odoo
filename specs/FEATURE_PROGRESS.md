@@ -70,11 +70,11 @@
 
 ## F04 — Core AR/AP / treasury / documents SOP
 
-- **Status**: BLOCKED (full scope); UI-1/UI-2 owner PASS; **F04-UI-5 SCSS fix** upgraded on **`odoo_20`** (`20.0.1.7.2`)
-- **Last completed action**: Root cause of Arabic «خطأ في الشكل» was libsass rejecting CSS `min(100%, 28rem)` in `asas_invoice_form.scss` (units rem/%). Fixed to `#{"min(100%, 28rem)"}`, verified compile with libsass **0.22.0**, reviewed sibling `clamp`/`minmax` (safe). After paired backup **`20261130_112456`**, upgraded module to **`20.0.1.7.2`** (`-u asas_accounting_ui --stop-after-init`, exit 0). Regenerated `web.assets_web` LTR + RTL (+ print): no `css_error_message` / no `Incompatible units`; ASAS kanban rules and literal `min(100%, 28rem)` present. Data integrity PASS: invoices `500.0`/`30.0` USD drafts, `account_move=2`, `account_payment=0`, `account_account=50`. No XML/accounting changes. Did **not** start F04-UI-6.
-- **Evidence**: `custom_addons/backups/dev/20261130_112456/PAIR_MANIFEST.txt`; `custom_addons/backups/dev/20261130_112456/upgrade_asas_accounting_ui_ui5_scss_fix.log`; `asas_accounting_ui/F04_UI5_REVIEW.md`; `asas_accounting_ui/static/src/scss/asas_invoice_form.scss`; `asas_accounting_ui/__manifest__.py`
-- **Open blockers**: F01/F02 for full F04; owner visual confirm pending after CSS fix on `action-589`; ASAS post/pay untested; TREAS-UX-1; KI-006
-- **Next action**: owner manual visual test — confirm Style/CSS error gone on `action-589`, then List/Kanban look; no auto UI-6
+- **Status**: BLOCKED (full scope); UI-1/UI-2 owner PASS; **F04-UI-5 visual PASS** on **`odoo_20`** (`20.0.1.7.2`)
+- **Last completed action**: Browser visual verify on `:8069` after SCSS fix upgrade: logged in as admin → `action-589` **Kanban** shows Draft(2) cards `$500`/`$30`; switched to **List** (`?view_type=list`) with totals `$530.00`; opened **Form** `/odoo/action-589/1` (مسودة فاتورة, ASAS draft UI). DOM checks: `hasStyleErrorAr=false`, no `o_scss_error_dialog`. Unrelated toast only: push service registration failed. Did **not** start F04-UI-6.
+- **Evidence**: live UI `http://localhost:8069/odoo/action-589` (+ `?view_type=list`, `/1`); prior upgrade `20261130_112456`; `asas_accounting_ui/F04_UI5_REVIEW.md`
+- **Open blockers**: F01/F02 for full F04; ASAS post/pay untested; TREAS-UX-1; KI-006; UI-6 not started
+- **Next action**: owner choose — F04-UI-6 polish step, or `نفذ F01`; no auto-advance
 - **Date updated**: 2026-11-30
 
 ### F04-UI-3 backlog (loaded on DB with 20.0.1.3.0 upgrade)
