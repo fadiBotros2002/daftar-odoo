@@ -6,7 +6,7 @@
 |-------|--------|
 | Technical name | `asas_accounting_ui` |
 | Business purpose | Arabic simplified UI to create **draft** customer invoices on native `account.move` |
-| Current status | **in_progress** (DB includes F04-UI-5 hotfix at **20.0.1.7.1**; ASAS post/pay not tested) |
+| Current status | **in_progress** (DB includes F04-UI-5 SCSS fix at **20.0.1.7.2**; ASAS post/pay not tested) |
 | Dependencies | `account` only (Community) |
 | Related modules | Native Accounting; Feature **F04** / sub-track **F04-UI-1**; WF-ACC-002 |
 | Related Feature IDs | F04 (parent). Does **not** renumber F00–F12. |
@@ -32,7 +32,7 @@
 | F04-UI-2 Compact Arabic UX | upgraded + owner visual PASS | Owner 2026-11-29; `F04_UI2_UPGRADE.md` |
 | F04-UI-3 UX polish | upgraded on DB | `special=save`, denser lines, shorter banner |
 | F04-UI-4/4b/4c Modern Full-Width + Action-589 UX | code ready / not upgraded | `F04_UI4_REVIEW.md`; full-width cards + responsive RTL + bigger draft button + modern Kanban + denser card layout for customer invoices |
-| F04-UI-5 Customer Invoice List/Kanban Usability | upgraded + hotfix applied on DB | `F04_UI5_REVIEW.md`; RTL card order + responsive fill + clearer customer/amount/date/state + search/actions polish + Kanban quick-create disabled (New kept) |
+| F04-UI-5 Customer Invoice List/Kanban Usability | upgraded + SCSS fix on DB (`20.0.1.7.2`) | `F04_UI5_REVIEW.md`; RTL/list polish + Kanban quick-create off; libsass-safe `min()` escape for search bar width |
 
 ## E. Change History
 
@@ -50,3 +50,4 @@
 | 2026-11-29 | F04-UI-4/4b/4c code v20.0.1.6.0 (review only) | Modern full-width card UI + modern Kanban/List polish + denser responsive Kanban grid for `action-589`, without business logic changes | `views/account_move_views.xml`, `static/src/scss/asas_invoice_form.scss`, `__manifest__.py`, `F04_UI4_REVIEW.md` |
 | 2026-11-29 | F04-UI-5 code v20.0.1.7.0 (review only) | Customer invoice list/kanban usability polish: stronger RTL ordering, responsive card utilization, clearer key fields, improved control panel search/actions, disable Kanban quick-create and keep New | `views/account_move_views.xml`, `static/src/scss/asas_invoice_form.scss`, `__manifest__.py`, `F04_UI5_REVIEW.md` |
 | 2026-11-29 | F04-UI-5 hotfix v20.0.1.7.1 + upgrade on `odoo_20` | Fixed UI composition regression by switching to safe `quick_create=\"false\"` and removing dynamic partner title expression in card; upgrade log clean; existing invoices/data unchanged | `views/account_move_views.xml`, `__manifest__.py`, `F04_UI5_REVIEW.md`, backup+upgrade logs |
+| 2026-11-30 | F04-UI-5 SCSS fix v20.0.1.7.2 + upgrade on `odoo_20` | Escaped CSS `min(100%, 28rem)` for libsass; rebuilt `web.assets_web` LTR/RTL without css_error; invoices/payments/accounts unchanged | `static/src/scss/asas_invoice_form.scss`, `__manifest__.py`, `F04_UI5_REVIEW.md`, backup `20261130_112456` |

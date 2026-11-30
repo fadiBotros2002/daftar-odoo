@@ -6,6 +6,15 @@ Format: newest first.
 
 ---
 
+## 2026-11-30
+
+### F04-UI-5 SCSS fix — libsass `min()` compile error on `odoo_20`
+
+- **What**: Fixed Style/CSS compilation failure (`خطأ في الشكل`) by escaping CSS `min(100%, 28rem)` as `#{"min(100%, 28rem)"}` in `asas_invoice_form.scss`; bumped module to **20.0.1.7.2**; upgraded on `odoo_20` after backup `20261130_112456`; regenerated `web.assets_web` LTR/RTL without `css_error`.
+- **Why**: libsass 0.22.0 treats bare `min()` as Sass and rejects mixed `%` + `rem` units; this was introduced in UI-5 search-bar styling and survived the Kanban XML hotfix.
+- **Affected files**: `asas_accounting_ui/static/src/scss/asas_invoice_form.scss`, `asas_accounting_ui/__manifest__.py`, `asas_accounting_ui/F04_UI5_REVIEW.md`, `PROJECT_CONTROL.md`, `FEATURE_PROGRESS.md`, `modules/asas_accounting_ui.md`
+- **Compatibility**: DB-upgraded on `odoo_20`; no XML/view/accounting changes; invoices 500/30 USD and payment/account counts unchanged
+
 ## 2026-11-29
 
 ### F04-UI-5 hotfix — fix UI composition regression on `odoo_20`

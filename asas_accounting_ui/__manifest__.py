@@ -3,7 +3,7 @@
 # Apps filter: use the same category string on every future asas_* module.
 {
     'name': 'ASAS Accounting UI',
-    'version': '20.0.1.7.1',
+    'version': '20.0.1.7.2',
     'category': 'ASAS Custom Modules',
     'summary': 'Arabic simplified UI for draft customer invoices (native account.move)',
     'description': """
@@ -14,7 +14,7 @@ Thin presentation layer over Odoo Community ``account.move``.
 * Apps category: ASAS Custom Modules (shared by all asas_* modules)
 * Independent menu: ASAS Accounting → Customer Invoices
 * F04-UI-4/4b/4c: full-width form + modern kanban cards with denser responsive layout
-* F04-UI-5: RTL/responsive customer invoice cards + clearer search/actions + quick create disabled
+* F04-UI-5: RTL/responsive customer invoice cards + clearer search/actions + quick create disabled + libsass-safe CSS min()
 * No auto-post, no payments, no core overrides, no Enterprise
     """,
     'author': 'ASAS Ventures',

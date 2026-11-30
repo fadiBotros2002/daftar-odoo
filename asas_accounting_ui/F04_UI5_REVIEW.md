@@ -1,6 +1,6 @@
-# F04-UI-5 — تحسين قائمة فواتير العملاء + إصلاح تركيبة العرض
+# F04-UI-5 — تحسين قائمة فواتير العملاء + إصلاحات العرض
 
-**Status:** upgraded on `odoo_20` (hotfix applied)  
+**Status:** upgraded on `odoo_20` (**20.0.1.7.2** — SCSS compile fix)  
 **Target:** `action_asas_customer_invoice` (`account.move` out invoices)  
 **Approach:** XML + SCSS only (no OWL/JS, no core changes)
 
@@ -35,21 +35,36 @@
 
 - `asas_accounting_ui/views/account_move_views.xml`
 - `asas_accounting_ui/static/src/scss/asas_invoice_form.scss`
-- `asas_accounting_ui/__manifest__.py` (version: `20.0.1.7.1`)
+- `asas_accounting_ui/__manifest__.py` (version: `20.0.1.7.2`)
 
-## Hotfix بعد اختبار الواجهة
+## Hotfix Kanban (20.0.1.7.1)
 
-- السبب المرجح لخطأ الشكل: تركيبة Kanban كانت تحتوي تعبيرًا ديناميكيًا غير ضروري في البطاقة (`t-att-title`) مع تهيئة `quick_create` غير بوليانية.
+- السبب المرجح الأولي لخطأ الشكل: تركيبة Kanban كانت تحتوي تعبيرًا ديناميكيًا غير ضروري في البطاقة (`t-att-title`) مع تهيئة `quick_create` غير بوليانية.
 - الإصلاح المنفذ:
   - إزالة `t-att-title="record.partner_id.value"` من سطر اسم العميل.
   - اعتماد `quick_create="false"` بدل القيمة الرقمية.
-- نتيجة التحديث:
-  - ترقية الموديول إلى `20.0.1.7.1` على `odoo_20`.
-  - سجل التحديث بدون `ERROR` أو `Traceback`.
-  - ثبات البيانات: فاتورتا 500 و30 USD كما هما، وعدادات القيود/الدفعات/الحسابات بلا تغيير.
+- نتيجة التحديث: ترقية إلى `20.0.1.7.1` بعد backup `20261129_163759`؛ البيانات ثابتة.
+
+## إصلاح SCSS (20.0.1.7.2) — السبب المؤكد لـ «خطأ في الشكل»
+
+- الرسالة العربية «خطأ في الشكل / لقد فشلت تركيبة الشكل المطلوبة» = ترجمة **Style error / The style compilation failed** من `scss_error_dialog.js`، وليست فشل تركيبة `ir.ui.view`.
+- الجذر: في `asas_invoice_form.scss` السطر الخاص بشريط البحث:
+  - قبل: `min-inline-size: min(100%, 28rem);`
+  - libsass **0.22.0** يعامل `min()` كدالة Sass ويرفض خلط `%` مع `rem` → `Internal Error: Incompatible units: 'rem' and '%'.`
+  - الخطأ حُفظ داخل مرفقات `web.assets_web` / RTL.
+- الإصلاح (سطر واحد فقط):
+  - بعد: `min-inline-size: #{"min(100%, 28rem)"};`
+- مراجعة دوال مشابهة في نفس الملف:
+  - `clamp(...)` — يمر مع libsass.
+  - `minmax(...)` داخل `grid-template-columns` — يمر مع libsass.
+- اختبار تجميع مسبق (ملف كامل، libsass 0.22.0): **PASS**؛ الناتج يحتوي CSS `min(100%, 28rem)` بدون خطأ.
+- تحديث DB بعد backup **`20261130_112456`**: `-u asas_accounting_ui` → version **`20.0.1.7.2`**, exit 0.
+- إعادة بناء الأصول: `web.assets_web` LTR + RTL (+ print) بدون `css_error_message` / بدون `Incompatible units`؛ قواعد `o_asas_invoice_kanban` موجودة.
+- ثبات البيانات: فاتورتا 500 و30 USD، `account_move=2`, `account_payment=0`, `account_account=50`.
+- لا تعديل XML/Views/محاسبة؛ لا بدء F04-UI-6.
 
 ## ملاحظات أمان التنفيذ
 
-- تم أخذ backup جديد قبل التحديث: `20261129_163759`.
+- backup قبل الترقية: `20261130_112456`.
 - لا توجد فواتير جديدة منشأة.
-- لا بدء لأي UI لاحق تلقائيًا.
+- توقف بعد الإصلاح لاختبار المالك البصري على `:8069`.

@@ -204,7 +204,7 @@
 
     .o_control_panel {
         .o_cp_searchview {
-            min-inline-size: min(100%, 28rem);
+            min-inline-size: #{"min(100%, 28rem)"};
             border: 1px solid #bfdbfe;
             border-radius: 0.7rem;
             background: #fff;
