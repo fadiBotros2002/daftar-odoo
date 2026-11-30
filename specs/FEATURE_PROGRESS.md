@@ -70,11 +70,11 @@
 
 ## F04 — Core AR/AP / treasury / documents SOP
 
-- **Status**: BLOCKED (full scope); UI-1/UI-2 owner PASS; **F04-UI-5 visual PASS** on **`odoo_20`** (`20.0.1.7.2`)
-- **Last completed action**: Browser visual verify on `:8069` after SCSS fix upgrade: logged in as admin → `action-589` **Kanban** shows Draft(2) cards `$500`/`$30`; switched to **List** (`?view_type=list`) with totals `$530.00`; opened **Form** `/odoo/action-589/1` (مسودة فاتورة, ASAS draft UI). DOM checks: `hasStyleErrorAr=false`, no `o_scss_error_dialog`. Unrelated toast only: push service registration failed. Did **not** start F04-UI-6.
-- **Evidence**: live UI `http://localhost:8069/odoo/action-589` (+ `?view_type=list`, `/1`); prior upgrade `20261130_112456`; `asas_accounting_ui/F04_UI5_REVIEW.md`
-- **Open blockers**: F01/F02 for full F04; ASAS post/pay untested; TREAS-UX-1; KI-006; UI-6 not started
-- **Next action**: owner choose — F04-UI-6 polish step, or `نفذ F01`; no auto-advance
+- **Status**: BLOCKED (full scope); UI-1/UI-2 owner PASS; F04-UI-5 visual PASS on DB (`20.0.1.7.2`); **F04-UI-6 code ready for review** (`20.0.1.8.0` filesystem only — **not** DB-upgraded, **not** TESTED)
+- **Last completed action**: Implemented F04-UI-6 post button on ASAS customer invoice form: native `account.move.action_post` with `groups=account.group_account_invoice`, same analytic/abnormal context as core form, Odoo `confirm=` ConfirmationDialog, visible only when saved draft (`id` + not `hide_post_button`). Added unit tests under `tests/test_asas_post_invoice.py`. **No** `-u` on `odoo_20`; **no** agent-created/posted invoices on DEV DB.
+- **Evidence**: `asas_accounting_ui/views/account_move_views.xml`; `asas_accounting_ui/__manifest__.py` (`20.0.1.8.0`); `asas_accounting_ui/tests/test_asas_post_invoice.py`; `asas_accounting_ui/F04_UI6_REVIEW.md`
+- **Open blockers**: F01/F02 for full F04; UI-6 awaits owner code review + backup + `-u` + manual post test; payment UI not started; TREAS-UX-1; KI-006
+- **Next action**: owner review `F04_UI6_REVIEW.md`; if OK → backup → `-u asas_accounting_ui` → manual post of a **new** test invoice; do not mark UI-6 TESTED until then
 - **Date updated**: 2026-11-30
 
 ### F04-UI-3 backlog (loaded on DB with 20.0.1.3.0 upgrade)

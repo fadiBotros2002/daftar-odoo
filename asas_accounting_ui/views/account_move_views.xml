@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <!--
-        F04-UI-5: customer invoice list/kanban usability polish (XML/CSS only).
+        F04-UI-6: draft create/save + native action_post for customer invoices.
         New views only — do NOT inherit/replace native account.move form/list.
         Bound exclusively to action_asas_customer_invoice.
+        Post uses account.move.action_post (no sudo, no payment).
     -->
 
     <record id="view_asas_out_invoice_list" model="ir.ui.view">
@@ -94,6 +95,8 @@
                 <field name="quick_edit_mode" invisible="1"/>
                 <field name="tax_country_id" invisible="1"/>
                 <field name="tax_calculation_rounding_method" invisible="1"/>
+                <field name="hide_post_button" invisible="1"/>
+                <field name="display_inactive_currency_warning" invisible="1"/>
 
                 <!-- Native Odoo save — special="save" does not bypass form validation -->
                 <header>
@@ -102,19 +105,41 @@
                             class="btn-primary o_asas_save_draft_btn"
                             invisible="state != 'draft'"
                             data-hotkey="s"/>
-                    <field name="state" widget="statusbar" statusbar_visible="draft" readonly="1"/>
+                    <!-- F04-UI-6: native action_post only; saved draft; ConfirmationDialog via confirm= -->
+                    <button name="action_post"
+                            type="object"
+                            string="ترحيل الفاتورة"
+                            class="btn-primary o_asas_post_invoice_btn"
+                            groups="account.group_account_invoice"
+                            data-hotkey="q"
+                            context="{
+                                'validate_analytic': True,
+                                'disable_abnormal_invoice_detection': False,
+                            }"
+                            confirm="هل أنت متأكد من ترحيل هذه الفاتورة؟ سيُثبَّت رقم المستند وتُنشأ القيود المحاسبية على نفس السجل، ولن يمكن تعديل البنود بحرية بعد الترحيل."
+                            confirm-title="تأكيد ترحيل الفاتورة"
+                            confirm-label="ترحيل"
+                            cancel-label="إلغاء"
+                            invisible="not id or hide_post_button or display_inactive_currency_warning or move_type != 'out_invoice'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,posted" readonly="1"/>
                 </header>
 
                 <sheet>
                     <div class="o_asas_page_wrap">
-                        <div class="alert alert-info o_asas_draft_banner" role="status">
+                        <div class="alert alert-info o_asas_draft_banner" role="status"
+                             invisible="state != 'draft'">
                             <strong>مسودة</strong>
-                            — احفظ بالزر أعلاه. لا ترحيل من هنا.
+                            — احفظ أولاً، ثم استخدم «ترحيل الفاتورة» عند الجاهزية. الدفع ليس من هذه الواجهة بعد.
+                        </div>
+                        <div class="alert alert-success o_asas_posted_banner" role="status"
+                             invisible="state != 'posted'">
+                            <strong>مُرحَّلة</strong>
+                            — الفاتورة مُرحَّلة عبر المحرك الأصلي. الدفع غير متاح من واجهة ASAS في هذه المرحلة.
                         </div>
 
                         <div class="o_asas_page_title_wrap">
-                            <h1 class="o_asas_page_title">فاتورة عميل جديدة</h1>
-                            <p class="o_asas_page_subtitle">واجهة ASAS الحديثة لإدخال فاتورة خدمة/منتج بسرعة ووضوح.</p>
+                            <h1 class="o_asas_page_title">فاتورة عميل</h1>
+                            <p class="o_asas_page_subtitle">واجهة ASAS الحديثة لإدخال فاتورة خدمة/منتج وترحيلها عبر Odoo الأصلي.</p>
                         </div>
 
                         <div class="o_asas_cards_grid">
@@ -151,7 +176,7 @@
                                         <field name="name"
                                                string="رقم المستند"
                                                readonly="1"
-                                               placeholder="مسودة — الرقم بعد الترحيل لاحقاً"/>
+                                               placeholder="مسودة — الرقم يُثبَّت عند الترحيل"/>
                                         <field name="state" string="الحالة" readonly="1"/>
                                     </group>
                                 </group>
@@ -227,7 +252,8 @@
                 أنشئ مسودة فاتورة عميل
             </p>
             <p>
-                استخدم زر <b>حفظ كمسودة</b>. الترحيل والدفع ليسا من هذه الواجهة حالياً.
+                احفظ كمسودة، ثم رحّل عبر زر <b>ترحيل الفاتورة</b> (المحرك الأصلي).
+                تسجيل الدفع ليس من هذه الواجهة بعد.
             </p>
         </field>
     </record>

@@ -1,1 +1,2 @@
-# No Python models in v20.0.1.0.0 — XML views/actions only on native account.move.
+# Presentation module: XML views/actions on native account.move.
+# F04-UI-6 posts via native account.move.action_post (no custom Python post engine).

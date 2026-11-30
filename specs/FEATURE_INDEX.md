@@ -115,9 +115,9 @@ Never mark `IMPLEMENTED` without code/config evidence and tests.
 | **Dependencies** | F01, F02; F03 recommended for analytic on postings |
 | **Open decisions** | TREAS-*, KI-006, KI-026, DOC-*, KI-027, W-APPR-1, W-FX-1 |
 | **Tests** | T-AR-*, T-AP-*, T-BNK-*, T-TREAS-01..16, T-DOC-*; UI: see `asas_accounting_ui/INSTALL_AND_UI_TEST.md` |
-| **Readiness** | **BLOCKED** for full F04; **F04-UI-1** draft create/save **PASS** (owner); ASAS post/pay untested; UX still native-like → simplify gradually |
+| **Readiness** | **BLOCKED** for full F04; UI-1..UI-5 on DB; **F04-UI-6** code **20.0.1.8.0** ready for review (**not** DB-upgraded / **not** TESTED); payment UI not started |
 | **ADR** | ADR-011, ADR-022, ADR-023 |
-| **UI sub-track** | UI-1/UI-2 owner PASS + UI-3/App category on DB (**20.0.1.3.0**); **F04-UI-4/4b/4c** code **20.0.1.6.0** ready / not DB-upgraded — [modules/asas_accounting_ui.md](modules/asas_accounting_ui.md) |
+| **UI sub-track** | UI-5 visual PASS on DB (**20.0.1.7.2**); UI-6 post via native `action_post` — [modules/asas_accounting_ui.md](modules/asas_accounting_ui.md), `asas_accounting_ui/F04_UI6_REVIEW.md` |
 
 ---
 

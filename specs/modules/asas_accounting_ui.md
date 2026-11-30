@@ -5,21 +5,21 @@
 | Field | Value |
 |-------|--------|
 | Technical name | `asas_accounting_ui` |
-| Business purpose | Arabic simplified UI to create **draft** customer invoices on native `account.move` |
-| Current status | **in_progress** (F04-UI-5 visual PASS at **20.0.1.7.2**; ASAS post/pay not tested; UI-6 not started) |
+| Business purpose | Arabic simplified UI to create **draft** and **post** customer invoices on native `account.move` |
+| Current status | **in_progress** (DB **20.0.1.7.2** UI-5; filesystem **20.0.1.8.0** UI-6 code review only — not upgraded / not TESTED) |
 | Dependencies | `account` only (Community) |
-| Related modules | Native Accounting; Feature **F04** / sub-track **F04-UI-1**; WF-ACC-002 |
+| Related modules | Native Accounting; Feature **F04** / sub-track **F04-UI-***; WF-ACC-002 |
 | Related Feature IDs | F04 (parent). Does **not** renumber F00–F12. |
 
 ## B. Business Scenarios
 
 - Actor: user with `account.group_account_invoice`
-- Goal: open **ASAS Accounting → فواتير العملاء**, create a draft `out_invoice`, save
-- Out of scope (this version): post, payment, bank reconciliation, OWL/JS
+- Goal: open **ASAS Accounting → فواتير العملاء**, create draft `out_invoice`, save, then post via native `action_post`
+- Out of scope (UI-6): payment, bank reconciliation, OWL/JS, core patches
 
 ## C. Technical Architecture
 
-- Models: **none new** — uses `account.move` / `account.move.line`
+- Models: **none new** — uses `account.move` / `account.move.line`; post = native `action_post` (no sudo)
 - Views: new list + form (priority 99), bound only to ASAS action
 - Menus: independent root `ASAS Accounting`
 - No inherit of native primary form; no core patches; no Enterprise
@@ -33,6 +33,7 @@
 | F04-UI-3 UX polish | upgraded on DB | `special=save`, denser lines, shorter banner |
 | F04-UI-4/4b/4c Modern Full-Width + Action-589 UX | code ready / not upgraded | `F04_UI4_REVIEW.md`; full-width cards + responsive RTL + bigger draft button + modern Kanban + denser card layout for customer invoices |
 | F04-UI-5 Customer Invoice List/Kanban Usability | upgraded + visual PASS (`20.0.1.7.2`) | `F04_UI5_REVIEW.md`; Kanban/List/Form live check 2026-11-30 — no Style/CSS error |
+| F04-UI-6 Native post button | **code ready / not DB-upgraded / not TESTED** | `F04_UI6_REVIEW.md`; `action_post` + confirm; no payment |
 
 ## E. Change History
 
@@ -52,3 +53,4 @@
 | 2026-11-29 | F04-UI-5 hotfix v20.0.1.7.1 + upgrade on `odoo_20` | Fixed UI composition regression by switching to safe `quick_create=\"false\"` and removing dynamic partner title expression in card; upgrade log clean; existing invoices/data unchanged | `views/account_move_views.xml`, `__manifest__.py`, `F04_UI5_REVIEW.md`, backup+upgrade logs |
 | 2026-11-30 | F04-UI-5 SCSS fix v20.0.1.7.2 + upgrade on `odoo_20` | Escaped CSS `min(100%, 28rem)` for libsass; rebuilt `web.assets_web` LTR/RTL without css_error; invoices/payments/accounts unchanged | `static/src/scss/asas_invoice_form.scss`, `__manifest__.py`, `F04_UI5_REVIEW.md`, backup `20261130_112456` |
 | 2026-11-30 | F04-UI-5 visual verify PASS | Live `:8069` Kanban + List + Form `/1` — no «خطأ في الشكل»; no UI-6 | control/progress/review docs only |
+| 2026-11-30 | F04-UI-6 code v20.0.1.8.0 (review only) | Native `action_post` button for saved drafts + ConfirmationDialog + unit tests; no DB upgrade; no payment | `views/account_move_views.xml`, `__manifest__.py`, `tests/*`, `F04_UI6_REVIEW.md` |

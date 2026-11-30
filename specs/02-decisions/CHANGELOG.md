@@ -8,6 +8,13 @@ Format: newest first.
 
 ## 2026-11-30
 
+### F04-UI-6 — native post button (code review only)
+
+- **What**: Added ASAS form button «ترحيل الفاتورة» calling native `account.move.action_post` with invoice-group rights, native confirm dialog, saved-draft visibility; unit tests; bumped filesystem module to **20.0.1.8.0**. **No** `-u` on `odoo_20`; **no** agent posting of existing drafts.
+- **Why**: Enable WF-ACC-002 post step from ASAS UI without a parallel posting engine or payment scope.
+- **Affected files**: `asas_accounting_ui/views/account_move_views.xml`, `__manifest__.py`, `tests/`, `F04_UI6_REVIEW.md`, control/progress/module docs
+- **Compatibility**: filesystem only until owner approves backup + upgrade; not marked TESTED
+
 ### F04-UI-5 visual verify PASS on `action-589`
 
 - **What**: Confirmed on live `odoo_20` UI (`:8069`) that Style/CSS error is gone after `20.0.1.7.2`: Kanban Draft(2), List (`view_type=list`), Form (`/1`) all render without «خطأ في الشكل» / `o_scss_error_dialog`.
