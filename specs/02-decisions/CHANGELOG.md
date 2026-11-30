@@ -8,6 +8,20 @@ Format: newest first.
 
 ## 2026-11-30
 
+### F04-1 — unlock core AR/AP path + liquidity baseline
+
+- **What**: Owner `نفذ` after status ask. Backup `20261130_164043`. Marked F04 **IN_PROGRESS** for **native** invoice/payment/bank path only. Baseline verified (BNK1/BNKS/CSHS, OR/OP 101403/101404, 0 posted). **F04-UI remains paused**.
+- **Why**: F01–F03 DEV predecessors done; resume core P4 without restarting UI track.
+- **Affected files**: `F04_STEP1_BASELINE.md`; PROJECT_CONTROL; FEATURE_*; CHANGELOG
+- **Compatibility**: no invoice/payment created this step
+
+### F03 DEV close — sample project + distribution verified
+
+- **What**: After backup `20261130_163843`, created project **F03 DEV Sample — Architecture Pilot** with Project Plan analytic (`_create_analytic_account`) and Departments **DEPT-ARCH**; verified `_get_analytic_distribution()` → `{'5,1': 100}`. Marked F03 **IMPLEMENTED** (DEV). D9 remains open (pilot = manual native helper).
+- **Why**: Complete P3 DEV gate after F03-1/2.
+- **Affected files**: live `odoo_20` project/analytic; `F03_STEP3_SAMPLE_PROJECT.md`; `F03_CLOSE_DEV.md`; control/progress/FEATURE_INDEX
+- **Compatibility**: no invoice posting this step; F04 still paused as priority until owner asks
+
 ### F03-2 — Departments plan seed via `asas_analytic_accounting`
 
 - **What**: After backup `20261130_163257`, installed thin `asas_analytic_accounting` **20.0.1.0.0**: root plan **Departments** (`optional`) + starter accounts DEPT-ARCH/CONST/IT/ADMIN. Verified dynamic column `x_plan2_id` on `project.project` / analytic lines.

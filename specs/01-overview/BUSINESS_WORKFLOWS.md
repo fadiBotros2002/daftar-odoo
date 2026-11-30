@@ -713,7 +713,7 @@ Design reference: [ANALYTIC_ACCOUNTING_DESIGN.md](../03-accounting/ANALYTIC_ACCO
 | ID | Workflow | Actors | Status | Owning modules |
 |----|----------|--------|--------|----------------|
 | WF-ANA-001 | Maintain departments as analytic accounts (create/rename/archive) | Finance | implemented (DEV seed); ongoing native UI | `analytic` + `asas_analytic_accounting` |
-| WF-ANA-002 | Create project with optional responsible department | PM, Finance | in_progress (project installed; sample project next) | `project` + Departments column `x_plan2_id` |
+| WF-ANA-002 | Create project with optional responsible department | PM, Finance | implemented (DEV sample) | `project` + Departments column `x_plan2_id` |
 | WF-ANA-003 | Post revenue with project/department distribution | Accounting | planned (native) | `account`, `analytic` |
 | WF-ANA-004 | Post direct cost with analytics | Accounting | planned (native) | `account`, `hr_expense`, `analytic` |
 | WF-ANA-005 | Allocate shared/overhead costs (split, reclass, or distribution model) | Accounting | planned (native first) | `account`, `analytic` |

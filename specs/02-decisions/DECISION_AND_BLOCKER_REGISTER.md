@@ -159,7 +159,7 @@
 | D5 | Shared-cost engine | Native A–C / custom drivers | Native first; revisit after 1–2 closes | Finance | PRODUCT | Medium | P4 | proposed |
 | D7 | Report ownership | Pivots only / early custom P&L | Pivots first; structured with reports | Finance | PRODUCT | Medium | P10 | proposed |
 | D8 | Use Odoo `project` app | Install & use / analytic-only | **Install & use** | Management | PRODUCT | High | P3 / P7 | **accepted (DEV 2026-11-30)** |
-| D9 | Project analytic auto-create | Manual/timesheets / thin custom | Decide with D8 | Technical | TECH | Low | P3 | open |
+| D9 | Project analytic auto-create | Manual/timesheets / thin custom | **Manual / native `_create_analytic_account` for pilot** | Technical | TECH | Low | P3 | **accepted lean (DEV)** — auto-create policy still open for later |
 | KI-012 | Project/stock/purchase uninstalled | Install / defer | Install before inventory/project costing | Technical + Mgmt | TECH | High | P3 / P7 | **partial** — `project`/`project_account` installed; stock/purchase/HR still open |
 
 ### 4.5 Advances & prepayments

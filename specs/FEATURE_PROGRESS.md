@@ -61,20 +61,20 @@
 
 ## F03 — Analytic departments & projects
 
-- **Status**: **IN_PROGRESS**
-- **Last completed action**: F03-2 — After backup `20261130_163257`, installed `asas_analytic_accounting` **20.0.1.0.0**: Departments plan (`optional`) + DEPT-ARCH/CONST/IT/ADMIN; dynamic column `x_plan2_id` on project/analytic lines. F03-1 project install already done.
-- **Evidence**: `03-accounting/F03_STEP2_DEPARTMENTS_SEED.md`, `F03_STEP1_PROJECT_INSTALL.md`
-- **Open blockers**: Sample project pending; D9 open; D4 remains optional for pilot; KI-012 stock/purchase/HR still uninstalled
-- **Next action**: Create one sample project with Project Plan analytic (± department)
+- **Status**: **IMPLEMENTED** (DEV / management scope on **`odoo_20`**)
+- **Last completed action**: F03-3 — After backup `20261130_163843`, created sample project **F03 DEV Sample — Architecture Pilot** with Project Plan analytic + DEPT-ARCH; distribution `{'5,1': 100}` verified. Closed DEV package (F03-1..3).
+- **Evidence**: `03-accounting/F03_CLOSE_DEV.md`, `F03_STEP3_SAMPLE_PROJECT.md`, `F03_STEP2_DEPARTMENTS_SEED.md`, `F03_STEP1_PROJECT_INSTALL.md`
+- **Open for later**: D9 auto-create policy; D4 mandatory later; KI-012 stock/purchase/HR; analytic posting on live invoices → F04
+- **Next action**: Owner UI check (Projects + Analytic); then `نفذ F04` only on explicit request
 - **Date updated**: 2026-11-30
 
 ## F04 — Core AR/AP / treasury / documents SOP
 
-- **Status**: BLOCKED (full scope); UI-1/UI-2 owner PASS; F04-UI-5 visual PASS on DB (`20.0.1.7.2`); **F04-UI-6 code ready for review** (`20.0.1.8.0` filesystem only — **not** DB-upgraded, **not** TESTED)
-- **Last completed action**: Implemented F04-UI-6 post button on ASAS customer invoice form: native `account.move.action_post` with `groups=account.group_account_invoice`, same analytic/abnormal context as core form, Odoo `confirm=` ConfirmationDialog, visible only when saved draft (`id` + not `hide_post_button`). Added unit tests under `tests/test_asas_post_invoice.py`. **No** `-u` on `odoo_20`; **no** agent-created/posted invoices on DEV DB.
-- **Evidence**: `asas_accounting_ui/views/account_move_views.xml`; `asas_accounting_ui/__manifest__.py` (`20.0.1.8.0`); `asas_accounting_ui/tests/test_asas_post_invoice.py`; `asas_accounting_ui/F04_UI6_REVIEW.md`
-- **Open blockers**: F01/F02/F03 predecessors; full F04 after core path; UI-6 code parked (no `-u` unless owner explicitly resumes); payment UI not started; TREAS-UX-1; KI-006
-- **Next action**: **Paused as priority.** Resume only on explicit owner request after F01–F03 path. Do not auto-offer UI/post upgrades.
+- **Status**: **IN_PROGRESS** (core native path). UI sub-track remains **paused as priority**.
+- **Last completed action**: F04-1 — Owner `نفذ` after F03 close. Backup `20261130_164043`. Baseline PASS: USD books, BNK1/BNKS/CSHS, 101403/101404 present, 0 posted moves, 1 customer. UI module present on DB at 20.0.1.8.0 but **no UI work** this step.
+- **Evidence**: `04-domains/F04_STEP1_BASELINE.md`; prior UI notes still under `asas_accounting_ui/`
+- **Open blockers**: no posted AR/AP yet; no vendor; TREAS-UX-1/KI-006 later; UI track paused
+- **Next action**: F04-2 draft customer invoice (± F03 analytic); then payment/recon
 - **Date updated**: 2026-11-30
 
 ### F04-UI-3 backlog (loaded on DB with 20.0.1.3.0 upgrade)

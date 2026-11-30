@@ -97,11 +97,11 @@ Never mark `IMPLEMENTED` without code/config evidence and tests.
 | **Supporting** | [modules/asas_analytic_accounting.md](modules/asas_analytic_accounting.md), [BUSINESS_WORKFLOWS.md](01-overview/BUSINESS_WORKFLOWS.md) WF-ANA-* |
 | **Modules** | Native `analytic`, `project` / `project_account`; `asas_analytic_accounting` |
 | **Dependencies** | F01; KI-012 project install |
-| **Open decisions** | D4/D5/D7/D9; D8 **accepted DEV (install project)**; KI-012 project slice mitigated |
-| **Tests** | Analytic distribution on invoice/bill; dept/project pivots |
-| **Readiness** | **IN_PROGRESS** — Steps 1–2 done (project + Departments seed); sample project next |
+| **Open decisions** | D9 still open (pilot=manual helper); D4 optional DEV lean; D5/D7 later; D8 accepted DEV |
+| **Tests** | Sample project distribution key verified; invoice/bill analytic posting deferred to F04 |
+| **Readiness** | **IMPLEMENTED** (DEV on `odoo_20`); not finance GO |
 | **ADR** | ADR-009 |
-| **Evidence** | [F03_STEP1_PROJECT_INSTALL.md](03-accounting/F03_STEP1_PROJECT_INSTALL.md), [F03_STEP2_DEPARTMENTS_SEED.md](03-accounting/F03_STEP2_DEPARTMENTS_SEED.md) |
+| **Evidence** | [F03_CLOSE_DEV.md](03-accounting/F03_CLOSE_DEV.md), [F03_STEP3_SAMPLE_PROJECT.md](03-accounting/F03_STEP3_SAMPLE_PROJECT.md) |
 
 ---
 
@@ -117,9 +117,10 @@ Never mark `IMPLEMENTED` without code/config evidence and tests.
 | **Dependencies** | F01, F02; F03 recommended for analytic on postings |
 | **Open decisions** | TREAS-*, KI-006, KI-026, DOC-*, KI-027, W-APPR-1, W-FX-1 |
 | **Tests** | T-AR-*, T-AP-*, T-BNK-*, T-TREAS-01..16, T-DOC-*; UI: see `asas_accounting_ui/INSTALL_AND_UI_TEST.md` |
-| **Readiness** | **BLOCKED** for full F04; UI-1..UI-5 on DB; **F04-UI-6** code **20.0.1.8.0** ready for review (**not** DB-upgraded / **not** TESTED); payment UI not started |
+| **Readiness** | **IN_PROGRESS** (core path unlocked 2026-11-30); UI sub-track still paused |
 | **ADR** | ADR-011, ADR-022, ADR-023 |
-| **UI sub-track** | UI-5 visual PASS on DB (**20.0.1.7.2**); UI-6 post via native `action_post` — [modules/asas_accounting_ui.md](modules/asas_accounting_ui.md), `asas_accounting_ui/F04_UI6_REVIEW.md` |
+| **Evidence** | [F04_STEP1_BASELINE.md](04-domains/F04_STEP1_BASELINE.md) |
+| **UI sub-track** | Paused as priority; module on DB `20.0.1.8.0` — do not resume unless owner asks UI explicitly |
 
 ---
 
