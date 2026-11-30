@@ -6,7 +6,7 @@ Standard Odoo modules are not listed here unless customized via a dedicated cust
 
 ## Current reality (2026-11-30)
 
-- Installable on **`odoo_20`**: **`asas_security_access`** (**implemented** DEV, 20.0.1.1.0); **`asas_accounting_ui`** (in_progress / parked UI track).
+- Installable on **`odoo_20`**: **`asas_security_access`** (implemented DEV); **`asas_analytic_accounting`** (implemented DEV seed); **`asas_accounting_ui`** (in_progress / parked UI track).
 - Feature IDs: [FEATURE_INDEX.md](../FEATURE_INDEX.md). DEV DB: **`odoo_20`**.
 - `asas_account_base` was **intentionally deleted** and **must not be restored**.
 - Other domain modules remain design-only unless listed below as in_progress/implemented.
@@ -18,7 +18,7 @@ Standard Odoo modules are not listed here unless customized via a dedicated cust
 | `asas_accounting_ui` | ASAS Accounting UI | **in_progress** (20.0.1.1.0 on `odoo_20`; F04-UI-2 design test pending) | 20.0.1.1.0 | `account` | [modules/asas_accounting_ui.md](../modules/asas_accounting_ui.md), F04-UI-1/2 |
 | `asas_account_base` | ASAS Accounting Base | **deprecated** (intentionally deleted; do not restore) | — | — | [modules/asas_account_base.md](../modules/asas_account_base.md) |
 | `asas_security_access` | ASAS Security Access | **implemented** (DEV on `odoo_20`) | 20.0.1.1.0 | `account`, `mail` | [SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md](../04-domains/SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md), [modules/asas_security_access.md](../modules/asas_security_access.md), [F02_DEV_PACKAGE.md](../04-domains/F02_DEV_PACKAGE.md), ADR-019 |
-| `asas_analytic_accounting` | ASAS Analytic Accounting | **design** | — | `analytic`, `account`, `project` (proposed) | [ANALYTIC_ACCOUNTING_DESIGN.md](../03-accounting/ANALYTIC_ACCOUNTING_DESIGN.md), [modules/asas_analytic_accounting.md](../modules/asas_analytic_accounting.md) |
+| `asas_analytic_accounting` | ASAS Analytic Accounting | **implemented** (DEV seed on `odoo_20`) | 20.0.1.0.0 | `analytic`, `account`, `project` | [ANALYTIC_ACCOUNTING_DESIGN.md](../03-accounting/ANALYTIC_ACCOUNTING_DESIGN.md), [modules/asas_analytic_accounting.md](../modules/asas_analytic_accounting.md), [F03_STEP2_DEPARTMENTS_SEED.md](../03-accounting/F03_STEP2_DEPARTMENTS_SEED.md) |
 | `asas_account_reports` | ASAS Accounting Reports | **design** | — | `account`, `analytic` (proposed; soft purchase/project/stock/budget/…) | [FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md](../04-domains/FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md), [modules/asas_account_reports.md](../modules/asas_account_reports.md), ADR-018 |
 | `asas_cash_bank` | ASAS Cash & Bank | planned (conditional) | — | `account` | [BANK_RECONCILIATION_AND_TREASURY_DESIGN.md](../04-domains/BANK_RECONCILIATION_AND_TREASURY_DESIGN.md), ADR-022 — defer until P4 UX trial (TREAS-UX-1) |
 | `asas_document_archive` | ASAS Document Archive | planned (conditional) | — | `base`, `mail`, `account` (proposed) | [DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md](../04-domains/DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md), ADR-023 — native attachments first; thin checklist/retention only if DOC-MOD-1 |

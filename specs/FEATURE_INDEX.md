@@ -99,9 +99,9 @@ Never mark `IMPLEMENTED` without code/config evidence and tests.
 | **Dependencies** | F01; KI-012 project install |
 | **Open decisions** | D4/D5/D7/D9; D8 **accepted DEV (install project)**; KI-012 project slice mitigated |
 | **Tests** | Analytic distribution on invoice/bill; dept/project pivots |
-| **Readiness** | **IN_PROGRESS** — Step 1 project install done; Departments plan next |
+| **Readiness** | **IN_PROGRESS** — Steps 1–2 done (project + Departments seed); sample project next |
 | **ADR** | ADR-009 |
-| **Evidence** | [F03_STEP1_PROJECT_INSTALL.md](03-accounting/F03_STEP1_PROJECT_INSTALL.md) |
+| **Evidence** | [F03_STEP1_PROJECT_INSTALL.md](03-accounting/F03_STEP1_PROJECT_INSTALL.md), [F03_STEP2_DEPARTMENTS_SEED.md](03-accounting/F03_STEP2_DEPARTMENTS_SEED.md) |
 
 ---
 

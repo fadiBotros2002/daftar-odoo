@@ -155,7 +155,7 @@
 |-----------|-------------|---------|------------------------|-------|-------|------|--------|----------|
 | ADR-009 | Two plans: Project + Departments | — | Accepted design | Finance | PRODUCT | — | P3 | accepted (design) |
 | D3 | Project↔department link | Native plan column / custom M2O | **Native** plan column | Technical | TECH | Low | P3 | proposed (revised) |
-| D4 | Department applicability | Optional pilot / mandatory day 1 | Optional → then mandatory | Finance | FINANCE | Medium | P3 / P4 | proposed |
+| D4 | Department applicability | Optional pilot / mandatory day 1 | Optional → then mandatory | Finance | FINANCE | Medium | P3 / P4 | **accepted lean (DEV optional)** — Departments plan seeded optional 2026-11-30 |
 | D5 | Shared-cost engine | Native A–C / custom drivers | Native first; revisit after 1–2 closes | Finance | PRODUCT | Medium | P4 | proposed |
 | D7 | Report ownership | Pivots only / early custom P&L | Pivots first; structured with reports | Finance | PRODUCT | Medium | P10 | proposed |
 | D8 | Use Odoo `project` app | Install & use / analytic-only | **Install & use** | Management | PRODUCT | High | P3 / P7 | **accepted (DEV 2026-11-30)** |

@@ -8,6 +8,13 @@ Format: newest first.
 
 ## 2026-11-30
 
+### F03-2 — Departments plan seed via `asas_analytic_accounting`
+
+- **What**: After backup `20261130_163257`, installed thin `asas_analytic_accounting` **20.0.1.0.0**: root plan **Departments** (`optional`) + starter accounts DEPT-ARCH/CONST/IT/ADMIN. Verified dynamic column `x_plan2_id` on `project.project` / analytic lines.
+- **Why**: F03 next step after project install; D4 remains optional for pilot.
+- **Affected files**: `asas_analytic_accounting/**`; `F03_STEP2_DEPARTMENTS_SEED.md`; module registry/spec; control/progress
+- **Compatibility**: no sample project yet; D9 still open
+
 ### F03-1 — install native Project on `odoo_20` (D8)
 
 - **What**: After backup `20261130_160709`, installed `project` + `project_account` (also pulled rating/portal_rating/project_sms/project_todo). Recorded **D8 = Yes (DEV)**. Project Plan intact; no Departments plan yet; 0 projects.

@@ -62,10 +62,10 @@
 ## F03 — Analytic departments & projects
 
 - **Status**: **IN_PROGRESS**
-- **Last completed action**: F03-1 — After backup `20261130_160709`, installed native `project` + `project_account` on `odoo_20`. **D8 = Yes (DEV)**. Project Plan intact; 0 projects; Departments plan not created yet.
-- **Evidence**: `03-accounting/F03_STEP1_PROJECT_INSTALL.md`
-- **Open blockers**: Departments seed still pending; D4/D9 open; KI-012 stock/purchase/HR still uninstalled
-- **Next action**: Create Departments analytic plan + starter departments
+- **Last completed action**: F03-2 — After backup `20261130_163257`, installed `asas_analytic_accounting` **20.0.1.0.0**: Departments plan (`optional`) + DEPT-ARCH/CONST/IT/ADMIN; dynamic column `x_plan2_id` on project/analytic lines. F03-1 project install already done.
+- **Evidence**: `03-accounting/F03_STEP2_DEPARTMENTS_SEED.md`, `F03_STEP1_PROJECT_INSTALL.md`
+- **Open blockers**: Sample project pending; D9 open; D4 remains optional for pilot; KI-012 stock/purchase/HR still uninstalled
+- **Next action**: Create one sample project with Project Plan analytic (± department)
 - **Date updated**: 2026-11-30
 
 ## F04 — Core AR/AP / treasury / documents SOP
