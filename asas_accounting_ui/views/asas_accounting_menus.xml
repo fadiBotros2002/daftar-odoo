@@ -8,6 +8,14 @@
     <menuitem id="menu_asas_accounting_root"
               name="محاسبة أساس"
               sequence="40"
+              web_icon="asas_accounting_ui,static/description/icon.png"
+              groups="account.group_account_invoice"/>
+
+    <menuitem id="menu_asas_dashboard"
+              name="لوحة المحاسب"
+              parent="menu_asas_accounting_root"
+              action="action_asas_accounting_dashboard"
+              sequence="1"
               groups="account.group_account_invoice"/>
 
     <!-- ===== Customers (AR) ===== -->
@@ -22,6 +30,13 @@
               parent="menu_asas_ar_root"
               action="action_asas_customer_invoice"
               sequence="10"
+              groups="account.group_account_invoice"/>
+
+    <menuitem id="menu_asas_customer_credit_notes"
+              name="إشعارات دائن"
+              parent="menu_asas_ar_root"
+              action="action_asas_customer_credit_notes"
+              sequence="15"
               groups="account.group_account_invoice"/>
 
     <menuitem id="menu_asas_customer_payments"
@@ -50,6 +65,13 @@
               parent="menu_asas_ap_root"
               action="action_asas_vendor_bill"
               sequence="10"
+              groups="account.group_account_invoice"/>
+
+    <menuitem id="menu_asas_vendor_refunds"
+              name="مرتجعات الموردين"
+              parent="menu_asas_ap_root"
+              action="action_asas_vendor_refunds"
+              sequence="15"
               groups="account.group_account_invoice"/>
 
     <menuitem id="menu_asas_vendor_payments"

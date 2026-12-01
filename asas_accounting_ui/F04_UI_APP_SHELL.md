@@ -14,18 +14,17 @@ Arabic **accountant-facing app** `محاسبة أساس` on top of native Odoo C
 
 | Section | Screens |
 |---------|---------|
-| العملاء | فواتير العملاء (UI مبسّطة) · مقبوضات · بطاقات العملاء |
-| الموردون | فواتير الموردين (UI مبسّطة + ترحيل) · مدفوعات · بطاقات الموردين |
-| الخزينة والبنك | حركات البنك والنقد (+ مطابقة) · كشوف مجمّعة |
-| المحاسبة | قيود يومية · دليل الحسابات · الدفاتر |
+| العملاء | فواتير · إشعارات دائن · مقبوضات · بطاقات |
+| الموردون | فواتير · مرتجعات · مدفوعات · بطاقات |
+| الخزينة والبنك | حركات (+ مطابقة) · كشوف مجمّعة |
+| المحاسبة | قيود يومية مبسّطة · دليل الحسابات · الدفاتر |
 
-## Still next (programming polish)
+## Still next
 
-- Credit notes / refunds menus
-- Analytic fields on invoice lines in ASAS form
-- Dashboard home for accountant
-- App icon
+- Owner tour + F04 accounting verify (e.g. bank match pilot)
+- Analytic columns on invoice lines (optional)
+- Financial reports → Feature F10
 
 ## Upgrade trail
 
-- **20.0.2.0.0** app shell · **20.0.2.1.0** payments · **20.0.2.2.0** bank match (`F04_UI_BANK_RECON.md`)
+- **2.0.0** shell · **2.1.0** payments · **2.2.0** bank · **2.3.0** credit/JE · **2.4.0** dashboard+icon

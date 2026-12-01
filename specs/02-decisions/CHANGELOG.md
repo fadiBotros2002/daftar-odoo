@@ -8,6 +8,20 @@ Format: newest first.
 
 ## 2026-12-01
 
+### F04-UI — Accountant dashboard + app icon 20.0.2.4.0
+
+- **What**: Home dashboard with draft/open/unmatched counts and shortcuts; app icon on محاسبة أساس menu; upgraded on `odoo_20` after backup `20261201_144624`.
+- **Why**: Owner asked to continue finishing accounting UI polish.
+- **Affected files**: `asas_accounting_dashboard.py`, `asas_dashboard_views.xml`, menus, `ir.access.csv`, `static/description/icon.png`, manifest
+- **Compatibility**: Transient dashboard only; native actions underneath
+
+### F04-UI — Credit notes + JE form 20.0.2.3.0
+
+- **What**: ASAS customer credit notes, vendor refunds, and simplified journal-entry list/form; upgraded on `odoo_20` after backup `20261201_143540`. Core accountant UI menu coverage complete.
+- **Why**: Owner asked to finish accounting interfaces.
+- **Affected files**: `asas_accounting_ui/views/asas_credit_je_views.xml`, menus, `__manifest__.py`; control/progress
+- **Compatibility**: native `account.move` types `out_refund` / `in_refund` / `entry`
+
 ### F04-UI — Bank transactions + match wizard 20.0.2.2.0
 
 - **What**: ASAS list/form for `account.bank.statement.line`, statement grouping form, and Community match wizard (`asas.bank.match.wizard`) to clear outstanding payments onto bank; upgraded on `odoo_20` after backup `20261201_142724`. Access via Odoo 20 `ir.access.csv`.

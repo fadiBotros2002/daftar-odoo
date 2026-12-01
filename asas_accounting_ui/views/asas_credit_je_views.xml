@@ -1,0 +1,457 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ASAS credit notes, vendor refunds, simplified journal entries -->
+
+    <!-- ===== Customer credit notes (out_refund) ===== -->
+    <record id="view_asas_out_refund_list" model="ir.ui.view">
+        <field name="name">asas.account.move.out.refund.list</field>
+        <field name="model">account.move</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <list string="إشعارات دائن العملاء"
+                  decoration-info="state == 'draft'"
+                  decoration-muted="state == 'cancel'"
+                  create="1" delete="1"
+                  class="o_asas_invoice_list">
+                <field name="partner_id" string="العميل"/>
+                <field name="invoice_date" string="التاريخ"/>
+                <field name="name" string="الرقم"/>
+                <field name="ref" string="مرجع" optional="show"/>
+                <field name="currency_id" string="العملة" optional="show"/>
+                <field name="amount_total" string="الإجمالي" sum="الإجمالي"/>
+                <field name="state" string="الحالة" widget="badge"
+                          decoration-info="state == 'draft'"
+                          decoration-success="state == 'posted'"/>
+                <field name="move_type" column_invisible="1"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_asas_out_refund_form" model="ir.ui.view">
+        <field name="name">asas.account.move.out.refund.form</field>
+        <field name="model">account.move</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <form string="إشعار دائن عميل" class="o_asas_simple_invoice o_asas_fullwidth_invoice">
+                <field name="move_type" invisible="1"/>
+                <field name="company_id" invisible="1"/>
+                <field name="journal_id" invisible="1"/>
+                <field name="commercial_partner_id" invisible="1"/>
+                <field name="country_code" invisible="1"/>
+                <field name="company_currency_id" invisible="1"/>
+                <field name="quick_edit_mode" invisible="1"/>
+                <field name="tax_country_id" invisible="1"/>
+                <field name="tax_calculation_rounding_method" invisible="1"/>
+                <field name="hide_post_button" invisible="1"/>
+                <field name="display_inactive_currency_warning" invisible="1"/>
+
+                <header>
+                    <button string="حفظ كمسودة" special="save"
+                            class="btn-primary o_asas_save_draft_btn"
+                            invisible="state != 'draft'" data-hotkey="s"/>
+                    <button name="action_post" type="object"
+                            string="ترحيل الإشعار"
+                            class="btn-primary o_asas_post_invoice_btn"
+                            groups="account.group_account_invoice"
+                            data-hotkey="q"
+                            context="{'validate_analytic': True}"
+                            confirm="ترحيل إشعار الدائن؟ سيُثبَّت الرقم وتُنشأ القيود."
+                            confirm-title="تأكيد الترحيل"
+                            confirm-label="ترحيل"
+                            cancel-label="إلغاء"
+                            invisible="not id or hide_post_button or display_inactive_currency_warning or move_type != 'out_refund'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,posted" readonly="1"/>
+                </header>
+
+                <sheet>
+                    <div class="o_asas_page_wrap">
+                        <div class="alert alert-info o_asas_draft_banner" role="status"
+                             invisible="state != 'draft'">
+                            <strong>مسودة إشعار دائن</strong>
+                            — لتخفيض ذمة عميل أو إرجاع جزء من فاتورة.
+                        </div>
+                        <div class="o_asas_page_title_wrap">
+                            <h1 class="o_asas_page_title">إشعار دائن عميل</h1>
+                            <p class="o_asas_page_subtitle">واجهة ASAS لمرتجع/تخفيض مبيعات.</p>
+                        </div>
+                        <div class="o_asas_cards_grid">
+                            <div class="o_asas_card o_asas_card_client">
+                                <h3 class="o_asas_card_title">العميل</h3>
+                                <group col="1" class="o_asas_input_emphasis">
+                                    <field name="partner_id" string="العميل"
+                                           widget="res_partner_many2one"
+                                           context="{'res_partner_search_mode': 'customer', 'default_is_company': True}"
+                                           options="{'no_quick_create': True}"
+                                           required="1" readonly="state != 'draft'"/>
+                                    <field name="ref" string="مرجع / سبب" readonly="state != 'draft'"
+                                           placeholder="اختياري"/>
+                                </group>
+                            </div>
+                            <div class="o_asas_card o_asas_card_details">
+                                <h3 class="o_asas_card_title">التفاصيل</h3>
+                                <group col="1" class="o_asas_input_emphasis">
+                                    <field name="invoice_date" string="التاريخ" required="1" readonly="state != 'draft'"/>
+                                    <field name="currency_id" string="العملة" readonly="state != 'draft'"/>
+                                    <field name="name" string="الرقم" readonly="1"
+                                           placeholder="يُثبَّت عند الترحيل"/>
+                                </group>
+                            </div>
+                        </div>
+                        <div class="o_asas_card o_asas_card_lines">
+                            <h3 class="o_asas_card_title">البنود</h3>
+                            <field name="invoice_line_ids" mode="list" readonly="state != 'draft'"
+                                   class="o_asas_invoice_lines"
+                                   context="{'default_move_type': 'out_refund', 'default_partner_id': partner_id, 'from_invoice_tab': True}">
+                                <list editable="bottom" class="o_asas_lines_list">
+                                    <control>
+                                        <create name="add_line" string="إضافة بند"/>
+                                    </control>
+                                    <field name="display_type" column_invisible="1"/>
+                                    <field name="product_id" string="الخدمة / المنتج"/>
+                                    <field name="name" string="الوصف" required="1"/>
+                                    <field name="quantity" string="الكمية"/>
+                                    <field name="price_unit" string="السعر"/>
+                                    <field name="tax_ids" string="الضريبة" widget="many2many_tags" optional="show"
+                                           options="{'no_create': True}"/>
+                                    <field name="price_subtotal" string="المجموع" readonly="1" sum="مجموع البنود"/>
+                                    <field name="account_id" column_invisible="1"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="company_id" column_invisible="1"/>
+                                    <field name="partner_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </div>
+                        <div class="o_asas_card o_asas_card_summary">
+                            <h3 class="o_asas_card_title">الملخص</h3>
+                            <group class="oe_subtotal_footer o_asas_totals" colspan="2">
+                                <field name="amount_untaxed" string="قبل الضريبة" readonly="1"/>
+                                <field name="amount_tax" string="الضريبة" readonly="1"/>
+                                <field name="amount_total" string="الإجمالي" class="oe_subtotal_footer_separator o_asas_grand_total" readonly="1"/>
+                            </group>
+                        </div>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_asas_customer_credit_notes" model="ir.actions.act_window">
+        <field name="name">إشعارات دائن العملاء</field>
+        <field name="res_model">account.move</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('move_type', '=', 'out_refund')]</field>
+        <field name="context">{
+            'default_move_type': 'out_refund',
+            'move_type': 'out_refund',
+        }</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">أنشئ إشعار دائن لعميل</p>
+        </field>
+    </record>
+    <record id="action_asas_customer_credit_notes_view_list" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_asas_out_refund_list"/>
+        <field name="act_window_id" ref="action_asas_customer_credit_notes"/>
+    </record>
+    <record id="action_asas_customer_credit_notes_view_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_asas_out_refund_form"/>
+        <field name="act_window_id" ref="action_asas_customer_credit_notes"/>
+    </record>
+
+    <!-- ===== Vendor refunds (in_refund) ===== -->
+    <record id="view_asas_in_refund_list" model="ir.ui.view">
+        <field name="name">asas.account.move.in.refund.list</field>
+        <field name="model">account.move</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <list string="مرتجعات الموردين"
+                  decoration-info="state == 'draft'"
+                  decoration-muted="state == 'cancel'"
+                  create="1" delete="1"
+                  class="o_asas_invoice_list">
+                <field name="partner_id" string="المورد"/>
+                <field name="invoice_date" string="التاريخ"/>
+                <field name="name" string="الرقم"/>
+                <field name="ref" string="مرجع المورد" optional="show"/>
+                <field name="currency_id" string="العملة" optional="show"/>
+                <field name="amount_total" string="الإجمالي" sum="الإجمالي"/>
+                <field name="state" string="الحالة" widget="badge"
+                          decoration-info="state == 'draft'"
+                          decoration-success="state == 'posted'"/>
+                <field name="move_type" column_invisible="1"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_asas_in_refund_form" model="ir.ui.view">
+        <field name="name">asas.account.move.in.refund.form</field>
+        <field name="model">account.move</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <form string="مرتجع مورد" class="o_asas_simple_invoice o_asas_fullwidth_invoice">
+                <field name="move_type" invisible="1"/>
+                <field name="company_id" invisible="1"/>
+                <field name="journal_id" invisible="1"/>
+                <field name="commercial_partner_id" invisible="1"/>
+                <field name="country_code" invisible="1"/>
+                <field name="company_currency_id" invisible="1"/>
+                <field name="quick_edit_mode" invisible="1"/>
+                <field name="tax_country_id" invisible="1"/>
+                <field name="tax_calculation_rounding_method" invisible="1"/>
+                <field name="hide_post_button" invisible="1"/>
+                <field name="display_inactive_currency_warning" invisible="1"/>
+
+                <header>
+                    <button string="حفظ كمسودة" special="save"
+                            class="btn-primary o_asas_save_draft_btn"
+                            invisible="state != 'draft'" data-hotkey="s"/>
+                    <button name="action_post" type="object"
+                            string="ترحيل المرتجع"
+                            class="btn-primary o_asas_post_invoice_btn"
+                            groups="account.group_account_invoice"
+                            data-hotkey="q"
+                            context="{'validate_analytic': True}"
+                            confirm="ترحيل مرتجع المورد؟"
+                            confirm-title="تأكيد الترحيل"
+                            confirm-label="ترحيل"
+                            cancel-label="إلغاء"
+                            invisible="not id or hide_post_button or display_inactive_currency_warning or move_type != 'in_refund'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,posted" readonly="1"/>
+                </header>
+
+                <sheet>
+                    <div class="o_asas_page_wrap">
+                        <div class="o_asas_page_title_wrap">
+                            <h1 class="o_asas_page_title">مرتجع / إشعار دائن مورد</h1>
+                            <p class="o_asas_page_subtitle">تخفيض ذمة مورد أو إرجاع مشتريات.</p>
+                        </div>
+                        <div class="o_asas_cards_grid">
+                            <div class="o_asas_card o_asas_card_client">
+                                <h3 class="o_asas_card_title">المورد</h3>
+                                <group col="1" class="o_asas_input_emphasis">
+                                    <field name="partner_id" string="المورد"
+                                           widget="res_partner_many2one"
+                                           context="{'res_partner_search_mode': 'supplier', 'default_is_company': True}"
+                                           options="{'no_quick_create': True}"
+                                           required="1" readonly="state != 'draft'"/>
+                                    <field name="ref" string="مرجع المورد" readonly="state != 'draft'"/>
+                                </group>
+                            </div>
+                            <div class="o_asas_card o_asas_card_details">
+                                <h3 class="o_asas_card_title">التفاصيل</h3>
+                                <group col="1" class="o_asas_input_emphasis">
+                                    <field name="invoice_date" string="التاريخ" required="1" readonly="state != 'draft'"/>
+                                    <field name="currency_id" string="العملة" readonly="state != 'draft'"/>
+                                    <field name="name" string="الرقم" readonly="1"
+                                           placeholder="يُثبَّت عند الترحيل"/>
+                                </group>
+                            </div>
+                        </div>
+                        <div class="o_asas_card o_asas_card_lines">
+                            <h3 class="o_asas_card_title">البنود</h3>
+                            <field name="invoice_line_ids" mode="list" readonly="state != 'draft'"
+                                   class="o_asas_invoice_lines"
+                                   context="{'default_move_type': 'in_refund', 'default_partner_id': partner_id, 'from_invoice_tab': True}">
+                                <list editable="bottom" class="o_asas_lines_list">
+                                    <control>
+                                        <create name="add_line" string="إضافة بند"/>
+                                    </control>
+                                    <field name="display_type" column_invisible="1"/>
+                                    <field name="product_id" string="المنتج / الخدمة"/>
+                                    <field name="name" string="الوصف" required="1"/>
+                                    <field name="quantity" string="الكمية"/>
+                                    <field name="price_unit" string="السعر"/>
+                                    <field name="tax_ids" string="الضريبة" widget="many2many_tags" optional="show"
+                                           options="{'no_create': True}"/>
+                                    <field name="price_subtotal" string="المجموع" readonly="1" sum="مجموع البنود"/>
+                                    <field name="account_id" column_invisible="1"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="company_id" column_invisible="1"/>
+                                    <field name="partner_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </div>
+                        <div class="o_asas_card o_asas_card_summary">
+                            <h3 class="o_asas_card_title">الملخص</h3>
+                            <group class="oe_subtotal_footer o_asas_totals" colspan="2">
+                                <field name="amount_untaxed" string="قبل الضريبة" readonly="1"/>
+                                <field name="amount_tax" string="الضريبة" readonly="1"/>
+                                <field name="amount_total" string="الإجمالي" class="oe_subtotal_footer_separator o_asas_grand_total" readonly="1"/>
+                            </group>
+                        </div>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_asas_vendor_refunds" model="ir.actions.act_window">
+        <field name="name">مرتجعات الموردين</field>
+        <field name="res_model">account.move</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('move_type', '=', 'in_refund')]</field>
+        <field name="context">{
+            'default_move_type': 'in_refund',
+            'move_type': 'in_refund',
+        }</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">أنشئ مرتجع مورد</p>
+        </field>
+    </record>
+    <record id="action_asas_vendor_refunds_view_list" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_asas_in_refund_list"/>
+        <field name="act_window_id" ref="action_asas_vendor_refunds"/>
+    </record>
+    <record id="action_asas_vendor_refunds_view_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_asas_in_refund_form"/>
+        <field name="act_window_id" ref="action_asas_vendor_refunds"/>
+    </record>
+
+    <!-- ===== Simplified journal entries ===== -->
+    <record id="view_asas_journal_entry_list" model="ir.ui.view">
+        <field name="name">asas.account.move.entry.list</field>
+        <field name="model">account.move</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <list string="قيود يومية"
+                  decoration-info="state == 'draft'"
+                  decoration-muted="state == 'cancel'"
+                  create="1"
+                  class="o_asas_invoice_list">
+                <field name="date" string="التاريخ"/>
+                <field name="name" string="الرقم"/>
+                <field name="ref" string="المرجع"/>
+                <field name="journal_id" string="الدفتر"/>
+                <field name="amount_total" string="المبلغ" sum="الإجمالي"/>
+                <field name="state" string="الحالة" widget="badge"
+                          decoration-info="state == 'draft'"
+                          decoration-success="state == 'posted'"/>
+                <field name="move_type" column_invisible="1"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_asas_journal_entry_form" model="ir.ui.view">
+        <field name="name">asas.account.move.entry.form</field>
+        <field name="model">account.move</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <form string="قيد يومي" class="o_asas_simple_invoice o_asas_fullwidth_invoice">
+                <field name="move_type" invisible="1"/>
+                <field name="company_id" invisible="1"/>
+                <field name="company_currency_id" invisible="1"/>
+                <field name="currency_id" invisible="1"/>
+                <field name="commercial_partner_id" invisible="1"/>
+                <field name="country_code" invisible="1"/>
+                <field name="hide_post_button" invisible="1"/>
+                <field name="quick_edit_mode" invisible="1"/>
+
+                <header>
+                    <button string="حفظ كمسودة" special="save"
+                            class="btn-primary o_asas_save_draft_btn"
+                            invisible="state != 'draft'" data-hotkey="s"/>
+                    <button name="action_post" type="object"
+                            string="ترحيل القيد"
+                            class="btn-primary o_asas_post_invoice_btn"
+                            groups="account.group_account_user"
+                            data-hotkey="q"
+                            confirm="ترحيل القيد اليومي؟ يجب أن يتوازن المدين والدائن."
+                            confirm-title="تأكيد ترحيل القيد"
+                            confirm-label="ترحيل"
+                            cancel-label="إلغاء"
+                            invisible="not id or hide_post_button or state != 'draft'"/>
+                    <button name="button_draft" type="object"
+                            string="إعادة لمسودة"
+                            class="btn-secondary"
+                            groups="account.group_account_user"
+                            invisible="state == 'draft'"
+                            data-hotkey="w"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,posted" readonly="1"/>
+                </header>
+
+                <sheet>
+                    <div class="o_asas_page_wrap">
+                        <div class="alert alert-info o_asas_draft_banner" role="status"
+                             invisible="state != 'draft'">
+                            <strong>مسودة قيد</strong>
+                            — أدخل بنوداً بحيث مجموع المدين = مجموع الدائن، ثم رحّل.
+                        </div>
+                        <div class="o_asas_page_title_wrap">
+                            <h1 class="o_asas_page_title">قيد يومي</h1>
+                            <p class="o_asas_page_subtitle">للعمليات التي ليست فاتورة عميل/مورد (يتطلب صلاحية محاسب).</p>
+                        </div>
+                        <div class="o_asas_cards_grid">
+                            <div class="o_asas_card o_asas_card_client">
+                                <h3 class="o_asas_card_title">رأس القيد</h3>
+                                <group col="1" class="o_asas_input_emphasis">
+                                    <field name="date" string="التاريخ" required="1" readonly="state != 'draft'"/>
+                                    <field name="journal_id" string="الدفتر"
+                                           domain="[('type', '=', 'general')]"
+                                           required="1" readonly="state != 'draft'"/>
+                                    <field name="ref" string="المرجع / البيان"
+                                           readonly="state != 'draft'"
+                                           placeholder="وصف مختصر للعملية"/>
+                                </group>
+                            </div>
+                            <div class="o_asas_card o_asas_card_details">
+                                <h3 class="o_asas_card_title">الحالة</h3>
+                                <group col="1" class="o_asas_input_emphasis">
+                                    <field name="name" string="رقم القيد" readonly="1"
+                                           placeholder="يُثبَّت عند الترحيل"/>
+                                    <field name="state" string="الحالة" readonly="1"/>
+                                    <field name="amount_total" string="إجمالي المدين" readonly="1"/>
+                                </group>
+                            </div>
+                        </div>
+                        <div class="o_asas_card o_asas_card_lines">
+                            <h3 class="o_asas_card_title">بنود القيد (مدين / دائن)</h3>
+                            <field name="line_ids" mode="list" readonly="state != 'draft'"
+                                   class="o_asas_invoice_lines"
+                                   context="{'default_move_type': 'entry', 'line_ids': line_ids, 'journal_id': journal_id}">
+                                <list editable="bottom" class="o_asas_lines_list">
+                                    <control>
+                                        <create name="add_line" string="إضافة سطر"/>
+                                    </control>
+                                    <field name="account_id" string="الحساب" required="1"/>
+                                    <field name="partner_id" string="الشريك" optional="show"/>
+                                    <field name="name" string="البيان"/>
+                                    <field name="debit" string="مدين" sum="مجموع المدين"/>
+                                    <field name="credit" string="دائن" sum="مجموع الدائن"/>
+                                    <field name="analytic_distribution" string="تحليلي" widget="analytic_distribution"
+                                           optional="hide" groups="analytic.group_analytic_accounting"/>
+                                    <field name="company_currency_id" column_invisible="1"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="company_id" column_invisible="1"/>
+                                    <field name="display_type" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </div>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_asas_journal_entry_view_list" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_asas_journal_entry_list"/>
+        <field name="act_window_id" ref="action_asas_journal_entries"/>
+    </record>
+    <record id="action_asas_journal_entry_view_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_asas_journal_entry_form"/>
+        <field name="act_window_id" ref="action_asas_journal_entries"/>
+    </record>
+</odoo>

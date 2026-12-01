@@ -3,20 +3,20 @@
 # Apps filter: use the same category string on every future asas_* module.
 {
     'name': 'محاسبة أساس',
-    'version': '20.0.2.2.0',
+    'version': '20.0.2.4.0',
     'category': 'ASAS Custom Modules',
-    'summary': 'واجهة محاسبة ASAS للمحاسب: فواتير، موردين، مقبوضات، مدفوعات، بنك، قيود',
+    'summary': 'واجهة محاسبة ASAS للمحاسب: لوحة، فواتير، دفعات، بنك، قيود',
     'description': """
 محاسبة أساس (ASAS Accounting UI)
 ================================
 طبقة واجهات عربية للمحاسب فوق Odoo 20 Community — بدون إعادة بناء محرك القيود.
 
-* تطبيق مستقل: محاسبة أساس
-* فواتير العملاء (واجهة مبسّطة + ترحيل أصلي)
-* فواتير الموردين (واجهة مبسّطة + ترحيل أصلي)
-* مقبوضات العملاء / مدفوعات الموردين (واجهات ASAS مبسّطة)
-* حركات البنك + مطابقة الدفعة المعلّقة (Community، بدون ويدجت Enterprise)
-* كشوف مجمّعة + قيود يومية + دليل الحسابات + الدفاتر
+* لوحة محاسب + أيقونة تطبيق
+* فواتير العملاء + إشعارات دائن
+* فواتير الموردين + مرتجعات
+* مقبوضات / مدفوعات
+* حركات البنك + مطابقة + كشوف مجمّعة
+* قيود يومية مبسّطة + دليل الحسابات + الدفاتر
 * لا Enterprise — لا استرجاع asas_account_base
     """,
     'author': 'ASAS Ventures',
@@ -31,6 +31,8 @@
         'views/asas_ops_views.xml',
         'views/asas_payment_views.xml',
         'views/asas_bank_views.xml',
+        'views/asas_credit_je_views.xml',
+        'views/asas_dashboard_views.xml',
         'views/asas_accounting_menus.xml',
     ],
     'assets': {
