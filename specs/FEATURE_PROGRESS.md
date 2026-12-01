@@ -70,12 +70,12 @@
 
 ## F04 — Core AR/AP / treasury / documents SOP
 
-- **Status**: **IN_PROGRESS** (core native path). UI sub-track remains **paused as priority**.
-- **Last completed action**: F04-1 — Owner `نفذ` after F03 close. Backup `20261130_164043`. Baseline PASS: USD books, BNK1/BNKS/CSHS, 101403/101404 present, 0 posted moves, 1 customer. UI module present on DB at 20.0.1.8.0 but **no UI work** this step.
-- **Evidence**: `04-domains/F04_STEP1_BASELINE.md`; prior UI notes still under `asas_accounting_ui/`
-- **Open blockers**: no posted AR/AP yet; no vendor; TREAS-UX-1/KI-006 later; UI track paused
-- **Next action**: F04-2 draft customer invoice (± F03 analytic); then payment/recon
-- **Date updated**: 2026-11-30
+- **Status**: **IN_PROGRESS** — owner redirected to **UI-first** accountant app (2026-12-01).
+- **Last completed action**: Upgraded `asas_accounting_ui` to **20.0.2.1.0** after backup `20261201_140417`: ASAS simplified **customer receipt** + **vendor payment** list/forms (native `action_post`). App shell 20.0.2.0.0 already live.
+- **Evidence**: `views/asas_payment_views.xml`; `F04_UI_APP_SHELL.md`
+- **Open blockers**: bank statement/recon ASAS UI still thin/native; reports not in module
+- **Next action**: Simplified bank statement UI; owner tour of محاسبة أساس
+- **Date updated**: 2026-12-01
 
 ### F04-UI-3 backlog (loaded on DB with 20.0.1.3.0 upgrade)
 

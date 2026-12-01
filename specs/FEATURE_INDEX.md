@@ -119,7 +119,7 @@ Never mark `IMPLEMENTED` without code/config evidence and tests.
 | **Tests** | T-AR-*, T-AP-*, T-BNK-*, T-TREAS-01..16, T-DOC-*; UI: see `asas_accounting_ui/INSTALL_AND_UI_TEST.md` |
 | **Readiness** | **IN_PROGRESS** (core path unlocked 2026-11-30); UI sub-track still paused |
 | **ADR** | ADR-011, ADR-022, ADR-023 |
-| **Evidence** | [F04_STEP1_BASELINE.md](04-domains/F04_STEP1_BASELINE.md) |
+| **Evidence** | [F04_STEP1_BASELINE.md](04-domains/F04_STEP1_BASELINE.md) … [F04_STEP4_CUSTOMER_PAYMENT.md](04-domains/F04_STEP4_CUSTOMER_PAYMENT.md) |
 | **UI sub-track** | Paused as priority; module on DB `20.0.1.8.0` — do not resume unless owner asks UI explicitly |
 
 ---

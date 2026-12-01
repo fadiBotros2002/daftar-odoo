@@ -1,0 +1,310 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ASAS simplified customer receipts + vendor payments (native account.payment) -->
+
+    <!-- ===== Customer receipts ===== -->
+    <record id="view_asas_customer_payment_list" model="ir.ui.view">
+        <field name="name">asas.account.payment.customer.list</field>
+        <field name="model">account.payment</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <list string="مقبوضات العملاء"
+                  decoration-info="state == 'draft'"
+                  decoration-muted="state == 'canceled'"
+                  create="1"
+                  class="o_asas_invoice_list">
+                <field name="date" string="التاريخ"/>
+                <field name="name" string="الرقم"/>
+                <field name="partner_id" string="العميل"/>
+                <field name="journal_id" string="الدفتر"/>
+                <field name="amount" string="المبلغ" sum="الإجمالي"/>
+                <field name="currency_id" string="العملة" optional="show"/>
+                <field name="state" string="الحالة" widget="badge"
+                          decoration-info="state == 'draft'"
+                          decoration-success="state in ('paid', 'in_process', 'reconciled')"/>
+                <field name="partner_type" column_invisible="1"/>
+                <field name="payment_type" column_invisible="1"/>
+                <field name="company_currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_asas_customer_payment_form" model="ir.ui.view">
+        <field name="name">asas.account.payment.customer.form</field>
+        <field name="model">account.payment</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <form string="مقبوض عميل" class="o_asas_simple_invoice o_asas_fullwidth_invoice">
+                <field name="id" invisible="1"/>
+                <field name="company_id" invisible="1"/>
+                <field name="currency_id" invisible="1"/>
+                <field name="partner_type" invisible="1"/>
+                <field name="payment_type" invisible="1"/>
+                <field name="available_payment_method_line_ids" invisible="1"/>
+                <field name="available_journal_ids" invisible="1"/>
+                <field name="payment_method_code" invisible="1"/>
+                <field name="country_code" invisible="1"/>
+                <field name="is_reconciled" invisible="1"/>
+                <field name="is_matched" invisible="1"/>
+                <field name="move_id" invisible="1"/>
+                <field name="reconciled_invoices_type" invisible="1"/>
+                <field name="reconciled_invoices_count" invisible="1"/>
+                <field name="show_partner_bank_account" invisible="1"/>
+                <field name="require_partner_bank_account" invisible="1"/>
+                <field name="available_partner_bank_ids" invisible="1"/>
+                <field name="outstanding_account_type" invisible="1"/>
+
+                <header>
+                    <button name="action_post"
+                            type="object"
+                            string="تأكيد المقبوض"
+                            class="btn-primary o_asas_post_invoice_btn"
+                            groups="account.group_account_invoice"
+                            invisible="state != 'draft'"
+                            confirm="تأكيد تسجيل هذا المقبوض؟ سيتم إنشاء القيد المحاسبي."
+                            confirm-title="تأكيد المقبوض"
+                            confirm-label="تأكيد"
+                            cancel-label="إلغاء"
+                            data-hotkey="q"/>
+                    <button name="action_draft"
+                            type="object"
+                            string="إعادة لمسودة"
+                            class="btn-secondary"
+                            groups="account.group_account_invoice"
+                            invisible="state == 'draft'"
+                            data-hotkey="w"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,paid" readonly="1"/>
+                </header>
+
+                <sheet>
+                    <div class="o_asas_page_wrap">
+                        <div class="alert alert-info o_asas_draft_banner" role="status"
+                             invisible="state != 'draft'">
+                            <strong>مسودة مقبوض</strong>
+                            — اختر العميل والمبلغ ودفتر البنك، ثم أكّد. قد يبقى المبلغ في المقبوضات المعلّقة حتى مطابقة الكشف.
+                        </div>
+                        <div class="alert alert-success o_asas_posted_banner" role="status"
+                             invisible="state == 'draft'">
+                            <strong>مؤكَّد</strong>
+                            — إذا بقي على حساب معلّق، أكمل المطابقة من «كشوف البنك والنقد».
+                        </div>
+
+                        <div class="o_asas_page_title_wrap">
+                            <h1 class="o_asas_page_title">مقبوض عميل</h1>
+                            <p class="o_asas_page_subtitle">واجهة ASAS لتسجيل قبض على فاتورة أو ذمة عميل.</p>
+                        </div>
+
+                        <div class="o_asas_cards_grid">
+                            <div class="o_asas_card o_asas_card_client">
+                                <h3 class="o_asas_card_title">العميل والمبلغ</h3>
+                                <group col="1" class="o_asas_input_emphasis">
+                                    <field name="partner_id"
+                                           string="العميل"
+                                           options="{'no_quick_create': True}"
+                                           context="{'res_partner_search_mode': 'customer', 'default_is_company': True}"
+                                           required="1"
+                                           readonly="state != 'draft'"
+                                           placeholder="اختر العميل"/>
+                                    <label for="amount" string="المبلغ"/>
+                                    <div class="o_row">
+                                        <field name="amount" readonly="state != 'draft'"/>
+                                        <field name="currency_id"
+                                               options="{'no_create': True, 'no_open': True}"
+                                               readonly="state != 'draft'"
+                                               groups="base.group_multi_currency"/>
+                                    </div>
+                                    <field name="date" string="تاريخ القبض" readonly="state != 'draft'"/>
+                                    <field name="memo" string="ملاحظة" placeholder="اختياري"/>
+                                </group>
+                            </div>
+
+                            <div class="o_asas_card o_asas_card_details">
+                                <h3 class="o_asas_card_title">دفتر التحصيل</h3>
+                                <group col="1" class="o_asas_input_emphasis">
+                                    <field name="name" string="رقم المقبوض" readonly="1"
+                                           placeholder="يُثبَّت عند التأكيد"/>
+                                    <field name="journal_id"
+                                           string="دفتر البنك / النقد"
+                                           domain="[('id', 'in', available_journal_ids)]"
+                                           required="1"
+                                           readonly="state != 'draft'"
+                                           placeholder="مثلاً BNK1"/>
+                                    <field name="payment_method_line_id"
+                                           string="طريقة القبض"
+                                           context="{'hide_payment_journal_id': 1}"
+                                           options="{'no_create': True, 'no_open': True}"
+                                           required="1"
+                                           readonly="state != 'draft'"/>
+                                    <field name="state" string="الحالة" readonly="1"/>
+                                </group>
+                            </div>
+                        </div>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ===== Vendor payments ===== -->
+    <record id="view_asas_vendor_payment_list" model="ir.ui.view">
+        <field name="name">asas.account.payment.vendor.list</field>
+        <field name="model">account.payment</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <list string="مدفوعات الموردين"
+                  decoration-info="state == 'draft'"
+                  decoration-muted="state == 'canceled'"
+                  create="1"
+                  class="o_asas_invoice_list">
+                <field name="date" string="التاريخ"/>
+                <field name="name" string="الرقم"/>
+                <field name="partner_id" string="المورد"/>
+                <field name="journal_id" string="الدفتر"/>
+                <field name="amount" string="المبلغ" sum="الإجمالي"/>
+                <field name="currency_id" string="العملة" optional="show"/>
+                <field name="state" string="الحالة" widget="badge"
+                          decoration-info="state == 'draft'"
+                          decoration-success="state in ('paid', 'in_process', 'reconciled')"/>
+                <field name="partner_type" column_invisible="1"/>
+                <field name="payment_type" column_invisible="1"/>
+                <field name="company_currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_asas_vendor_payment_form" model="ir.ui.view">
+        <field name="name">asas.account.payment.vendor.form</field>
+        <field name="model">account.payment</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <form string="دفعة مورد" class="o_asas_simple_invoice o_asas_fullwidth_invoice">
+                <field name="id" invisible="1"/>
+                <field name="company_id" invisible="1"/>
+                <field name="currency_id" invisible="1"/>
+                <field name="partner_type" invisible="1"/>
+                <field name="payment_type" invisible="1"/>
+                <field name="available_payment_method_line_ids" invisible="1"/>
+                <field name="available_journal_ids" invisible="1"/>
+                <field name="payment_method_code" invisible="1"/>
+                <field name="country_code" invisible="1"/>
+                <field name="is_reconciled" invisible="1"/>
+                <field name="is_matched" invisible="1"/>
+                <field name="move_id" invisible="1"/>
+                <field name="show_partner_bank_account" invisible="1"/>
+                <field name="require_partner_bank_account" invisible="1"/>
+                <field name="available_partner_bank_ids" invisible="1"/>
+                <field name="outstanding_account_type" invisible="1"/>
+
+                <header>
+                    <button name="action_post"
+                            type="object"
+                            string="تأكيد الدفعة"
+                            class="btn-primary o_asas_post_invoice_btn"
+                            groups="account.group_account_invoice"
+                            invisible="state != 'draft'"
+                            confirm="تأكيد تسجيل دفعة المورد؟ سيتم إنشاء القيد المحاسبي."
+                            confirm-title="تأكيد الدفعة"
+                            confirm-label="تأكيد"
+                            cancel-label="إلغاء"
+                            data-hotkey="q"/>
+                    <button name="action_draft"
+                            type="object"
+                            string="إعادة لمسودة"
+                            class="btn-secondary"
+                            groups="account.group_account_invoice"
+                            invisible="state == 'draft'"
+                            data-hotkey="w"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,paid" readonly="1"/>
+                </header>
+
+                <sheet>
+                    <div class="o_asas_page_wrap">
+                        <div class="o_asas_page_title_wrap">
+                            <h1 class="o_asas_page_title">دفعة مورد</h1>
+                            <p class="o_asas_page_subtitle">واجهة ASAS لتسجيل صرف لمورد.</p>
+                        </div>
+
+                        <div class="o_asas_cards_grid">
+                            <div class="o_asas_card o_asas_card_client">
+                                <h3 class="o_asas_card_title">المورد والمبلغ</h3>
+                                <group col="1" class="o_asas_input_emphasis">
+                                    <field name="partner_id"
+                                           string="المورد"
+                                           options="{'no_quick_create': True}"
+                                           context="{'res_partner_search_mode': 'supplier', 'default_is_company': True}"
+                                           required="1"
+                                           readonly="state != 'draft'"
+                                           placeholder="اختر المورد"/>
+                                    <label for="amount" string="المبلغ"/>
+                                    <div class="o_row">
+                                        <field name="amount" readonly="state != 'draft'"/>
+                                        <field name="currency_id"
+                                               options="{'no_create': True, 'no_open': True}"
+                                               readonly="state != 'draft'"
+                                               groups="base.group_multi_currency"/>
+                                    </div>
+                                    <field name="date" string="تاريخ الدفع" readonly="state != 'draft'"/>
+                                    <field name="memo" string="ملاحظة" placeholder="اختياري"/>
+                                </group>
+                            </div>
+
+                            <div class="o_asas_card o_asas_card_details">
+                                <h3 class="o_asas_card_title">دفتر الصرف</h3>
+                                <group col="1" class="o_asas_input_emphasis">
+                                    <field name="name" string="رقم الدفعة" readonly="1"
+                                           placeholder="يُثبَّت عند التأكيد"/>
+                                    <field name="journal_id"
+                                           string="دفتر البنك / النقد"
+                                           domain="[('id', 'in', available_journal_ids)]"
+                                           required="1"
+                                           readonly="state != 'draft'"/>
+                                    <field name="payment_method_line_id"
+                                           string="طريقة الدفع"
+                                           context="{'hide_payment_journal_id': 1}"
+                                           options="{'no_create': True, 'no_open': True}"
+                                           required="1"
+                                           readonly="state != 'draft'"/>
+                                    <field name="partner_bank_id"
+                                           string="حساب بنك المورد"
+                                           widget="many2one_bank"
+                                           context="{'default_partner_id': partner_id}"
+                                           invisible="not show_partner_bank_account"
+                                           required="require_partner_bank_account"
+                                           readonly="state != 'draft'"/>
+                                    <field name="state" string="الحالة" readonly="1"/>
+                                </group>
+                            </div>
+                        </div>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Bind views to existing ASAS payment actions -->
+    <record id="action_asas_customer_payment_view_list" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_asas_customer_payment_list"/>
+        <field name="act_window_id" ref="action_asas_customer_payments"/>
+    </record>
+    <record id="action_asas_customer_payment_view_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_asas_customer_payment_form"/>
+        <field name="act_window_id" ref="action_asas_customer_payments"/>
+    </record>
+
+    <record id="action_asas_vendor_payment_view_list" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_asas_vendor_payment_list"/>
+        <field name="act_window_id" ref="action_asas_vendor_payments"/>
+    </record>
+    <record id="action_asas_vendor_payment_view_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_asas_vendor_payment_form"/>
+        <field name="act_window_id" ref="action_asas_vendor_payments"/>
+    </record>
+</odoo>

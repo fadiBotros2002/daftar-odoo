@@ -5,10 +5,10 @@
 | Field | Value |
 |-------|--------|
 | Technical name | `asas_accounting_ui` |
-| Business purpose | Arabic simplified UI to create **draft** and **post** customer invoices on native `account.move` |
-| Current status | **in_progress** (DB **20.0.1.7.2** UI-5; filesystem **20.0.1.8.0** UI-6 code review only — not upgraded / not TESTED) |
+| Business purpose | Arabic **accountant app** (محاسبة أساس): invoices, bills, payments, bank, JE — native engines underneath |
+| Current status | **in_progress** — DB **20.0.2.0.0** app shell (2026-12-01) |
 | Dependencies | `account` only (Community) |
-| Related modules | Native Accounting; Feature **F04** / sub-track **F04-UI-***; WF-ACC-002 |
+| Related modules | Native Accounting; Feature **F04** / F04-UI; WF-ACC-* |
 | Related Feature IDs | F04 (parent). Does **not** renumber F00–F12. |
 
 ## B. Business Scenarios

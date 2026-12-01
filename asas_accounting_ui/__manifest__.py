@@ -2,21 +2,22 @@
 # Feature link: F04 / F04-UI-1..6 (WF-ACC-002 draft + native post UX)
 # Apps filter: use the same category string on every future asas_* module.
 {
-    'name': 'ASAS Accounting UI',
-    'version': '20.0.1.8.0',
+    'name': 'محاسبة أساس',
+    'version': '20.0.2.1.0',
     'category': 'ASAS Custom Modules',
-    'summary': 'Arabic simplified UI for draft/post customer invoices (native account.move)',
+    'summary': 'واجهة محاسبة ASAS للمحاسب: فواتير، موردين، مقبوضات، مدفوعات، بنك، قيود',
     'description': """
-ASAS Accounting UI
-==================
-Thin presentation layer over Odoo Community ``account.move``.
+محاسبة أساس (ASAS Accounting UI)
+================================
+طبقة واجهات عربية للمحاسب فوق Odoo 20 Community — بدون إعادة بناء محرك القيود.
 
-* Apps category: ASAS Custom Modules (shared by all asas_* modules)
-* Independent menu: ASAS Accounting → Customer Invoices
-* F04-UI-4/4b/4c: full-width form + modern kanban cards with denser responsive layout
-* F04-UI-5: RTL/responsive customer invoice cards + clearer search/actions + quick create disabled + libsass-safe CSS min()
-* F04-UI-6: native ``action_post`` button (saved draft only) + ConfirmationDialog; no payment; no sudo; no core overrides
-* No Enterprise
+* تطبيق مستقل: محاسبة أساس
+* فواتير العملاء (واجهة مبسّطة + ترحيل أصلي)
+* فواتير الموردين (واجهة مبسّطة + ترحيل أصلي)
+* مقبوضات العملاء / مدفوعات الموردين (واجهات ASAS مبسّطة)
+* كشوف البنك والنقد
+* قيود يومية + دليل الحسابات + الدفاتر (حسب الصلاحية)
+* لا Enterprise — لا استرجاع asas_account_base
     """,
     'author': 'ASAS Ventures',
     'license': 'LGPL-3',
@@ -25,6 +26,9 @@ Thin presentation layer over Odoo Community ``account.move``.
     ],
     'data': [
         'views/account_move_views.xml',
+        'views/vendor_bill_views.xml',
+        'views/asas_ops_views.xml',
+        'views/asas_payment_views.xml',
         'views/asas_accounting_menus.xml',
     ],
     'assets': {
@@ -33,8 +37,6 @@ Thin presentation layer over Odoo Community ``account.move``.
         ],
     },
     'installable': True,
-    # True: module owns a top-level app menu (ASAS Accounting). Not flipped from False;
-    # evaluated as appropriate for a primary UI entry point.
     'application': True,
     'auto_install': False,
 }

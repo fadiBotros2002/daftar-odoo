@@ -1,15 +1,110 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- Root app menu (independent from native Accounting app) -->
+    <!--
+        ASAS Accounting — accountant-facing app shell (Arabic).
+        Native engines underneath; ASAS menus + simplified invoice/bill UIs.
+    -->
+
     <menuitem id="menu_asas_accounting_root"
-              name="ASAS Accounting"
-              sequence="45"
+              name="محاسبة أساس"
+              sequence="40"
+              groups="account.group_account_invoice"/>
+
+    <!-- ===== Customers (AR) ===== -->
+    <menuitem id="menu_asas_ar_root"
+              name="العملاء"
+              parent="menu_asas_accounting_root"
+              sequence="10"
               groups="account.group_account_invoice"/>
 
     <menuitem id="menu_asas_accounting_customer_invoices"
               name="فواتير العملاء"
-              parent="menu_asas_accounting_root"
+              parent="menu_asas_ar_root"
               action="action_asas_customer_invoice"
               sequence="10"
               groups="account.group_account_invoice"/>
+
+    <menuitem id="menu_asas_customer_payments"
+              name="مقبوضات العملاء"
+              parent="menu_asas_ar_root"
+              action="action_asas_customer_payments"
+              sequence="20"
+              groups="account.group_account_invoice"/>
+
+    <menuitem id="menu_asas_customers"
+              name="بطاقات العملاء"
+              parent="menu_asas_ar_root"
+              action="action_asas_customers"
+              sequence="30"
+              groups="account.group_account_invoice"/>
+
+    <!-- ===== Vendors (AP) ===== -->
+    <menuitem id="menu_asas_ap_root"
+              name="الموردون"
+              parent="menu_asas_accounting_root"
+              sequence="20"
+              groups="account.group_account_invoice"/>
+
+    <menuitem id="menu_asas_vendor_bills"
+              name="فواتير الموردين"
+              parent="menu_asas_ap_root"
+              action="action_asas_vendor_bill"
+              sequence="10"
+              groups="account.group_account_invoice"/>
+
+    <menuitem id="menu_asas_vendor_payments"
+              name="مدفوعات الموردين"
+              parent="menu_asas_ap_root"
+              action="action_asas_vendor_payments"
+              sequence="20"
+              groups="account.group_account_invoice"/>
+
+    <menuitem id="menu_asas_vendors"
+              name="بطاقات الموردين"
+              parent="menu_asas_ap_root"
+              action="action_asas_vendors"
+              sequence="30"
+              groups="account.group_account_invoice"/>
+
+    <!-- ===== Treasury ===== -->
+    <menuitem id="menu_asas_treasury_root"
+              name="الخزينة والبنك"
+              parent="menu_asas_accounting_root"
+              sequence="30"
+              groups="account.group_account_invoice"/>
+
+    <menuitem id="menu_asas_bank_statements"
+              name="كشوف البنك والنقد"
+              parent="menu_asas_treasury_root"
+              action="action_asas_bank_statements"
+              sequence="10"
+              groups="account.group_account_invoice"/>
+
+    <!-- ===== Accounting ===== -->
+    <menuitem id="menu_asas_accounting_ops_root"
+              name="المحاسبة"
+              parent="menu_asas_accounting_root"
+              sequence="40"
+              groups="account.group_account_readonly"/>
+
+    <menuitem id="menu_asas_journal_entries"
+              name="قيود يومية"
+              parent="menu_asas_accounting_ops_root"
+              action="action_asas_journal_entries"
+              sequence="10"
+              groups="account.group_account_user"/>
+
+    <menuitem id="menu_asas_accounts"
+              name="دليل الحسابات"
+              parent="menu_asas_accounting_ops_root"
+              action="action_asas_accounts"
+              sequence="20"
+              groups="account.group_account_readonly"/>
+
+    <menuitem id="menu_asas_journals"
+              name="الدفاتر"
+              parent="menu_asas_accounting_ops_root"
+              action="action_asas_journals"
+              sequence="30"
+              groups="account.group_account_manager"/>
 </odoo>

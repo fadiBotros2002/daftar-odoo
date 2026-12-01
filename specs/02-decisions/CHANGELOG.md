@@ -6,6 +6,43 @@ Format: newest first.
 
 ---
 
+## 2026-12-01
+
+### F04-UI — ASAS payment screens 20.0.2.1.0
+
+- **What**: Added simplified Arabic list/form for customer receipts and vendor payments under محاسبة أساس; upgraded on `odoo_20` after backup `20261201_140417`.
+- **Why**: Owner asked to continue programming accountant UIs (payments after app shell).
+- **Affected files**: `asas_accounting_ui/views/asas_payment_views.xml`, `__manifest__.py`; control/progress
+- **Compatibility**: native `account.payment.action_post`; bank recon UI still next
+
+### F04-UI — ASAS Accounting app shell 20.0.2.0.0
+
+- **What**: Owner requested full accountant UIs (not manual GL testing). Expanded `asas_accounting_ui` to Arabic app **محاسبة أساس**: customer invoices, vendor bills (+ post), receipts/payments, bank statements, journal entries, CoA, journals, partners. Upgraded on `odoo_20` after backup `20261201_140154`.
+- **Why**: Deliver programmer-built ASAS front-end for accountant handover; keep native engines.
+- **Affected files**: `asas_accounting_ui/views/*`, `__manifest__.py`, `F04_UI_APP_SHELL.md`; PROJECT_CONTROL; FEATURE_PROGRESS
+- **Compatibility**: no Enterprise; no asas_account_base; payment/bank forms still largely native pending next polish
+
+### F04-4 — customer receipt PBNK1/2026/00001 (OR 101403)
+
+- **What**: After backup `20261201_135617`, paid **INV/2026/00001** via BNK1 Manual → **PBNK1/2026/00001**. Invoice paid; outstanding **101403** +100; bank **101401** unchanged.
+- **Why**: Core AR receipt pilot; outstanding fallback confirmed on `odoo_20`.
+- **Affected files**: live `odoo_20`; `F04_STEP4_CUSTOMER_PAYMENT.md`; control/progress
+- **Compatibility**: no bank statement/recon this step
+
+### F04-3 — post INV/2026/00001 on odoo_20
+
+- **What**: After backup `20261201_135323`, posted draft F04-2 invoice → **INV/2026/00001** (100 USD, not_paid). Analytic line created for F03 project + DEPT-ARCH.
+- **Why**: Owner approved posting (`اي`) to advance core AR pilot.
+- **Affected files**: live `odoo_20`; `F04_STEP3_POST_INVOICE.md`; control/progress
+- **Compatibility**: no payment/recon this step
+
+### F04-2 — DEV draft customer invoice 100 USD + analytic
+
+- **What**: After backup `20261201_120238`, created DEV partner/product and draft `out_invoice` ref **F04-2-DEV** (100 USD, no tax, analytic from F03 sample project + DEPT-ARCH). Not posted.
+- **Why**: First core AR pilot document on `odoo_20` after F04-1 baseline.
+- **Affected files**: live `odoo_20`; `F04_STEP2_DRAFT_INVOICE.md`; control/progress
+- **Compatibility**: 0 posted moves still; UI track untouched
+
 ## 2026-11-30
 
 ### F04-1 — unlock core AR/AP path + liquidity baseline
