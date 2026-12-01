@@ -8,6 +8,13 @@ Format: newest first.
 
 ## 2026-12-01
 
+### F04 — Step5 bank match pilot PASS (101403 → 101401)
+
+- **What**: On `odoo_20` after backup `20261201_154959`, created BNK1 statement line +100 and matched via `asas.bank.match.wizard` to `PBNK1/2026/00001`. Balances: 101403 100→0, 101401 0→100.
+- **Why**: Close invoice→payment→bank cycle evidence for F04 core on DEV.
+- **Affected files**: `F04_STEP5_BANK_MATCH.md`; `asas_accounting_ui/scripts/f04_step5_bank_match.py`; control/progress
+- **Compatibility**: Community reconcile path; no Enterprise widget
+
 ### F04-UI — Accountant dashboard + app icon 20.0.2.4.0
 
 - **What**: Home dashboard with draft/open/unmatched counts and shortcuts; app icon on محاسبة أساس menu; upgraded on `odoo_20` after backup `20261201_144624`.

@@ -71,10 +71,10 @@
 ## F04 — Core AR/AP / treasury / documents SOP
 
 - **Status**: **IN_PROGRESS** — owner redirected to **UI-first** accountant app (2026-12-01).
-- **Last completed action**: Upgraded `asas_accounting_ui` to **20.0.2.4.0** after backup `20261201_144624`: **accountant dashboard** + app **icon**; prior 2.3.0 credit/JE screens included. Programmer-facing accountant UI pack complete.
-- **Evidence**: `models/asas_accounting_dashboard.py`; `views/asas_dashboard_views.xml`; `static/description/icon.png`
-- **Open blockers**: owner tour/verify; F04 bank match pilot; reports (F10); finance/legal GO
-- **Next action**: Owner tour; then F04 accounting verify or F10 reports design/impl
+- **Last completed action**: **F04 Step5 bank match PASS** after backup `20261201_154959`: statement line + `asas.bank.match.wizard` cleared pilot OR **101403 100→0** and bank **101401 0→100**. UI pack already at 20.0.2.4.0.
+- **Evidence**: `specs/04-domains/F04_STEP5_BANK_MATCH.md`; shell script output PASS
+- **Open blockers**: owner UI tour; vendor AP pilot optional; reports (F10); finance/legal GO
+- **Next action**: Owner tour of محاسبة أساس; or AP pilot; or F10
 - **Date updated**: 2026-12-01
 
 ### F04-UI-3 backlog (loaded on DB with 20.0.1.3.0 upgrade)
