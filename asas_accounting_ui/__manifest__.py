@@ -3,7 +3,7 @@
 # Apps filter: use the same category string on every future asas_* module.
 {
     'name': 'محاسبة أساس',
-    'version': '20.0.2.1.0',
+    'version': '20.0.2.2.0',
     'category': 'ASAS Custom Modules',
     'summary': 'واجهة محاسبة ASAS للمحاسب: فواتير، موردين، مقبوضات، مدفوعات، بنك، قيود',
     'description': """
@@ -15,8 +15,8 @@
 * فواتير العملاء (واجهة مبسّطة + ترحيل أصلي)
 * فواتير الموردين (واجهة مبسّطة + ترحيل أصلي)
 * مقبوضات العملاء / مدفوعات الموردين (واجهات ASAS مبسّطة)
-* كشوف البنك والنقد
-* قيود يومية + دليل الحسابات + الدفاتر (حسب الصلاحية)
+* حركات البنك + مطابقة الدفعة المعلّقة (Community، بدون ويدجت Enterprise)
+* كشوف مجمّعة + قيود يومية + دليل الحسابات + الدفاتر
 * لا Enterprise — لا استرجاع asas_account_base
     """,
     'author': 'ASAS Ventures',
@@ -25,10 +25,12 @@
         'account',
     ],
     'data': [
+        'security/ir.access.csv',
         'views/account_move_views.xml',
         'views/vendor_bill_views.xml',
         'views/asas_ops_views.xml',
         'views/asas_payment_views.xml',
+        'views/asas_bank_views.xml',
         'views/asas_accounting_menus.xml',
     ],
     'assets': {

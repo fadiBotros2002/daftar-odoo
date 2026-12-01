@@ -8,6 +8,13 @@ Format: newest first.
 
 ## 2026-12-01
 
+### F04-UI — Bank transactions + match wizard 20.0.2.2.0
+
+- **What**: ASAS list/form for `account.bank.statement.line`, statement grouping form, and Community match wizard (`asas.bank.match.wizard`) to clear outstanding payments onto bank; upgraded on `odoo_20` after backup `20261201_142724`. Access via Odoo 20 `ir.access.csv`.
+- **Why**: Owner asked to continue accountant UI; Enterprise bank widget unavailable in Community.
+- **Affected files**: `asas_accounting_ui/models/*`, `wizard/*`, `views/asas_bank_views.xml`, menus, `security/ir.access.csv`, `__manifest__.py`; control/progress; `F04_UI_BANK_RECON.md`
+- **Compatibility**: native reconcile APIs; does not restore `asas_account_base` / no Enterprise
+
 ### F04-UI — ASAS payment screens 20.0.2.1.0
 
 - **What**: Added simplified Arabic list/form for customer receipts and vendor payments under محاسبة أساس; upgraded on `odoo_20` after backup `20261201_140417`.

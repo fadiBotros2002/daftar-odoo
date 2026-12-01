@@ -16,18 +16,16 @@ Arabic **accountant-facing app** `محاسبة أساس` on top of native Odoo C
 |---------|---------|
 | العملاء | فواتير العملاء (UI مبسّطة) · مقبوضات · بطاقات العملاء |
 | الموردون | فواتير الموردين (UI مبسّطة + ترحيل) · مدفوعات · بطاقات الموردين |
-| الخزينة والبنك | كشوف البنك والنقد |
+| الخزينة والبنك | حركات البنك والنقد (+ مطابقة) · كشوف مجمّعة |
 | المحاسبة | قيود يومية · دليل الحسابات · الدفاتر |
 
 ## Still next (programming polish)
 
-- Simplified payment form (register from invoice in ASAS UX)
-- Bank recon guided screen
 - Credit notes / refunds menus
 - Analytic fields on invoice lines in ASAS form
 - Dashboard home for accountant
 - App icon
 
-## Upgrade
+## Upgrade trail
 
-Module upgraded on `odoo_20` to **20.0.2.0.0** after backup. Refresh browser / restart Odoo if menus stale.
+- **20.0.2.0.0** app shell · **20.0.2.1.0** payments · **20.0.2.2.0** bank match (`F04_UI_BANK_RECON.md`)

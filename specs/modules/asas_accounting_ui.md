@@ -6,7 +6,7 @@
 |-------|--------|
 | Technical name | `asas_accounting_ui` |
 | Business purpose | Arabic **accountant app** (محاسبة أساس): invoices, bills, payments, bank, JE — native engines underneath |
-| Current status | **in_progress** — DB **20.0.2.0.0** app shell (2026-12-01) |
+| Current status | **in_progress** — DB **20.0.2.2.0** bank match UI (2026-12-01) |
 | Dependencies | `account` only (Community) |
 | Related modules | Native Accounting; Feature **F04** / F04-UI; WF-ACC-* |
 | Related Feature IDs | F04 (parent). Does **not** renumber F00–F12. |
@@ -39,6 +39,9 @@
 
 | Date | Change | Why | Files |
 |------|--------|-----|-------|
+| 2026-12-01 | Bank transactions UI + match wizard v20.0.2.2.0 on `odoo_20` | Community path for OR/OP → bank without Enterprise widget | `views/asas_bank_views.xml`, `wizard/*`, `models/*`, `security/ir.access.csv`, menus |
+| 2026-12-01 | Payment screens v20.0.2.1.0 | Simplified customer/vendor payment forms | `views/asas_payment_views.xml` |
+| 2026-12-01 | App shell v20.0.2.0.0 | Full accountant menus | menus + ops actions |
 | 2026-11-29 | Scaffold module + ASAS menu + simplified draft form/list | First Build+Learn UI on Community `account.move` | `asas_accounting_ui/*` |
 | 2026-11-29 | Installed on `odoo_20` after backup `20261129_122543` | Owner-approved install; no sample invoice | `F04_UI1_INSTALL.md` |
 | 2026-11-29 | Owner open-UI PASS (New form fields visible) | Manual smoke on `:8069` | progress/control docs only |

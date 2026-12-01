@@ -71,10 +71,10 @@
 ## F04 — Core AR/AP / treasury / documents SOP
 
 - **Status**: **IN_PROGRESS** — owner redirected to **UI-first** accountant app (2026-12-01).
-- **Last completed action**: Upgraded `asas_accounting_ui` to **20.0.2.1.0** after backup `20261201_140417`: ASAS simplified **customer receipt** + **vendor payment** list/forms (native `action_post`). App shell 20.0.2.0.0 already live.
-- **Evidence**: `views/asas_payment_views.xml`; `F04_UI_APP_SHELL.md`
-- **Open blockers**: bank statement/recon ASAS UI still thin/native; reports not in module
-- **Next action**: Simplified bank statement UI; owner tour of محاسبة أساس
+- **Last completed action**: Upgraded `asas_accounting_ui` to **20.0.2.2.0** after backup `20261201_142724`: ASAS **bank transactions** UI + Community **match wizard** (outstanding payment → bank). Payments UI 20.0.2.1.0 already live.
+- **Evidence**: `views/asas_bank_views.xml`; `wizard/asas_bank_match_wizard.py`; `F04_UI_BANK_RECON.md`
+- **Open blockers**: owner UI match of pilot PBNK1 not yet verified; credit notes / reports not in module
+- **Next action**: Owner match test (101403→101401) or credit-note menus
 - **Date updated**: 2026-12-01
 
 ### F04-UI-3 backlog (loaded on DB with 20.0.1.3.0 upgrade)
