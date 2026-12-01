@@ -97,6 +97,8 @@
                 <field name="tax_calculation_rounding_method" invisible="1"/>
                 <field name="hide_post_button" invisible="1"/>
                 <field name="display_inactive_currency_warning" invisible="1"/>
+                <field name="payment_state" invisible="1"/>
+                <field name="invoice_has_outstanding" invisible="1"/>
 
                 <!-- Native Odoo save — special="save" does not bypass form validation -->
                 <header>
@@ -121,6 +123,15 @@
                             confirm-label="ترحيل"
                             cancel-label="إلغاء"
                             invisible="not id or hide_post_button or display_inactive_currency_warning or move_type != 'out_invoice'"/>
+                    <button name="action_asas_register_payment"
+                            type="object"
+                            string="تسجيل المقبوض"
+                            class="btn-primary o_asas_post_invoice_btn"
+                            groups="account.group_account_invoice"
+                            data-hotkey="g"
+                            invisible="state != 'posted'
+                                       or payment_state not in ('not_paid', 'partial', 'in_payment')
+                                       or move_type != 'out_invoice'"/>
                     <field name="state" widget="statusbar" statusbar_visible="draft,posted" readonly="1"/>
                 </header>
 
@@ -134,7 +145,7 @@
                         <div class="alert alert-success o_asas_posted_banner" role="status"
                              invisible="state != 'posted'">
                             <strong>مُرحَّلة</strong>
-                            — سجّل القبض من قائمة «مقبوضات العملاء».
+                            — استخدم «تسجيل المقبوض» من الأعلى، أو قائمة مقبوضات العملاء.
                         </div>
 
                         <div class="o_asas_page_title_wrap">
@@ -214,6 +225,13 @@
                                            widget="many2many_tags"
                                            optional="show"
                                            options="{'no_create': True}"/>
+                                    <field name="analytic_distribution"
+                                           string="قسم / مشروع"
+                                           widget="analytic_distribution"
+                                           groups="analytic.group_analytic_accounting"
+                                           optional="show"
+                                           options="{'product_field': 'product_id', 'account_field': 'account_id', 'amount_field': 'price_subtotal'}"
+                                           business_domain="invoice"/>
                                     <field name="price_subtotal" string="المجموع" readonly="1" sum="مجموع البنود"/>
                                     <field name="account_id" column_invisible="1"/>
                                     <field name="currency_id" column_invisible="1"/>

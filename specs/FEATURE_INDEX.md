@@ -119,7 +119,7 @@ Never mark `IMPLEMENTED` without code/config evidence and tests.
 | **Tests** | T-AR-*, T-AP-*, T-BNK-*, T-TREAS-01..16, T-DOC-*; UI: see `asas_accounting_ui/INSTALL_AND_UI_TEST.md` |
 | **Readiness** | **IN_PROGRESS** (core path unlocked 2026-11-30); UI sub-track still paused |
 | **ADR** | ADR-011, ADR-022, ADR-023 |
-| **Evidence** | [F04_STEP1_BASELINE.md](04-domains/F04_STEP1_BASELINE.md) … [F04_STEP5_BANK_MATCH.md](04-domains/F04_STEP5_BANK_MATCH.md) |
+| **Evidence** | [F04_STEP1_BASELINE.md](04-domains/F04_STEP1_BASELINE.md) … [F04_STEP6_VENDOR_BILL_PAYMENT.md](04-domains/F04_STEP6_VENDOR_BILL_PAYMENT.md) |
 | **UI sub-track** | `asas_accounting_ui` **20.0.2.4.0** on `odoo_20` — accountant UI pack live; Step5 bank match PASS |
 
 ---

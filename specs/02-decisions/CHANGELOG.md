@@ -8,6 +8,27 @@ Format: newest first.
 
 ## 2026-12-01
 
+### F04-UI — S-UX-02 analytic on invoice lines 20.0.2.6.0
+
+- **What**: Added `analytic_distribution` column (قسم / مشروع) on ASAS customer invoice, vendor bill, credit note, refund, and JE line lists. Upgraded after backup `20261201_163046`.
+- **Why**: Plan phase 1.2 — UI only, no GL pilot.
+- **Affected files**: `account_move_views.xml`, `vendor_bill_views.xml`, `asas_credit_je_views.xml`, manifest; plan/control
+- **Compatibility**: requires `analytic.group_analytic_accounting`; native widget
+
+### F04-UI — S-UX-01 register payment from invoice 20.0.2.5.0
+
+- **What**: Buttons «تسجيل المقبوض» / «تسجيل الدفعة» on ASAS invoice/bill forms; opens native `account.payment.register` with ASAS Arabic form. Upgraded on `odoo_20` after backup `20261201_161627`.
+- **Why**: Plan phase 1.1 — program UIs first, no GL pilot this step.
+- **Affected files**: `models/account_move.py`, `views/asas_payment_register_views.xml`, invoice/bill views, manifest; plan/control docs
+- **Compatibility**: wraps native `action_register_payment`
+
+### F04 — Step6 vendor bill + payment PASS (OP 101404)
+
+- **What**: On `odoo_20` after backup `20261201_160928`, created vendor **ASAS Pilot Vendor**, posted **BILL/2026/12/0001** (50 USD), registered outbound **PBNK1/2026/00002**. Bill paid; OP **101404** −50; bank **101401** still 100.
+- **Why**: Complete AP half of F04 pilot after AR cycle.
+- **Affected files**: `F04_STEP6_VENDOR_BILL_PAYMENT.md`; `scripts/f04_step6_vendor_bill_payment.py`; control/progress
+- **Compatibility**: Community payment + payable reconcile; bank match still next
+
 ### F04 — Step5 bank match pilot PASS (101403 → 101401)
 
 - **What**: On `odoo_20` after backup `20261201_154959`, created BNK1 statement line +100 and matched via `asas.bank.match.wizard` to `PBNK1/2026/00001`. Balances: 101403 100→0, 101401 0→100.

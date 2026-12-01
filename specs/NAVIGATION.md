@@ -44,6 +44,7 @@ specs/
 | [END_TO_END_TEST_PLAN.md](06-delivery/END_TO_END_TEST_PLAN.md) | `06-delivery/` |
 | [FINAL_SPEC_AUDIT.md](06-delivery/FINAL_SPEC_AUDIT.md) | `06-delivery/` |
 | [ACCOUNTING_ROADMAP.md](03-accounting/ACCOUNTING_ROADMAP.md) | `03-accounting/` |
+| [ACCOUNTING_UI_AND_STORIES_PLAN.md](03-accounting/ACCOUNTING_UI_AND_STORIES_PLAN.md) | خطة واجهات + قصص محاسب (برمجة أولاً) |
 | [DECISION_AND_BLOCKER_REGISTER.md](02-decisions/DECISION_AND_BLOCKER_REGISTER.md) | `02-decisions/` |
 
 ---
