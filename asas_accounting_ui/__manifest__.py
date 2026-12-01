@@ -3,7 +3,7 @@
 # Apps filter: use the same category string on every future asas_* module.
 {
     'name': 'محاسبة أساس',
-    'version': '20.0.2.6.0',
+    'version': '20.0.2.7.0',
     'category': 'ASAS Custom Modules',
     'summary': 'واجهة محاسبة ASAS للمحاسب: لوحة، فواتير، دفعات، بنك، قيود',
     'description': """
@@ -34,6 +34,7 @@
         'views/asas_credit_je_views.xml',
         'views/asas_payment_register_views.xml',
         'views/asas_dashboard_views.xml',
+        'views/asas_search_views.xml',
         'views/asas_accounting_menus.xml',
     ],
     'assets': {

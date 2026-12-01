@@ -74,9 +74,9 @@
 - **Last completed action**: **F04 Step6 vendor bill+payment PASS** after backup `20261201_160928`: `BILL/2026/12/0001` 50 USD paid via `PBNK1/2026/00002`; OP **101404 0→-50**; bank still 100 (match pending).
 - **Evidence**: `specs/04-domains/F04_STEP6_VENDOR_BILL_PAYMENT.md`
 - **Open blockers**: outbound bank match; owner tour; F10; finance/legal GO
-- **Last completed action (UI)**: **S-UX-02** — analytic «قسم / مشروع» on invoice/bill/credit/JE lines; `asas_accounting_ui` **20.0.2.6.0** after backup `20261201_163046` (no GL pilot).
-- **Evidence**: invoice/bill/credit/JE list columns `analytic_distribution`
-- **Next action**: S-UX-03/04 list filters + payment state clarity
+- **Last completed action (UI)**: **S-UX-03/04** — Arabic search filters + payment_state/residual/is_matched badges; `asas_accounting_ui` **20.0.2.7.0** after backup `20261201_163309` (no GL pilot).
+- **Evidence**: `views/asas_search_views.xml`; invoice/bill/payment list updates
+- **Next action**: S-UX-05 ASAS invoice PDF
 - **Date updated**: 2026-12-01
 
 ### F04-UI-3 backlog (loaded on DB with 20.0.1.3.0 upgrade)

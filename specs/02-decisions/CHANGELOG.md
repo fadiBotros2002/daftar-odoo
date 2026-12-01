@@ -8,6 +8,13 @@ Format: newest first.
 
 ## 2026-12-01
 
+### F04-UI — S-UX-03/04 filters + payment state 20.0.2.7.0
+
+- **What**: Arabic search filters (draft/posted/unpaid/paid/unmatched) + payment_state/residual on invoice lists/forms + is_matched on payment lists. Upgraded after backup `20261201_163309`.
+- **Why**: Plan phase 1.3 — UI only.
+- **Affected files**: `asas_search_views.xml`, invoice/bill/payment views, manifest; plan/control
+- **Compatibility**: native fields only
+
 ### F04-UI — S-UX-02 analytic on invoice lines 20.0.2.6.0
 
 - **What**: Added `analytic_distribution` column (قسم / مشروع) on ASAS customer invoice, vendor bill, credit note, refund, and JE line lists. Upgraded after backup `20261201_163046`.

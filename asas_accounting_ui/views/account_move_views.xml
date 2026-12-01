@@ -15,6 +15,8 @@
             <list string="فواتير العملاء"
                   decoration-info="state == 'draft'"
                   decoration-muted="state == 'cancel'"
+                  decoration-warning="state == 'posted' and payment_state in ('not_paid', 'partial', 'in_payment')"
+                  decoration-success="state == 'posted' and payment_state == 'paid'"
                   create="1" delete="1"
                   class="o_asas_invoice_list">
                 <field name="partner_id" string="العميل"/>
@@ -22,7 +24,13 @@
                 <field name="name" string="الرقم"/>
                 <field name="currency_id" string="العملة" optional="show"/>
                 <field name="amount_total" string="الإجمالي" sum="الإجمالي"/>
+                <field name="amount_residual" string="المتبقي" sum="المتبقي" optional="show"/>
                 <field name="amount_tax" string="الضريبة" sum="الضريبة" optional="hide"/>
+                <field name="payment_state" string="الدفع" widget="badge"
+                          decoration-danger="payment_state == 'not_paid'"
+                          decoration-warning="payment_state in ('partial', 'in_payment')"
+                          decoration-success="payment_state == 'paid'"
+                          optional="show"/>
                 <field name="state" string="الحالة" widget="badge"
                           decoration-info="state == 'draft'"
                           decoration-success="state == 'posted'"/>
@@ -191,8 +199,13 @@
                                         <field name="state" string="الحالة" readonly="1"/>
                                     </group>
                                 </group>
-                                <div class="o_asas_payment_state_wrap">
-                                    <field name="payment_state" string="الدفع" readonly="1" invisible="state == 'draft'"/>
+                                <div class="o_asas_payment_state_wrap" invisible="state == 'draft'">
+                                    <field name="payment_state" string="حالة الدفع" widget="badge" readonly="1"
+                                           decoration-danger="payment_state == 'not_paid'"
+                                           decoration-warning="payment_state in ('partial', 'in_payment')"
+                                           decoration-success="payment_state == 'paid'"/>
+                                    <field name="amount_residual" string="المتبقي" readonly="1"
+                                           invisible="payment_state == 'paid'"/>
                                 </div>
                             </div>
                         </div>

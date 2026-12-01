@@ -19,9 +19,11 @@
                 <field name="journal_id" string="الدفتر"/>
                 <field name="amount" string="المبلغ" sum="الإجمالي"/>
                 <field name="currency_id" string="العملة" optional="show"/>
+                <field name="is_matched" string="مطابقة بنك" widget="boolean" optional="show"/>
                 <field name="state" string="الحالة" widget="badge"
                           decoration-info="state == 'draft'"
-                          decoration-success="state in ('paid', 'in_process', 'reconciled')"/>
+                          decoration-warning="state in ('paid', 'in_process') and not is_matched"
+                          decoration-success="state == 'reconciled' or (state == 'paid' and is_matched)"/>
                 <field name="partner_type" column_invisible="1"/>
                 <field name="payment_type" column_invisible="1"/>
                 <field name="company_currency_id" column_invisible="1"/>
@@ -162,9 +164,11 @@
                 <field name="journal_id" string="الدفتر"/>
                 <field name="amount" string="المبلغ" sum="الإجمالي"/>
                 <field name="currency_id" string="العملة" optional="show"/>
+                <field name="is_matched" string="مطابقة بنك" widget="boolean" optional="show"/>
                 <field name="state" string="الحالة" widget="badge"
                           decoration-info="state == 'draft'"
-                          decoration-success="state in ('paid', 'in_process', 'reconciled')"/>
+                          decoration-warning="state in ('paid', 'in_process') and not is_matched"
+                          decoration-success="state == 'reconciled' or (state == 'paid' and is_matched)"/>
                 <field name="partner_type" column_invisible="1"/>
                 <field name="payment_type" column_invisible="1"/>
                 <field name="company_currency_id" column_invisible="1"/>
