@@ -1,10 +1,9 @@
 # ASAS Accounting — UX Redesign (Phase 1 Design)
 
-**Status:** DESIGN PROPOSAL — awaiting owner review  
+**Status:** IN IMPLEMENTATION on `odoo_20` — Persistent App Shell live (`asas_accounting_ui` 20.0.6.1.0)  
 **Date:** 2026-12-05  
 **Feature IDs:** **F04** (primary UI shell), supporting **F02** (roles), **F10** (reports menus), MVP subsets **F05/F08** (menu placement only)  
-**Scope:** Design documentation only — **no code**, **no DB changes**, **no new business features**  
-**Module target (implementation later):** primarily `asas_accounting_ui` (+ light menu/group wiring in related `asas_*`)
+**Module:** `asas_accounting_ui`
 
 ## Documents in this package
 
@@ -18,6 +17,8 @@
 | 6 | [06_SCREEN_MAPPING.md](06_SCREEN_MAPPING.md) | Screens ↔ Odoo models/actions |
 | 7 | [07_IMPLEMENTATION_ROADMAP.md](07_IMPLEMENTATION_ROADMAP.md) | Prioritized build phases |
 | 8 | [08_ACCEPTANCE_CRITERIA.md](08_ACCEPTANCE_CRITERIA.md) | UX acceptance criteria |
+| 9 | [09_IMPLEMENTATION_EVIDENCE_2026-12-05.md](09_IMPLEMENTATION_EVIDENCE_2026-12-05.md) | Homepage shell evidence |
+| 10 | [10_PERSISTENT_SHELL_EVIDENCE_2026-12-05.md](10_PERSISTENT_SHELL_EVIDENCE_2026-12-05.md) | Persistent navigation evidence |
 
 ## Constraints (locked)
 

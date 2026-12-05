@@ -89,6 +89,7 @@ specs/
 - [ACCOUNTING_ROADMAP.md](03-accounting/ACCOUNTING_ROADMAP.md)
 - [CHART_OF_ACCOUNTS_DESIGN.md](03-accounting/CHART_OF_ACCOUNTS_DESIGN.md)
 - [F01_CURRENCY_VERIFY.md](03-accounting/F01_CURRENCY_VERIFY.md) — KI-010 evidence (2026-11-29)
+- [F01_ADD_101500.md](03-accounting/F01_ADD_101500.md) — USD Cash **101500/CSH1** + BNK1 rename (2026-12-05)
 - [F01_LEARN_INSPECT.md](03-accounting/F01_LEARN_INSPECT.md) — read-only learn DB inspect (2026-11-29)
 - [F01_LEARN_BNK1_CUSTOMER.md](03-accounting/F01_LEARN_BNK1_CUSTOMER.md) — BNK1 fallback + test customer (2026-11-29)
 - [F01_LEARN_FIRST_INVOICE.md](03-accounting/F01_LEARN_FIRST_INVOICE.md) — first 100 USD untaxed invoice (2026-11-29)

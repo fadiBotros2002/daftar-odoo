@@ -15,7 +15,7 @@
     <menuitem id="menu_asas_dashboard"
               name="الرئيسية"
               parent="menu_asas_accounting_root"
-              action="action_asas_accounting_dashboard"
+              action="action_asas_workspace"
               sequence="1"
               groups="asas_security_access.group_asas_ui_home,account.group_account_invoice,account.group_account_readonly"/>
 
@@ -227,4 +227,17 @@
               action="asas_security_access.action_asas_approval_matrix"
               sequence="30"
               groups="asas_security_access.group_asas_controller,asas_security_access.group_asas_accounting_admin,asas_security_access.group_asas_auditor,base.group_system"/>
+
+    <menuitem id="menu_asas_admin_appearance"
+              name="المظهر"
+              parent="menu_asas_admin_root"
+              sequence="20"
+              groups="asas_security_access.group_asas_ui_admin"/>
+
+    <menuitem id="menu_asas_admin_ui_theme"
+              name="ألوان الواجهة"
+              parent="menu_asas_admin_appearance"
+              action="action_asas_ui_theme_open"
+              sequence="10"
+              groups="asas_security_access.group_asas_ui_admin,account.group_account_manager,base.group_system"/>
 </odoo>

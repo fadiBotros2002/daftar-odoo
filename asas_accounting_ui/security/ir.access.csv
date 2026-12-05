@@ -4,3 +4,7 @@ access_asas_bank_match_wizard_user,asas.bank.match.wizard user,asas.bank.match.w
 access_asas_accounting_dashboard_invoice,asas.accounting.dashboard invoice,asas.accounting.dashboard,account.group_account_invoice,crud,
 access_asas_accounting_dashboard_user,asas.accounting.dashboard user,asas.accounting.dashboard,account.group_account_user,crud,
 access_asas_accounting_dashboard_readonly,asas.accounting.dashboard readonly,asas.accounting.dashboard,account.group_account_readonly,cr,
+access_asas_ui_theme_admin,asas.ui.theme admin,asas.ui.theme,asas_security_access.group_asas_ui_admin,crud,
+access_asas_ui_theme_system,asas.ui.theme system,asas.ui.theme,base.group_system,crud,
+access_asas_ui_theme_manager,asas.ui.theme manager,asas.ui.theme,account.group_account_manager,crud,
+access_asas_ui_theme_invoice_read,asas.ui.theme invoice read,asas.ui.theme,account.group_account_invoice,r,

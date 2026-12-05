@@ -62,10 +62,10 @@ Never mark `IMPLEMENTED` without code/config evidence and tests.
 | **Dependencies** | F00 recommended first |
 | **Open decisions** | ADR-012, C-*, KI-015, GATE-TAX-LEGAL-1, C-TAX-*, TAX-*, KI-004, KI-025 (**KI-010 verified 2026-11-29** — company currency USD) |
 | **Tests** | Currency verify (**PASS**); CoA mapping QA; T-TAX-* when rates approved |
-| **Readiness** | **IMPLEMENTED** (DEV management scope 2026-11-30) — see `F01_CLOSE_DEV.md`; GATE-TAX-LEGAL-1 remains for GO only |
+| **Readiness** | **IMPLEMENTED** (DEV management scope) — `F01_CLOSE_DEV.md`; USD cash gap closed 2026-12-05 (`F01_ADD_101500.md`); GATE-TAX-LEGAL-1 remains for GO only |
 | **ADR** | ADR-012, ADR-021, ADR-008 |
 
-**Liquidity authority:** 101401 Bank · 101402 Suspense · 101403 OR · 101404 OP · 101701 Transit.
+**Liquidity authority:** 101401 Bank USD (`BNK1`) · 101200 Bank SYP (`BNKS`) · 101500 Cash USD (`CSH1`) · 101510 Cash SYP (`CSHS`) · 101402 Suspense · 101403 OR · 101404 OP · 101701 Transit.
 
 ---
 

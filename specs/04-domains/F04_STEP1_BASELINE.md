@@ -19,8 +19,9 @@
 |-------|--------|
 | Company | ASAS Ventures · **USD** |
 | Transfer / suspense | **101701** / **101402** |
-| Bank USD `BNK1` | → **101401** |
+| Bank USD `BNK1` | → **101401** (renamed 2026-12-05: Bank — USD Operating) |
 | Bank SYP `BNKS` | → **101200** |
+| Cash USD `CSH1` | → **101500** (added 2026-12-05 — see `F01_ADD_101500.md`) |
 | Cash SYP `CSHS` | → **101510** |
 | Sale / Purchase | `INV` / `BILL` |
 | OR / OP accounts | **101403** / **101404** present |

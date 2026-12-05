@@ -8,6 +8,33 @@ Format: newest first.
 
 ## 2026-12-05
 
+### F04 UX — homepage copy: operational accounting tone
+
+- Removed onboarding help cards («أين أنا؟ / ماذا أفعل؟»). Section retitled **مستندات معلّقة**; AR/AP labels use ذمم / فواتير مبيعات·مشتريات; page **لوحة التشغيل**. Module **20.0.6.4.0**.
+
+### F01/F04 — USD Cash journal `CSH1` + clear USD/SYP names
+
+- **What**: After backup `20261205_125329`, audited cash/bank journals on `odoo_20`. USD Cash was missing (only `CSHS` SYP). Created Preserve+Add GL **101500** + cash journal **CSH1** (company USD); renamed `BNK1`/`101401` to Bank — USD Operating / بنك — دولار تشغيلي. No second USD bank; SYP `BNKS`/`CSHS` unchanged. Verified AR/AP wizard lists four journals, USD default **BNK1**, partial/full CSH1 payments, OR/OP + statement match onto **101500**.
+- **Why**: Vendor payment wizard showed generic Bank + SYP cash/bank only — no clear USD cash path (ADR-008).
+- **Affected files**: live `odoo_20`; `03-accounting/F01_ADD_101500.md`; control/progress docs
+
+### F04 — Owner-editable ASAS UI theme colors
+
+- New model `asas.ui.theme` (per company): brand title/subtitle + navbar/sidebar/page colors.
+- Menu: محاسبة أساس → الإدارة/المظهر → ألوان الواجهة (also sidebar for managers).
+- Shell applies CSS variables from `get_theme_payload()`; backup `20261205_120631`. Module **20.0.6.2.0**.
+
+### F04 — Persistent App Shell (WebClient outlet)
+
+- Shell no longer dies on `doAction`: sidebar/chrome live on patched `WebClient` when app = محاسبة أساس; native controllers render in `.o_asas_outlet`.
+- Module `asas_accounting_ui` **20.0.6.1.0**. Evidence journey PNGs `persist_0*.png`. Backup `20261205_115846`.
+
+### F04 — OWL App Shell + homepage (`asas_workspace`)
+
+- Owner rejected incremental form/CSS dashboard. Implemented dedicated OWL client action with RTL sidebar, page header, role-aware queues/CTAs; native ASAS actions for ops.
+- Module `asas_accounting_ui` **20.0.5.2.0**. Visual evidence: `ux-redesign/evidence/shell_home_{1920x1080,1440x900,1366x768}.png`.
+- ACLs/accounting unchanged. Shell hides duplicate Odoo menu sections while active.
+
 ### F04 — UX Phases 1–3 foundation implemented on `odoo_20`
 
 - After backup `20261205_111135`: Design System SCSS; task-oriented Arabic menus; UI visibility groups (AR/AP split without ACL expansion); role-aware الرئيسية; list-first invoices/bills; hide standalone reports app; restrict native Invoicing to accountants; Arabic admin under ASAS.

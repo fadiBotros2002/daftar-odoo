@@ -268,7 +268,8 @@ Inventory basis: **§2.3 list**, subsequently **re-verified live** on `odoo_20` 
 |------|---------|--------|------|---------|--------|-----------|----------|-------------|
 | 101401 | Bank — USD Operating | بنك — دولار تشغيلي | `asset_cash` | Main USD bank journal | EXISTING-RENAME (was Bank) | WF-ACC-015, 004 | No | Preserve code; confirm IBAN |
 | 101200 | Bank — SYP Operating | بنك — ليرة سورية تشغيلي | `asset_cash` | SYP bank journal | NEW (free) | WF-ACC-015, 016 | No | |
-| 101510 | Cash — SYP Petty Cash | صندوق نقدي — ل.س | `asset_cash` | Petty cash | NEW (free) | WF-ACC-015 | No | **Not 101300** (PoS AR) |
+| 101500 | Cash — USD Petty Cash | صندوق نقدي — دولار | `asset_cash` | USD petty cash journal | **LIVE on odoo_20** (2026-12-05) | WF-ACC-015 | No | Journal **CSH1**; separate from 101510 |
+| 101510 | Cash — SYP Petty Cash | صندوق نقدي — ل.س | `asset_cash` | Petty cash | NEW (free) | WF-ACC-015 | No | **Not 101300** (PoS AR); journal **CSHS** |
 | 101701 | Liquidity Transfer / Funds in Transit | تحويلات سيولة قيد التنفيذ | `asset_current` | Internal transfers | EXISTING-RENAME | WF-ACC-015 | No | Reconcile = True; company `transfer_account_id` |
 | 101402 | Bank Suspense | حساب وسيط بنكي | `asset_current` | Statement suspense | EXISTING-RENAME | WF-ACC-006 | No | |
 | 101403 | Outstanding Receipts | مقبوضات معلّقة | `asset_current` | Inbound payment clearing | EXISTING-RENAME | WF-ACC-004 | No | Reconcile = True |

@@ -44,11 +44,11 @@
 ## F01 — CoA, journals, USD/SYP & tax
 
 - **Status**: **IMPLEMENTED** (DEV / management scope on **`odoo_20`**)
-- **Last completed action**: Closed F01 DEV after backup **`20261130_154605`**: SYP FX watermark **1 USD = 10 000 SYP** (`rate=10000`, conversion verified); company defaults spot-check PASS (101701/101402/441000/641000/EXCH); template taxes renamed with **DEV-WATERMARK — NOT Syrian statutory** (amounts unchanged); liquidity 101200/BNKS + 101510/CSHS already in place. Package: `F01_CLOSE_DEV.md`.
-- **Evidence**: `F01_CLOSE_DEV.md`, `F01_BASELINE_odoo20.md`, `F01_ADD_101200.md`, `F01_JOURNAL_BNKS.md`, `F01_ADD_101510.md`, `F01_CURRENCY_VERIFY.md`; backups `20261130_153418` / `_153820` / `_154220` / `_154605`
+- **Last completed action**: **2026-12-05** — After backup **`20261205_125329`**, added missing USD cash **101500** + journal **CSH1**; renamed **BNK1/101401** to Bank — USD Operating (AR: بنك — دولار تشغيلي). SYP **BNKS/CSHS** preserved. Prior close package (`F01_CLOSE_DEV.md`) still applies for FX watermark / tax DEV labels.
+- **Evidence**: `F01_ADD_101500.md`, `F01_CLOSE_DEV.md`, `F01_BASELINE_odoo20.md`, `F01_ADD_101200.md`, `F01_JOURNAL_BNKS.md`, `F01_ADD_101510.md`, `F01_CURRENCY_VERIFY.md`; backup `20261205_125329`
 - **Open for GO only**: GATE-TAX-LEGAL-1 / C-TAX-* / full finance CoA approval — **do not block F02**
-- **Next action**: Complete (DEV). GO tax/CoA gates remain separate.
-- **Date updated**: 2026-11-30
+- **Next action**: Complete (DEV). GO tax/CoA gates remain separate. Owner UI smoke of payment journal list.
+- **Date updated**: 2026-12-05
 
 ## F02 — Security
 
@@ -70,11 +70,11 @@
 
 ## F04 — Core AR/AP / treasury / documents SOP
 
-- **Status**: **IN_PROGRESS** — MVP V1 + **UX Phases 1–3 foundation implemented** on `odoo_20` (2026-12-05).
-- **Last completed action**: Owner-authorized UX build after backup **`20261205_111135`**: design system SCSS; task IA menus; UI visibility groups (AR≠AP); role home; list-first invoices; hide تقارير أساس app; restrict native Invoicing to accountants; Arabic admin menus. Tests **19/19 PASS**.
-- **Evidence**: `specs/03-accounting/ux-redesign/09_IMPLEMENTATION_EVIDENCE_2026-12-05.md`, modules `asas_accounting_ui` **20.0.4.1.0**, `asas_security_access` **20.0.1.3.0**
-- **Open**: Browser visual QA (need owner login session); Phase 4–5 form/treasury polish; finance/legal GO
-- **Next action**: Owner opens محاسبة أساس on `:8069` with ASAS role packs; then continue Phase 4 daily-ops polish
+- **Status**: **IN_PROGRESS** — MVP V1 + Persistent OWL App Shell + USD/SYP payment journals on `odoo_20` (2026-12-05).
+- **Last completed action**: Fixed payment-wizard liquidity set: USD Cash **CSH1→101500**; clear Arabic/EN names on USD bank/cash; verified AR/AP partial+full, OR/OP, `asas.bank.match.wizard` onto **101500**. (Prior: persistent shell / theme — see UX evidence.)
+- **Evidence**: `03-accounting/F01_ADD_101500.md`; UX: `ux-redesign/10_PERSISTENT_SHELL_EVIDENCE_2026-12-05.md`
+- **Open**: Owner UI smoke of journal list on Register Payment; shell visual APPROVE; Phase 4–5; finance/legal GO
+- **Next action**: Owner confirms **صندوق نقدي — دولار** on `:8069` payment wizard
 - **Date updated**: 2026-12-05
 
 ### F04-UI-3 backlog (loaded on DB with 20.0.1.3.0 upgrade)

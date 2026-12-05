@@ -1,59 +1,56 @@
 # UX Implementation Evidence — 2026-12-05
 
-**Backup before upgrade:** `custom_addons/backups/dev/20261205_111135/`  
-**Modules upgraded:** `asas_security_access` 20.0.1.3.0 · `asas_accounting_ui` 20.0.4.1.0 · `asas_account_reports` 20.0.1.1.0 · office/advances/payroll 20.0.1.1.0  
+**Backup before upgrades:** `custom_addons/backups/dev/20261205_111135/` · `20261205_112624/`  
+**Modules:** `asas_security_access` 20.0.1.3.0 · `asas_accounting_ui` **20.0.5.2.0**
 
-## Delivered in this step (Phases 1–3 foundation)
+## Architecture pivot (owner rejection → OWL App Shell)
 
-| Area | Status |
-|------|--------|
-| Design System SCSS tokens + shared components | Implemented (`asas_design_system.scss`) |
-| App menu IA (الرئيسية، عملاء، موردون، مصاريف، صندوق، موظفون، تقارير، متقدمة، إدارة) | Implemented |
-| UI visibility groups (AR/AP split, no ACL expansion) | Implemented |
-| Role-aware الرئيسية (queues + CTAs + finance indicators for accountant+) | Implemented |
-| List-first invoices/bills | Implemented |
-| Clerk Arabic copy (اعتماد بدل ترحيل) | Implemented |
-| Hide standalone تقارير أساس app | Implemented (`active=False`) |
-| Native Invoicing → محاسبة أودو for accountants only | Implemented |
-| Admin security menus Arabic under ASAS الإدارة | Implemented |
+Incremental form/CSS dashboard was rejected. Replaced primary home with:
 
-## Tests
+| Piece | Path |
+|-------|------|
+| OWL client action `asas_workspace` | `static/src/workspace/asas_workspace.{js,xml,scss}` |
+| `ir.actions.client` | `views/asas_workspace_action.xml` |
+| Menu الرئيسية | → `action_asas_workspace` |
+| Backend payload | `models/asas_workspace.py` → `get_workspace_data()` |
 
-```text
-0 failed, 0 error(s) of 19 tests
-tags: /asas_security_access,/asas_accounting_ui
-```
+Shell provides RTL sidebar, page header, role-aware queues/quick actions, and opens **native** ASAS `act_window` actions (ACLs preserved).
 
-(Filestore PermissionError noise on Windows concurrent access — tests still green.)
+## Visual evidence (Playwright, headless Chromium)
 
-## Shell verification
+Saved under `ux-redesign/evidence/`:
 
-- Root children: الرئيسية · العملاء · الموردون · المصاريف · الصندوق والبنك · الموظفون والسلف · التقارير المالية · المحاسبة المتقدمة · الإدارة  
-- `menu_asas_reports_root.active = False`  
-- Native menu renamed محاسبة أودو; groups = account user/manager + auditor + system  
-- AR pack implies `واجهة: العملاء`; AP pack does **not**  
-- After group fix: AR/AP menus use UI groups only  
+| File | Viewport | Sidebar box |
+|------|----------|-------------|
+| `shell_home_1920x1080.png` | 1920×1080 | x=1660, w=260 |
+| `shell_home_1440x900.png` | 1440×900 | x=1200, w=240 |
+| `shell_home_1366x768.png` | 1366×768 | x=1126, w=240 |
 
-## Browser visual QA
+Verified in browser:
 
-Login credentials for owner UI were not available to the agent in this session. Odoo HTTP 200 on `:8069` after restart. **Owner should open محاسبة أساس and confirm visually.** Agent will continue browser QA when a DEV login is provided or already authenticated session exists.
+- Title «الرئيسية» + Arabic subtitle  
+- Persistent RTL dark sidebar (محاسبة أساس / ASAS Ventures)  
+- Nav: العمل اليومي + الإدارة المالية  
+- Quick actions: فاتورة عميل / فاتورة مورد / مصروف مكتب  
+- Finance strip + attention queues (e.g. 2 مسودات فواتير)  
+- Orientation cards: أين أنا؟ / ماذا أفعل؟ / كيف أعود؟  
+- Odoo horizontal menu sections **hidden** while shell is active  
+- Sidebar nav → فواتير العملاء (native list) works  
 
-## Rollback
+## Tests / upgrade
 
-1. Stop Odoo.  
-2. Restore `custom_addons/backups/dev/20261205_111135/` (dump + filestore paired).  
-3. Or reinstall previous module versions from git.
+- Module upgrade on `odoo_20` clean (no CRITICAL)  
+- Workspace RPC `get_workspace_data` returns role-aware payload for `asas_ui`
 
-## Known follow-ups (next increments)
+## Known follow-ups (not milestone blockers)
 
-- Full form polish for payments / expenses / advances / payroll (Phase 4)  
-- Treasury unmatched-first UX polish (Phase 5)  
-- Browser screenshots per role  
-- Ensure existing users get ASAS role packs so UI groups apply (grant wizard)  
-- Soft-hide leftover English native strings inside authorized محاسبة أودو escape hatch  
+- Persist App Shell around native list/form screens (sidebar stays while browsing)  
+- Phase 4+ screen polish (payments / expenses / advances)  
+- Soften remaining Odoo systray chrome further  
+- Role screenshots (clerk / cashier packs)  
 
 ## Not claimed
 
-- Production-ready  
-- Finance/legal GO  
-- Complete OWL custom app shell replacing Odoo navbar (hybrid: Odoo shell + ASAS menus/CSS)  
+- Production-ready / finance-legal GO  
+- Full replacement of every native Odoo view  
+- APPROVED by owner (awaiting owner visual review of evidence PNGs)

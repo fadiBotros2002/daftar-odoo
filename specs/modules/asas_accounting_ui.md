@@ -6,8 +6,8 @@
 |-------|--------|
 | Technical name | `asas_accounting_ui` |
 | Business purpose | Arabic **accountant app** (محاسبة أساس): invoices, bills, payments, bank, JE — native engines underneath |
-| Current status | **in_progress** — DB **20.0.4.1.0** UX foundation (Design System + role menus + الرئيسية) on `odoo_20` 2026-12-05 |
-| Dependencies | `account` only (Community) |
+| Current status | **in_progress** — DB **20.0.6.4.0** Persistent Shell + theme + operational homepage copy on `odoo_20` |
+| Dependencies | `account`, `asas_security_access`, `asas_account_reports` (Community) |
 | Related modules | Native Accounting; Feature **F04** / F04-UI; WF-ACC-* |
 | Related Feature IDs | F04 (parent). Does **not** renumber F00–F12. |
 
@@ -19,10 +19,12 @@
 
 ## C. Technical Architecture
 
-- Models: **none new** — uses `account.move` / `account.move.line`; post = native `action_post` (no sudo)
-- Views: new list + form (priority 99), bound only to ASAS action
-- Menus: independent root `ASAS Accounting`
-- No inherit of native primary form; no core patches; no Enterprise
+- Models: `asas.accounting.dashboard` (+ `get_workspace_data`); otherwise native `account.move` / payments
+- Persistent shell: `static/src/shell/*` patches `WebClient` when current app is محاسبة أساس; `ActionContainer` is the content outlet
+- Homepage client action tag `asas_workspace` — content only (`static/src/workspace/*`)
+- Views: ASAS list/form (priority 99) rendered inside outlet
+- Menus: independent root محاسبة أساس
+- No Odoo core file edits; no Enterprise; no iframes
 
 ## D. Implemented Features
 
@@ -43,6 +45,10 @@
 
 | Date | Change | Why | Files |
 |------|--------|-----|-------|
+| 2026-12-05 | Homepage copy 20.0.6.4.0 | Removed junior help cards; ledger-style queue labels | `asas_workspace.xml`, `asas_workspace.py` |
+| 2026-12-05 | UI theme 20.0.6.2.0 | Owner edits shell/navbar/brand colors | `asas_ui_theme.py`, `asas_ui_theme_views.xml`, `asas_theme.js` |
+| 2026-12-05 | Persistent shell 20.0.6.1.0 | Sidebar survives native navigation | `static/src/shell/*`, WebClient inherit, evidence `persist_0*.png` |
+| 2026-12-05 | OWL App Shell 20.0.5.2.0 | Real product shell vs form dashboard | `static/src/workspace/*`, `asas_workspace.py`, `asas_workspace_action.xml`, evidence PNGs |
 | 2026-12-05 | UX foundation 20.0.4.1.0 on `odoo_20` | Arabic task IA, DS, role home, AR/AP menu split | `asas_accounting_ui/*`, `asas_security_access/security/asas_ui_visibility_groups.xml`, ux-redesign evidence |
 | 2026-12-05 | UX Redesign Phase 1 specification | Design package before build | `specs/03-accounting/ux-redesign/*` |
 | 2026-12-01 | S-UX-05 ASAS Arabic invoice PDF v20.0.2.8.0 on `odoo_20` | Plan phase 1.4; print from form | `report/asas_invoice_report.xml`, invoice/bill/credit views, manifest |

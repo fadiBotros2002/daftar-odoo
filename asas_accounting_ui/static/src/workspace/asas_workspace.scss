@@ -1,0 +1,268 @@
+/* ASAS homepage content (inside persistent shell outlet) */
+
+.o_asas_home {
+    direction: rtl;
+    min-height: 100%;
+    background: var(--asas-ws-bg, #f4f6f9);
+    color: var(--asas-ws-text, #0f172a);
+}
+
+.o_asas_page_header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.25rem 0.75rem;
+    background: var(--asas-ws-surface, #fff);
+    border-block-end: 1px solid var(--asas-ws-border, #e6ebf2);
+}
+
+.o_asas_page_header_start {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    min-width: 0;
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+}
+
+.o_asas_page_titles {
+    flex: 1 1 14rem;
+    min-width: 0;
+}
+
+.o_asas_h1 {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 750;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+}
+
+.o_asas_lead {
+    margin: 0.2rem 0 0;
+    color: var(--asas-ws-muted, #64748b);
+    font-size: 0.875rem;
+    line-height: 1.45;
+    max-inline-size: 36rem;
+}
+
+.o_asas_page_header_actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-inline-start: auto;
+}
+
+.o_asas_btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border-radius: 0.5rem;
+    border: 1px solid transparent;
+    min-height: 2.35rem;
+    padding: 0.4rem 0.85rem;
+    font-size: 0.85rem;
+    font-weight: 650;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.o_asas_btn_primary {
+    background: var(--asas-ws-brand, #1d4f91);
+    border-color: var(--asas-ws-brand, #1d4f91);
+    color: #fff;
+
+    &:hover {
+        background: #163a6b;
+        border-color: #163a6b;
+    }
+}
+
+.o_asas_btn_secondary {
+    background: #fff;
+    border-color: var(--asas-ws-border, #e6ebf2);
+    color: var(--asas-ws-text, #0f172a);
+
+    &:hover {
+        background: #f8fafc;
+    }
+}
+
+.o_asas_content {
+    padding: 1.1rem 1.35rem 1.75rem;
+}
+
+.o_asas_section {
+    margin-block-end: 1.35rem;
+}
+
+.o_asas_section_head {
+    margin-block-end: 0.75rem;
+}
+
+.o_asas_h2 {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.o_asas_muted {
+    margin: 0.2rem 0 0;
+    color: var(--asas-ws-muted, #64748b);
+    font-size: 0.8rem;
+}
+
+.o_asas_finance_strip {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-block-end: 1.15rem;
+}
+
+.o_asas_finance_card {
+    width: 100%;
+    background: var(--asas-ws-surface, #fff);
+    border: 1px solid var(--asas-ws-border, #e6ebf2);
+    border-radius: var(--asas-ws-radius, 10px);
+    padding: 0.9rem 1rem;
+}
+
+.o_asas_finance_label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--asas-ws-muted, #64748b);
+}
+
+.o_asas_finance_value {
+    margin-block-start: 0.35rem;
+    font-size: 1.35rem;
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+    display: flex;
+    align-items: baseline;
+    gap: 0.35rem;
+}
+
+.o_asas_currency {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--asas-ws-muted, #64748b);
+}
+
+.o_asas_queue_grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr));
+    gap: 0.7rem;
+}
+
+.o_asas_queue_tile {
+    position: relative;
+    text-align: start;
+    border: 1px solid var(--asas-ws-border, #e6ebf2);
+    background: var(--asas-ws-surface, #fff);
+    border-radius: var(--asas-ws-radius, 10px);
+    padding: 0.95rem 1rem 1.05rem;
+    cursor: pointer;
+    min-height: 6.25rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+
+    &:hover {
+        border-color: #bfd0ea;
+        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    }
+
+    &.tone-warning .o_asas_queue_count {
+        color: #b45309;
+    }
+
+    &.tone-info .o_asas_queue_count {
+        color: var(--asas-ws-brand, #1d4f91);
+    }
+
+    &.tone-muted .o_asas_queue_count {
+        color: #475569;
+    }
+}
+
+.o_asas_queue_count {
+    font-size: 1.85rem;
+    font-weight: 780;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+}
+
+.o_asas_queue_label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #334155;
+    line-height: 1.35;
+}
+
+.o_asas_queue_go {
+    position: absolute;
+    inset-block-end: 0.7rem;
+    inset-inline-start: 0.85rem;
+    color: #94a3b8;
+}
+
+.o_asas_empty {
+    background: var(--asas-ws-surface, #fff);
+    border: 1px dashed var(--asas-ws-border, #e6ebf2);
+    border-radius: var(--asas-ws-radius, 10px);
+    padding: 1.25rem;
+    color: var(--asas-ws-muted, #64748b);
+    font-size: 0.875rem;
+}
+
+.o_asas_state {
+    background: var(--asas-ws-surface, #fff);
+    border: 1px solid var(--asas-ws-border, #e6ebf2);
+    border-radius: var(--asas-ws-radius, 10px);
+    padding: 2rem 1.25rem;
+    text-align: center;
+    color: var(--asas-ws-muted, #64748b);
+}
+
+.o_asas_state_title {
+    font-weight: 700;
+    color: var(--asas-ws-text, #0f172a);
+    margin-block-end: 0.35rem;
+}
+
+.o_asas_state_error {
+    border-color: #fecaca;
+    background: #fff7f7;
+}
+
+.o_asas_spinner {
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-inline: auto 0.5rem;
+    border: 2px solid #cbd5e1;
+    border-top-color: var(--asas-ws-brand, #1d4f91);
+    border-radius: 50%;
+    animation: asas-spin 0.7s linear infinite;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+@keyframes asas-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (max-width: 640px) {
+    .o_asas_content,
+    .o_asas_page_header {
+        padding-inline: 0.85rem;
+    }
+
+    .o_asas_queue_grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}

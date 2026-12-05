@@ -46,7 +46,8 @@ Full design: [CHART_OF_ACCOUNTS_DESIGN.md](../03-accounting/CHART_OF_ACCOUNTS_DE
 | 121000 | Trade Receivables | Receivable | Customer invoices (preserve existing code) |
 | 101401 | Bank — USD Operating | Bank | USD bank journal (rename of existing Bank) |
 | 101200 | Bank — SYP Operating | Bank | SYP bank journal (NEW free code) |
-| 101510 | Cash — SYP Petty Cash | Cash | Petty cash (**not** 101300 PoS AR) |
+| 101500 | Cash — USD Petty Cash | Cash | USD petty cash journal **CSH1** (live 2026-12-05) |
+| 101510 | Cash — SYP Petty Cash | Cash | Petty cash (**not** 101300 PoS AR); journal **CSHS** |
 | 101701 | Liquidity Transfer | Current asset | Internal transfer suspense |
 | 211000 | Trade Payables | Payable | Vendor bills |
 | 214000 | Employee Payables — Expenses | Payable | Expense reimbursement / overspend (**not** 212000 deferred revenue) |
@@ -456,7 +457,7 @@ Lifecycle control points for all posting flows: **WF-ACC-017**.
   - **Not native**: Enterprise recon widget; online sync; QIF/OFX import (Community `bank_statements_source` = `undefined` only)
   - Internal-transfer UX: action exists; classic `is_internal_transfer` field **absent** in this Community tree — confirm at P4 (TREAS-XFER-1)
 - **Required GL & analytic** (live codes):
-  - **101401** Bank USD; proposed **101200** Bank SYP; proposed **101510** Cash SYP; clearing **101402/403/404/701**
+  - **101401** Bank USD (`BNK1`); **101200** Bank SYP (`BNKS`); **101500** Cash USD (`CSH1`); **101510** Cash SYP (`CSHS`); clearing **101402/403/404/701**
   - Fees **620000**; never treat **101404** or **101402** as operating bank; **101401** is the USD bank liquidity account
   - Analytic: usually **none** on pure liquidity; optional admin dept on fees/cash differences
 - **Illustrative journal entries** (USD books; see treasury design §4 for full set):
