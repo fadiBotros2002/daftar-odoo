@@ -1,3 +1,9 @@
 id,name,model_id,group_id/id,operation,domain
 access_daftar_financial_report_wizard_readonly,daftar.financial.report.wizard readonly,daftar.financial.report.wizard,account.group_account_readonly,crud,
+access_daftar_financial_report_wizard_invoice,daftar.financial.report.wizard invoice,daftar.financial.report.wizard,account.group_account_invoice,crud,
+access_daftar_financial_report_wizard_user,daftar.financial.report.wizard user,daftar.financial.report.wizard,account.group_account_user,crud,
+access_daftar_financial_report_wizard_manager,daftar.financial.report.wizard manager,daftar.financial.report.wizard,account.group_account_manager,crud,
 access_daftar_financial_report_line_readonly,daftar.financial.report.line readonly,daftar.financial.report.line,account.group_account_readonly,crud,
+access_daftar_financial_report_line_invoice,daftar.financial.report.line invoice,daftar.financial.report.line,account.group_account_invoice,crud,
+access_daftar_financial_report_line_user,daftar.financial.report.line user,daftar.financial.report.line,account.group_account_user,crud,
+access_daftar_financial_report_line_manager,daftar.financial.report.line manager,daftar.financial.report.line,account.group_account_manager,crud,

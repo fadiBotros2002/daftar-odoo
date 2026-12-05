@@ -114,14 +114,14 @@
 }
 
 .o_daftar_finance_strip {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     gap: 0.75rem;
     margin-block-end: 1.15rem;
 }
 
 .o_daftar_finance_card {
-    width: 100%;
+    min-width: 0;
     background: var(--daftar-ws-surface, #fff);
     border: 1px solid var(--daftar-ws-border, #e6ebf2);
     border-radius: var(--daftar-ws-radius, 10px);
@@ -152,7 +152,7 @@
 
 .o_daftar_queue_grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 0.7rem;
 }
 
@@ -253,6 +253,12 @@
 @keyframes daftar-spin {
     to {
         transform: rotate(360deg);
+    }
+}
+
+@media (max-width: 1100px) {
+    .o_daftar_queue_grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }
 

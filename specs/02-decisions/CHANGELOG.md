@@ -8,6 +8,28 @@ Format: newest first.
 
 ## 2026-12-05
 
+### DEV — DEMO UI seed + CV screenshots
+
+- **What**: Backup `20261205_150342`; seed script `scripts/seed_demo_ui_data.py` (partners/invoices/bills/payment/expense/advance/JE prefixed DEMO); screenshots under `custom_addons/backups/demo_ui_screenshots/` + `CV_ANNOUNCEMENT.md`. Fixed em-dash parse bug in `scripts/backup-odoo.ps1`.
+- **Why**: Owner asked for fake UI data + screenshots for CV portfolio.
+- **Note**: DEV only — not production data.
+
+### F10 — report wizard breadcrumb NewId
+
+- **What**: `daftar.financial.report.wizard` had no `_rec_name` / display_name override → control panel showed `model,NewId_0x…`. Now `_compute_display_name` uses Arabic `report_type` label (ميزان مراجعة / …). Module **20.0.1.3.0**.
+- **Why**: Sidebar reports under الإدارة المالية opened with a technical title.
+- **Affected files**: `daftar_account_reports/models/daftar_report_wizard.py`
+
+### F04 UX — IM status opens on click only
+
+- **What**: Patched nested `Dropdown` so `o-mail-ImStatusDropdown` (user menu Online / Away / Do Not Disturb / Offline) no longer opens on `mouseenter`; click still opens. Module **20.0.6.4.5**.
+- **Why**: Accidental hover opened presence submenu while using the avatar menu.
+- **Affected files**: `daftar_accounting_ui/static/src/mail/im_status_click_only.js`, `__manifest__.py`
+
+### F10 — report wizard ACL for Odoo 20 manager/invoice groups
+
+- **What**: `daftar.financial.report.wizard` / `.line` had ACL only on `account.group_account_readonly`. On Odoo 20, Accounting Manager no longer implies Readonly → admin got AccessError (HTTP 500) from sidebar reports. Extended `ir.access.csv` to invoice/user/manager/readonly. Module **20.0.1.2.0**.
+
 ### Product rebrand — ASAS → الدفتر / `daftar_`
 
 - **What**: Full technical + UI rename of custom modules (`asas_*` → `daftar_*`, models `daftar.*`, app **الدفتر**). Backup `20261205_132800` then **fresh** `odoo_20` (two-pass install). Author/category **Daftar**. Archived PostgreSQL lab DB name remains `odoo_asas_learn` (physical). Forbidden CoA module: historical `asas_account_base` / do not create `daftar_account_base`.

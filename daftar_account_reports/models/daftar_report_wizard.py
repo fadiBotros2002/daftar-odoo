@@ -4,7 +4,7 @@
 from collections import defaultdict
 from datetime import date
 
-from odoo import _, fields, models
+from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 
 
@@ -78,6 +78,13 @@ class DaftarFinancialReportWizard(models.TransientModel):
         readonly=True,
         default='تقارير إدارة داخلية (Community) — ليست اعتماداً قانونياً/إنتاجياً.',
     )
+
+    @api.depends('report_type')
+    def _compute_display_name(self):
+        """Breadcrumb/control panel: Arabic report title instead of model,NewId_…"""
+        labels = dict(self._fields['report_type']._description_selection(self.env))
+        for rec in self:
+            rec.display_name = labels.get(rec.report_type) or _('تقرير الدفتر')
 
     def action_compute(self):
         self.ensure_one()

@@ -45,6 +45,7 @@
 
 | Date | Change | Why | Files |
 |------|--------|-----|-------|
+| 2026-12-05 | IM status click-only 20.0.6.4.5 | User-menu Online/Away/DND no longer opens on accidental hover | `static/src/mail/im_status_click_only.js` |
 | 2026-12-05 | Homepage copy 20.0.6.4.0 | Removed junior help cards; ledger-style queue labels | `daftar_workspace.xml`, `daftar_workspace.py` |
 | 2026-12-05 | UI theme 20.0.6.2.0 | Owner edits shell/navbar/brand colors | `daftar_ui_theme.py`, `daftar_ui_theme_views.xml`, `daftar_theme.js` |
 | 2026-12-05 | Persistent shell 20.0.6.1.0 | Sidebar survives native navigation | `static/src/shell/*`, WebClient inherit, evidence `persist_0*.png` |

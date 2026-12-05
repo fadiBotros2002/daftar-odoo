@@ -2,7 +2,7 @@
 # Reads native posted account.move.line only — no GL rewrite — no Enterprise.
 {
     'name': 'تقارير الدفتر',
-    'version': '20.0.1.1.0',
+    'version': '20.0.1.3.0',
     'category': 'Daftar',
     'summary': 'تقارير مالية أساسية: ميزان مراجعة، قائمة دخل، ميزانية، كشف شريك',
     'description': """

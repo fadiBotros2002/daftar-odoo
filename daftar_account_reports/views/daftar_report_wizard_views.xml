@@ -28,7 +28,7 @@
         <field name="name">daftar.financial.report.wizard.form</field>
         <field name="model">daftar.financial.report.wizard</field>
         <field name="arch" type="xml">
-            <form string="تقرير أساس" class="o_daftar_simple_invoice o_daftar_fullwidth_invoice">
+            <form string="تقرير الدفتر" class="o_daftar_simple_invoice o_daftar_fullwidth_invoice">
                 <header>
                     <button name="action_compute"
                             type="object"

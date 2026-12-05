@@ -6,7 +6,7 @@
 |-------|--------|
 | Technical name | `daftar_account_reports` |
 | Business purpose | MVP V1 Arabic financial reports over Community posted moves |
-| Current status | **implemented** (DEV) — **20.0.1.0.0** on `odoo_20`; auto-tests PASS; not finance GO |
+| Current status | **implemented** (DEV) — **20.0.1.3.0** (display_name fix); auto-tests PASS; not finance GO |
 | Dependencies | `account` only |
 | Related | `daftar_accounting_ui` (menus/dashboard); Feature **F10** V1 subset |
 | Out of V1 | Aged AR/AP, cash flow, management profitability, Enterprise `account_reports` |
@@ -39,5 +39,6 @@
 
 | Date | Change | Why | Files |
 |------|--------|-----|-------|
+| 2026-12-05 | `_compute_display_name` from `report_type` (20.0.1.3.0) | Breadcrumb showed `daftar.financial.report.wizard,NewId_…` | `models/daftar_report_wizard.py` |
 | 2026-11-26 | Design-only spec | ADR-018 | design docs |
 | 2026-12-02 | MVP V1 installable scaffold | Owner V1 scope | `daftar_account_reports/**` |

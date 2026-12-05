@@ -2,7 +2,7 @@
 # Feature: F04 UX redesign — Design System + App Shell + role home
 {
     'name': 'الدفتر',
-    'version': '20.0.6.4.2',
+    'version': '20.0.6.4.5',
     'category': 'Daftar',
     'summary': 'مساحة عمل OWL عربية دائمة: App Shell + رئيسية + عمليات أصلية',
     'description': """
@@ -52,6 +52,7 @@
             'daftar_accounting_ui/static/src/workspace/daftar_workspace.js',
             'daftar_accounting_ui/static/src/workspace/daftar_workspace.xml',
             'daftar_accounting_ui/static/src/workspace/daftar_workspace.scss',
+            'daftar_accounting_ui/static/src/mail/im_status_click_only.js',
         ],
     },
     'installable': True,
