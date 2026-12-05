@@ -118,7 +118,7 @@
                     <!-- F04-UI-6: native action_post only; saved draft; ConfirmationDialog via confirm= -->
                     <button name="action_post"
                             type="object"
-                            string="ترحيل الفاتورة"
+                            string="اعتماد الفاتورة"
                             class="btn-primary o_asas_post_invoice_btn"
                             groups="account.group_account_invoice"
                             data-hotkey="q"
@@ -126,9 +126,9 @@
                                 'validate_analytic': True,
                                 'disable_abnormal_invoice_detection': False,
                             }"
-                            confirm="هل أنت متأكد من ترحيل هذه الفاتورة؟ سيُثبَّت رقم المستند وتُنشأ القيود المحاسبية على نفس السجل، ولن يمكن تعديل البنود بحرية بعد الترحيل."
-                            confirm-title="تأكيد ترحيل الفاتورة"
-                            confirm-label="ترحيل"
+                            confirm="هل تريد اعتماد هذه الفاتورة؟ بعد الاعتماد يُثبَّت رقمها ويصعب تعديل البنود."
+                            confirm-title="تأكيد اعتماد الفاتورة"
+                            confirm-label="اعتماد"
                             cancel-label="إلغاء"
                             invisible="not id or hide_post_button or display_inactive_currency_warning or move_type != 'out_invoice'"/>
                     <button name="action_asas_register_payment"
@@ -152,20 +152,20 @@
 
                 <sheet>
                     <div class="o_asas_page_wrap">
-                        <div class="alert alert-info o_asas_draft_banner" role="status"
+                        <div class="alert alert-info o_asas_draft_banner o_asas_banner o_asas_banner_info" role="status"
                              invisible="state != 'draft'">
                             <strong>مسودة</strong>
-                            — احفظ أولاً، ثم استخدم «ترحيل الفاتورة» عند الجاهزية.
+                            — احفظ، راجع البنود، ثم اضغط «اعتماد الفاتورة».
                         </div>
-                        <div class="alert alert-success o_asas_posted_banner" role="status"
+                        <div class="alert alert-success o_asas_posted_banner o_asas_banner o_asas_banner_success" role="status"
                              invisible="state != 'posted'">
-                            <strong>مُرحَّلة</strong>
-                            — استخدم «تسجيل المقبوض» من الأعلى، أو قائمة مقبوضات العملاء.
+                            <strong>معتمدة</strong>
+                            — الخطوة التالية: «تسجيل المقبوض» من الأعلى.
                         </div>
 
                         <div class="o_asas_page_title_wrap">
                             <h1 class="o_asas_page_title">فاتورة عميل</h1>
-                            <p class="o_asas_page_subtitle">واجهة ASAS الحديثة لإدخال فاتورة خدمة/منتج وترحيلها عبر Odoo الأصلي.</p>
+                            <p class="o_asas_page_subtitle">أدخل العميل والبنود، ثم اعتمد الفاتورة عند الجاهزية.</p>
                         </div>
 
                         <div class="o_asas_cards_grid">
@@ -243,13 +243,13 @@
                                     <field name="tax_ids"
                                            string="الضريبة"
                                            widget="many2many_tags"
-                                           optional="show"
+                                           optional="hide"
                                            options="{'no_create': True}"/>
                                     <field name="analytic_distribution"
                                            string="قسم / مشروع"
                                            widget="analytic_distribution"
                                            groups="analytic.group_analytic_accounting"
-                                           optional="show"
+                                           optional="hide"
                                            options="{'product_field': 'product_id', 'account_field': 'account_id', 'amount_field': 'price_subtotal'}"
                                            business_domain="invoice"/>
                                     <field name="price_subtotal" string="المجموع" readonly="1" sum="مجموع البنود"/>
@@ -278,7 +278,7 @@
     <record id="action_asas_customer_invoice" model="ir.actions.act_window">
         <field name="name">فواتير العملاء</field>
         <field name="res_model">account.move</field>
-        <field name="view_mode">kanban,list,form</field>
+        <field name="view_mode">list,kanban,form</field>
         <field name="domain">[('move_type', '=', 'out_invoice')]</field>
         <field name="context">{
             'default_move_type': 'out_invoice',
@@ -297,14 +297,14 @@
     </record>
 
     <record id="action_asas_customer_invoice_view_list" model="ir.actions.act_window.view">
-        <field name="sequence" eval="2"/>
+        <field name="sequence" eval="1"/>
         <field name="view_mode">list</field>
         <field name="view_id" ref="view_asas_out_invoice_list"/>
         <field name="act_window_id" ref="action_asas_customer_invoice"/>
     </record>
 
     <record id="action_asas_customer_invoice_view_kanban" model="ir.actions.act_window.view">
-        <field name="sequence" eval="1"/>
+        <field name="sequence" eval="2"/>
         <field name="view_mode">kanban</field>
         <field name="view_id" ref="view_asas_out_invoice_kanban"/>
         <field name="act_window_id" ref="action_asas_customer_invoice"/>

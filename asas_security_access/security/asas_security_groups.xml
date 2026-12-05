@@ -22,7 +22,7 @@
 
         <!-- R4 AP Clerk: invoice only — no misc JE -->
         <record id="group_asas_ap_clerk" model="res.groups">
-            <field name="name">AP Clerk</field>
+            <field name="name">موظف موردين (AP)</field>
             <field name="sequence">10</field>
             <field name="comment">Vendor bills / AP drafts. No CoA edit, no misc JE, no Settings.</field>
             <field name="privilege_id" ref="res_groups_privilege_asas_role_pack"/>
@@ -31,7 +31,7 @@
 
         <!-- R5 AR Clerk: invoice only -->
         <record id="group_asas_ar_clerk" model="res.groups">
-            <field name="name">AR Clerk</field>
+            <field name="name">موظف عملاء (AR)</field>
             <field name="sequence">20</field>
             <field name="comment">Customer invoices / AR drafts. No CoA edit, no misc JE, no Settings.</field>
             <field name="privilege_id" ref="res_groups_privilege_asas_role_pack"/>
@@ -40,7 +40,7 @@
 
         <!-- R6 Treasury: invoice + basic (statement write) -->
         <record id="group_asas_treasury" model="res.groups">
-            <field name="name">Treasury</field>
+            <field name="name">خزينة</field>
             <field name="sequence">30</field>
             <field name="comment">Payments and bank/cash statements. No CoA edit, no Settings.</field>
             <field name="privilege_id" ref="res_groups_privilege_asas_role_pack"/>
@@ -49,7 +49,7 @@
 
         <!-- R3 Accountant: full accounting features (KI-005 deliberate user grant) -->
         <record id="group_asas_accountant" model="res.groups">
-            <field name="name">Accountant</field>
+            <field name="name">محاسب</field>
             <field name="sequence">40</field>
             <field name="comment">Full accounting (misc JE, invoices, payments, recon). No Settings admin.</field>
             <field name="privilege_id" ref="res_groups_privilege_asas_role_pack"/>
@@ -58,7 +58,7 @@
 
         <!-- Accounting Admin: manager + explicit user (ADR-007 dual grant) -->
         <record id="group_asas_accounting_admin" model="res.groups">
-            <field name="name">Accounting Admin</field>
+            <field name="name">مدير محاسبة</field>
             <field name="sequence">50</field>
             <field name="comment">CoA/journals/taxes config + full accounting features. Not Settings (base.group_system).</field>
             <field name="privilege_id" ref="res_groups_privilege_asas_role_pack"/>
@@ -67,7 +67,7 @@
 
         <!-- R2 Finance Controller: locks ownership + dual-hat posting lean (SEC-DUAL-1) -->
         <record id="group_asas_controller" model="res.groups">
-            <field name="name">Finance Controller</field>
+            <field name="name">مدير مالي</field>
             <field name="sequence">60</field>
             <field name="comment">Period locks (via ASAS wizard), exceptions, oversight. Includes full accounting for small-team dual-hat.</field>
             <field name="privilege_id" ref="res_groups_privilege_asas_role_pack"/>
@@ -76,7 +76,7 @@
 
         <!-- R12 Internal Auditor: readonly only -->
         <record id="group_asas_auditor" model="res.groups">
-            <field name="name">Internal Auditor</field>
+            <field name="name">مدقق داخلي</field>
             <field name="sequence">70</field>
             <field name="comment">Read accounting / audit trail. No create/post/pay.</field>
             <field name="privilege_id" ref="res_groups_privilege_asas_role_pack"/>

@@ -3,7 +3,7 @@ from odoo import api, fields, models
 
 
 class AsasAccountingDashboard(models.TransientModel):
-    """Arabic accountant home for محاسبة أساس — counts + shortcuts (no GL rewrite)."""
+    """ASAS home — role-aware task queues (+ optional finance indicators)."""
     _name = 'asas.accounting.dashboard'
     _description = 'ASAS Accounting Home'
 
@@ -12,41 +12,98 @@ class AsasAccountingDashboard(models.TransientModel):
         string='الشركة',
         default=lambda self: self.env.company,
     )
+    currency_id = fields.Many2one(
+        related='company_id.currency_id',
+        string='العملة',
+    )
     draft_customer_invoices = fields.Integer(compute='_compute_counts')
     open_customer_invoices = fields.Integer(compute='_compute_counts')
     draft_vendor_bills = fields.Integer(compute='_compute_counts')
     open_vendor_bills = fields.Integer(compute='_compute_counts')
     unmatched_bank_lines = fields.Integer(compute='_compute_counts')
     draft_journal_entries = fields.Integer(compute='_compute_counts')
+    draft_office_expenses = fields.Integer(compute='_compute_counts')
+    # Authorized finance indicators (accountant+) — outstanding AR/AP only, not P&L
+    open_ar_residual = fields.Monetary(compute='_compute_counts', currency_field='currency_id')
+    open_ap_residual = fields.Monetary(compute='_compute_counts', currency_field='currency_id')
+
+    show_ar = fields.Boolean(compute='_compute_role_flags')
+    show_ap = fields.Boolean(compute='_compute_role_flags')
+    show_treasury = fields.Boolean(compute='_compute_role_flags')
+    show_expenses = fields.Boolean(compute='_compute_role_flags')
+    show_advanced = fields.Boolean(compute='_compute_role_flags')
+    show_reports = fields.Boolean(compute='_compute_role_flags')
+    show_finance_indicators = fields.Boolean(compute='_compute_role_flags')
+    can_create = fields.Boolean(compute='_compute_role_flags')
+
+    @api.depends_context('uid', 'allowed_company_ids')
+    def _compute_role_flags(self):
+        user = self.env.user
+        for rec in self:
+            has_ui = user.has_group('asas_security_access.group_asas_ui_home')
+            if has_ui:
+                rec.show_ar = user.has_group('asas_security_access.group_asas_ui_ar')
+                rec.show_ap = user.has_group('asas_security_access.group_asas_ui_ap')
+                rec.show_treasury = user.has_group('asas_security_access.group_asas_ui_treasury')
+                rec.show_expenses = user.has_group('asas_security_access.group_asas_ui_expenses')
+                rec.show_advanced = user.has_group('asas_security_access.group_asas_ui_advanced')
+                rec.show_reports = user.has_group('asas_security_access.group_asas_ui_reports')
+            else:
+                # Native-only users (no ASAS pack yet): keep usable home
+                is_acct = user.has_group('account.group_account_user')
+                is_inv = user.has_group('account.group_account_invoice')
+                is_ro = user.has_group('account.group_account_readonly')
+                rec.show_ar = is_inv or is_acct or is_ro
+                rec.show_ap = is_inv or is_acct or is_ro
+                rec.show_treasury = (
+                    user.has_group('account.group_account_basic') or is_acct or is_ro
+                )
+                rec.show_expenses = is_inv or is_acct
+                rec.show_advanced = is_acct or is_ro
+                rec.show_reports = is_acct or is_ro
+            rec.show_finance_indicators = (
+                user.has_group('asas_security_access.group_asas_accountant')
+                or user.has_group('asas_security_access.group_asas_accounting_admin')
+                or user.has_group('asas_security_access.group_asas_controller')
+                or user.has_group('account.group_account_user')
+            )
+            rec.can_create = user.has_group('account.group_account_invoice')
 
     @api.depends_context('uid', 'allowed_company_ids')
     def _compute_counts(self):
         Move = self.env['account.move']
         StLine = self.env['account.bank.statement.line']
         company = self.env.company
+        Expense = self.env['asas.office.expense'] if 'asas.office.expense' in self.env else None
         for rec in self:
             rec.draft_customer_invoices = Move.search_count([
                 ('move_type', '=', 'out_invoice'),
                 ('state', '=', 'draft'),
                 ('company_id', '=', company.id),
             ])
-            rec.open_customer_invoices = Move.search_count([
+            open_ar = Move.search([
                 ('move_type', '=', 'out_invoice'),
                 ('state', '=', 'posted'),
                 ('payment_state', 'in', ('not_paid', 'partial', 'in_payment')),
                 ('company_id', '=', company.id),
             ])
+            rec.open_customer_invoices = len(open_ar)
+            rec.open_ar_residual = sum(open_ar.mapped('amount_residual'))
+
             rec.draft_vendor_bills = Move.search_count([
                 ('move_type', '=', 'in_invoice'),
                 ('state', '=', 'draft'),
                 ('company_id', '=', company.id),
             ])
-            rec.open_vendor_bills = Move.search_count([
+            open_ap = Move.search([
                 ('move_type', '=', 'in_invoice'),
                 ('state', '=', 'posted'),
                 ('payment_state', 'in', ('not_paid', 'partial', 'in_payment')),
                 ('company_id', '=', company.id),
             ])
+            rec.open_vendor_bills = len(open_ap)
+            rec.open_ap_residual = sum(open_ap.mapped('amount_residual'))
+
             rec.unmatched_bank_lines = StLine.search_count([
                 ('is_reconciled', '=', False),
                 ('company_id', '=', company.id),
@@ -56,13 +113,20 @@ class AsasAccountingDashboard(models.TransientModel):
                 ('state', '=', 'draft'),
                 ('company_id', '=', company.id),
             ])
+            if Expense is not None:
+                rec.draft_office_expenses = Expense.search_count([
+                    ('state', '=', 'draft'),
+                    ('company_id', '=', company.id),
+                ])
+            else:
+                rec.draft_office_expenses = 0
 
     @api.model
     def action_open_dashboard(self):
         dash = self.create({})
         return {
             'type': 'ir.actions.act_window',
-            'name': 'لوحة المحاسب',
+            'name': 'الرئيسية',
             'res_model': 'asas.accounting.dashboard',
             'res_id': dash.id,
             'view_mode': 'form',
@@ -137,4 +201,54 @@ class AsasAccountingDashboard(models.TransientModel):
     def action_open_vendor_payments(self):
         return self.env['ir.actions.act_window']._for_xml_id(
             'asas_accounting_ui.action_asas_vendor_payments'
+        )
+
+    def action_new_customer_invoice(self):
+        action = self.env['ir.actions.act_window']._for_xml_id(
+            'asas_accounting_ui.action_asas_customer_invoice'
+        )
+        action['views'] = [(False, 'form')]
+        action['view_mode'] = 'form'
+        action['target'] = 'current'
+        return action
+
+    def action_new_vendor_bill(self):
+        action = self.env['ir.actions.act_window']._for_xml_id(
+            'asas_accounting_ui.action_asas_vendor_bill'
+        )
+        action['views'] = [(False, 'form')]
+        action['view_mode'] = 'form'
+        action['target'] = 'current'
+        return action
+
+    def action_open_draft_expenses(self):
+        if 'asas.office.expense' not in self.env:
+            return False
+        try:
+            action = self.env['ir.actions.act_window']._for_xml_id(
+                'asas_office_expenses.action_asas_office_expense'
+            )
+        except ValueError:
+            return False
+        action['domain'] = [('state', '=', 'draft')]
+        return action
+
+    def action_open_trial_balance(self):
+        return self.env['ir.actions.act_window']._for_xml_id(
+            'asas_account_reports.action_asas_report_trial_balance'
+        )
+
+    def action_open_profit_loss(self):
+        return self.env['ir.actions.act_window']._for_xml_id(
+            'asas_account_reports.action_asas_report_profit_loss'
+        )
+
+    def action_open_balance_sheet(self):
+        return self.env['ir.actions.act_window']._for_xml_id(
+            'asas_account_reports.action_asas_report_balance_sheet'
+        )
+
+    def action_open_partner_ledger(self):
+        return self.env['ir.actions.act_window']._for_xml_id(
+            'asas_account_reports.action_asas_report_partner_ledger'
         )

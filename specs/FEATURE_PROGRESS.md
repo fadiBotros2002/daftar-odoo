@@ -70,14 +70,12 @@
 
 ## F04 — Core AR/AP / treasury / documents SOP
 
-- **Status**: **IN_PROGRESS** — owner redirected to **UI-first** accountant app (2026-12-01).
-- **Last completed action**: **F04 Step6 vendor bill+payment PASS** after backup `20261201_160928`: `BILL/2026/12/0001` 50 USD paid via `PBNK1/2026/00002`; OP **101404 0→-50**; bank still 100 (match pending).
-- **Evidence**: `specs/04-domains/F04_STEP6_VENDOR_BILL_PAYMENT.md`
-- **Open blockers**: outbound bank match; owner tour; F10; finance/legal GO
-- **Last completed action (UI)**: **S-UX-03/04** — Arabic search filters + payment_state/residual/is_matched badges; `asas_accounting_ui` **20.0.2.7.0** after backup `20261201_163309` (no GL pilot).
-- **Evidence**: `views/asas_search_views.xml`; invoice/bill/payment list updates
-- **Next action**: S-UX-05 ASAS invoice PDF
-- **Date updated**: 2026-12-01
+- **Status**: **IN_PROGRESS** — MVP V1 + **UX Phases 1–3 foundation implemented** on `odoo_20` (2026-12-05).
+- **Last completed action**: Owner-authorized UX build after backup **`20261205_111135`**: design system SCSS; task IA menus; UI visibility groups (AR≠AP); role home; list-first invoices; hide تقارير أساس app; restrict native Invoicing to accountants; Arabic admin menus. Tests **19/19 PASS**.
+- **Evidence**: `specs/03-accounting/ux-redesign/09_IMPLEMENTATION_EVIDENCE_2026-12-05.md`, modules `asas_accounting_ui` **20.0.4.1.0**, `asas_security_access` **20.0.1.3.0**
+- **Open**: Browser visual QA (need owner login session); Phase 4–5 form/treasury polish; finance/legal GO
+- **Next action**: Owner opens محاسبة أساس on `:8069` with ASAS role packs; then continue Phase 4 daily-ops polish
+- **Date updated**: 2026-12-05
 
 ### F04-UI-3 backlog (loaded on DB with 20.0.1.3.0 upgrade)
 
@@ -89,12 +87,12 @@
 
 ## F05 — Advances & prepayments
 
-- **Status**: BLOCKED (DESIGNED)
-- **Last completed action**: Advances design ADR-013
-- **Evidence**: `04-domains/ADVANCES_AND_PREPAYMENTS_DESIGN.md`
-- **Open blockers**: ADV-LEGAL-1; F04
-- **Next action**: Policy sign-off then module scaffold (future)
-- **Date updated**: 2026-11-28
+- **Status**: **IN_PROGRESS** (MVP subset on `odoo_20` — salary advances only)
+- **Last completed action**: Installed `asas_employee_advances` **20.0.1.0.0** after backup `20261202_110148`: draft→approve→disburse (Dr **111500**)→cash/payroll settle; account **111500** seeded; tests in shared suite **16/16 PASS**.
+- **Evidence**: `03-accounting/MVP_V1_EXT_EXPENSES_PAYROLL_ADVANCES.md`, `modules/asas_employee_advances.md`, `asas_employee_advances/tests/`
+- **Open blockers (full F05 / GO)**: ADV-LEGAL-1, ADV-TAX-1, commercial DP native path, `hr_expense` expense-advance settle
+- **Next action**: Owner UAT; do not invent legal deduction caps
+- **Date updated**: 2026-12-02
 
 ## F06 — Fixed assets
 
@@ -116,12 +114,12 @@
 
 ## F08 — Payroll accounting
 
-- **Status**: BLOCKED (DESIGNED)
-- **Last completed action**: Payroll design ADR-016
-- **Evidence**: `04-domains/PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md`
-- **Open blockers**: Statutory rates; KI-019
-- **Next action**: Legal/HR rates then HR install + module
-- **Date updated**: 2026-11-28
+- **Status**: **IN_PROGRESS** (MVP simple monthly run on `odoo_20`)
+- **Last completed action**: Installed `asas_payroll_accounting` **20.0.1.0.0** + `hr`; simple employee wage fields; accrue **630000/230000** + advance recovery; payroll groups; **no** statutory rates invented; suite **16/16 PASS**.
+- **Evidence**: `03-accounting/MVP_V1_EXT_EXPENSES_PAYROLL_ADVANCES.md`, `modules/asas_payroll_accounting.md`, `asas_payroll_accounting/tests/`
+- **Open blockers (full F08 / GO)**: PAY statutory, PAY-CUR-1, PAY-TERM-1, Pay-Split, KI-019 full HR suite
+- **Next action**: Owner UAT with fake employees only; grant payroll manager group to tester
+- **Date updated**: 2026-12-02
 
 ## F09 — Budgets
 
@@ -134,12 +132,12 @@
 
 ## F10 — Financial reports
 
-- **Status**: BLOCKED (DESIGNED)
-- **Last completed action**: Reports design ADR-018
-- **Evidence**: `04-domains/FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md`
-- **Open blockers**: RPT-*; posted pilot data; KI-003
-- **Next action**: After F04 pilot data — scaffold `asas_account_reports`
-- **Date updated**: 2026-11-28
+- **Status**: **IN_PROGRESS** (MVP V1 subset only)
+- **Last completed action**: Installed `asas_account_reports` **20.0.1.0.0** on `odoo_20` — TB / P&L / BS / Partner Ledger + PDF; tests **4/4 PASS** (suite with UI = 8/8).
+- **Evidence**: `MVP_V1_TEST_EVIDENCE.md`; `custom_addons/asas_account_reports/**`
+- **Open blockers**: Aged AR/AP & cash flow deferred post-V1; statutory GO / CoA map approval
+- **Next action**: Owner UAT of report figures vs known pilots
+- **Date updated**: 2026-12-02
 
 ## F11 — Dashboards
 
@@ -165,4 +163,5 @@
 
 | Date | Feature | Note |
 |------|---------|------|
+| 2026-12-02 | F05/F08 + office expenses | MVP extension modules installed; automated 16/16 PASS; UAT pending |
 | 2026-11-28 | — | Progress ledger initialized; all features DESIGNED; none IMPLEMENTED |

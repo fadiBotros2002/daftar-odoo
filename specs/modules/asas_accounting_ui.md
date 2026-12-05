@@ -6,7 +6,7 @@
 |-------|--------|
 | Technical name | `asas_accounting_ui` |
 | Business purpose | Arabic **accountant app** (محاسبة أساس): invoices, bills, payments, bank, JE — native engines underneath |
-| Current status | **in_progress** — DB **20.0.2.2.0** bank match UI (2026-12-01) |
+| Current status | **in_progress** — DB **20.0.4.1.0** UX foundation (Design System + role menus + الرئيسية) on `odoo_20` 2026-12-05 |
 | Dependencies | `account` only (Community) |
 | Related modules | Native Accounting; Feature **F04** / F04-UI; WF-ACC-* |
 | Related Feature IDs | F04 (parent). Does **not** renumber F00–F12. |
@@ -34,11 +34,18 @@
 | F04-UI-4/4b/4c Modern Full-Width + Action-589 UX | code ready / not upgraded | `F04_UI4_REVIEW.md`; full-width cards + responsive RTL + bigger draft button + modern Kanban + denser card layout for customer invoices |
 | F04-UI-5 Customer Invoice List/Kanban Usability | upgraded + visual PASS (`20.0.1.7.2`) | `F04_UI5_REVIEW.md`; Kanban/List/Form live check 2026-11-30 — no Style/CSS error |
 | F04-UI-6 Native post button | **code ready / not DB-upgraded / not TESTED** | `F04_UI6_REVIEW.md`; `action_post` + confirm; no payment |
+| S-UX-01 Register payment from invoice | **implemented** (DEV) | Buttons + ASAS payment.register form — 20.0.2.5.0 |
+| S-UX-02 Analytic on lines | **implemented** (DEV) | `analytic_distribution` column — 20.0.2.6.0 |
+| S-UX-03/04 Filters + payment state | **implemented** (DEV) | Search filters + badges — 20.0.2.7.0 |
+| S-UX-05 ASAS invoice PDF | **implemented** (DEV) | QWeb PDF + طباعة PDF — 20.0.2.8.0 |
 
 ## E. Change History
 
 | Date | Change | Why | Files |
 |------|--------|-----|-------|
+| 2026-12-05 | UX foundation 20.0.4.1.0 on `odoo_20` | Arabic task IA, DS, role home, AR/AP menu split | `asas_accounting_ui/*`, `asas_security_access/security/asas_ui_visibility_groups.xml`, ux-redesign evidence |
+| 2026-12-05 | UX Redesign Phase 1 specification | Design package before build | `specs/03-accounting/ux-redesign/*` |
+| 2026-12-01 | S-UX-05 ASAS Arabic invoice PDF v20.0.2.8.0 on `odoo_20` | Plan phase 1.4; print from form | `report/asas_invoice_report.xml`, invoice/bill/credit views, manifest |
 | 2026-12-01 | Bank transactions UI + match wizard v20.0.2.2.0 on `odoo_20` | Community path for OR/OP → bank without Enterprise widget | `views/asas_bank_views.xml`, `wizard/*`, `models/*`, `security/ir.access.csv`, menus |
 | 2026-12-01 | Payment screens v20.0.2.1.0 | Simplified customer/vendor payment forms | `views/asas_payment_views.xml` |
 | 2026-12-01 | App shell v20.0.2.0.0 | Full accountant menus | menus + ops actions |

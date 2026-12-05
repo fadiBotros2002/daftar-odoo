@@ -93,7 +93,7 @@
 
                         <div class="o_asas_page_title_wrap">
                             <h1 class="o_asas_page_title">مقبوض عميل</h1>
-                            <p class="o_asas_page_subtitle">واجهة ASAS لتسجيل قبض على فاتورة أو ذمة عميل.</p>
+                            <p class="o_asas_page_subtitle">اختر العميل والمبلغ ودفتر التحصيل، ثم أكّد القبض.</p>
                         </div>
 
                         <div class="o_asas_cards_grid">
@@ -225,7 +225,7 @@
                     <div class="o_asas_page_wrap">
                         <div class="o_asas_page_title_wrap">
                             <h1 class="o_asas_page_title">دفعة مورد</h1>
-                            <p class="o_asas_page_subtitle">واجهة ASAS لتسجيل صرف لمورد.</p>
+                            <p class="o_asas_page_subtitle">اختر المورد والمبلغ ودفتر الصرف، ثم أكّد الدفع.</p>
                         </div>
 
                         <div class="o_asas_cards_grid">

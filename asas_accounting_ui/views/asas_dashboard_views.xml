@@ -4,83 +4,144 @@
         <field name="name">asas.accounting.dashboard.form</field>
         <field name="model">asas.accounting.dashboard</field>
         <field name="arch" type="xml">
-            <form string="لوحة المحاسب" create="0" delete="0" edit="0"
-                  class="o_asas_simple_invoice o_asas_fullwidth_invoice">
+            <form string="الرئيسية" create="0" delete="0" edit="0"
+                  class="o_asas_simple_invoice o_asas_fullwidth_invoice o_asas_dashboard">
                 <sheet>
                     <div class="o_asas_page_wrap">
                         <div class="o_asas_page_title_wrap">
-                            <h1 class="o_asas_page_title">لوحة المحاسب — محاسبة أساس</h1>
+                            <h1 class="o_asas_page_title">الرئيسية</h1>
                             <p class="o_asas_page_subtitle">
-                                نظرة سريعة على المسودات والمعلّق، مع اختصارات للعمل اليومي.
+                                مهامك اليوم — ابدأ من البطاقات أو الاختصارات حسب صلاحيتك.
                             </p>
                         </div>
 
-                        <div class="o_asas_cards_grid">
-                            <div class="o_asas_card o_asas_card_client">
+                        <div class="o_asas_cta_row" invisible="not can_create">
+                            <button name="action_new_customer_invoice"
+                                    type="object"
+                                    string="فاتورة عميل جديدة"
+                                    class="btn-primary o_asas_btn_primary"
+                                    invisible="not show_ar"/>
+                            <button name="action_new_vendor_bill"
+                                    type="object"
+                                    string="فاتورة مورد جديدة"
+                                    class="btn-primary o_asas_btn_primary"
+                                    invisible="not show_ap"/>
+                        </div>
+
+                        <div class="o_asas_section" invisible="not show_finance_indicators">
+                            <h3 class="o_asas_section_title">مؤشرات المستحقات</h3>
+                            <group col="2">
+                                <field name="open_ar_residual" string="مستحق من العملاء" widget="monetary"/>
+                                <field name="open_ap_residual" string="مستحق للموردين" widget="monetary"/>
+                            </group>
+                            <field name="currency_id" invisible="1"/>
+                        </div>
+
+                        <div class="o_asas_cards_grid o_asas_home_stat_buttons">
+                            <div class="o_asas_card" invisible="not show_ar">
                                 <h3 class="o_asas_card_title">العملاء</h3>
                                 <div class="oe_button_box" name="button_box_ar">
                                     <button name="action_open_draft_customer_invoices"
                                             type="object" class="oe_stat_button" icon="fa-pencil">
                                         <field name="draft_customer_invoices" widget="statinfo"
-                                               string="مسودات فواتير"/>
+                                               string="مسودات"/>
                                     </button>
                                     <button name="action_open_open_customer_invoices"
                                             type="object" class="oe_stat_button" icon="fa-file-text-o">
                                         <field name="open_customer_invoices" widget="statinfo"
-                                               string="فواتير بانتظار قبض"/>
+                                               string="بانتظار قبض"/>
                                     </button>
                                     <button name="action_open_customer_payments"
                                             type="object" class="oe_stat_button" icon="fa-money">
                                         <div class="o_stat_info">
-                                            <span class="o_stat_text">مقبوضات</span>
+                                            <span class="o_stat_text">المقبوضات</span>
                                         </div>
                                     </button>
                                 </div>
                             </div>
 
-                            <div class="o_asas_card o_asas_card_details">
+                            <div class="o_asas_card" invisible="not show_ap">
                                 <h3 class="o_asas_card_title">الموردون</h3>
                                 <div class="oe_button_box" name="button_box_ap">
                                     <button name="action_open_draft_vendor_bills"
                                             type="object" class="oe_stat_button" icon="fa-pencil">
                                         <field name="draft_vendor_bills" widget="statinfo"
-                                               string="مسودات فواتير"/>
+                                               string="مسودات"/>
                                     </button>
                                     <button name="action_open_open_vendor_bills"
                                             type="object" class="oe_stat_button" icon="fa-file-text-o">
                                         <field name="open_vendor_bills" widget="statinfo"
-                                               string="فواتير بانتظار دفع"/>
+                                               string="بانتظار دفع"/>
                                     </button>
                                     <button name="action_open_vendor_payments"
                                             type="object" class="oe_stat_button" icon="fa-credit-card">
                                         <div class="o_stat_info">
-                                            <span class="o_stat_text">مدفوعات</span>
+                                            <span class="o_stat_text">المدفوعات</span>
                                         </div>
                                     </button>
                                 </div>
                             </div>
                         </div>
 
-                        <div class="o_asas_cards_grid">
-                            <div class="o_asas_card o_asas_card_lines">
-                                <h3 class="o_asas_card_title">الخزينة والقيود</h3>
-                                <div class="oe_button_box" name="button_box_treasury">
+                        <div class="o_asas_cards_grid o_asas_home_stat_buttons">
+                            <div class="o_asas_card" invisible="not (show_treasury or show_advanced or show_expenses)">
+                                <h3 class="o_asas_card_title">التشغيل</h3>
+                                <div class="oe_button_box" name="button_box_ops">
                                     <button name="action_open_unmatched_bank"
-                                            type="object" class="oe_stat_button" icon="fa-university">
+                                            type="object" class="oe_stat_button" icon="fa-university"
+                                            invisible="not show_treasury">
                                         <field name="unmatched_bank_lines" widget="statinfo"
-                                               string="حركات غير مطابقة"/>
+                                               string="بانتظار تسوية"/>
                                     </button>
                                     <button name="action_open_draft_entries"
-                                            type="object" class="oe_stat_button" icon="fa-book">
+                                            type="object" class="oe_stat_button" icon="fa-book"
+                                            invisible="not show_advanced">
                                         <field name="draft_journal_entries" widget="statinfo"
                                                string="قيود مسودة"/>
                                     </button>
+                                    <button name="action_open_draft_expenses"
+                                            type="object" class="oe_stat_button" icon="fa-ticket"
+                                            invisible="not show_expenses">
+                                        <field name="draft_office_expenses" widget="statinfo"
+                                               string="مصاريف مسودة"/>
+                                    </button>
                                 </div>
-                                <p class="text-muted mt-3">
-                                    استخدم القوائم الجانبية لكل العمليات. هذه اللوحة للاختصار فقط.
-                                </p>
+                            </div>
+
+                            <div class="o_asas_card" invisible="not show_reports">
+                                <h3 class="o_asas_card_title">التقارير</h3>
+                                <div class="oe_button_box" name="button_box_reports">
+                                    <button name="action_open_trial_balance"
+                                            type="object" class="oe_stat_button" icon="fa-balance-scale">
+                                        <div class="o_stat_info"><span class="o_stat_text">ميزان مراجعة</span></div>
+                                    </button>
+                                    <button name="action_open_profit_loss"
+                                            type="object" class="oe_stat_button" icon="fa-line-chart">
+                                        <div class="o_stat_info"><span class="o_stat_text">قائمة الدخل</span></div>
+                                    </button>
+                                    <button name="action_open_balance_sheet"
+                                            type="object" class="oe_stat_button" icon="fa-building">
+                                        <div class="o_stat_info"><span class="o_stat_text">الميزانية</span></div>
+                                    </button>
+                                    <button name="action_open_partner_ledger"
+                                            type="object" class="oe_stat_button" icon="fa-users">
+                                        <div class="o_stat_info"><span class="o_stat_text">كشف شريك</span></div>
+                                    </button>
+                                </div>
                             </div>
                         </div>
+
+                        <!-- role flags (technical) -->
+                        <group invisible="1">
+                            <field name="show_ar"/>
+                            <field name="show_ap"/>
+                            <field name="show_treasury"/>
+                            <field name="show_expenses"/>
+                            <field name="show_advanced"/>
+                            <field name="show_reports"/>
+                            <field name="show_finance_indicators"/>
+                            <field name="can_create"/>
+                        </group>
                     </div>
                 </sheet>
             </form>
@@ -88,7 +149,7 @@
     </record>
 
     <record id="action_asas_accounting_dashboard" model="ir.actions.server">
-        <field name="name">لوحة المحاسب</field>
+        <field name="name">الرئيسية</field>
         <field name="model_id" ref="model_asas_accounting_dashboard"/>
         <field name="state">code</field>
         <field name="code">action = model.action_open_dashboard()</field>

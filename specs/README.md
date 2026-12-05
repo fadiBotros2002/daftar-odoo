@@ -34,6 +34,7 @@ specs/
 | [../PROJECT_CONTROL.md](../PROJECT_CONTROL.md) | Arabic owner board (Feature IDs F00–F12) |
 | [FEATURE_INDEX.md](FEATURE_INDEX.md) | Feature ID → specs / deps / tests |
 | [FEATURE_PROGRESS.md](FEATURE_PROGRESS.md) | Per-feature progress ledger |
+| [CHATGPT_PROJECT_BRIEF.md](CHATGPT_PROJECT_BRIEF.md) | Compact handoff brief for external AIs (ChatGPT, etc.) |
 | [NAVIGATION.md](NAVIGATION.md) | Spec library navigation by role |
 | [PROJECT_OVERVIEW.md](01-overview/PROJECT_OVERVIEW.md) | Company domains, ERP goals, scope |
 | [ARCHITECTURE.md](01-overview/ARCHITECTURE.md) | Technical architecture and module layering |
@@ -46,6 +47,7 @@ specs/
 | [ACCOUNTING_CORE_AUDIT.md](03-accounting/ACCOUNTING_CORE_AUDIT.md) | Source audit of Community accounting |
 | [ACCOUNTING_FEATURE_MATRIX.md](03-accounting/ACCOUNTING_FEATURE_MATRIX.md) | Feature-by-feature Community vs custom matrix |
 | [ACCOUNTING_ROADMAP.md](03-accounting/ACCOUNTING_ROADMAP.md) | Custom accounting module plan and order |
+| [ux-redesign/README.md](03-accounting/ux-redesign/README.md) | F04 UX Redesign Phase 1 (design only; owner review) |
 | [ANALYTIC_ACCOUNTING_DESIGN.md](03-accounting/ANALYTIC_ACCOUNTING_DESIGN.md) | Departments & project analytic design (flexible plans) |
 | [CHART_OF_ACCOUNTS_DESIGN.md](03-accounting/CHART_OF_ACCOUNTS_DESIGN.md) | Proposed ASAS management CoA (not finance-approved) |
 | [ADVANCES_AND_PREPAYMENTS_DESIGN.md](04-domains/ADVANCES_AND_PREPAYMENTS_DESIGN.md) | Employee advances + commercial prepayments (not finance/legal-approved) |

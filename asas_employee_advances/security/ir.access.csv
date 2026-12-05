@@ -1,0 +1,9 @@
+id,name,model_id,group_id/id,operation,domain
+access_asas_employee_advance_invoice,asas.employee.advance invoice,asas.employee.advance,account.group_account_invoice,cru,
+access_asas_employee_advance_user,asas.employee.advance user,asas.employee.advance,account.group_account_user,crud,
+access_asas_employee_advance_manager,asas.employee.advance manager,asas.employee.advance,account.group_account_manager,crud,
+access_asas_employee_advance_hr,asas.employee.advance hr,asas.employee.advance,hr.group_hr_user,cru,
+access_asas_adv_settle_invoice,asas.employee.advance.settlement invoice,asas.employee.advance.settlement,account.group_account_invoice,cru,
+access_asas_adv_settle_user,asas.employee.advance.settlement user,asas.employee.advance.settlement,account.group_account_user,crud,
+access_asas_adv_settle_wizard_invoice,asas.employee.advance.settle.wizard invoice,asas.employee.advance.settle.wizard,account.group_account_invoice,crud,
+access_asas_adv_settle_wizard_user,asas.employee.advance.settle.wizard user,asas.employee.advance.settle.wizard,account.group_account_user,crud,

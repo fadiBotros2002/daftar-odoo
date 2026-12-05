@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Ensure payroll users can see the parent HR section -->
+    <record id="asas_accounting_ui.menu_asas_hr_ops_root" model="ir.ui.menu">
+        <field name="group_ids" eval="[(4, ref('group_asas_payroll_user'))]"/>
+    </record>
+
+    <menuitem id="menu_asas_payroll_root"
+              name="الرواتب المبسطة"
+              parent="asas_accounting_ui.menu_asas_hr_ops_root"
+              sequence="20"
+              groups="asas_payroll_accounting.group_asas_payroll_user"/>
+
+    <menuitem id="menu_asas_payroll_run"
+              name="مسيرات الرواتب"
+              parent="menu_asas_payroll_root"
+              action="action_asas_payroll_run"
+              sequence="10"
+              groups="asas_payroll_accounting.group_asas_payroll_user"/>
+
+    <menuitem id="menu_asas_simple_employees"
+              name="الموظفون"
+              parent="menu_asas_payroll_root"
+              action="action_asas_simple_employees"
+              sequence="20"
+              groups="asas_payroll_accounting.group_asas_payroll_user"/>
+</odoo>

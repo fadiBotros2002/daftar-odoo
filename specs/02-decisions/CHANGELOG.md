@@ -6,7 +6,66 @@ Format: newest first.
 
 ---
 
+## 2026-12-05
+
+### F04 — UX Phases 1–3 foundation implemented on `odoo_20`
+
+- After backup `20261205_111135`: Design System SCSS; task-oriented Arabic menus; UI visibility groups (AR/AP split without ACL expansion); role-aware الرئيسية; list-first invoices/bills; hide standalone reports app; restrict native Invoicing to accountants; Arabic admin under ASAS.
+- Modules: `asas_accounting_ui` 20.0.4.1.0, `asas_security_access` 20.0.1.3.0, related menu bumps.
+- Tests: 19/19 PASS (`asas_security_access` + `asas_accounting_ui`).
+- Evidence: `specs/03-accounting/ux-redesign/09_IMPLEMENTATION_EVIDENCE_2026-12-05.md`.
+
+### F04 — UX Redesign Phase 1 design package
+
+- Added `specs/03-accounting/ux-redesign/` (audit, IA, role navigation, design system, wireframes, screen mapping, roadmap, acceptance criteria).
+- Owner later authorized autonomous implementation (same day).
+
+## 2026-12-02
+
+### MVP extension — office expenses, simple payroll, employee advances
+
+- **What**: Owner expanded MVP with three installable modules on `odoo_20`: `asas_office_expenses`, `asas_payroll_accounting`, `asas_employee_advances` (+ `hr`). Seeded working CoA **614000** / **111500**. Menus under محاسبة أساس. Automated tests **16/16 PASS**. Documented UAT pack; **not** production GO; no invented tax/insurance rates.
+- **Why**: Staff-needed operational flows before employee rollout.
+- **Affected files**: `asas_office_expenses/**`, `asas_payroll_accounting/**`, `asas_employee_advances/**`, `MVP_V1_EXT_EXPENSES_PAYROLL_ADVANCES.md`, `PROJECT_CONTROL.md`, feature index/progress, module registry/specs
+- **Compatibility**: native `account.move` / `account.payment` only; Feature IDs stable; full F05/F08 remain open for legal/GO
+- **Backup**: `custom_addons/backups/dev/20261202_110148/`
+
+### Scope lock — MVP V1 (employee-testable pack)
+
+- **What**: Owner redefined execution to MVP V1 (dashboard, partners, invoices/PDF, treasury/cash, CoA/JE, TB/PnL/BS/partner ledger, role packs). Deferred F05–F09/F11–F12. Added `MVP_V1_SCOPE.md`; rewrote `PROJECT_CONTROL.md`.
+- **Why**: Ship a simple Arabic Community pack for staff testing — not full ERP / not production GO.
+- **Affected files**: `PROJECT_CONTROL.md`, `03-accounting/MVP_V1_SCOPE.md`, plan/progress/registry
+- **Compatibility**: Feature IDs F00–F12 unchanged; statuses DEFERRED for out-of-V1
+
+### F10 / reports — scaffold `asas_account_reports` 20.0.1.0.0
+
+- **What**: New Community module: wizard reports Trial Balance, P&L, Balance Sheet, Partner Ledger + PDF; reads posted `account.move.line` only.
+- **Why**: V1 item 6 — no Enterprise `account_reports`.
+- **Affected files**: `custom_addons/asas_account_reports/**`
+- **Compatibility**: no GL writes
+
+### F04-UI — MVP V1 shell 20.0.3.0.0
+
+- **What**: ASAS partner/contact forms; cash inbound/outbound/transactions menus; reports submenu under محاسبة أساس; dashboard report shortcuts; depends on `asas_account_reports`.
+- **Why**: Close V1 UI gaps in one pack.
+- **Affected files**: `asas_partner_views.xml`, `asas_v1_menus.xml`, dashboard, manifest
+- **Compatibility**: native models only
+
+### F02 — Arabic V1 role pack labels 20.0.1.2.0
+
+- **What**: Renamed role packs to Arabic (موظف عملاء/موردين، محاسب، مدير مالي، …). Imply graph unchanged.
+- **Why**: V1 item 7 — staff-facing labels.
+- **Affected files**: `asas_security_access/security/asas_security_groups.xml`, manifest
+- **Compatibility**: same group XML IDs
+
 ## 2026-12-01
+
+### F04-UI — S-UX-05 ASAS invoice PDF 20.0.2.8.0
+
+- **What**: Community QWeb PDF «فاتورة أساس» for invoice/bill/credit/refund + header print buttons; binding on `account.move`. Upgraded after backup `20261201_163429`.
+- **Why**: Plan phase 1.4 — UI only, no GL pilot.
+- **Affected files**: `report/asas_invoice_report.xml`, invoice/bill/credit views, manifest; plan/control
+- **Compatibility**: Odoo 20 `ir.actions.report` (no `report_file` field)
 
 ### F04-UI — S-UX-03/04 filters + payment state 20.0.2.7.0
 

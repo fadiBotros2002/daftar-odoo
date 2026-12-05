@@ -1,29 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- Under Accounting → Configuration (manager path already exists).
-         Controller pack implies account.group_account_manager so menus are reachable. -->
+    <!-- Arabic labels under native Accounting → Configuration (escape hatch).
+         Primary ASAS path is defined in asas_accounting_ui (depends on this module). -->
     <menuitem id="menu_asas_security_root"
-              name="ASAS Security"
+              name="صلاحيات أساس"
               parent="account.menu_finance_configuration"
               sequence="90"
               groups="asas_security_access.group_asas_controller,asas_security_access.group_asas_accounting_admin,base.group_system"/>
 
     <menuitem id="menu_asas_role_grant"
-              name="Grant Role Pack"
+              name="منح حزمة صلاحيات"
               parent="menu_asas_security_root"
               action="action_asas_role_grant_wizard"
               sequence="10"
               groups="asas_security_access.group_asas_controller,base.group_system"/>
 
     <menuitem id="menu_asas_lock_dates"
-              name="Period Lock Dates"
+              name="تواريخ إقفال الفترات"
               parent="menu_asas_security_root"
               action="action_asas_lock_date_wizard"
               sequence="20"
               groups="asas_security_access.group_asas_controller,base.group_system"/>
 
     <menuitem id="menu_asas_approval_matrix"
-              name="Approval Matrix"
+              name="مصفوفة الموافقات"
               parent="menu_asas_security_root"
               action="action_asas_approval_matrix"
               sequence="30"

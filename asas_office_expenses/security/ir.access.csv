@@ -1,0 +1,7 @@
+id,name,model_id,group_id/id,operation,domain
+access_asas_office_expense_type_invoice,asas.office.expense.type invoice,asas.office.expense.type,account.group_account_invoice,r,
+access_asas_office_expense_type_user,asas.office.expense.type user,asas.office.expense.type,account.group_account_user,crud,
+access_asas_office_expense_type_manager,asas.office.expense.type manager,asas.office.expense.type,account.group_account_manager,crud,
+access_asas_office_expense_invoice,asas.office.expense invoice,asas.office.expense,account.group_account_invoice,cru,
+access_asas_office_expense_user,asas.office.expense user,asas.office.expense,account.group_account_user,crud,
+access_asas_office_expense_manager,asas.office.expense manager,asas.office.expense,account.group_account_manager,crud,

@@ -32,6 +32,7 @@ specs/
 | [`../PROJECT_CONTROL.md`](../PROJECT_CONTROL.md) | لوحة عربية + أرقام الميزات |
 | [FEATURE_INDEX.md](FEATURE_INDEX.md) | خريطة تقنية للميزة |
 | [FEATURE_PROGRESS.md](FEATURE_PROGRESS.md) | ماذا أُنجز لكل ميزة |
+| [CHATGPT_PROJECT_BRIEF.md](CHATGPT_PROJECT_BRIEF.md) | سبيك مختصر لنسخه إلى ChatGPT / AI خارجي |
 | [06-delivery/DESIGN_CLOSURE_REPORT.md](06-delivery/DESIGN_CLOSURE_REPORT.md) | إغلاق التصميم |
 
 ---
@@ -45,6 +46,8 @@ specs/
 | [FINAL_SPEC_AUDIT.md](06-delivery/FINAL_SPEC_AUDIT.md) | `06-delivery/` |
 | [ACCOUNTING_ROADMAP.md](03-accounting/ACCOUNTING_ROADMAP.md) | `03-accounting/` |
 | [ACCOUNTING_UI_AND_STORIES_PLAN.md](03-accounting/ACCOUNTING_UI_AND_STORIES_PLAN.md) | خطة واجهات + قصص محاسب (برمجة أولاً) |
+| [MVP_V1_SCOPE.md](03-accounting/MVP_V1_SCOPE.md) | نطاق الإصدار الأول للموظفين (2026-12-02) |
+| [ux-redesign/README.md](03-accounting/ux-redesign/README.md) | تصميم UX Phase 1 (F04) — تدقيق + IA + Design System — بانتظار المالك |
 | [DECISION_AND_BLOCKER_REGISTER.md](02-decisions/DECISION_AND_BLOCKER_REGISTER.md) | `02-decisions/` |
 
 ---

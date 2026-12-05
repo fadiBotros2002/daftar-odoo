@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_asas_employee_advances_root"
+              name="سلف الموظفين"
+              parent="asas_accounting_ui.menu_asas_hr_ops_root"
+              sequence="10"
+              groups="asas_security_access.group_asas_ui_employees"/>
+
+    <menuitem id="menu_asas_employee_advance"
+              name="السلف"
+              parent="menu_asas_employee_advances_root"
+              action="action_asas_employee_advance"
+              sequence="10"
+              groups="asas_security_access.group_asas_ui_employees"/>
+</odoo>

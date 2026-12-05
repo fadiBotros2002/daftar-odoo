@@ -41,11 +41,17 @@ class TestAsasRolePacks(TransactionCase):
         self.assertNotIn(self.group_account_user, self.group_account_manager.implied_ids)
 
     def test_03_clerks_have_invoice_not_user(self):
+        ui_ar = self.env.ref('asas_security_access.group_asas_ui_ar')
+        ui_ap = self.env.ref('asas_security_access.group_asas_ui_ap')
         for pack in (self.pack_ap, self.pack_ar):
             implied = pack.all_implied_ids
             self.assertIn(self.group_account_invoice, implied)
             self.assertNotIn(self.group_account_user, implied)
             self.assertNotIn(self.group_system, implied)
+        self.assertIn(ui_ar, self.pack_ar.all_implied_ids)
+        self.assertNotIn(ui_ap, self.pack_ar.all_implied_ids)
+        self.assertIn(ui_ap, self.pack_ap.all_implied_ids)
+        self.assertNotIn(ui_ar, self.pack_ap.all_implied_ids)
 
     def test_04_treasury_has_basic(self):
         implied = self.pack_treasury.all_implied_ids

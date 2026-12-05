@@ -117,10 +117,10 @@ Never mark `IMPLEMENTED` without code/config evidence and tests.
 | **Dependencies** | F01, F02; F03 recommended for analytic on postings |
 | **Open decisions** | TREAS-*, KI-006, KI-026, DOC-*, KI-027, W-APPR-1, W-FX-1 |
 | **Tests** | T-AR-*, T-AP-*, T-BNK-*, T-TREAS-01..16, T-DOC-*; UI: see `asas_accounting_ui/INSTALL_AND_UI_TEST.md` |
-| **Readiness** | **IN_PROGRESS** (core path unlocked 2026-11-30); UI sub-track still paused |
+| **Readiness** | **IN_PROGRESS** (MVP V1 UI on DEV); **UX Redesign Phase 1 = DESIGN** (2026-12-05) awaiting owner approval before code |
 | **ADR** | ADR-011, ADR-022, ADR-023 |
-| **Evidence** | [F04_STEP1_BASELINE.md](04-domains/F04_STEP1_BASELINE.md) … [F04_STEP6_VENDOR_BILL_PAYMENT.md](04-domains/F04_STEP6_VENDOR_BILL_PAYMENT.md) |
-| **UI sub-track** | `asas_accounting_ui` **20.0.2.4.0** on `odoo_20` — accountant UI pack live; Step5 bank match PASS |
+| **Evidence** | [F04_STEP1_BASELINE.md](04-domains/F04_STEP1_BASELINE.md) … [F04_STEP6_VENDOR_BILL_PAYMENT.md](04-domains/F04_STEP6_VENDOR_BILL_PAYMENT.md); [ux-redesign/README.md](03-accounting/ux-redesign/README.md) |
+| **UI sub-track** | `asas_accounting_ui` **20.0.3.0.0** MVP pack; redesign proposal: Arabic-first role workspaces — **no implementation yet** |
 
 ---
 
@@ -135,9 +135,10 @@ Never mark `IMPLEMENTED` without code/config evidence and tests.
 | **Modules** | `asas_employee_advances`; native sale/purchase DP → 212000 / 112000 |
 | **Dependencies** | F04; HR for employee advances; F08 bridge ADV-PAY-1 |
 | **Open decisions** | ADV-*, KI-016, C-EMP-1 |
-| **Tests** | T-ADV-* |
-| **Readiness** | **BLOCKED** |
+| **Tests** | T-ADV-* (MVP suite in `asas_employee_advances/tests`) |
+| **Readiness** | **IN_PROGRESS** (MVP salary-advance subset on `odoo_20` 2026-12-02 — not finance/legal GO) |
 | **ADR** | ADR-013 |
+| **Evidence** | [MVP_V1_EXT_EXPENSES_PAYROLL_ADVANCES.md](03-accounting/MVP_V1_EXT_EXPENSES_PAYROLL_ADVANCES.md) |
 
 ---
 
@@ -186,9 +187,10 @@ Never mark `IMPLEMENTED` without code/config evidence and tests.
 | **Modules** | Native `hr*`; `asas_payroll_accounting` |
 | **Dependencies** | F02; F05 advances bridge; KI-019 HR install |
 | **Open decisions** | PAY-*, ADV-LEGAL-1, KI-019, statutory tax |
-| **Tests** | Design §12 UAT; register=GL |
-| **Readiness** | **BLOCKED** |
+| **Tests** | Design §12 UAT; MVP suite in `asas_payroll_accounting/tests` |
+| **Readiness** | **IN_PROGRESS** (MVP simple payroll on `odoo_20` 2026-12-02 — no statutory rates; not GO) |
 | **ADR** | ADR-016 |
+| **Evidence** | [MVP_V1_EXT_EXPENSES_PAYROLL_ADVANCES.md](03-accounting/MVP_V1_EXT_EXPENSES_PAYROLL_ADVANCES.md) |
 
 ---
 

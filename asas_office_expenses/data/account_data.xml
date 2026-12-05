@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Accounts created in post_init_hook (company-dependent codes). -->
+</odoo>

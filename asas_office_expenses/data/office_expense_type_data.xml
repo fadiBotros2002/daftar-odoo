@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Types seeded after accounts exist via function/post_init; keep placeholder empty.
+         Runtime creates default types in post_init if none. -->
+</odoo>

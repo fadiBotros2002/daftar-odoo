@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_asas_employee_advance_list" model="ir.ui.view">
+        <field name="name">asas.employee.advance.list</field>
+        <field name="model">asas.employee.advance</field>
+        <field name="arch" type="xml">
+            <list decoration-info="state == 'draft'" decoration-warning="state in ('approved','disbursed')" decoration-success="state == 'settled'">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="employee_id"/>
+                <field name="advance_type"/>
+                <field name="amount" sum="المجموع"/>
+                <field name="currency_id"/>
+                <field name="remaining_amount" sum="المتبقي"/>
+                <field name="state" widget="badge"
+                        decoration-info="state == 'draft'"
+                        decoration-warning="state in ('approved','disbursed')"
+                        decoration-success="state == 'settled'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_asas_employee_advance_form" model="ir.ui.view">
+        <field name="name">asas.employee.advance.form</field>
+        <field name="model">asas.employee.advance</field>
+        <field name="arch" type="xml">
+            <form string="سلفة موظف">
+                <header>
+                    <button name="action_approve" type="object" string="اعتماد" class="oe_highlight"
+                            invisible="state != 'draft'"
+                            groups="account.group_account_invoice"/>
+                    <button name="action_disburse" type="object" string="صرف السلفة" class="oe_highlight"
+                            invisible="state != 'approved'"
+                            groups="account.group_account_invoice"
+                            confirm="صرف السلفة كذمة على الموظف (111500) وليس كمصروف رواتب؟"/>
+                    <button name="action_open_settle_wizard" type="object" string="تسوية"
+                            invisible="state != 'disbursed'"
+                            groups="account.group_account_invoice"/>
+                    <button name="action_cancel" type="object" string="إلغاء"
+                            invisible="state not in ('draft','approved')"
+                            groups="account.group_account_invoice"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,approved,disbursed,settled"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_move" type="object" class="oe_stat_button" icon="fa-book"
+                                invisible="not move_id" string="قيد الصرف"/>
+                    </div>
+                    <div class="mb-3">
+                        <h1><field name="name" readonly="1"/></h1>
+                        <p class="text-muted">سلفة موظف — الصرف ذمة مدينة، ليست مصروف رواتب</p>
+                    </div>
+                    <group>
+                        <group string="الموظف">
+                            <field name="employee_id" readonly="state != 'draft'"/>
+                            <field name="partner_id" readonly="state != 'draft'"/>
+                            <field name="advance_type" readonly="state != 'draft'"/>
+                            <field name="date" readonly="state != 'draft'"/>
+                            <field name="reason" readonly="state != 'draft'"/>
+                        </group>
+                        <group string="المبلغ والحسابات">
+                            <field name="amount" readonly="state != 'draft'"/>
+                            <field name="currency_id" readonly="state != 'draft'"/>
+                            <field name="amount_company" groups="account.group_account_user"/>
+                            <field name="settled_amount"/>
+                            <field name="remaining_amount"/>
+                            <field name="payment_journal_id" readonly="state in ('disbursed','settled')"/>
+                            <field name="journal_id" readonly="state != 'draft'" groups="account.group_account_user"/>
+                            <field name="advance_account_id" readonly="state != 'draft'" groups="account.group_account_user"/>
+                            <field name="move_id" readonly="1" groups="account.group_account_user"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="التسويات">
+                            <field name="settlement_ids" readonly="1">
+                                <list>
+                                    <field name="date"/>
+                                    <field name="settlement_type"/>
+                                    <field name="amount"/>
+                                    <field name="currency_id"/>
+                                    <field name="move_id"/>
+                                    <field name="state"/>
+                                    <field name="note"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="ملاحظات">
+                            <field name="notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_asas_employee_advance_search" model="ir.ui.view">
+        <field name="name">asas.employee.advance.search</field>
+        <field name="model">asas.employee.advance</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="employee_id"/>
+                <field name="partner_id"/>
+                <filter name="open" string="مفتوحة" domain="[('state', '=', 'disbursed'), ('remaining_amount', '&gt;', 0)]"/>
+                <filter name="draft" string="مسودة" domain="[('state', '=', 'draft')]"/>
+                <filter name="settled" string="مسوّاة" domain="[('state', '=', 'settled')]"/>
+                <group>
+                    <filter name="group_employee" string="الموظف" context="{'group_by': 'employee_id'}"/>
+                    <filter name="group_state" string="الحالة" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_asas_employee_advance" model="ir.actions.act_window">
+        <field name="name">سلف الموظفين</field>
+        <field name="res_model">asas.employee.advance</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">أنشئ سلفة موظف</p>
+            <p>مسودة → اعتماد → صرف (ذمة 111500) → تسوية نقدية أو عبر خصم الراتب.</p>
+        </field>
+    </record>
+</odoo>

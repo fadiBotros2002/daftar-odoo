@@ -62,31 +62,7 @@
         </field>
     </record>
 
-    <!-- Customers -->
-    <record id="action_asas_customers" model="ir.actions.act_window">
-        <field name="name">العملاء</field>
-        <field name="res_model">res.partner</field>
-        <field name="view_mode">list,form</field>
-        <field name="domain">[('customer_rank', '>', 0)]</field>
-        <field name="context">{
-            'default_customer_rank': 1,
-            'res_partner_search_mode': 'customer',
-            'default_is_company': True,
-        }</field>
-    </record>
-
-    <!-- Vendors -->
-    <record id="action_asas_vendors" model="ir.actions.act_window">
-        <field name="name">الموردون</field>
-        <field name="res_model">res.partner</field>
-        <field name="view_mode">list,form</field>
-        <field name="domain">[('supplier_rank', '>', 0)]</field>
-        <field name="context">{
-            'default_supplier_rank': 1,
-            'res_partner_search_mode': 'supplier',
-            'default_is_company': True,
-        }</field>
-    </record>
+    <!-- Customers / vendors actions live in asas_partner_views.xml (MVP V1) -->
 
     <!-- Chart of accounts (read/config for managers) -->
     <record id="action_asas_accounts" model="ir.actions.act_window">

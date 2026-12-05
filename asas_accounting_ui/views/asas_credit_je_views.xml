@@ -61,6 +61,12 @@
                             confirm-label="ترحيل"
                             cancel-label="إلغاء"
                             invisible="not id or hide_post_button or display_inactive_currency_warning or move_type != 'out_refund'"/>
+                    <button name="%(asas_accounting_ui.action_report_asas_invoice)d"
+                            type="action"
+                            string="طباعة PDF"
+                            class="btn-secondary"
+                            groups="account.group_account_invoice"
+                            invisible="not id or move_type != 'out_refund'"/>
                     <field name="state" widget="statusbar" statusbar_visible="draft,posted" readonly="1"/>
                 </header>
 
@@ -228,6 +234,12 @@
                             confirm-label="ترحيل"
                             cancel-label="إلغاء"
                             invisible="not id or hide_post_button or display_inactive_currency_warning or move_type != 'in_refund'"/>
+                    <button name="%(asas_accounting_ui.action_report_asas_invoice)d"
+                            type="action"
+                            string="طباعة PDF"
+                            class="btn-secondary"
+                            groups="account.group_account_invoice"
+                            invisible="not id or move_type != 'in_refund'"/>
                     <field name="state" widget="statusbar" statusbar_visible="draft,posted" readonly="1"/>
                 </header>
 

@@ -7,7 +7,6 @@
         <field name="model">account.move</field>
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">asas_accounting_ui.report_asas_invoice</field>
-        <field name="report_file">asas_accounting_ui.report_asas_invoice</field>
         <field name="print_report_name">(object._get_report_base_filename())</field>
         <field name="binding_model_id" ref="account.model_account_move"/>
         <field name="binding_type">report</field>
@@ -84,7 +83,7 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <t t-foreach="o.invoice_line_ids.filtered(lambda l: l.display_type == 'product')" t-as="line">
+                        <t t-foreach="o.invoice_line_ids.filtered(lambda l: l.display_type in (False, 'product'))" t-as="line">
                             <tr>
                                 <td>
                                     <span t-field="line.name"/>

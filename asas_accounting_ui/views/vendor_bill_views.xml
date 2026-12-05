@@ -108,7 +108,7 @@
                             data-hotkey="s"/>
                     <button name="action_post"
                             type="object"
-                            string="ترحيل فاتورة المورد"
+                            string="اعتماد فاتورة المورد"
                             class="btn-primary o_asas_post_invoice_btn"
                             groups="account.group_account_invoice"
                             data-hotkey="q"
@@ -116,9 +116,9 @@
                                 'validate_analytic': True,
                                 'disable_abnormal_invoice_detection': False,
                             }"
-                            confirm="هل أنت متأكد من ترحيل فاتورة المورد؟ سيُثبَّت رقم المستند وتُنشأ القيود المحاسبية."
-                            confirm-title="تأكيد ترحيل فاتورة المورد"
-                            confirm-label="ترحيل"
+                            confirm="هل تريد اعتماد فاتورة المورد؟ بعد الاعتماد يُثبَّت رقمها ويصعب تعديل البنود."
+                            confirm-title="تأكيد اعتماد فاتورة المورد"
+                            confirm-label="اعتماد"
                             cancel-label="إلغاء"
                             invisible="not id or hide_post_button or display_inactive_currency_warning or move_type != 'in_invoice'"/>
                     <button name="action_asas_register_payment"
@@ -130,25 +130,32 @@
                             invisible="state != 'posted'
                                        or payment_state not in ('not_paid', 'partial', 'in_payment')
                                        or move_type != 'in_invoice'"/>
+                    <button name="%(asas_accounting_ui.action_report_asas_invoice)d"
+                            type="action"
+                            string="طباعة PDF"
+                            class="btn-secondary"
+                            groups="account.group_account_invoice"
+                            data-hotkey="p"
+                            invisible="not id or move_type != 'in_invoice'"/>
                     <field name="state" widget="statusbar" statusbar_visible="draft,posted" readonly="1"/>
                 </header>
 
                 <sheet>
                     <div class="o_asas_page_wrap">
-                        <div class="alert alert-info o_asas_draft_banner" role="status"
+                        <div class="alert alert-info o_asas_draft_banner o_asas_banner o_asas_banner_info" role="status"
                              invisible="state != 'draft'">
                             <strong>مسودة</strong>
-                            — احفظ أولاً، ثم رحّل عند الجاهزية. الدفع من قائمة المدفوعات.
+                            — احفظ، راجع البنود، ثم اضغط «اعتماد فاتورة المورد».
                         </div>
-                        <div class="alert alert-success o_asas_posted_banner" role="status"
+                        <div class="alert alert-success o_asas_posted_banner o_asas_banner o_asas_banner_success" role="status"
                              invisible="state != 'posted'">
-                            <strong>مُرحَّلة</strong>
-                            — استخدم «تسجيل الدفعة» من الأعلى، أو قائمة مدفوعات الموردين.
+                            <strong>معتمدة</strong>
+                            — الخطوة التالية: «تسجيل الدفعة» من الأعلى.
                         </div>
 
                         <div class="o_asas_page_title_wrap">
                             <h1 class="o_asas_page_title">فاتورة مورد</h1>
-                            <p class="o_asas_page_subtitle">واجهة ASAS لإدخال فاتورة شراء وترحيلها عبر المحرك الأصلي.</p>
+                            <p class="o_asas_page_subtitle">أدخل المورد والبنود، ثم اعتمد الفاتورة عند الجاهزية.</p>
                         </div>
 
                         <div class="o_asas_cards_grid">
@@ -265,7 +272,7 @@
     <record id="action_asas_vendor_bill" model="ir.actions.act_window">
         <field name="name">فواتير الموردين</field>
         <field name="res_model">account.move</field>
-        <field name="view_mode">kanban,list,form</field>
+        <field name="view_mode">list,kanban,form</field>
         <field name="domain">[('move_type', '=', 'in_invoice')]</field>
         <field name="context">{
             'default_move_type': 'in_invoice',
@@ -274,20 +281,20 @@
         }</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">أنشئ فاتورة مورد</p>
-            <p>احفظ كمسودة ثم رحّل. سجّل الدفع من قائمة مدفوعات الموردين.</p>
+            <p>احفظ كمسودة ثم اعتمد. سجّل الدفع من زر «تسجيل الدفعة» أو قائمة المدفوعات.</p>
         </field>
     </record>
 
-    <record id="action_asas_vendor_bill_view_kanban" model="ir.actions.act_window.view">
-        <field name="sequence" eval="1"/>
-        <field name="view_mode">kanban</field>
-        <field name="view_id" ref="view_asas_in_invoice_kanban"/>
-        <field name="act_window_id" ref="action_asas_vendor_bill"/>
-    </record>
     <record id="action_asas_vendor_bill_view_list" model="ir.actions.act_window.view">
-        <field name="sequence" eval="2"/>
+        <field name="sequence" eval="1"/>
         <field name="view_mode">list</field>
         <field name="view_id" ref="view_asas_in_invoice_list"/>
+        <field name="act_window_id" ref="action_asas_vendor_bill"/>
+    </record>
+    <record id="action_asas_vendor_bill_view_kanban" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">kanban</field>
+        <field name="view_id" ref="view_asas_in_invoice_kanban"/>
         <field name="act_window_id" ref="action_asas_vendor_bill"/>
     </record>
     <record id="action_asas_vendor_bill_view_form" model="ir.actions.act_window.view">

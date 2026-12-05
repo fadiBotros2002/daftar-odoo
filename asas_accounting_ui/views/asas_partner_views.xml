@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Simplified ASAS partner list/form for customers, vendors, contacts -->
+
+    <record id="view_asas_partner_list" model="ir.ui.view">
+        <field name="name">asas.res.partner.list</field>
+        <field name="model">res.partner</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <list string="جهات الاتصال"
+                  class="o_asas_invoice_list"
+                  multi_edit="1">
+                <field name="complete_name" string="الاسم"/>
+                <field name="phone" string="هاتف"/>
+                <field name="email" string="بريد"/>
+                <field name="vat" string="الرقم الضريبي" optional="hide"/>
+                <field name="user_id" string="المسؤول" optional="hide" widget="many2one_avatar_user"/>
+                <field name="city" string="المدينة" optional="show"/>
+                <field name="country_id" string="البلد" optional="hide"/>
+                <field name="customer_rank" string="عميل" optional="hide"/>
+                <field name="supplier_rank" string="مورد" optional="hide"/>
+                <field name="is_company" string="شركة" optional="show"/>
+                <field name="active" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_asas_partner_form" model="ir.ui.view">
+        <field name="name">asas.res.partner.form</field>
+        <field name="model">res.partner</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <form string="جهة اتصال" class="o_asas_simple_invoice o_asas_fullwidth_invoice">
+                <sheet>
+                    <div class="o_asas_page_wrap">
+                        <div class="o_asas_page_title_wrap">
+                            <h1 class="o_asas_page_title">بطاقة شريك</h1>
+                            <p class="o_asas_page_subtitle">
+                                أدخل الاسم وبيانات التواصل. فعّل «عميل» و/أو «مورد» حسب الاستخدام.
+                            </p>
+                        </div>
+                        <div class="o_asas_cards_grid">
+                            <div class="o_asas_card o_asas_card_client">
+                                <h3 class="o_asas_card_title">التعريف</h3>
+                                <group>
+                                    <group>
+                                        <field name="is_company" readonly="1"/>
+                                        <field name="name" placeholder="اسم الشركة أو الشخص"/>
+                                        <field name="parent_id"
+                                                 invisible="is_company"
+                                                 options="{'no_create': True}"/>
+                                    </group>
+                                    <group>
+                                        <field name="customer_rank" string="عميل (رتبة)"
+                                                 help="أكبر من صفر = يظهر في بطاقات العملاء"/>
+                                        <field name="supplier_rank" string="مورد (رتبة)"
+                                                 help="أكبر من صفر = يظهر في بطاقات الموردين"/>
+                                        <field name="vat" string="الرقم الضريبي"/>
+                                        <field name="company_id" groups="base.group_multi_company"/>
+                                    </group>
+                                </group>
+                            </div>
+                            <div class="o_asas_card o_asas_card_details">
+                                <h3 class="o_asas_card_title">التواصل والعنوان</h3>
+                                <group>
+                                    <group>
+                                        <field name="phone" widget="phone"/>
+                                        <field name="email" widget="email"/>
+                                        <field name="website" widget="url"/>
+                                    </group>
+                                    <group>
+                                        <field name="street"/>
+                                        <field name="street2"/>
+                                        <field name="city"/>
+                                        <field name="state_id"/>
+                                        <field name="zip"/>
+                                        <field name="country_id"/>
+                                    </group>
+                                </group>
+                            </div>
+                        </div>
+                        <div class="o_asas_card o_asas_card_lines">
+                            <h3 class="o_asas_card_title">ملاحظات</h3>
+                            <field name="comment" placeholder="ملاحظات داخلية…"/>
+                        </div>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Bind ASAS views to existing customer/vendor actions -->
+    <record id="action_asas_customers" model="ir.actions.act_window">
+        <field name="name">العملاء</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('customer_rank', '>', 0)]</field>
+        <field name="context">{
+            'default_customer_rank': 1,
+            'res_partner_search_mode': 'customer',
+            'default_is_company': True,
+        }</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('view_asas_partner_list')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('view_asas_partner_form')})]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">أضف عميلاً جديداً</p>
+            <p>بطاقة العميل تُستخدم في الفواتير والمقبوضات.</p>
+        </field>
+    </record>
+
+    <record id="action_asas_vendors" model="ir.actions.act_window">
+        <field name="name">الموردون</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('supplier_rank', '>', 0)]</field>
+        <field name="context">{
+            'default_supplier_rank': 1,
+            'res_partner_search_mode': 'supplier',
+            'default_is_company': True,
+        }</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('view_asas_partner_list')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('view_asas_partner_form')})]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">أضف مورداً جديداً</p>
+        </field>
+    </record>
+
+    <record id="action_asas_contacts" model="ir.actions.act_window">
+        <field name="name">جهات الاتصال</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[]</field>
+        <field name="context">{'default_is_company': False}</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('view_asas_partner_list')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('view_asas_partner_form')})]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">أضف جهة اتصال</p>
+            <p>للأشخاص والشركات غير المصنّفين بعد كعميل أو مورد.</p>
+        </field>
+    </record>
+</odoo>

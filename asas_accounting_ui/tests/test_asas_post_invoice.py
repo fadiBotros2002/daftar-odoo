@@ -37,7 +37,7 @@ class TestAsasPostInvoice(AccountTestInvoicingCommon):
         )
         arch = self.asas_form_view.arch_db or ''
         self.assertIn('name="action_post"', arch)
-        self.assertIn('ترحيل الفاتورة', arch)
+        self.assertIn('اعتماد الفاتورة', arch)
         self.assertIn('confirm=', arch)
         self.assertNotIn('action_register_payment', arch)
         self.assertNotIn('sudo', arch.lower())
@@ -90,7 +90,7 @@ class TestAsasPostInvoice(AccountTestInvoicingCommon):
         user = self.env['res.users'].create({
             'name': 'ASAS No Invoice Rights',
             'login': 'asas_ui6_no_invoice',
-            'groups_id': [Command.set([self.env.ref('base.group_user').id])],
+            'group_ids': [Command.set([self.env.ref('base.group_user').id])],
         })
         with self.assertRaises(AccessError):
             invoice.with_user(user).action_post()

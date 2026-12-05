@@ -2,7 +2,7 @@
 # Feature link: F02 / ADR-019 / SEC-MOD-1
 {
     'name': 'ASAS Security Access',
-    'version': '20.0.1.1.0',
+    'version': '20.0.1.3.0',
     'category': 'ASAS Custom Modules',
     'summary': 'Role packs, grant wizard, lock-date UI, approval matrix skeleton',
     'description': """
@@ -26,6 +26,7 @@ Thin cross-cutting security layer for Odoo 20 Community.
     ],
     'data': [
         'security/asas_security_groups.xml',
+        'security/asas_ui_visibility_groups.xml',
         'security/ir.access.csv',
         'data/asas_approval_matrix_sop.xml',
         'views/asas_approval_matrix_views.xml',
