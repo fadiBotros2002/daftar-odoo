@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        F04-UI-6: draft create/save + native action_post for customer invoices.
+        New views only — do NOT inherit/replace native account.move form/list.
+        Bound exclusively to action_daftar_customer_invoice.
+        Post uses account.move.action_post (no sudo, no payment).
+    -->
+
+    <record id="view_daftar_out_invoice_list" model="ir.ui.view">
+        <field name="name">daftar.account.move.out.invoice.list</field>
+        <field name="model">account.move</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <list string="فواتير العملاء"
+                  decoration-info="state == 'draft'"
+                  decoration-muted="state == 'cancel'"
+                  decoration-warning="state == 'posted' and payment_state in ('not_paid', 'partial', 'in_payment')"
+                  decoration-success="state == 'posted' and payment_state == 'paid'"
+                  create="1" delete="1"
+                  class="o_daftar_invoice_list">
+                <field name="partner_id" string="العميل"/>
+                <field name="invoice_date" string="التاريخ"/>
+                <field name="name" string="الرقم"/>
+                <field name="currency_id" string="العملة" optional="show"/>
+                <field name="amount_total" string="الإجمالي" sum="الإجمالي"/>
+                <field name="amount_residual" string="المتبقي" sum="المتبقي" optional="show"/>
+                <field name="amount_tax" string="الضريبة" sum="الضريبة" optional="hide"/>
+                <field name="payment_state" string="الدفع" widget="badge"
+                          decoration-danger="payment_state == 'not_paid'"
+                          decoration-warning="payment_state in ('partial', 'in_payment')"
+                          decoration-success="payment_state == 'paid'"
+                          optional="show"/>
+                <field name="state" string="الحالة" widget="badge"
+                          decoration-info="state == 'draft'"
+                          decoration-success="state == 'posted'"/>
+                <field name="move_type" column_invisible="1"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_daftar_out_invoice_kanban" model="ir.ui.view">
+        <field name="name">daftar.account.move.out.invoice.kanban</field>
+        <field name="model">account.move</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <kanban class="o_daftar_invoice_kanban"
+                    default_group_by="state"
+                    create="1"
+                    quick_create="false">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="invoice_date"/>
+                <field name="state"/>
+                <field name="currency_id"/>
+                <field name="amount_total"/>
+                <field name="amount_tax"/>
+                <field name="payment_state"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="o_kanban_card o_daftar_kb_card">
+                            <div class="o_daftar_kb_head">
+                                <div class="o_daftar_kb_doc">
+                                    <strong><field name="name"/></strong>
+                                </div>
+                                <div class="o_daftar_kb_state">
+                                    <field name="state" widget="badge"/>
+                                </div>
+                            </div>
+                            <div class="o_daftar_kb_partner">
+                                <span class="o_daftar_kb_label">العميل:</span>
+                                <span class="o_daftar_kb_partner_name"><field name="partner_id"/></span>
+                            </div>
+                            <div class="o_daftar_kb_meta">
+                                <span><span class="o_daftar_kb_label">التاريخ:</span> <field name="invoice_date"/></span>
+                                <span><span class="o_daftar_kb_label">العملة:</span> <field name="currency_id"/></span>
+                            </div>
+                            <div class="o_daftar_kb_total">
+                                <span class="o_daftar_kb_label">الإجمالي:</span>
+                                <strong class="o_daftar_kb_amount"><field name="amount_total"/></strong>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_daftar_out_invoice_form" model="ir.ui.view">
+        <field name="name">daftar.account.move.out.invoice.form</field>
+        <field name="model">account.move</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <form string="مسودة فاتورة عميل" class="o_daftar_simple_invoice o_daftar_fullwidth_invoice">
+                <!-- Technical fields required by account.move computes / constraints -->
+                <field name="move_type" invisible="1"/>
+                <field name="company_id" invisible="1"/>
+                <field name="journal_id" invisible="1"/>
+                <field name="commercial_partner_id" invisible="1"/>
+                <field name="country_code" invisible="1"/>
+                <field name="company_currency_id" invisible="1"/>
+                <field name="quick_edit_mode" invisible="1"/>
+                <field name="tax_country_id" invisible="1"/>
+                <field name="tax_calculation_rounding_method" invisible="1"/>
+                <field name="hide_post_button" invisible="1"/>
+                <field name="display_inactive_currency_warning" invisible="1"/>
+                <field name="payment_state" invisible="1"/>
+                <field name="invoice_has_outstanding" invisible="1"/>
+
+                <!-- Native Odoo save — special="save" does not bypass form validation -->
+                <header>
+                    <button string="حفظ كمسودة"
+                            special="save"
+                            class="btn-primary o_daftar_save_draft_btn"
+                            invisible="state != 'draft'"
+                            data-hotkey="s"/>
+                    <!-- F04-UI-6: native action_post only; saved draft; ConfirmationDialog via confirm= -->
+                    <button name="action_post"
+                            type="object"
+                            string="اعتماد الفاتورة"
+                            class="btn-primary o_daftar_post_invoice_btn"
+                            groups="account.group_account_invoice"
+                            data-hotkey="q"
+                            context="{
+                                'validate_analytic': True,
+                                'disable_abnormal_invoice_detection': False,
+                            }"
+                            confirm="هل تريد اعتماد هذه الفاتورة؟ بعد الاعتماد يُثبَّت رقمها ويصعب تعديل البنود."
+                            confirm-title="تأكيد اعتماد الفاتورة"
+                            confirm-label="اعتماد"
+                            cancel-label="إلغاء"
+                            invisible="not id or hide_post_button or display_inactive_currency_warning or move_type != 'out_invoice'"/>
+                    <button name="action_daftar_register_payment"
+                            type="object"
+                            string="تسجيل المقبوض"
+                            class="btn-primary o_daftar_post_invoice_btn"
+                            groups="account.group_account_invoice"
+                            data-hotkey="g"
+                            invisible="state != 'posted'
+                                       or payment_state not in ('not_paid', 'partial', 'in_payment')
+                                       or move_type != 'out_invoice'"/>
+                    <button name="%(daftar_accounting_ui.action_report_daftar_invoice)d"
+                            type="action"
+                            string="طباعة PDF"
+                            class="btn-secondary"
+                            groups="account.group_account_invoice"
+                            data-hotkey="p"
+                            invisible="not id or move_type != 'out_invoice'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,posted" readonly="1"/>
+                </header>
+
+                <sheet>
+                    <div class="o_daftar_page_wrap">
+                        <div class="alert alert-info o_daftar_draft_banner o_daftar_banner o_daftar_banner_info" role="status"
+                             invisible="state != 'draft'">
+                            <strong>مسودة</strong>
+                            — احفظ، راجع البنود، ثم اضغط «اعتماد الفاتورة».
+                        </div>
+                        <div class="alert alert-success o_daftar_posted_banner o_daftar_banner o_daftar_banner_success" role="status"
+                             invisible="state != 'posted'">
+                            <strong>معتمدة</strong>
+                            — الخطوة التالية: «تسجيل المقبوض» من الأعلى.
+                        </div>
+
+                        <div class="o_daftar_page_title_wrap">
+                            <h1 class="o_daftar_page_title">فاتورة عميل</h1>
+                            <p class="o_daftar_page_subtitle">أدخل العميل والبنود، ثم اعتمد الفاتورة عند الجاهزية.</p>
+                        </div>
+
+                        <div class="o_daftar_cards_grid">
+                            <div class="o_daftar_card o_daftar_card_client">
+                                <h3 class="o_daftar_card_title">بيانات العميل</h3>
+                                <group col="1" class="o_daftar_input_emphasis">
+                                    <field name="partner_id"
+                                           string="العميل"
+                                           widget="res_partner_many2one"
+                                           context="{
+                                               'res_partner_search_mode': 'customer',
+                                               'default_is_company': True,
+                                           }"
+                                           options="{'no_quick_create': True}"
+                                           required="1"
+                                           readonly="state != 'draft'"
+                                           placeholder="اختر العميل"/>
+                                </group>
+                            </div>
+
+                            <div class="o_daftar_card o_daftar_card_details">
+                                <h3 class="o_daftar_card_title">تفاصيل الفاتورة</h3>
+                                <group col="2" class="o_daftar_input_emphasis">
+                                    <group>
+                                        <field name="invoice_date"
+                                               string="تاريخ الفاتورة"
+                                               required="1"
+                                               readonly="state != 'draft'"/>
+                                        <field name="currency_id"
+                                               string="العملة"
+                                               readonly="state != 'draft'"/>
+                                    </group>
+                                    <group>
+                                        <field name="name"
+                                               string="رقم المستند"
+                                               readonly="1"
+                                               placeholder="مسودة — الرقم يُثبَّت عند الترحيل"/>
+                                        <field name="state" string="الحالة" readonly="1"/>
+                                    </group>
+                                </group>
+                                <div class="o_daftar_payment_state_wrap" invisible="state == 'draft'">
+                                    <field name="payment_state" string="حالة الدفع" widget="badge" readonly="1"
+                                           decoration-danger="payment_state == 'not_paid'"
+                                           decoration-warning="payment_state in ('partial', 'in_payment')"
+                                           decoration-success="payment_state == 'paid'"/>
+                                    <field name="amount_residual" string="المتبقي" readonly="1"
+                                           invisible="payment_state == 'paid'"/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="o_daftar_card o_daftar_card_lines">
+                            <h3 class="o_daftar_card_title">الخدمات والمنتجات</h3>
+                            <field name="invoice_line_ids"
+                                   mode="list"
+                                   class="o_daftar_invoice_lines"
+                                   readonly="state != 'draft'"
+                                   context="{
+                                       'default_move_type': 'out_invoice',
+                                       'default_partner_id': partner_id,
+                                       'from_invoice_tab': True,
+                                   }">
+                                <list editable="bottom"
+                                      string="البنود"
+                                      class="o_daftar_lines_list">
+                                    <control>
+                                        <create name="add_product_control" string="إضافة بند"/>
+                                    </control>
+                                    <field name="display_type" column_invisible="1"/>
+                                    <field name="product_id" string="الخدمة / المنتج" placeholder="اختر خدمة أو منتج"/>
+                                    <field name="name" string="الوصف" required="1" placeholder="وصف البند"/>
+                                    <field name="quantity" string="الكمية"/>
+                                    <field name="product_uom_id" string="الوحدة" optional="hide" groups="uom.group_uom"/>
+                                    <field name="price_unit" string="السعر"/>
+                                    <field name="tax_ids"
+                                           string="الضريبة"
+                                           widget="many2many_tags"
+                                           optional="hide"
+                                           options="{'no_create': True}"/>
+                                    <field name="analytic_distribution"
+                                           string="قسم / مشروع"
+                                           widget="analytic_distribution"
+                                           groups="analytic.group_analytic_accounting"
+                                           optional="hide"
+                                           options="{'product_field': 'product_id', 'account_field': 'account_id', 'amount_field': 'price_subtotal'}"
+                                           business_domain="invoice"/>
+                                    <field name="price_subtotal" string="المجموع" readonly="1" sum="مجموع البنود"/>
+                                    <field name="account_id" column_invisible="1"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="company_id" column_invisible="1"/>
+                                    <field name="partner_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </div>
+
+                        <div class="o_daftar_card o_daftar_card_summary">
+                            <h3 class="o_daftar_card_title">الملخص المالي</h3>
+                            <group class="oe_subtotal_footer o_daftar_totals" colspan="2">
+                                <field name="amount_untaxed" string="قبل الضريبة" readonly="1"/>
+                                <field name="amount_tax" string="الضريبة" readonly="1"/>
+                                <field name="amount_total" string="الإجمالي" class="oe_subtotal_footer_separator o_daftar_grand_total" readonly="1"/>
+                            </group>
+                        </div>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_daftar_customer_invoice" model="ir.actions.act_window">
+        <field name="name">فواتير العملاء</field>
+        <field name="res_model">account.move</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="domain">[('move_type', '=', 'out_invoice')]</field>
+        <field name="context">{
+            'default_move_type': 'out_invoice',
+            'move_type': 'out_invoice',
+            'display_account_trust_warning': False,
+        }</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                أنشئ مسودة فاتورة عميل
+            </p>
+            <p>
+                احفظ كمسودة، ثم رحّل عبر زر <b>ترحيل الفاتورة</b>.
+                بعدها سجّل القبض من قائمة مقبوضات العملاء.
+            </p>
+        </field>
+    </record>
+
+    <record id="action_daftar_customer_invoice_view_list" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_daftar_out_invoice_list"/>
+        <field name="act_window_id" ref="action_daftar_customer_invoice"/>
+    </record>
+
+    <record id="action_daftar_customer_invoice_view_kanban" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">kanban</field>
+        <field name="view_id" ref="view_daftar_out_invoice_kanban"/>
+        <field name="act_window_id" ref="action_daftar_customer_invoice"/>
+    </record>
+
+    <record id="action_daftar_customer_invoice_view_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="3"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_daftar_out_invoice_form"/>
+        <field name="act_window_id" ref="action_daftar_customer_invoice"/>
+    </record>
+</odoo>

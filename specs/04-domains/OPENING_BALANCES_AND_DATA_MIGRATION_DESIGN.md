@@ -1,19 +1,19 @@
-# Opening Balances & Accounting Data Migration Design — ASAS Ventures
+# Opening Balances & Accounting Data Migration Design — Daftar
 
 **Status**: `design` proposal — **NOT finance/legal-approved**  
 **Date**: 2026-11-26  
-**Scope**: Documentation only. No modules, imports, DB mutations, installs, commits, or restore of `asas_account_base`.  
-**Company**: ASAS Ventures (Syria)  
+**Scope**: Documentation only. No modules, imports, DB mutations, installs, commits, or restore of `daftar_account_base`.  
+**Company**: Daftar (Syria)  
 **Books currency**: USD (ADR-008); SYP for transactions  
 **Engine**: Odoo 20 Community `account` + `analytic` (+ stock/purchase/project/HR when approved for go-live scope)  
 **Related**: [CHART_OF_ACCOUNTS_DESIGN.md](../03-accounting/CHART_OF_ACCOUNTS_DESIGN.md), [BUSINESS_WORKFLOWS.md](../01-overview/BUSINESS_WORKFLOWS.md), [ASSET_MANAGEMENT_DESIGN.md](ASSET_MANAGEMENT_DESIGN.md), [ADVANCES_AND_PREPAYMENTS_DESIGN.md](ADVANCES_AND_PREPAYMENTS_DESIGN.md), [INVENTORY_AND_PROJECT_COSTING_DESIGN.md](INVENTORY_AND_PROJECT_COSTING_DESIGN.md), [PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md](PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md), [FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md](FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md), [IMPLEMENTATION_BLUEPRINT.md](../06-delivery/IMPLEMENTATION_BLUEPRINT.md), [DECISION_AND_BLOCKER_REGISTER.md](../02-decisions/DECISION_AND_BLOCKER_REGISTER.md), [END_TO_END_TEST_PLAN.md](../06-delivery/END_TO_END_TEST_PLAN.md), [FINAL_SPEC_AUDIT.md](../06-delivery/FINAL_SPEC_AUDIT.md)
 
 ### Non-claims (important)
 
-- This design does **not** invent or assume real ASAS opening balances, rates, or partner residuals.  
+- This design does **not** invent or assume real Daftar opening balances, rates, or partner residuals.  
 - CoA, tax, valuation, asset lives, payroll statutory, and revenue/WIP policies remain **unapproved**.  
 - System is **not** production-ready until GO gates clear.  
-- **Never** restore `asas_account_base` (ADR-010).  
+- **Never** restore `daftar_account_base` (ADR-010).  
 - No new custom migration module is proposed unless a demonstrated Community gap remains after native import + controlled scripts (MIG-TOOL-1).
 
 ---
@@ -37,7 +37,7 @@
 
 | Term | Meaning |
 |------|---------|
-| **Cutover date \(D\)** | First calendar day on which ASAS posts **live** operational transactions in Odoo (`res.company.account_opening_date`). **Finance-owned** (MIG-DATE-1). |
+| **Cutover date \(D\)** | First calendar day on which Daftar posts **live** operational transactions in Odoo (`res.company.account_opening_date`). **Finance-owned** (MIG-DATE-1). |
 | **Opening entry date** | Native opening move date = \(D - 1\) (Community `_get_default_opening_move_values` / fiscal-year wizard). |
 | **Freeze window** | Source-system write freeze for accounting-relevant documents from freeze start through cutover sign-off. |
 | **Dual-run** | Optional parallel posting in legacy + Odoo for a short window; must end with a single system of record (MIG-DUAL-1). |
@@ -54,7 +54,7 @@
 | **MIG-FX-1** | Multi-currency open items | Preserve original currency + cutover rate table; residual USD = company balance; do not revalue historical cost with go-live rate. |
 | **MIG-TOOL-1** | Tooling | Native UI/`base_import` first; audited scripts only for validation or register seed; **no** new migration module unless gap proven. |
 
-**Illustrative timeline (not a real ASAS schedule):**
+**Illustrative timeline (not a real Daftar schedule):**
 
 ```text
 T-30..T-14  Source extract + cleansing + template fill
@@ -93,7 +93,7 @@ After stock apps installed and INV-VAL-1 decided: set opening quantities via `st
 
 ### WF-MIG-005 — Fixed asset opening
 
-When `asas_asset_management` exists (or interim register spreadsheet accepted): per-asset cost, accum. dep., remaining life, NBV (FA-OPEN-1); GL **151xxx** / **152xxx** match register; capitalization JE or opening lines once only.
+When `daftar_asset_management` exists (or interim register spreadsheet accepted): per-asset cost, accum. dep., remaining life, NBV (FA-OPEN-1); GL **151xxx** / **152xxx** match register; capitalization JE or opening lines once only.
 
 ### WF-MIG-006 — Payroll & project WIP openings
 
@@ -119,7 +119,7 @@ If critical recon fails after production import: restore from pre-import backup;
 
 ## 4. Scope of balances to migrate
 
-All figures below are **template categories**. No real ASAS amounts are assumed.
+All figures below are **template categories**. No real Daftar amounts are assumed.
 
 ### 4.1 Opening trial balance (company USD)
 
@@ -181,7 +181,7 @@ Prefer clearing 101403/101404 in legacy before cutover. If unavoidable, import u
 
 | Balance | Account | Method |
 |---------|---------|--------|
-| Open salary/expense advances | 111500 | Per employee partner residual; link to `asas_employee_advances` when module live, else AML + spreadsheet register |
+| Open salary/expense advances | 111500 | Per employee partner residual; link to `daftar_employee_advances` when module live, else AML + spreadsheet register |
 | Open expense reimbursements | 214000 | Open payable AML / expense sheets if `hr_expense` in scope |
 | Net pay / statutory unpaid | 230xxx | Opening liabilities; no invented rates |
 
@@ -287,7 +287,7 @@ Source-verified in this tree (2026-11-26 documentation pass):
 
 ### 6.1 Native — use these
 
-| Capability | Location / mechanism | ASAS use |
+| Capability | Location / mechanism | Daftar use |
 |------------|----------------------|----------|
 | Opening date & opening move | `res.company.account_opening_date`, `account_opening_move_id` | Cutover \(D\) / move \(D-1\) |
 | Opening debit/credit/balance on accounts | `account.account` fields + inverse → `_update_opening_move` | CoA CSV/XLSX import of opening balances |
@@ -312,20 +312,20 @@ Source-verified in this tree (2026-11-26 documentation pass):
 | Gap | Mitigation |
 |-----|------------|
 | Enterprise migration cockpit / accounting import apps | Native import + checklists + optional scripts |
-| Fixed asset register/depreciation | Custom `asas_asset_management` when built; interim spreadsheet + GL opening |
-| Employee advance lifecycle | Custom `asas_employee_advances`; interim AML + register |
-| Payroll engine | Custom `asas_payroll_accounting`; interim liability opening only |
-| Legal TB/BS/Aged UI | Custom `asas_account_reports` or interim AML pivots/exports for recon |
+| Fixed asset register/depreciation | Custom `daftar_asset_management` when built; interim spreadsheet + GL opening |
+| Employee advance lifecycle | Custom `daftar_employee_advances`; interim AML + register |
+| Payroll engine | Custom `daftar_payroll_accounting`; interim liability opening only |
+| Legal TB/BS/Aged UI | Custom `daftar_account_reports` or interim AML pivots/exports for recon |
 | Validated cross-subledger recon wizard | **Process** + spreadsheet pack; optional thin validation script (not a module by default) |
-| Syrian localization import pack | Finance data; never `asas_account_base` |
+| Syrian localization import pack | Finance data; never `daftar_account_base` |
 
 ### 6.3 Custom module policy for migration
 
 | Proposal | Verdict |
 |----------|---------|
-| New `asas_data_migration` module | **Not proposed** unless MIG-TOOL-1 proves native+scripts insufficient |
+| New `daftar_data_migration` module | **Not proposed** unless MIG-TOOL-1 proves native+scripts insufficient |
 | One-shot audited scripts under ops control | Allowed for validation, ID mapping, register seed |
-| Restore `asas_account_base` | **Forbidden** |
+| Restore `daftar_account_base` | **Forbidden** |
 
 ---
 
@@ -346,7 +346,7 @@ Source-verified in this tree (2026-11-26 documentation pass):
 | T-PREPAY | 112000 / 212000 open items | Moves / DP invoices |
 | T-BANK-BAL | Bank/cash per currency | Opening move liquidity + statement check |
 | T-INV | Qty/location/cost | `stock.quant` + cost fields |
-| T-FA | Asset register opening | `asas.asset` (future) + GL |
+| T-FA | Asset register opening | `daftar.asset` (future) + GL |
 | T-PAY-LIAB | Payroll liabilities | Opening AML |
 | T-WIP | Project WIP / advances linkage | 110500 / 212000 / 112000 |
 | T-FX | Rate table | `res.currency.rate` |
@@ -380,7 +380,7 @@ Source-verified in this tree (2026-11-26 documentation pass):
 ```text
 1. Backup + restore point
 2. Company currency USD verified (KI-010); SYP + rates (T-FX)
-3. CoA approved accounts created/renamed (no asas_account_base)
+3. CoA approved accounts created/renamed (no daftar_account_base)
 4. Journals, payment methods, outstanding accounts, DP account → 212000
 5. Security role grants (accountant can import/post)
 6. Partners / banks / products / employees / analytic / projects
@@ -501,7 +501,7 @@ Retain: source extracts, templates, rate table, import logs, move IDs, recon pac
 | A-MIG-11 | `account_opening_date` = \(D\); opening move date = \(D-1\); posted |
 | A-MIG-12 | Two clean UAT dry-runs before production |
 | A-MIG-13 | Rollback backup tested once on UAT |
-| A-MIG-14 | `asas_account_base` absent; no Enterprise dependency |
+| A-MIG-14 | `daftar_account_base` absent; no Enterprise dependency |
 | A-MIG-15 | Controller written sign-off on recon pack |
 
 ---
@@ -542,7 +542,7 @@ Do not run production opening load before P1 CoA approval and KI-010 verificatio
 
 ---
 
-## 11. Illustrative (non-ASAS) journal shapes
+## 11. Illustrative (non-Daftar) journal shapes
 
 **Example only — fictional amounts.**
 
@@ -565,4 +565,4 @@ Dr 151100 10,000 / Cr 152100 4,000 / Cr equity-or-opening 6,000; register NBV 6,
 
 | Date | Change |
 |------|--------|
-| 2026-11-26 | Initial opening balances & data migration design. Documentation only; no balances assumed; not finance-approved; `asas_account_base` not restored. |
+| 2026-11-26 | Initial opening balances & data migration design. Documentation only; no balances assumed; not finance-approved; `daftar_account_base` not restored. |

@@ -20,10 +20,10 @@
 | Step | Work | Status |
 |------|------|--------|
 | 1.1 | SCSS tokens + shared components | **Done** |
-| 1.2 | De-duplicate تقارير أساس app | **Done** |
+| 1.2 | De-duplicate تقارير الدفتر app | **Done** |
 | 1.3 | Restructure menus | **Done** |
 | 1.4 | Soft-hide native Invoicing for clerks | **Done** |
-| 1.5 | Arabic admin under ASAS الإدارة | **Done** |
+| 1.5 | Arabic admin under Daftar الإدارة | **Done** |
 
 Evidence: `09_IMPLEMENTATION_EVIDENCE_2026-12-05.md`
 
@@ -75,7 +75,7 @@ Evidence: `09_IMPLEMENTATION_EVIDENCE_2026-12-05.md`
 | Step | Work |
 |------|------|
 | 5.1 | Apply tokens to reports wizards / partners / JE lists |
-| 5.2 | Contrast + focus pass on ASAS classes |
+| 5.2 | Contrast + focus pass on Daftar classes |
 | 5.3 | RTL check ar + en language |
 | 5.4 | UAT script update (employee journeys) |
 | 5.5 | Regression: existing automated tests still PASS |

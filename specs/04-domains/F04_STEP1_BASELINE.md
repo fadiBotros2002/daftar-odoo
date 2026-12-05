@@ -11,13 +11,13 @@
 | Track | Action |
 |-------|--------|
 | **F04 core** (native invoice/bill/payment/bank) | **UNLOCK → IN_PROGRESS** |
-| **F04-UI** (asas_accounting_ui polish / UI-6) | Remains **paused as priority** — no UI work this step |
+| **F04-UI** (daftar_accounting_ui polish / UI-6) | Remains **paused as priority** — no UI work this step |
 
 ## Baseline (verified)
 
 | Check | Result |
 |-------|--------|
-| Company | ASAS Ventures · **USD** |
+| Company | Daftar · **USD** |
 | Transfer / suspense | **101701** / **101402** |
 | Bank USD `BNK1` | → **101401** (renamed 2026-12-05: Bank — USD Operating) |
 | Bank SYP `BNKS` | → **101200** |
@@ -30,7 +30,7 @@
 | Moves | 2 draft / **0 posted** |
 | Partners | 1 customer (`Test Company`); **0 vendors** |
 | F03 sample project | Present |
-| `asas_accounting_ui` on DB | installed **20.0.1.8.0** (UI track still paused) |
+| `daftar_accounting_ui` on DB | installed **20.0.1.8.0** (UI track still paused) |
 
 ## Not done this step
 

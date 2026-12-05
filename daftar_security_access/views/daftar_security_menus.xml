@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Arabic labels under native Accounting → Configuration (escape hatch).
+         Primary Daftar path is defined in daftar_accounting_ui (depends on this module). -->
+    <menuitem id="menu_daftar_security_root"
+              name="صلاحيات الدفتر"
+              parent="account.menu_finance_configuration"
+              sequence="90"
+              groups="daftar_security_access.group_daftar_controller,daftar_security_access.group_daftar_accounting_admin,base.group_system"/>
+
+    <menuitem id="menu_daftar_role_grant"
+              name="منح حزمة صلاحيات"
+              parent="menu_daftar_security_root"
+              action="action_daftar_role_grant_wizard"
+              sequence="10"
+              groups="daftar_security_access.group_daftar_controller,base.group_system"/>
+
+    <menuitem id="menu_daftar_lock_dates"
+              name="تواريخ إقفال الفترات"
+              parent="menu_daftar_security_root"
+              action="action_daftar_lock_date_wizard"
+              sequence="20"
+              groups="daftar_security_access.group_daftar_controller,base.group_system"/>
+
+    <menuitem id="menu_daftar_approval_matrix"
+              name="مصفوفة الموافقات"
+              parent="menu_daftar_security_root"
+              action="action_daftar_approval_matrix"
+              sequence="30"
+              groups="daftar_security_access.group_daftar_controller,daftar_security_access.group_daftar_accounting_admin,daftar_security_access.group_daftar_auditor,base.group_system"/>
+</odoo>

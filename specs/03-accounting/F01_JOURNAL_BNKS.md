@@ -10,7 +10,7 @@
 ## Context
 
 Creating GL `101200` (`asset_cash`) auto-created journal **BNK2** via native `_create_default_journals`.  
-This step configures that journal as the ASAS **Bank SYP** journal.
+This step configures that journal as the Daftar **Bank SYP** journal.
 
 ---
 

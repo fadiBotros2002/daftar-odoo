@@ -1,6 +1,6 @@
 # 02 — Proposed Information Architecture
 
-**Goal:** One primary employee app — **محاسبة أساس** — with task-oriented structure, Arabic labels, and role-filtered sections. No new business domains.
+**Goal:** One primary employee app — **الدفتر** — with task-oriented structure, Arabic labels, and role-filtered sections. No new business domains.
 
 ---
 
@@ -8,19 +8,19 @@
 
 | App in switcher | Decision |
 |-----------------|----------|
-| **محاسبة أساس** | **Primary** — only daily workspace for ASAS staff |
-| **تقارير أساس** (standalone root) | **Hide / demote** — keep actions; menus only under محاسبة أساس → التقارير (or Controller home). Implementation: `active=False` on root menuitem or reparent-only (no duplicate web_icon app). |
-| Native **Accounting** | **Do not uninstall**. Soft-hide for non-admins via menu groups: visible only to `base.group_system` and optionally `group_asas_accounting_admin` / controller for escape hatch. Document as “واجهة أودو الأصلية (للطوارئ)”. |
-| Native Contacts / other | Unchanged unless they collide; ASAS partners stay inside محاسبة أساس |
+| **الدفتر** | **Primary** — only daily workspace for Daftar staff |
+| **تقارير الدفتر** (standalone root) | **Hide / demote** — keep actions; menus only under الدفتر → التقارير (or Controller home). Implementation: `active=False` on root menuitem or reparent-only (no duplicate web_icon app). |
+| Native **Accounting** | **Do not uninstall**. Soft-hide for non-admins via menu groups: visible only to `base.group_system` and optionally `group_daftar_accounting_admin` / controller for escape hatch. Document as “واجهة أودو الأصلية (للطوارئ)”. |
+| Native Contacts / other | Unchanged unless they collide; Daftar partners stay inside الدفتر |
 
 **Principle (Notion/Linear):** one place to work; advanced tools behind role gates, not parallel apps.
 
 ---
 
-## 2. Proposed top-level IA (محاسبة أساس)
+## 2. Proposed top-level IA (الدفتر)
 
 ```text
-محاسبة أساس
+الدفتر
 ├── 1. اليوم                    ← role-specific home (queues + CTAs)
 ├── 2. عمليات العملاء           ← AR
 ├── 3. عمليات الموردين          ← AP (+ office expenses as AP-adjacent)
@@ -42,7 +42,7 @@
 | الموظفون والمصاريف | سلف / رواتب / (optional expenses) | Only if user has relevant groups |
 | التقارير | أطلع على القوائم | Hide from AR/AP clerks by default |
 | المحاسبة المتقدمة | قيود ودليل | Accountant+ |
-| الإدارة | أقفال وصلاحيات | Controller+; Arabic labels; **leave native Accounting parent** OR move under ASAS (preferred) |
+| الإدارة | أقفال وصلاحيات | Controller+; Arabic labels; **leave native Accounting parent** OR move under Daftar (preferred) |
 
 ### Open design decision (owner)
 
@@ -107,8 +107,8 @@ Clerks live in 0–1. Accountants 0–3. Controllers 0–3 + admin. Auditors: ا
 | كشوف مجمّعة | كشوف البنك/الصندوق | — |
 | المحاسبة | المحاسبة المتقدمة | — |
 | قيود يومية | قيود يومية | — |
-| تقارير أساس (app) | *(remove app)* التقارير | — |
-| ASAS Security | الإدارة والصلاحيات | — |
+| تقارير الدفتر (app) | *(remove app)* التقارير | — |
+| Daftar Security | الإدارة والصلاحيات | — |
 
 ---
 
@@ -117,4 +117,4 @@ Clerks live in 0–1. Accountants 0–3. Controllers 0–3 + admin. Auditors: ا
 - No F11 executive dashboards  
 - No new report types  
 - No merging payroll engine into home KPIs  
-- No second custom app shell besides محاسبة أساس
+- No second custom app shell besides الدفتر

@@ -2,7 +2,7 @@
 
 **Feature:** F01  
 **Date:** 2026-11-29  
-**DB:** `odoo_asas_learn` فقط  
+**DB:** `odoo_daftar_learn` فقط  
 **`odoo_20`:** لم تُلمس (تحقق: 0 شريك بهذا الاسم على الحي)  
 **Raw:** `custom_addons/backups/f01_learn_bnk1/20261129/`
 
@@ -52,7 +52,7 @@
 
 | بند | قيمة |
 |-----|------|
-| الاسم | **ASAS Test Customer** |
+| الاسم | **Daftar Test Customer** |
 | id | 6 |
 | `is_company` | True |
 | `customer_rank` | 1 |
@@ -68,10 +68,10 @@
 |--------|-----|
 | Community fallback → 101403/101404 عبر xmlid | PASS |
 | عدم كتابة PML لأن الربط غير لازم | PASS |
-| إنشاء العميل على `odoo_asas_learn` فقط | PASS |
+| إنشاء العميل على `odoo_daftar_learn` فقط | PASS |
 | receivable = 121000 | PASS |
 | لا فواتير/قيود/دفعات/ضرائب | PASS |
-| `odoo_20` بلا شريك ASAS Test Customer | PASS |
+| `odoo_20` بلا شريك Daftar Test Customer | PASS |
 
 ---
 

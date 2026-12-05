@@ -2,7 +2,7 @@
 
 ## Company Context
 
-Custom ERP for **ASAS Ventures**, a Syrian company spanning:
+Custom ERP for **Daftar**, a Syrian company spanning:
 
 | Domain | Typical ERP needs |
 |--------|-------------------|
@@ -17,7 +17,7 @@ Custom ERP for **ASAS Ventures**, a Syrian company spanning:
 
 1. Run core Odoo 20 Community finance, inventory, purchase, HR, and project processes.
 2. Build a **complete internal accounting system** on Community without Enterprise or paid Accounting subscription.
-3. Extend Community with **custom modules only** under `custom_addons/` for industry-specific and Syria/ASAS-specific behavior.
+3. Extend Community with **custom modules only** under `custom_addons/` for industry-specific and Syria/Daftar-specific behavior.
 4. Keep a living specification set so agents and developers share the same project memory.
 
 ## Scope Boundaries
@@ -40,7 +40,7 @@ Custom ERP for **ASAS Ventures**, a Syrian company spanning:
 
 ## Current phase
 
-**Phase 1 — Accounting Foundation Design** — **DESIGN COMPLETE** (documentation package closed 2026-11-28; see [DESIGN_CLOSURE_REPORT.md](../06-delivery/DESIGN_CLOSURE_REPORT.md)). No custom accounting modules are implemented. Policies are **not** finance/legal-approved; system is **not** production-ready. `asas_account_base` is **deprecated** and must **not** be restored (ADR-010).
+**Phase 1 — Accounting Foundation Design** — **DESIGN COMPLETE** (documentation package closed 2026-11-28; see [DESIGN_CLOSURE_REPORT.md](../06-delivery/DESIGN_CLOSURE_REPORT.md)). No custom accounting modules are implemented. Policies are **not** finance/legal-approved; system is **not** production-ready. `daftar_account_base` is **deprecated** and must **not** be restored (ADR-010).
 
 ## Runtime Baseline (as of 2026-11-26)
 
@@ -61,7 +61,7 @@ Custom ERP for **ASAS Ventures**, a Syrian company spanning:
 | Payroll & employee accounting | Design proposal 2026-11-26 in [PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md](../04-domains/PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md); no `hr_payroll*`; HR apps **uninstalled**; **not finance/legal/HR-approved** |
 | Budget management & controls | Design proposal 2026-11-26 in [BUDGET_MANAGEMENT_DESIGN.md](../04-domains/BUDGET_MANAGEMENT_DESIGN.md); Enterprise `account_budget` **absent**; **not finance/legal-approved** |
 | Financial reports & dashboards | Design proposal 2026-11-26 in [FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md](../04-domains/FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md); Enterprise `account_reports` **absent**; **not finance/legal-approved** |
-| Security, permissions & audit | Design proposal 2026-11-26 in [SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md](../04-domains/SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md); thin `asas_security_access`; **not finance/legal/HR/IT-security-approved** |
+| Security, permissions & audit | Design proposal 2026-11-26 in [SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md](../04-domains/SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md); thin `daftar_security_access`; **not finance/legal/HR/IT-security-approved** |
 
 ## Accounting Snapshot (from audit)
 
@@ -69,12 +69,12 @@ Custom ERP for **ASAS Ventures**, a Syrian company spanning:
 |------|------------------|
 | Double-entry engine, invoices, bills, payments | Present in `account` |
 | Analytic accounting | Present in `analytic` |
-| Legal financial statements (BS/P&L/GL/TB/Aged/CFS) | Not present (Enterprise `account_reports` absent); **designed** ADR-018 / `asas_account_reports` (not coded) |
+| Legal financial statements (BS/P&L/GL/TB/Aged/CFS) | Not present (Enterprise `account_reports` absent); **designed** ADR-018 / `daftar_account_reports` (not coded) |
 | Bank recon widget | Not present (engine/models yes) |
 | Syria CoA localization | Not present |
 | Fixed assets / budgets / payroll | Not present in Community; assets, advances, payroll, budgets **designed** (not coded) |
 | Inventory / project material costing | Community `stock*`/`purchase*`/`project_*` **in source**, **uninstalled** on `odoo_20`; design ADR-015 |
-| Security / SoD / audit | Native groups/locks/chatter/hash; maker-checker & lock UI gaps; **designed** ADR-019 / `asas_security_access` (not coded) |
+| Security / SoD / audit | Native groups/locks/chatter/hash; maker-checker & lock UI gaps; **designed** ADR-019 / `daftar_security_access` (not coded) |
 
 Details: [ACCOUNTING_CORE_AUDIT.md](../03-accounting/ACCOUNTING_CORE_AUDIT.md), [ACCOUNTING_ROADMAP.md](../03-accounting/ACCOUNTING_ROADMAP.md), [ANALYTIC_ACCOUNTING_DESIGN.md](../03-accounting/ANALYTIC_ACCOUNTING_DESIGN.md), [BUSINESS_WORKFLOWS.md](BUSINESS_WORKFLOWS.md), [CHART_OF_ACCOUNTS_DESIGN.md](../03-accounting/CHART_OF_ACCOUNTS_DESIGN.md), [ADVANCES_AND_PREPAYMENTS_DESIGN.md](../04-domains/ADVANCES_AND_PREPAYMENTS_DESIGN.md), [ASSET_MANAGEMENT_DESIGN.md](../04-domains/ASSET_MANAGEMENT_DESIGN.md), [INVENTORY_AND_PROJECT_COSTING_DESIGN.md](../04-domains/INVENTORY_AND_PROJECT_COSTING_DESIGN.md), [PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md](../04-domains/PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md), [BUDGET_MANAGEMENT_DESIGN.md](../04-domains/BUDGET_MANAGEMENT_DESIGN.md), [FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md](../04-domains/FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md), [SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md](../04-domains/SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md).
 
@@ -94,11 +94,11 @@ Details: [ACCOUNTING_CORE_AUDIT.md](../03-accounting/ACCOUNTING_CORE_AUDIT.md), 
 12. ~~Final cross-specification audit & implementation blueprint~~ (done 2026-11-26; docs only — **not** production approval).
 13. ~~Treasury, document archive, infrastructure/BDR designs + design closure~~ (done 2026-11-28; **DESIGN COMPLETE** — not finance/legal/production approval).
 14. **Next (approvals & F00/P0)**: Use owner board [`../PROJECT_CONTROL.md`](../../PROJECT_CONTROL.md) (`نفذ F00`); CoA/tax and domain policy sign-offs; Python ≥3.12, DEV/UAT/PROD, paired backup drills; app installs; accountant access — see [FEATURE_INDEX.md](../FEATURE_INDEX.md), [IMPLEMENTATION_BLUEPRINT.md](../06-delivery/IMPLEMENTATION_BLUEPRINT.md), [DECISION_AND_BLOCKER_REGISTER.md](../02-decisions/DECISION_AND_BLOCKER_REGISTER.md).
-15. **Later (not started)**: implement `asas_analytic_accounting` from the preserved design when approved.
-16. Implement Community financial reports pack (`asas_account_reports`) when approved.
-17. Native stock/purchase/project pilot, then thin `asas_project_costing` if needed; advances, assets, budgets, payroll, dashboard (blueprint P5–P11).
+15. **Later (not started)**: implement `daftar_analytic_accounting` from the preserved design when approved.
+16. Implement Community financial reports pack (`daftar_account_reports`) when approved.
+17. Native stock/purchase/project pilot, then thin `daftar_project_costing` if needed; advances, assets, budgets, payroll, dashboard (blueprint P5–P11).
 18. HR processes tied to project delivery and timesheets.
 
-`asas_account_base` is **out of roadmap** (deprecated / do not restore).
+`daftar_account_base` is **out of roadmap** (deprecated / do not restore).
 
 Update this section when roadmap items move to `implemented` status with real modules.

@@ -1,0 +1,306 @@
+/* Persistent Daftar App Shell — scoped to shell mode / .o_daftar_app */
+
+/* Defaults on :root so owner theme (set via JS) can override without being reset by body rules */
+:root {
+    --daftar-ws-bg: #f8f7fa;
+    --daftar-ws-surface: #ffffff;
+    --daftar-ws-border: #e6e2ef;
+    --daftar-ws-text: #2e293d;
+    --daftar-ws-muted: #6b657a;
+    --daftar-ws-brand: #5A4F7F;
+    --daftar-ws-sidebar: #3d3658;
+    --daftar-ws-sidebar-text: #f3f0f8;
+    --daftar-ws-sidebar-muted: #c4bdd9;
+    --daftar-sidebar-active: #5A4F7F;
+    --daftar-brand-mark: #5A4F7F;
+    --daftar-navbar-bg: #5A4F7F;
+    --daftar-navbar-text: #ffffff;
+    --daftar-ws-sidebar-w: 260px;
+    --daftar-ws-radius: 10px;
+}
+
+body.o_daftar_shell_mode {
+    .o_main_navbar {
+        background: var(--daftar-navbar-bg) !important;
+        border-block-end: 1px solid rgba(255, 255, 255, 0.06);
+        min-height: 42px;
+        color: var(--daftar-navbar-text);
+
+        .o_menu_brand,
+        .o_menu_brand_icon {
+            color: var(--daftar-navbar-text) !important;
+            font-weight: 650;
+        }
+
+        .o_menu_sections {
+            display: none !important;
+        }
+
+        .o_nav_entry,
+        .o_menu_toggle,
+        .o_menu_systray,
+        .o_menu_systray button,
+        .o_menu_systray .oe_topbar_name,
+        .o_switch_company_menu,
+        .o_user_menu .dropdown-toggle {
+            color: var(--daftar-navbar-text) !important;
+        }
+    }
+
+    .o_action_manager {
+        background: var(--daftar-ws-bg);
+        flex: 1 1 auto;
+        min-height: 0;
+    }
+}
+
+.o_daftar_app {
+    direction: rtl;
+    display: flex;
+    flex-direction: column;
+    block-size: calc(100vh - 46px);
+    min-block-size: 420px;
+    background: var(--daftar-ws-bg, #f4f6f9);
+    color: var(--daftar-ws-text, #0f172a);
+    font-family: "Segoe UI", Tahoma, "Noto Sans Arabic", "Helvetica Neue", Arial, sans-serif;
+    overflow: hidden;
+}
+
+.o_daftar_body {
+    display: flex;
+    flex: 1 1 auto;
+    min-height: 0;
+    flex-direction: row;
+}
+
+.o_daftar_outlet {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--daftar-ws-bg, #f4f6f9);
+
+    > .o_action_manager {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow: auto;
+    }
+
+    .o_action {
+        min-height: 100%;
+    }
+}
+
+/* Sidebar (shared look with homepage era) */
+.o_daftar_sidebar {
+    flex: 0 0 var(--daftar-ws-sidebar-w, 260px);
+    width: var(--daftar-ws-sidebar-w, 260px);
+    background: var(--daftar-ws-sidebar, #0f172a);
+    color: var(--daftar-ws-sidebar-text, #e2e8f0);
+    display: flex;
+    flex-direction: column;
+    border-inline-end: 1px solid rgba(255, 255, 255, 0.06);
+    z-index: 2;
+}
+
+.o_daftar_app.o_daftar_sidebar_collapsed .o_daftar_sidebar {
+    display: none;
+}
+
+.o_daftar_sidebar_brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1.1rem 1rem 1rem;
+    border-block-end: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.o_daftar_brand_mark {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 0.55rem;
+    background: var(--daftar-brand-mark, var(--daftar-ws-brand, #1d4f91));
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: 1.05rem;
+    flex-shrink: 0;
+}
+
+.o_daftar_brand_name {
+    font-weight: 700;
+    font-size: 0.95rem;
+    line-height: 1.2;
+    color: #fff;
+}
+
+.o_daftar_brand_meta {
+    font-size: 0.72rem;
+    color: var(--daftar-ws-sidebar-muted, #94a3b8);
+    margin-block-start: 0.15rem;
+}
+
+.o_daftar_sidebar_nav {
+    flex: 1 1 auto;
+    overflow: auto;
+    padding: 0.75rem 0.65rem 1rem;
+}
+
+.o_daftar_nav_section + .o_daftar_nav_section {
+    margin-block-start: 1rem;
+}
+
+.o_daftar_nav_section_label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--daftar-ws-sidebar-muted, #94a3b8);
+    padding: 0.35rem 0.65rem 0.45rem;
+}
+
+.o_daftar_nav_item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    border: 0;
+    background: transparent;
+    color: var(--daftar-ws-sidebar-text, #e2e8f0);
+    text-align: start;
+    padding: 0.55rem 0.7rem;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+
+    i {
+        width: 1.1rem;
+        text-align: center;
+        opacity: 0.85;
+    }
+
+    &:hover {
+        background: rgba(255, 255, 255, 0.06);
+    }
+
+    &.is-active {
+        background: color-mix(in srgb, var(--daftar-sidebar-active, #1d4f91) 55%, transparent);
+        color: #fff;
+        font-weight: 650;
+    }
+}
+
+.o_daftar_sidebar_footer {
+    padding: 0.85rem 1rem 1rem;
+    border-block-start: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.o_daftar_user_chip {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-width: 0;
+}
+
+.o_daftar_user_avatar {
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    font-size: 0.75rem;
+}
+
+.o_daftar_user_name {
+    font-size: 0.8rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.o_daftar_nav_loading,
+.o_daftar_nav_error {
+    padding: 0.75rem;
+    font-size: 0.8rem;
+    color: var(--daftar-ws-sidebar-muted, #94a3b8);
+}
+
+/* ---- Nested native views inside outlet (Daftar visual language) ---- */
+.o_daftar_app .o_daftar_outlet {
+    .o_control_panel {
+        background: var(--daftar-ws-surface, #fff);
+        border-block-end: 1px solid var(--daftar-ws-border, #e6ebf2);
+        padding-block: 0.55rem;
+    }
+
+    .o_control_panel_main_buttons .btn-primary,
+    .o_control_panel .btn-primary {
+        background: var(--daftar-ws-brand, #1d4f91);
+        border-color: var(--daftar-ws-brand, #1d4f91);
+        font-weight: 650;
+    }
+
+    .o_list_renderer,
+    .o_list_table {
+        font-size: 0.875rem;
+    }
+
+    .o_list_renderer .o_data_row:hover {
+        background: #f8fafc;
+    }
+
+    .o_form_view {
+        background: var(--daftar-ws-bg, #f4f6f9);
+    }
+
+    .o_form_view .o_form_sheet_bg {
+        background: transparent;
+    }
+
+    .o_form_view .o_form_sheet {
+        background: var(--daftar-ws-surface, #fff);
+        border: 1px solid var(--daftar-ws-border, #e6ebf2);
+        border-radius: var(--daftar-ws-radius, 10px);
+        box-shadow: none;
+        max-width: 1100px;
+    }
+
+    .o_searchview {
+        border-radius: 0.5rem;
+    }
+
+    .breadcrumb {
+        --bs-breadcrumb-divider-color: #94a3b8;
+        font-size: 0.8rem;
+    }
+
+    .o_cp_action_menus .dropdown-toggle,
+    .o_control_panel .btn-secondary {
+        border-radius: 0.5rem;
+    }
+}
+
+@media (max-width: 1440px) {
+    body.o_daftar_shell_mode {
+        --daftar-ws-sidebar-w: 240px;
+    }
+}
+
+@media (max-width: 900px) {
+    .o_daftar_sidebar {
+        position: absolute;
+        inset-block: 0;
+        inset-inline-start: 0;
+        box-shadow: -8px 0 24px rgba(15, 23, 42, 0.18);
+    }
+
+    .o_daftar_app:not(.o_daftar_sidebar_collapsed) .o_daftar_outlet {
+        opacity: 0.55;
+        pointer-events: none;
+    }
+}

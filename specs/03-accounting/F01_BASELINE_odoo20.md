@@ -11,7 +11,7 @@
 
 | Check | Value | Notes |
 |-------|-------|-------|
-| Company | ASAS Ventures | id=1 |
+| Company | Daftar | id=1 |
 | Company currency | **USD** active | KI-010 still **PASS** (ADR-008) |
 | SYP currency | **active** | Present |
 | FX rates (`res_currency_rate`) USD/SYP | **0** rows | Block for multi-currency posting until SOP rate |

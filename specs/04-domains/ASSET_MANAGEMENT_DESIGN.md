@@ -1,9 +1,9 @@
-# Fixed Asset Management & Depreciation Design — ASAS Ventures
+# Fixed Asset Management & Depreciation Design — Daftar
 
 **Status**: `design` proposal — **NOT finance/legal-approved**  
 **Date**: 2026-11-26  
-**Scope**: Documentation only. No modules, no database changes, no restore of `asas_account_base`.  
-**Company**: ASAS Ventures (Syria)  
+**Scope**: Documentation only. No modules, no database changes, no restore of `daftar_account_base`.  
+**Company**: Daftar (Syria)  
 **Books currency**: USD (ADR-008); SYP for transactions  
 **Engine**: Odoo 20 Community `account` + `analytic` (+ `hr` for custodians)  
 **Related**: [CHART_OF_ACCOUNTS_DESIGN.md](../03-accounting/CHART_OF_ACCOUNTS_DESIGN.md), [BUSINESS_WORKFLOWS.md](../01-overview/BUSINESS_WORKFLOWS.md), [ANALYTIC_ACCOUNTING_DESIGN.md](../03-accounting/ANALYTIC_ACCOUNTING_DESIGN.md), [ACCOUNTING_ROADMAP.md](../03-accounting/ACCOUNTING_ROADMAP.md), [ACCOUNTING_FEATURE_MATRIX.md](../03-accounting/ACCOUNTING_FEATURE_MATRIX.md), [DECISIONS.md](../02-decisions/DECISIONS.md) (ADR-008/009/010/011/012/014)
@@ -16,7 +16,7 @@
 4. Departments and projects stay on **analytic** dimensions (ADR-009); do not encode them in GL asset codes.
 5. Distinguish **IAS 16 / IAS 36 management principles** from **Syrian statutory and tax depreciation** — do not invent legal rates, tax thresholds, or required useful lives.
 6. Capex vs opex must be explicit; below-threshold purchases stay on expense (**611000** Tools & Minor Equipment Expensed) per policy when approved.
-7. Never restore `asas_account_base` (ADR-010).
+7. Never restore `daftar_account_base` (ADR-010).
 
 ---
 
@@ -68,10 +68,10 @@
 |------------|------|
 | GL accounts for gross FA, accum. dep., depreciation expense | **Native** config (CoA design) |
 | Debit fixed-asset account on vendor bill / misc entry | **Native** |
-| Full asset register, categories, schedules, states | **Custom** `asas_asset_management` |
+| Full asset register, categories, schedules, states | **Custom** `daftar_asset_management` |
 | Automated periodic depreciation posting | **Custom** (cron + draft/post moves) |
 | Assignment, transfer, disposal wizards, NBV reports | **Custom** |
-| Aged BS/P&L presentation of FA | Later **`asas_account_reports`** (KI-003) |
+| Aged BS/P&L presentation of FA | Later **`daftar_account_reports`** (KI-003) |
 | Enterprise Assets app | **ENT — do not use** |
 
 **Conclusion:** Community supports **account classification and manual double-entry** for PPE. It does **not** provide fixed-asset management or depreciation automation. Feature matrix row #13 remains CUSTOM.
@@ -126,7 +126,7 @@ draft → to_approve → registered → in_use → fully_depreciated
 
 | Topic | Design |
 |-------|--------|
-| Eligibility | Tangible item controlled by ASAS, expected useful life > 1 year (or policy), cost ≥ capitalization threshold (**FA-CAP-1 — open; do not invent amount**) |
+| Eligibility | Tangible item controlled by Daftar, expected useful life > 1 year (or policy), cost ≥ capitalization threshold (**FA-CAP-1 — open; do not invent amount**) |
 | Capex vs opex | Capex → **151xxx**; opex / minor tools → **611000** (or other opex). Misclassification corrected by reverse + reclass before depreciation starts |
 | Initial measurement (IAS 16 concept) | Purchase price + directly attributable costs (delivery, installation, non-recoverable taxes if policy says capitalize) − discounts. Import duties/tax treatment = **FA-TAX-1 (open)** |
 | Related costs | Same asset or separate asset if component accounting approved (**FA-COMP-1**) |
@@ -155,7 +155,7 @@ draft → to_approve → registered → in_use → fully_depreciated
 
 | Operation | Design |
 |-----------|--------|
-| Assignment | Set/change `employee_id`; history in chatter or `asas.asset.event` log |
+| Assignment | Set/change `employee_id`; history in chatter or `daftar.asset.event` log |
 | Transfer | Change location and/or analytic department/project; optional non-accounting event; **no GL** unless transferring between legal entities (out of single-company scope) |
 | Maintenance | Optional log (date, cost, vendor, notes). Routine maintenance → expense (**614000** / **514000** by nature). Do not capitalize repairs that only restore original condition (IAS 16 concept) |
 | Improvements / additional capex | Increase gross cost (and optionally revise remaining life); post Dr **151xxx** / Cr AP or bank; regenerate future depreciation |
@@ -369,26 +369,26 @@ Detail also mirrored in [BUSINESS_WORKFLOWS.md](../01-overview/BUSINESS_WORKFLOW
 
 ## 7. Proposed data model (design — not implemented)
 
-### 7.1 New models (`asas_asset_management`)
+### 7.1 New models (`daftar_asset_management`)
 
 | Model | Kind | Purpose |
 |-------|------|---------|
-| `asas.asset.category` | New | Name, sequence code, default gross/accum/expense accounts, default life months, residual %, method, analytic defaults |
-| `asas.asset` | New | Register header — identity, cost, NBV computes, status, custody, links |
-| `asas.asset.depreciation.line` | New | Schedule lines; link to posted `account.move` |
-| `asas.asset.event` | New (optional) | Assignment, transfer, maintenance, impairment, disposal log |
-| `asas.asset.location` | New (optional) | Physical locations (Office HQ, Site X, Warehouse) — prefer over inventing stock locations |
-| `asas.asset.depreciate.wizard` | Transient | Period depreciation run (date to, journal, preview) |
-| `asas.asset.dispose.wizard` | Transient | Sale/write-off parameters → generate JE |
-| `asas.asset.transfer.wizard` | Transient | Location/employee/analytic change |
+| `daftar.asset.category` | New | Name, sequence code, default gross/accum/expense accounts, default life months, residual %, method, analytic defaults |
+| `daftar.asset` | New | Register header — identity, cost, NBV computes, status, custody, links |
+| `daftar.asset.depreciation.line` | New | Schedule lines; link to posted `account.move` |
+| `daftar.asset.event` | New (optional) | Assignment, transfer, maintenance, impairment, disposal log |
+| `daftar.asset.location` | New (optional) | Physical locations (Office HQ, Site X, Warehouse) — prefer over inventing stock locations |
+| `daftar.asset.depreciate.wizard` | Transient | Period depreciation run (date to, journal, preview) |
+| `daftar.asset.dispose.wizard` | Transient | Sale/write-off parameters → generate JE |
+| `daftar.asset.transfer.wizard` | Transient | Location/employee/analytic change |
 
-### 7.2 Key fields on `asas.asset` (design)
+### 7.2 Key fields on `daftar.asset` (design)
 
 | Field | Type | Notes |
 |-------|------|-------|
 | `name` | Char | Description |
 | `asset_number` | Char | Unique; from sequence; readonly after register |
-| `category_id` | Many2one `asas.asset.category` | Required |
+| `category_id` | Many2one `daftar.asset.category` | Required |
 | `serial_number` | Char | Optional |
 | `company_id` | Many2one | Required |
 | `currency_id` | Many2one | Transaction currency |
@@ -430,14 +430,14 @@ Detail also mirrored in [BUSINESS_WORKFLOWS.md](../01-overview/BUSINESS_WORKFLOW
 ### 7.4 Relationship sketch
 
 ```text
-asas.asset.category ──defaults──► account.account (gross / accum / expense)
-asas.asset ──category_id──► asas.asset.category
-asas.asset ──employee_id──► hr.employee
-asas.asset ──location_id──► asas.asset.location
-asas.asset ──► account.move (capitalization, dep, disposal)
-asas.asset.depreciation.line ──move_id──► account.move
-account.move (in_invoice) ──wizard──► asas.asset
-asas.asset ──analytic_distribution──► account.analytic.line (via dep expense move lines)
+daftar.asset.category ──defaults──► account.account (gross / accum / expense)
+daftar.asset ──category_id──► daftar.asset.category
+daftar.asset ──employee_id──► hr.employee
+daftar.asset ──location_id──► daftar.asset.location
+daftar.asset ──► account.move (capitalization, dep, disposal)
+daftar.asset.depreciation.line ──move_id──► account.move
+account.move (in_invoice) ──wizard──► daftar.asset
+daftar.asset ──analytic_distribution──► account.analytic.line (via dep expense move lines)
 ```
 
 ### 7.5 Computed amounts & constraints (design)
@@ -455,9 +455,9 @@ asas.asset ──analytic_distribution──► account.analytic.line (via dep e
 
 | Menu (under Accounting) | Action |
 |-------------------------|--------|
-| Accounting → Assets → Assets | `asas.asset` list/kanban/form |
-| Accounting → Assets → Asset Categories | `asas.asset.category` |
-| Accounting → Assets → Locations | `asas.asset.location` (if used) |
+| Accounting → Assets → Assets | `daftar.asset` list/kanban/form |
+| Accounting → Assets → Asset Categories | `daftar.asset.category` |
+| Accounting → Assets → Locations | `daftar.asset.location` (if used) |
 | Accounting → Assets → Depreciation Lines | Schedule list (filter draft/posted) |
 | Accounting → Assets → Run Depreciation | Wizard |
 | Accounting → Assets → Reporting | Register / NBV / assignments (see §9) |
@@ -474,7 +474,7 @@ asas.asset ──analytic_distribution──► account.analytic.line (via dep e
 
 | Report | Content | Path |
 |--------|---------|------|
-| Asset register | Number, category, cost, accum, NBV, status, location, custodian, dates | Custom (`asas_asset_management`) |
+| Asset register | Number, category, cost, accum, NBV, status, location, custodian, dates | Custom (`daftar_asset_management`) |
 | Depreciation schedule | Per asset / period; draft vs posted; batch id | Custom |
 | Acquisitions | Assets capitalized in period; linked bills | Custom + bill links |
 | Disposals | Disposals in period; proceeds; gain/loss | Custom |
@@ -482,7 +482,7 @@ asas.asset ──analytic_distribution──► account.analytic.line (via dep e
 | Assets by employee | Custodian assignments | Custom |
 | Assets by department / location | Via analytic / location master | Custom |
 | GL reconciliation | Sum of register NBV vs GL 151xxx−152xxx (and impairment) | Controller checklist + custom wizard later |
-| Legal BS fixed-asset note | Presentation | Later `asas_account_reports` |
+| Legal BS fixed-asset note | Presentation | Later `daftar_account_reports` |
 
 ---
 
@@ -490,9 +490,9 @@ asas.asset ──analytic_distribution──► account.analytic.line (via dep e
 
 | Group (proposed) | Rights |
 |------------------|--------|
-| `group_asas_asset_user` | Create/edit draft assets; run dep preview; see own custody assets |
-| `group_asas_asset_manager` | Approve register; post depreciation; transfer; categories |
-| `group_asas_asset_controller` | Approve disposal/impairment/write-off; unlock estimate changes; full reports |
+| `group_daftar_asset_user` | Create/edit draft assets; run dep preview; see own custody assets |
+| `group_daftar_asset_manager` | Approve register; post depreciation; transfer; categories |
+| `group_daftar_asset_controller` | Approve disposal/impairment/write-off; unlock estimate changes; full reports |
 
 Map to existing `group_account_user` / `group_account_manager` where practical; do not grant asset write-off without controller policy.
 
@@ -512,14 +512,14 @@ Map to existing `group_account_user` / `group_account_manager` where practical; 
 
 | Item | Value |
 |------|-------|
-| Technical name | `asas_asset_management` |
+| Technical name | `daftar_asset_management` |
 | Depends | `account`, `analytic`, `mail`; soft/optional `hr` for custodian |
-| Does **not** depend on | `asas_account_base`, Enterprise `account_asset`, `account_reports` |
+| Does **not** depend on | `daftar_account_base`, Enterprise `account_asset`, `account_reports` |
 | Related | CoA accounts must exist; analytic plans for dep distribution; later reports pack |
 
 ### 11.2 Scheduled action
 
-- Cron: “ASAS Post Draft Depreciation” or “Generate monthly depreciation lines” — frequency monthly; creates draft moves or posts per company setting (FA-AUTO-1).
+- Cron: “Daftar Post Draft Depreciation” or “Generate monthly depreciation lines” — frequency monthly; creates draft moves or posts per company setting (FA-AUTO-1).
 - Safeguards: skip locked periods; skip disposed; idempotent per asset/period; email/activity on failures.
 
 ### 11.3 Posting & reconciliation controls
@@ -555,13 +555,13 @@ Map to existing `group_account_user` / `group_account_manager` where practical; 
 |------------|------------------|---------|-----------------|
 | `asset_fixed` / `expense_depreciation` account types | **Yes** | No | `account` |
 | Manual JE / bill to FA accounts | **Yes** | No | `account` |
-| Asset register & numbering | **No** | **Yes** | `asas_asset_management` |
+| Asset register & numbering | **No** | **Yes** | `daftar_asset_management` |
 | Categories & default accounts | **No** | **Yes** | same |
 | Depreciation schedule & cron | **No** | **Yes** | same |
 | Assignment / transfer / disposal wizards | **No** | **Yes** | same |
 | Impairment / estimate change UX | **No** | **Yes** | same |
 | Analytic on dep expense | **Yes** (on moves) | Thin defaults on asset | `analytic` + custom |
-| Legal BS/P&L FA presentation | Partial engine only | **Yes** later | `asas_account_reports` |
+| Legal BS/P&L FA presentation | Partial engine only | **Yes** later | `daftar_account_reports` |
 | Enterprise Assets | ENT absent | Do not use | — |
 | Capex threshold enforcement | **No** | **Yes** (policy) | custom validation |
 | Tax depreciation dual book | **No** | Later optional | FA-TAXBOOK-1 |
@@ -600,7 +600,7 @@ Map to existing `group_account_user` / `group_account_manager` where practical; 
 | A3 | Custodian and location visible; transfer history available |
 | A4 | Disposal produces correct gain/loss vs NBV |
 | A5 | Below-threshold purchase can be forced to expense without asset |
-| A6 | Specs updated; no dependency on `asas_account_base` |
+| A6 | Specs updated; no dependency on `daftar_account_base` |
 
 ---
 
@@ -639,9 +639,9 @@ Map to existing `group_account_user` / `group_account_manager` where practical; 
 3. Accountant access path resolved (KI-005) so misc/dep journals are usable.  
 4. Analytic Departments plan available if FA-ANA-1 requires dept on dep (ADR-009).  
 5. Policy decisions: FA-CAP-1, FA-LIFE-1, FA-FREQ-1, FA-AUTO-1.  
-6. Scaffold `asas_asset_management` only after Phase 1 approvals — roadmap Phase 6.  
+6. Scaffold `daftar_asset_management` only after Phase 1 approvals — roadmap Phase 6.  
 7. Prefer implementing after analytic seed + CoA load; reports pack can follow.  
-8. **Never** restore `asas_account_base`.  
+8. **Never** restore `daftar_account_base`.  
 9. Do not install or vendor Enterprise Accounting Assets.
 
 ---
@@ -650,4 +650,4 @@ Map to existing `group_account_user` / `group_account_manager` where practical; 
 
 | Date | Change |
 |------|--------|
-| 2026-11-26 | Initial design: asset lifecycle, IAS-aware accounting examples, Community gap analysis (no `account_asset`), proposed `asas_asset_management` data model/UI/security/tests, NEW CoA codes 451000/619100/619200, open FA-* decisions. Documentation only; **not** finance/legal-approved. |
+| 2026-11-26 | Initial design: asset lifecycle, IAS-aware accounting examples, Community gap analysis (no `account_asset`), proposed `daftar_asset_management` data model/UI/security/tests, NEW CoA codes 451000/619100/619200, open FA-* decisions. Documentation only; **not** finance/legal-approved. |

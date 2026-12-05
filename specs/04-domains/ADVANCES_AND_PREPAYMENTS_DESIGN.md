@@ -1,9 +1,9 @@
-# Advances & Prepayments Design — ASAS Ventures
+# Advances & Prepayments Design — Daftar
 
 **Status**: `design` proposal — **NOT finance/legal-approved**  
 **Date**: 2026-11-26  
-**Scope**: Documentation only. No modules, no database changes, no restore of `asas_account_base`.  
-**Company**: ASAS Ventures (Syria)  
+**Scope**: Documentation only. No modules, no database changes, no restore of `daftar_account_base`.  
+**Company**: Daftar (Syria)  
 **Books currency**: USD (ADR-008); SYP for transactions  
 **Engine**: Odoo 20 Community `account` + `analytic` (+ `hr`, `hr_expense`, `sale`, `purchase` where native)  
 **Related**: [CHART_OF_ACCOUNTS_DESIGN.md](../03-accounting/CHART_OF_ACCOUNTS_DESIGN.md), [BUSINESS_WORKFLOWS.md](../01-overview/BUSINESS_WORKFLOWS.md), [ANALYTIC_ACCOUNTING_DESIGN.md](../03-accounting/ANALYTIC_ACCOUNTING_DESIGN.md), [ACCOUNTING_ROADMAP.md](../03-accounting/ACCOUNTING_ROADMAP.md), [DECISIONS.md](../02-decisions/DECISIONS.md) (ADR-008/009/010/011/012/013)
@@ -16,7 +16,7 @@
 4. Supplier advances are **assets** (prepayments), distinct from Trade Payables (211000).
 5. Working CoA numbering = **Preserve + Add** (ADR-012); codes below are the working proposal — **not finance-approved**.
 6. Departments/projects stay on **analytic** dimensions (ADR-009); do not encode them in GL.
-7. Prefer **native** Community for commercial prepayments; custom `asas_employee_advances` only for employee advance lifecycle gaps.
+7. Prefer **native** Community for commercial prepayments; custom `daftar_employee_advances` only for employee advance lifecycle gaps.
 8. No Enterprise payroll / Approvals app assumed.
 
 ---
@@ -25,8 +25,8 @@
 
 | ID | Category | Nature at issuance | Working GL | Primary workflow | Path |
 |----|----------|--------------------|------------|------------------|------|
-| ADV-A | Salary advances | Employee receivable | **111500** | WF-ACC-009-A | **Custom** `asas_employee_advances` (+ later payroll bridge) |
-| ADV-B | Employee expense advances | Employee receivable | **111500** | WF-ACC-009-B | **Custom** `asas_employee_advances` (settle vs `hr_expense`) |
+| ADV-A | Salary advances | Employee receivable | **111500** | WF-ACC-009-A | **Custom** `daftar_employee_advances` (+ later payroll bridge) |
+| ADV-B | Employee expense advances | Employee receivable | **111500** | WF-ACC-009-B | **Custom** `daftar_employee_advances` (settle vs `hr_expense`) |
 | ADV-C | Supplier advances | Prepaid asset | **112000** | WF-ACC-018 | **Native** config (+ SOP); thin custom only if UX insufficient |
 | ADV-D | Customer advances | Unearned liability | **212000** | WF-ACC-019 | **Native** `sale` down payment + company DP account |
 
@@ -100,7 +100,7 @@ Supporting payables (not advances):
 | 230000 Salaries Payable *(or payroll clearing)* | 300 | |
 | 111500 Employee Advances | | 300 |
 
-Exact payroll clearing shape depends on future `asas_payroll_accounting` / payroll product (open C-PAY-1 / ADV-PAY-1). Until then, use approved misc journal with dual control.
+Exact payroll clearing shape depends on future `daftar_payroll_accounting` / payroll product (open C-PAY-1 / ADV-PAY-1). Until then, use approved misc journal with dual control.
 
 **SYP issuance (e.g. SYP 1,000,000 → USD books at rate):** enter payment in SYP; company amount in USD on the move; outstanding balance tracked in company currency. Settlement in different currency may generate FX on **441000/641000** (WF-ACC-016).
 
@@ -209,7 +209,7 @@ Request + approval; payment proof; receipts/invoices; expense records; settlemen
 
 ### 5.2 Accounting treatment
 
-**Preferred ASAS pattern — prepaid asset (USD $2,000):**
+**Preferred Daftar pattern — prepaid asset (USD $2,000):**
 
 | Account | Dr | Cr | Analytic |
 |---------|----|----|----------|
@@ -224,9 +224,9 @@ Request + approval; payment proof; receipts/invoices; expense records; settlemen
 | 112000 Advances to Suppliers | | 2,000 | — |
 | 211000 Trade Payables | | 3,000 | — |
 
-**Alternate native Odoo pattern (payment to payable):** outbound `account.payment` to supplier payable creates an open debit on AP; later bill reconciles via Outstanding debits. **ASAS preference:** use **112000** so advances are not mixed with ordinary AP aging — configure payment `destination_account_id` / dedicated journal SOP accordingly.
+**Alternate native Odoo pattern (payment to payable):** outbound `account.payment` to supplier payable creates an open debit on AP; later bill reconciles via Outstanding debits. **Daftar preference:** use **112000** so advances are not mixed with ordinary AP aging — configure payment `destination_account_id` / dedicated journal SOP accordingly.
 
-**PO-linked down payments (Community):** create advance bill → `bill.to.po.wizard` “Add Down Payment” → later bills deduct `is_downpayment` lines. Compatible with ASAS if the advance bill lines hit **112000** (or clear to 112000), not income.
+**PO-linked down payments (Community):** create advance bill → `bill.to.po.wizard` “Add Down Payment” → later bills deduct `is_downpayment` lines. Compatible with Daftar if the advance bill lines hit **112000** (or clear to 112000), not income.
 
 **Refund of unused advance:**
 
@@ -257,7 +257,7 @@ Contract/PO clause; advance invoice or payment request; bank proof; GRN / servic
 ### 6.2 Accounting treatment
 
 **Configure:** `res.company.downpayment_account_id` = **212000** (`liability_current`).  
-Without this, Community may default down payments to **income** — unacceptable for ASAS working policy.
+Without this, Community may default down payments to **income** — unacceptable for Daftar working policy.
 
 **Down payment invoice $10,000 (USD):**
 
@@ -351,13 +351,13 @@ Community has **no** payslip engine. Any deduction from salary requires:
 
 ## 8. Proposed data model (design — not implemented)
 
-### 8.1 Custom — `asas_employee_advances` (ADV-A / ADV-B)
+### 8.1 Custom — `daftar_employee_advances` (ADV-A / ADV-B)
 
 | Model | Kind | Purpose |
 |-------|------|---------|
-| `asas.employee.advance` | New | Header: employee, type (`salary` / `expense`), currency, amount, state, dates, analytic optional, residual |
-| `asas.employee.advance.line` | New (optional) | Settlement lines: payment, expense link, payroll ref, repayment, FX |
-| `hr.expense` | Inherit (thin) | Optional link `asas_advance_id` for settlement |
+| `daftar.employee.advance` | New | Header: employee, type (`salary` / `expense`), currency, amount, state, dates, analytic optional, residual |
+| `daftar.employee.advance.line` | New (optional) | Settlement lines: payment, expense link, payroll ref, repayment, FX |
+| `hr.expense` | Inherit (thin) | Optional link `daftar_advance_id` for settlement |
 | `account.move` / `account.payment` | Link | Standard posting; do not fork payment engine |
 
 **Suggested states:** `draft` → `submitted` → `approved` → `paid` → `partially_settled` → `settled` / `cancelled` / `overdue`.
@@ -380,9 +380,9 @@ No custom commercial advance document is required for pilot if SOPs + CoA + DP a
 
 ```text
 hr.employee ──work_contact_id──► res.partner
-asas.employee.advance ──employee_id──► hr.employee
-asas.employee.advance ──► account.payment / account.move (111500)
-asas.employee.advance ──► hr.expense (settlement, expense type)
+daftar.employee.advance ──employee_id──► hr.employee
+daftar.employee.advance ──► account.payment / account.move (111500)
+daftar.employee.advance ──► hr.expense (settlement, expense type)
 sale.order ──down payment invoice──► account.move (212000)
 purchase / vendor payment ──► account.move lines (112000)
 ```
@@ -393,10 +393,10 @@ purchase / vendor payment ──► account.move lines (112000)
 
 | Capability | Native Community | Custom required? | Module / config |
 |------------|------------------|------------------|-----------------|
-| Salary advance request/approval/settlement | **No** | **Yes** | `asas_employee_advances` |
-| Expense cash advance issue & settle vs expenses | **No** (`hr_expense` is after-the-fact only) | **Yes** | `asas_employee_advances` (+ link `hr.expense`) |
-| Expense reimbursement (no prior advance) | **Yes** | No (optional thin policy) | `hr_expense` / optional `asas_expenses` |
-| Payslip deduction automation | **No** (no `hr_payroll` in Community) | Later | `asas_payroll_accounting` + product decision |
+| Salary advance request/approval/settlement | **No** | **Yes** | `daftar_employee_advances` |
+| Expense cash advance issue & settle vs expenses | **No** (`hr_expense` is after-the-fact only) | **Yes** | `daftar_employee_advances` (+ link `hr.expense`) |
+| Expense reimbursement (no prior advance) | **Yes** | No (optional thin policy) | `hr_expense` / optional `daftar_expenses` |
+| Payslip deduction automation | **No** (no `hr_payroll` in Community) | Later | `daftar_payroll_accounting` + product decision |
 | Supplier prepayment via payment + prepaid account | **Yes** (config/SOP) | Only if UX insufficient | `account` |
 | PO down payment bill link | **Yes** | No | `purchase` |
 | Customer down payment invoices | **Yes** | No | `sale` |
@@ -428,14 +428,14 @@ purchase / vendor payment ──► account.move lines (112000)
 
 | Report | Content | Path |
 |--------|---------|------|
-| Employee advances outstanding | By employee, type, currency, residual USD, due date, aging | Custom (`asas_employee_advances`) |
+| Employee advances outstanding | By employee, type, currency, residual USD, due date, aging | Custom (`daftar_employee_advances`) |
 | Overdue employee advances | Residual where `date_due` passed / no settlement activity | Custom |
 | Supplier advances (112000) | By vendor, residual, linked PO/bill | Native partner ledger / trial balance + SOP; later reports pack |
 | Customer advances (212000) | By customer, residual, linked SO | Native + SO DP links |
 | Month-end reconciliation | Subledger vs GL for 111500, 112000, 212000 | Controller checklist |
 | Settlement history | Issue → expenses/payroll/payments → close | Custom chatter + lines |
 
-Aged AR/AP legal packs remain separate (`asas_account_reports`, KI-003).
+Aged AR/AP legal packs remain separate (`daftar_account_reports`, KI-003).
 
 ---
 
@@ -464,7 +464,7 @@ Detail for WF-ACC-009 / 018 / 019 is also mirrored in [BUSINESS_WORKFLOWS.md](..
 | **ADV-TYPE-111500** | `asset_receivable` vs `asset_current` for 111500 | receivable / current | Keep receivable; confirm with accountant |
 | **ADV-SUP-1** | Supplier advances via 112000 vs AP debit only | Prepaid asset / AP outstanding | **112000** preferred |
 | **ADV-CUST-1** | Confirm `downpayment_account_id` = 212000 | Yes / other liability | **Yes** |
-| **ADV-PAY-1** | Payroll deduction automation timing | After payroll product / manual JE only | Manual JE until `asas_payroll_accounting` implemented ([PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md](PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md), ADR-016); then automate recovery |
+| **ADV-PAY-1** | Payroll deduction automation timing | After payroll product / manual JE only | Manual JE until `daftar_payroll_accounting` implemented ([PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md](PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md), ADR-016); then automate recovery |
 | **ADV-LEGAL-1** | Syrian payroll deduction limits & consent | Lawyer/HR review | **Mandatory before go-live** |
 | **ADV-TAX-1** | Taxable benefit / withholding on advances | Accountant review | Open — do not invent |
 | **ADV-INT-1** | Interest on employee advances | None / charge | **None** for pilot |
@@ -482,9 +482,9 @@ Detail for WF-ACC-009 / 018 / 019 is also mirrored in [BUSINESS_WORKFLOWS.md](..
 1. Finance approves CoA accounts 111500 / 112000 / 212000 naming & types.
 2. Configure company DP account, journals, FX rates (USD/SYP).
 3. Pilot ADV-C/D on native flows with SOP.
-4. Implement `asas_employee_advances` (Phase 5 roadmap) for ADV-A/B.
+4. Implement `daftar_employee_advances` (Phase 5 roadmap) for ADV-A/B.
 5. Bridge to payroll when product chosen.
-6. Never restore `asas_account_base`.
+6. Never restore `daftar_account_base`.
 
 ---
 

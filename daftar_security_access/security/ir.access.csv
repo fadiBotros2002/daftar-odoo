@@ -1,0 +1,9 @@
+id,name,model_id,group_id/id,operation,domain
+access_daftar_approval_matrix_controller,daftar.approval.matrix controller,daftar.approval.matrix,daftar_security_access.group_daftar_controller,crud,
+access_daftar_approval_matrix_accounting_admin,daftar.approval.matrix accounting admin,daftar.approval.matrix,daftar_security_access.group_daftar_accounting_admin,crud,
+access_daftar_approval_matrix_auditor,daftar.approval.matrix auditor,daftar.approval.matrix,daftar_security_access.group_daftar_auditor,r,
+access_daftar_approval_matrix_system,daftar.approval.matrix system,daftar.approval.matrix,base.group_system,crud,
+access_daftar_role_grant_wizard_controller,daftar.role.grant.wizard controller,daftar.role.grant.wizard,daftar_security_access.group_daftar_controller,cru,
+access_daftar_role_grant_wizard_system,daftar.role.grant.wizard system,daftar.role.grant.wizard,base.group_system,cru,
+access_daftar_lock_date_wizard_controller,daftar.lock.date.wizard controller,daftar.lock.date.wizard,daftar_security_access.group_daftar_controller,cru,
+access_daftar_lock_date_wizard_system,daftar.lock.date.wizard system,daftar.lock.date.wizard,base.group_system,cru,

@@ -1,6 +1,6 @@
 # 03 — Role-Based Navigation Map
 
-**Principle:** Same app (`محاسبة أساس`), different **visible tree** and **اليوم** layout per ASAS role pack.  
+**Principle:** Same app (`الدفتر`), different **visible tree** and **اليوم** layout per Daftar role pack.  
 **Mechanism (later implementation):** `groups=` on menuitems + optional `invisible` on dashboard blocks via computed role flags — **without** changing native imply graph (ADR-007 / F02).
 
 ---
@@ -9,20 +9,20 @@
 
 | Pack | XML ID | Primary native groups |
 |------|--------|------------------------|
-| موظف عملاء (AR) | `group_asas_ar_clerk` | `account.group_account_invoice` |
-| موظف موردين (AP) | `group_asas_ap_clerk` | `account.group_account_invoice` |
-| خزينة | `group_asas_treasury` | `account.group_account_basic` |
-| محاسب | `group_asas_accountant` | `account.group_account_user` |
-| مدير محاسبة | `group_asas_accounting_admin` | manager + user |
-| مدير مالي | `group_asas_controller` | manager + user |
-| مدقق داخلي | `group_asas_auditor` | `account.group_account_readonly` |
-| رواتب (extra) | `group_asas_payroll_user` / manager | payroll module groups |
+| موظف عملاء (AR) | `group_daftar_ar_clerk` | `account.group_account_invoice` |
+| موظف موردين (AP) | `group_daftar_ap_clerk` | `account.group_account_invoice` |
+| خزينة | `group_daftar_treasury` | `account.group_account_basic` |
+| محاسب | `group_daftar_accountant` | `account.group_account_user` |
+| مدير محاسبة | `group_daftar_accounting_admin` | manager + user |
+| مدير مالي | `group_daftar_controller` | manager + user |
+| مدقق داخلي | `group_daftar_auditor` | `account.group_account_readonly` |
+| رواتب (extra) | `group_daftar_payroll_user` / manager | payroll module groups |
 
 **Known limitation (document, don’t “fix” in UX alone):** AR and AP clerks currently share the same native `group_account_invoice`, so **menu ACL alone cannot separate AR vs AP** without either:
 - record rules / action domains, or  
-- dedicated ASAS UI groups that do **not** grant extra accounting power (category groups for menu visibility only).
+- dedicated Daftar UI groups that do **not** grant extra accounting power (category groups for menu visibility only).
 
-**Proposed (design):** introduce thin **menu-visibility groups** (e.g. `group_asas_ui_ar`, `group_asas_ui_ap`) implied by the role packs — **no** extra accounting rights. Owner must approve before implementation (SEC-adjacent; still under F02/F04 UI).
+**Proposed (design):** introduce thin **menu-visibility groups** (e.g. `group_daftar_ui_ar`, `group_daftar_ui_ap`) implied by the role packs — **no** extra accounting rights. Owner must approve before implementation (SEC-adjacent; still under F02/F04 UI).
 
 ---
 
@@ -154,7 +154,7 @@ All accountant menus + **الإدارة والصلاحيات**:
 
 ## 5. Implementation note (no code now)
 
-1. Tag every `menuitem` with ASAS UI groups.  
+1. Tag every `menuitem` with Daftar UI groups.  
 2. Rebuild dashboard form as role-conditional blocks (XML `groups=` on divs / buttons).  
 3. Do **not** weaken ACLs to “make menus simpler”.  
-4. Arabic-rename security menus; preferably reparent under محاسبة أساس → الإدارة.
+4. Arabic-rename security menus; preferably reparent under الدفتر → الإدارة.

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Interim SOP placeholders only — SEC-THRESH-1 remains OPEN.
+             Do not invent production USD amounts. threshold_set stays False. -->
+        <record id="matrix_vendor_bill_interim" model="daftar.approval.matrix">
+            <field name="name">Vendor bill — interim SOP (pilot)</field>
+            <field name="document_type">vendor_bill</field>
+            <field name="approver_group_id" ref="group_daftar_accountant"/>
+            <field name="require_dual" eval="False"/>
+            <field name="require_attachment" eval="False"/>
+            <field name="block_self_approve" eval="True"/>
+            <field name="threshold_set" eval="False"/>
+            <field name="notes">Pilot: chatter + native review_state (W-APPR-1). Finance must set USD bands before GO (SEC-THRESH-1).</field>
+        </record>
+
+        <record id="matrix_payment_interim" model="daftar.approval.matrix">
+            <field name="name">Payment — interim SOP (pilot)</field>
+            <field name="document_type">payment</field>
+            <field name="approver_group_id" ref="group_daftar_controller"/>
+            <field name="require_dual" eval="False"/>
+            <field name="require_attachment" eval="False"/>
+            <field name="block_self_approve" eval="True"/>
+            <field name="threshold_set" eval="False"/>
+            <field name="notes">Pilot SoD-PAY-1: prefer separate Treasury vs Accountant when staffing allows. Thresholds unset.</field>
+        </record>
+
+        <record id="matrix_fx_rate_interim" model="daftar.approval.matrix">
+            <field name="name">FX rate change — Controller / Accounting Admin</field>
+            <field name="document_type">fx_rate</field>
+            <field name="approver_group_id" ref="group_daftar_controller"/>
+            <field name="require_dual" eval="False"/>
+            <field name="require_attachment" eval="False"/>
+            <field name="block_self_approve" eval="True"/>
+            <field name="threshold_set" eval="False"/>
+            <field name="notes">Native rate write = group_account_manager. Prefer Controller note in chatter (SEC-FX-1 lean).</field>
+        </record>
+
+        <record id="matrix_asset_disposal_interim" model="daftar.approval.matrix">
+            <field name="name">Asset disposal — Controller + attachment</field>
+            <field name="document_type">asset_disposal</field>
+            <field name="approver_group_id" ref="group_daftar_controller"/>
+            <field name="require_dual" eval="False"/>
+            <field name="require_attachment" eval="True"/>
+            <field name="block_self_approve" eval="True"/>
+            <field name="threshold_set" eval="False"/>
+            <field name="notes">Policy lean: any disposal requires Controller + attachments when asset module ships.</field>
+        </record>
+    </data>
+</odoo>

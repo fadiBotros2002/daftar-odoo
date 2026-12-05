@@ -1,8 +1,8 @@
-# Bank Reconciliation & Treasury Management Design — ASAS Ventures
+# Bank Reconciliation & Treasury Management Design — Daftar
 
 **Status**: `design` proposal — **NOT finance/legal-approved**  
 **Date**: 2026-11-28  
-**Scope**: Documentation only — no modules, installs, DB/config changes, or restoration of `asas_account_base`  
+**Scope**: Documentation only — no modules, installs, DB/config changes, or restoration of `daftar_account_base`  
 **Related**: [CHART_OF_ACCOUNTS_DESIGN.md](../03-accounting/CHART_OF_ACCOUNTS_DESIGN.md), [BUSINESS_WORKFLOWS.md](../01-overview/BUSINESS_WORKFLOWS.md) WF-ACC-004/006/015/016, [FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md](FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md), [SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md](SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md), [OPENING_BALANCES_AND_DATA_MIGRATION_DESIGN.md](OPENING_BALANCES_AND_DATA_MIGRATION_DESIGN.md), [ADVANCES_AND_PREPAYMENTS_DESIGN.md](ADVANCES_AND_PREPAYMENTS_DESIGN.md), ADR-022  
 
 ---
@@ -14,8 +14,8 @@
 3. Respect the **live-verified** CoA inventory (§1). Do not invent Syrian banking legal restrictions or FX rates.  
 4. Never treat **101404 Outstanding Payments** (or **101402** Suspense / **101403** OR) as the operating bank. Operating USD bank liquidity is **101401**.  
 5. CoA, cash custody, and banking policies remain **unapproved**; this design does not approve them.  
-6. Never restore `asas_account_base` (ADR-010).  
-7. Thin custom (`asas_cash_bank`) only after P4 Community UX trial fails (KI-006 / TREAS-UX-1).
+6. Never restore `daftar_account_base` (ADR-010).  
+7. Thin custom (`daftar_cash_bank`) only after P4 Community UX trial fails (KI-006 / TREAS-UX-1).
 
 ---
 
@@ -25,7 +25,7 @@
 
 **Method**: PostgreSQL read-only against DB `odoo_20` (user `odoo20`, `SELECT` only). No writes, installs, or Odoo ORM posts.  
 **UTC timestamp**: `2026-11-28 08:08:07` (session) / queries completed same day.  
-**Company**: ASAS Ventures (`res_company.id = 1`).  
+**Company**: Daftar (`res_company.id = 1`).  
 **Counts**: `account.account` = **50**; `account_move` = **0**; `account_move_line` = **0**; bank statements = **0**.
 
 | id | code | name (en_US) | account_type | reconcile | create_date | write_date |
@@ -150,7 +150,7 @@ Do **not** infer role from code order alone; always confirm journal `default_acc
 | Dashboard still passes `default_is_internal_transfer` | Residual context — **runtime UX UNVERIFIED** (TREAS-XFER-1) |
 | Company `transfer_account_id` + reco model “Internal Transfers” | Supported clearing pattern |
 
-**Working ASAS pattern (native):** two-legged liquidity movement via **101701** (outbound leg + inbound leg), then reconcile 101701; or misc JE when policy prefers. Confirm pairing UX in P4 pilot before building custom transfer wizards.
+**Working Daftar pattern (native):** two-legged liquidity movement via **101701** (outbound leg + inbound leg), then reconcile 101701; or misc JE when policy prefers. Confirm pairing UX in P4 pilot before building custom transfer wizards.
 
 ### 2.4 Source vs runtime
 
@@ -266,7 +266,7 @@ Bill (AP 211000) or employee payable / advance
 
 ## 4. Accounting treatment (balanced USD examples)
 
-Amounts are **illustrative** for double-entry shape only. Rates are placeholders — **not** ASAS official rates. Company currency = **USD**.
+Amounts are **illustrative** for double-entry shape only. Rates are placeholders — **not** Daftar official rates. Company currency = **USD**.
 
 ### Example 1 — Customer invoice receipt and bank settlement
 
@@ -427,7 +427,7 @@ Aligns with [SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md](SECURITY_PERMISSIONS_AND_
 
 | Control | Working design | Native / custom |
 |---------|----------------|-----------------|
-| Cashier vs payment approver | R6 prepares/registers; above threshold needs second actor (Controller/Accountant) | SOP + optional states (`asas_security_access`) |
+| Cashier vs payment approver | R6 prepares/registers; above threshold needs second actor (Controller/Accountant) | SOP + optional states (`daftar_security_access`) |
 | Create ≠ approve ≠ reconcile | Payment prepare (invoice/treasury) ≠ approve ≠ statement match owner where staffing allows | Partial native ACL; SoD-PAY-1 / SoD-BANK-1 |
 | Bank account change | `group_validate_bank_account`; chatter on `res.partner.bank` | Native + SOP |
 | Cash counting | Custodian counts with witness; Controller reviews difference JE | SOP (TREAS-COUNT-1) |
@@ -450,13 +450,13 @@ Aligns with [SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md](SECURITY_PERMISSIONS_AND_
 | Statement models + manual recon API | **Native** |
 | Enterprise recon widget / bank sync / QIF | **Do not depend** |
 | Cashbox limits, custody register, count worksheet | **SOP first**; thin custom if P4 proves gap |
-| Treasury approval thresholds | Prefer `asas_security_access` matrix (ADR-019), not a second payment engine |
+| Treasury approval thresholds | Prefer `daftar_security_access` matrix (ADR-019), not a second payment engine |
 | CSV statement import | **Conditional** custom parser only if volume justifies (TREAS-IMP-1); still posts native statement lines |
-| Reconciliation usability | Trial Community forms in P4 → decide `asas_cash_bank` (KI-006 / TREAS-UX-1) |
+| Reconciliation usability | Trial Community forms in P4 → decide `daftar_cash_bank` (KI-006 / TREAS-UX-1) |
 | Multi-currency transfer UX | Native two-leg + 101701; wizard only if TREAS-XFER-1 fails |
-| Treasury reports pack | Prefer `asas_account_reports` extracts (§8); native Cashflow Analysis for trends |
+| Treasury reports pack | Prefer `daftar_account_reports` extracts (§8); native Cashflow Analysis for trends |
 
-**Module posture:** keep `asas_cash_bank` **conditional / deferred**. Never restore `asas_account_base`.
+**Module posture:** keep `daftar_cash_bank` **conditional / deferred**. Never restore `daftar_account_base`.
 
 ---
 
@@ -474,7 +474,7 @@ Every report must reconcile to **posted** AML / TB.
 | Bank fee & FX | **620000**, **441000**, **641000** | P&L |
 | Treasury liquidity summary | Sum cash/bank GL by currency + in-transit | BS + 101701 |
 
-Native assist: Cashflow Analysis (statement lines); Partner Ledger / AML filters for OR/OP. Formal packs → `asas_account_reports` (ADR-018).
+Native assist: Cashflow Analysis (statement lines); Partner Ledger / AML filters for OR/OP. Formal packs → `daftar_account_reports` (ADR-018).
 
 ---
 
@@ -542,7 +542,7 @@ Native assist: Cashflow Analysis (statement lines); Partner Ledger / AML filters
 
 | ID | Topic | Options | Working recommendation | Blocks |
 |----|-------|---------|------------------------|--------|
-| TREAS-UX-1 | Community recon UX sufficient? | Defer custom / build `asas_cash_bank` | **Trial in P4** then decide | P4 exit |
+| TREAS-UX-1 | Community recon UX sufficient? | Defer custom / build `daftar_cash_bank` | **Trial in P4** then decide | P4 exit |
 | TREAS-IMP-1 | Statement file import | Manual only / CSV helper / OCA | Manual first | Volume scale |
 | TREAS-XFER-1 | Internal transfer UX completeness | Two-leg SOP / custom wizard | Confirm runtime; SOP first | P4 |
 | TREAS-SUSP-1 | Shared vs per-journal suspense | Shared 101402 / per bank | Shared pilot; split if confusion | P1 |
@@ -569,8 +569,8 @@ Native assist: Cashflow Analysis (statement lines); Partner Ledger / AML filters
 2. Set company transfer + FX + cash difference accounts (§5).  
 3. Grant Treasury `group_account_invoice` + `group_account_basic`; Accountant also `group_account_user` as needed (KI-005).  
 4. Pilot T-TREAS-* in P4; record TREAS-UX-1.  
-5. Reports: extend `asas_account_reports` treasury pack in P10.  
-6. Only then consider `asas_cash_bank` or CSV import.
+5. Reports: extend `daftar_account_reports` treasury pack in P10.  
+6. Only then consider `daftar_cash_bank` or CSV import.
 
 ---
 

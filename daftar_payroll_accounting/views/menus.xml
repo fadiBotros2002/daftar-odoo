@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Ensure payroll users can see the parent HR section -->
+    <record id="daftar_accounting_ui.menu_daftar_hr_ops_root" model="ir.ui.menu">
+        <field name="group_ids" eval="[(4, ref('group_daftar_payroll_user'))]"/>
+    </record>
+
+    <menuitem id="menu_daftar_payroll_root"
+              name="الرواتب المبسطة"
+              parent="daftar_accounting_ui.menu_daftar_hr_ops_root"
+              sequence="20"
+              groups="daftar_payroll_accounting.group_daftar_payroll_user"/>
+
+    <menuitem id="menu_daftar_payroll_run"
+              name="مسيرات الرواتب"
+              parent="menu_daftar_payroll_root"
+              action="action_daftar_payroll_run"
+              sequence="10"
+              groups="daftar_payroll_accounting.group_daftar_payroll_user"/>
+
+    <menuitem id="menu_daftar_simple_employees"
+              name="الموظفون"
+              parent="menu_daftar_payroll_root"
+              action="action_daftar_simple_employees"
+              sequence="20"
+              groups="daftar_payroll_accounting.group_daftar_payroll_user"/>
+</odoo>

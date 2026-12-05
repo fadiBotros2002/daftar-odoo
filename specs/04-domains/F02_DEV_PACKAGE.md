@@ -14,16 +14,16 @@
 
 | Area | Evidence |
 |------|----------|
-| SEC-MOD-1 | Adopted working lean: **build thin** `asas_security_access` |
+| SEC-MOD-1 | Adopted working lean: **build thin** `daftar_security_access` |
 | Module | **installed** `20.0.1.1.0` on `odoo_20` |
 | Role packs (7) | AP Clerk, AR Clerk, Treasury, Accountant, Accounting Admin, Finance Controller, Internal Auditor |
 | KI-005 / ADR-007 | Accountant → `group_account_user`; Accounting Admin → manager **+** user; native manager imply **unchanged** |
 | No Settings leak | No pack implies `base.group_system` (unit-tested) |
-| Grant wizard | Accounting → Configuration → ASAS Security → Grant Role Pack |
+| Grant wizard | Accounting → Configuration → Daftar Security → Grant Role Pack |
 | Lock wizard | Period Lock Dates (W-LOCK-1 Controller; hard lock needs confirm) |
 | Approval matrix | Model + 4 interim SOP rows; `threshold_set=False` (SEC-THRESH-1 open) |
-| Pilot SoD SOP | `asas_security_access/F02_SOD_PILOT_SOP.md` |
-| Unit tests | **13/13 PASS** (`--test-tags=asas_security`) |
+| Pilot SoD SOP | `daftar_security_access/F02_SOD_PILOT_SOP.md` |
+| Unit tests | **13/13 PASS** (`--test-tags=daftar_security`) |
 
 ---
 

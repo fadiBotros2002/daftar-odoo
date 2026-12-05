@@ -8,15 +8,15 @@ Use for owner UAT after implementation phases. Passing UX UAT ≠ finance/legal/
 
 | ID | Criterion | Pass |
 |----|-----------|------|
-| AC-NAV-01 | Staff primary workspace is **محاسبة أساس** only | ☐ |
-| AC-NAV-02 | Standalone **تقارير أساس** app icon no longer duplicates the four reports | ☐ |
+| AC-NAV-01 | Staff primary workspace is **الدفتر** only | ☐ |
+| AC-NAV-02 | Standalone **تقارير الدفتر** app icon no longer duplicates the four reports | ☐ |
 | AC-NAV-03 | Native Accounting hidden from clerk roles (per approved D-IA-3) | ☐ |
 | AC-NAV-04 | Section names match glossary (عمليات العملاء / الموردين / الصندوق والبنك / …) | ☐ |
 | AC-NAV-05 | AR clerk cannot see AP section menus | ☐ |
 | AC-NAV-06 | AP clerk cannot see AR section menus | ☐ |
 | AC-NAV-07 | Reports hidden from AR/AP clerks | ☐ |
 | AC-NAV-08 | المحاسبة المتقدمة hidden from clerks | ☐ |
-| AC-NAV-09 | الإدارة والصلاحيات Arabic + under ASAS (controller+) | ☐ |
+| AC-NAV-09 | الإدارة والصلاحيات Arabic + under Daftar (controller+) | ☐ |
 | AC-NAV-10 | Treasury menus ≤ 3 top task entries | ☐ |
 
 ---
@@ -29,7 +29,7 @@ Use for owner UAT after implementation phases. Passing UX UAT ≠ finance/legal/
 | AC-HOME-02 | Shows role-relevant queues only | ☐ |
 | AC-HOME-03 | Primary CTA present for clerk create actions | ☐ |
 | AC-HOME-04 | Queue widgets show **counts only** — no revenue/cash/payroll totals | ☐ |
-| AC-HOME-05 | Each queue opens the correct filtered ASAS action | ☐ |
+| AC-HOME-05 | Each queue opens the correct filtered Daftar action | ☐ |
 | AC-HOME-06 | Auditor home has no posting CTAs | ☐ |
 
 ---
@@ -72,7 +72,7 @@ Use for owner UAT after implementation phases. Passing UX UAT ≠ finance/legal/
 | AC-ST-02 | Draft and posted banners are mutually exclusive and accurate | ☐ |
 | AC-ST-03 | Validation messages understandable without developer jargon | ☐ |
 | AC-ST-04 | Keyboard: can reach primary header actions | ☐ |
-| AC-ST-05 | Focus visible on ASAS primary buttons | ☐ |
+| AC-ST-05 | Focus visible on Daftar primary buttons | ☐ |
 
 ---
 
@@ -83,7 +83,7 @@ Use for owner UAT after implementation phases. Passing UX UAT ≠ finance/legal/
 | AC-SEC-01 | Role packs still compose native groups (no imply-graph hack) | ☐ |
 | AC-SEC-02 | Clerk still cannot edit journals/taxes/CoA | ☐ |
 | AC-SEC-03 | No Enterprise dependency added | ☐ |
-| AC-SEC-04 | `asas_account_base` not restored | ☐ |
+| AC-SEC-04 | `daftar_account_base` not restored | ☐ |
 | AC-SEC-05 | Automated accounting/UI tests still PASS on `odoo_20` | ☐ |
 | AC-SEC-06 | DEV tax/legal watermark retained where applicable | ☐ |
 
@@ -117,7 +117,7 @@ Use for owner UAT after implementation phases. Passing UX UAT ≠ finance/legal/
 
 ### G5 — Controller (5 min)
 
-1. Open Arabic lock dates + role grant under ASAS الإدارة.
+1. Open Arabic lock dates + role grant under Daftar الإدارة.
 
 ---
 

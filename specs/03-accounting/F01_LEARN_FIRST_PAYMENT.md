@@ -2,7 +2,7 @@
 
 **Feature:** F01  
 **Date:** 2026-11-29  
-**DB:** `odoo_asas_learn` فقط  
+**DB:** `odoo_daftar_learn` فقط  
 **`odoo_20`:** لم تُلمس (0 قيود / 0 دفعات على الحي)  
 **Raw:** `custom_addons/backups/f01_learn_payment/20261129/`
 

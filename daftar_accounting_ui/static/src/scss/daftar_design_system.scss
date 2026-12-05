@@ -1,0 +1,300 @@
+/* Daftar Design System — shared backend chrome (F04 UX)
+ * Logical properties for RTL/LTR. No module-specific forks.
+ */
+
+:root {
+    --daftar-bg: #f5f7fa;
+    --daftar-surface: #ffffff;
+    --daftar-border: #e2e8f0;
+    --daftar-border-strong: #cbd5e1;
+    --daftar-text: #0f172a;
+    --daftar-text-muted: #64748b;
+    --daftar-brand: #1d4f91;
+    --daftar-brand-hover: #163a6b;
+    --daftar-brand-soft: #e8eef7;
+    --daftar-accent: #0f766e;
+    --daftar-warning: #b45309;
+    --daftar-danger: #b91c1c;
+    --daftar-info: #1e40af;
+    --daftar-radius-sm: 0.375rem;
+    --daftar-radius-md: 0.625rem;
+    --daftar-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+}
+
+/* ----- App shell polish (works inside Odoo backend) ----- */
+.o_daftar_app,
+.o_daftar_shell,
+.o_daftar_simple_invoice,
+.o_daftar_dashboard,
+.o_daftar_invoice_list,
+.o_daftar_invoice_kanban {
+    color: var(--daftar-text);
+    text-align: start;
+}
+
+.o_daftar_page_wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.o_daftar_page_title_wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.o_daftar_page_title {
+    margin: 0;
+    font-size: clamp(1.25rem, 2vw, 1.5rem);
+    font-weight: 700;
+    color: var(--daftar-text);
+    letter-spacing: -0.01em;
+}
+
+.o_daftar_page_subtitle {
+    margin: 0;
+    color: var(--daftar-text-muted);
+    font-size: 0.9rem;
+    line-height: 1.45;
+    max-inline-size: 42rem;
+}
+
+/* Queue / home cards — calm, clickable, not decorative stacks */
+.o_daftar_queue_grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr));
+    gap: 0.75rem;
+}
+
+.o_daftar_queue_card {
+    background: var(--daftar-surface);
+    border: 1px solid var(--daftar-border);
+    border-radius: var(--daftar-radius-md);
+    box-shadow: var(--daftar-shadow);
+    padding: 0.85rem 1rem;
+    min-block-size: 5.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: border-color 0.12s ease, box-shadow 0.12s ease;
+
+    &:hover {
+        border-color: var(--daftar-brand);
+        box-shadow: 0 2px 8px rgba(29, 79, 145, 0.12);
+    }
+
+    .o_daftar_queue_label {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--daftar-text-muted);
+    }
+
+    .o_daftar_queue_value {
+        font-size: 1.75rem;
+        font-weight: 700;
+        color: var(--daftar-text);
+        font-variant-numeric: tabular-nums;
+        line-height: 1.1;
+    }
+}
+
+.o_daftar_cta_row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.o_daftar_section {
+    background: var(--daftar-surface);
+    border: 1px solid var(--daftar-border);
+    border-radius: var(--daftar-radius-md);
+    padding: 1rem 1.1rem;
+}
+
+.o_daftar_section_title {
+    margin: 0 0 0.75rem;
+    font-size: var(--daftar-font-title, 1.125rem);
+    font-weight: 700;
+    color: var(--daftar-brand);
+}
+
+.o_daftar_banner {
+    border-radius: var(--daftar-radius-sm);
+    padding: 0.65rem 0.85rem;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    border: 1px solid transparent;
+}
+
+.o_daftar_banner_info {
+    background: var(--daftar-brand-soft);
+    border-color: #bfdbfe;
+    color: var(--daftar-info);
+}
+
+.o_daftar_banner_success {
+    background: #ecfdf5;
+    border-color: #a7f3d0;
+    color: #065f46;
+}
+
+.o_daftar_banner_warning {
+    background: #fffbeb;
+    border-color: #fde68a;
+    color: var(--daftar-warning);
+}
+
+/* Primary actions */
+.o_daftar_btn_primary,
+.o_daftar_save_draft_btn,
+.o_daftar_post_invoice_btn {
+    font-weight: 650 !important;
+    min-block-size: 2.4rem;
+    border-radius: var(--daftar-radius-sm) !important;
+    padding-inline: 1rem !important;
+}
+
+.btn-primary.o_daftar_post_invoice_btn,
+.btn-primary.o_daftar_save_draft_btn {
+    background-color: var(--daftar-brand) !important;
+    border-color: var(--daftar-brand) !important;
+
+    &:hover {
+        background-color: var(--daftar-brand-hover) !important;
+        border-color: var(--daftar-brand-hover) !important;
+    }
+}
+
+/* Lists */
+.o_daftar_invoice_list {
+    .o_list_table thead th {
+        background: var(--daftar-brand-soft);
+        color: var(--daftar-brand);
+        font-weight: 700;
+        font-size: 0.8rem;
+    }
+
+    .o_list_renderer .o_list_table {
+        --o-list-row-height: 2.4rem;
+    }
+
+    .o_data_cell {
+        font-variant-numeric: tabular-nums;
+    }
+}
+
+/* Forms: single surface, less card clutter */
+.o_daftar_simple_invoice,
+.o_daftar_dashboard {
+    .o_form_sheet {
+        max-width: none;
+        width: 100%;
+        margin-inline: 0;
+        background: var(--daftar-surface);
+        border: 1px solid var(--daftar-border);
+        border-radius: var(--daftar-radius-md);
+        box-shadow: var(--daftar-shadow);
+        padding-block: 1.1rem 1.35rem;
+        padding-inline: 1.15rem;
+    }
+
+    .o_daftar_cards_grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.85rem;
+    }
+
+    .o_daftar_card {
+        background: transparent;
+        border: 1px solid var(--daftar-border);
+        border-radius: var(--daftar-radius-md);
+        box-shadow: none;
+        padding: 0.85rem 1rem;
+    }
+
+    .o_daftar_card_title {
+        margin: 0 0 0.65rem;
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: var(--daftar-brand);
+    }
+
+    .o_daftar_input_emphasis {
+        .o_wrap_label,
+        .o_form_label {
+            font-weight: 600;
+            color: var(--daftar-text);
+            font-size: 0.8rem;
+        }
+
+        .o_input,
+        .o_field_widget input.o_input,
+        .o_field_many2one .o_input {
+            min-block-size: 2.3rem;
+            border-color: var(--daftar-border-strong);
+            border-radius: var(--daftar-radius-sm);
+        }
+    }
+
+    .o_daftar_totals {
+        .o_daftar_grand_total .o_field_widget,
+        .o_daftar_grand_total {
+            font-size: 1.15rem;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            color: var(--daftar-text);
+        }
+    }
+}
+
+.o_daftar_home_stat_buttons {
+    .oe_stat_button {
+        border-radius: var(--daftar-radius-sm) !important;
+        min-inline-size: 8.5rem;
+    }
+}
+
+.o_daftar_shortcut_link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.45rem 0.75rem;
+    border: 1px solid var(--daftar-border);
+    border-radius: var(--daftar-radius-sm);
+    background: var(--daftar-surface);
+    color: var(--daftar-brand);
+    font-weight: 600;
+    font-size: 0.875rem;
+    text-decoration: none;
+}
+
+@media (max-width: 1200px) {
+    .o_daftar_simple_invoice .o_daftar_cards_grid,
+    .o_daftar_dashboard .o_daftar_cards_grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .o_daftar_simple_invoice .o_form_sheet,
+    .o_daftar_dashboard .o_form_sheet {
+        padding-inline: 0.7rem;
+    }
+
+    .o_daftar_save_draft_btn,
+    .o_daftar_post_invoice_btn {
+        min-inline-size: 100%;
+    }
+
+    .o_daftar_queue_grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .o_daftar_queue_grid {
+        grid-template-columns: 1fr;
+    }
+}

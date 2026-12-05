@@ -1,8 +1,8 @@
-# F04 — Apps category upgrade: ASAS Custom Modules
+# F04 — Apps category upgrade: Daftar
 
 **Date:** 2026-11-29  
 **DB:** `odoo_20` only  
-**Command:** `odoo-bin -c odoo20.conf -d odoo_20 -u asas_accounting_ui --stop-after-init`  
+**Command:** `odoo-bin -c odoo20.conf -d odoo_20 -u daftar_accounting_ui --stop-after-init`  
 **Agent-created invoices:** none  
 **Accounting data mutated:** no
 
@@ -12,8 +12,8 @@
 
 | بند | قيمة |
 |-----|------|
-| `category` | **ASAS Custom Modules** |
-| `application` | **True** (قائمة ASAS Accounting) |
+| `category` | **Daftar** |
+| `application` | **True** (قائمة Daftar Accounting) |
 | `version` | **20.0.1.3.0** |
 
 ---
@@ -36,9 +36,9 @@
 |-----|--------|
 | exit code | **0** |
 | ERROR / Traceback (Odoo) | **لا** (تحذير `markdown2` غير حرج فقط) |
-| module loaded | `asas_accounting_ui` views reloaded |
+| module loaded | `daftar_accounting_ui` views reloaded |
 
-Logs: `upgrade_asas_accounting_ui.log`, `post_upgrade_verify.txt` تحت مجلد النسخة.
+Logs: `upgrade_daftar_accounting_ui.log`, `post_upgrade_verify.txt` تحت مجلد النسخة.
 
 ---
 
@@ -46,9 +46,9 @@ Logs: `upgrade_asas_accounting_ui.log`, `post_upgrade_verify.txt` تحت مجل�
 
 | بند | نتيجة |
 |-----|--------|
-| `ir.module.category` name | **ASAS Custom Modules** (id=**87**) |
-| `asas_accounting_ui.category_id` | **87** |
-| modules in category | **1** (`asas_accounting_ui`) |
+| `ir.module.category` name | **Daftar** (id=**87**) |
+| `daftar_accounting_ui.category_id` | **87** |
+| modules in category | **1** (`daftar_accounting_ui`) |
 | `application` | **true** |
 | `latest_version` | **20.0.1.3.0** |
 | UI-3 `special=save` in view | **yes** |
@@ -69,7 +69,7 @@ Logs: `upgrade_asas_accounting_ui.log`, `post_upgrade_verify.txt` تحت مجل�
 
 1. شغّل Odoo على `http://localhost:8069`.
 2. Apps → أزل فلتر **Apps** إن لزم أو افتح قائمة التطبيقات.
-3. في لوحة التصنيفات الجانبية اختر **ASAS Custom Modules**.
-4. يظهر **ASAS Accounting UI**.
+3. في لوحة التصنيفات الجانبية اختر **Daftar**.
+4. يظهر **Daftar Accounting UI**.
 
 حالة الاختبار التقني: **PASS** — تجربة المالك البصرية في Apps: بانتظار تأكيد المالك.

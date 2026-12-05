@@ -7,7 +7,7 @@ Low-fidelity structural wireframes. Arabic-first layout (read right→left). Not
 ## 1. Screen: اليوم (Home) — AR Clerk variant
 
 ```text
-┌─ محاسبة أساس / اليوم ──────────────────────────────────────┐
+┌─ الدفتر / اليوم ──────────────────────────────────────┐
 │                                                            │
 │  مرحباً — مهام العملاء                    [ + فاتورة جديدة ]│
 │  أنهِ المسودات ثم سجّل المقبوضات.                           │
@@ -140,7 +140,7 @@ No GL account picker for clerks (account comes from expense type — existing mo
 └────────────────────────────────────────────────────────────┘
 ```
 
-Match wizard: keep existing ASAS wizard; restyle copy only (“اختر الفاتورة أو الدفعة المطابقة”).
+Match wizard: keep existing Daftar wizard; restyle copy only (“اختر الفاتورة أو الدفعة المطابقة”).
 
 ---
 

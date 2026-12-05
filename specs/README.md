@@ -1,6 +1,6 @@
 # Custom ERP Specs — Source of Truth
 
-This directory is the **official project knowledge base** for the Odoo 20 Community custom ERP for **ASAS Ventures** (Syria).
+This directory is the **official project knowledge base** for the Odoo 20 Community custom ERP for **Daftar** (Syria).
 
 It documents business scenarios, architecture, modules, data models, workflows, decisions, and change history for architecture/engineering, construction/contracting, IT/software, and shared back-office functions (accounting, purchasing, inventory, HR, project management).
 
@@ -24,7 +24,7 @@ specs/
 ├── 04-domains/           # advances, assets, inventory, payroll, budgets, reports, security, treasury, docs, migration
 ├── 05-infrastructure/    # environments, backup/DR
 ├── 06-delivery/          # blueprint, E2E tests, audit, design closure
-└── modules/              # asas_* module stubs
+└── modules/              # daftar_* module stubs
 ```
 
 ## Document Index
@@ -49,7 +49,7 @@ specs/
 | [ACCOUNTING_ROADMAP.md](03-accounting/ACCOUNTING_ROADMAP.md) | Custom accounting module plan and order |
 | [ux-redesign/README.md](03-accounting/ux-redesign/README.md) | F04 UX Redesign Phase 1 (design only; owner review) |
 | [ANALYTIC_ACCOUNTING_DESIGN.md](03-accounting/ANALYTIC_ACCOUNTING_DESIGN.md) | Departments & project analytic design (flexible plans) |
-| [CHART_OF_ACCOUNTS_DESIGN.md](03-accounting/CHART_OF_ACCOUNTS_DESIGN.md) | Proposed ASAS management CoA (not finance-approved) |
+| [CHART_OF_ACCOUNTS_DESIGN.md](03-accounting/CHART_OF_ACCOUNTS_DESIGN.md) | Proposed Daftar management CoA (not finance-approved) |
 | [ADVANCES_AND_PREPAYMENTS_DESIGN.md](04-domains/ADVANCES_AND_PREPAYMENTS_DESIGN.md) | Employee advances + commercial prepayments (not finance/legal-approved) |
 | [ASSET_MANAGEMENT_DESIGN.md](04-domains/ASSET_MANAGEMENT_DESIGN.md) | Fixed assets register & depreciation (not finance/legal-approved) |
 | [INVENTORY_AND_PROJECT_COSTING_DESIGN.md](04-domains/INVENTORY_AND_PROJECT_COSTING_DESIGN.md) | Inventory valuation & project cost accounting (not finance/legal-approved) |
@@ -84,8 +84,8 @@ specs/
 
 - **Phase**: **Phase 1 — Accounting Foundation Design** — **DESIGN COMPLETE** 2026-11-28 ([DESIGN_CLOSURE_REPORT.md](06-delivery/DESIGN_CLOSURE_REPORT.md)); documentation only; no custom modules implemented — **not** finance/legal-approved; **not** production-ready; implementation readiness **low**.
 - **Odoo version**: 20 Community
-- **Company**: ASAS Ventures (Syria); company currency **USD**; **SYP** for transactions (ADR-008)
-- **Custom modules**: none installable; `asas_account_base` **deprecated / intentionally deleted — do not restore**; designs only: `asas_security_access`, `asas_analytic_accounting`, `asas_employee_advances`, `asas_asset_management`, `asas_project_costing` (thin/deferred), `asas_payroll_accounting`, `asas_budget_management`, `asas_account_reports`
+- **Company**: Daftar (Syria); company currency **USD**; **SYP** for transactions (ADR-008)
+- **Custom modules**: none installable; `daftar_account_base` **deprecated / intentionally deleted — do not restore**; designs only: `daftar_security_access`, `daftar_analytic_accounting`, `daftar_employee_advances`, `daftar_asset_management`, `daftar_project_costing` (thin/deferred), `daftar_payroll_accounting`, `daftar_budget_management`, `daftar_account_reports`
 - **Addons root**: `custom_addons/` (on `addons_path`)
 - **Accounting audit**: completed 2026-11-23
 - **Analytic design**: completed 2026-11-25 ([ANALYTIC_ACCOUNTING_DESIGN.md](03-accounting/ANALYTIC_ACCOUNTING_DESIGN.md)); `project`/`project_account` source verification amended same day (native dept column; thinner custom scope)
@@ -97,12 +97,12 @@ specs/
 - **Payroll & employee accounting**: design proposal 2026-11-26 ([PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md](04-domains/PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md)); ADR-016; no `hr_payroll*`; HR apps **uninstalled** on `odoo_20`; **not finance/legal/HR-approved**
 - **Budget management & financial controls**: design proposal 2026-11-26 ([BUDGET_MANAGEMENT_DESIGN.md](04-domains/BUDGET_MANAGEMENT_DESIGN.md)); ADR-017; Enterprise `account_budget` **absent**; **not finance/legal-approved**
 - **Financial reports & management dashboards**: design proposal 2026-11-26 ([FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md](04-domains/FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md)); ADR-018; Enterprise `account_reports` **absent**; **not finance/legal-approved**
-- **Security, permissions & audit**: design proposal 2026-11-26 ([SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md](04-domains/SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md)); ADR-019; thin `asas_security_access`; **not finance/legal/HR/IT-security-approved**
+- **Security, permissions & audit**: design proposal 2026-11-26 ([SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md](04-domains/SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md)); ADR-019; thin `daftar_security_access`; **not finance/legal/HR/IT-security-approved**
 - **Final cross-spec audit & blueprint**: 2026-11-26 — [FINAL_SPEC_AUDIT.md](06-delivery/FINAL_SPEC_AUDIT.md), [DECISION_AND_BLOCKER_REGISTER.md](02-decisions/DECISION_AND_BLOCKER_REGISTER.md), [IMPLEMENTATION_BLUEPRINT.md](06-delivery/IMPLEMENTATION_BLUEPRINT.md), [END_TO_END_TEST_PLAN.md](06-delivery/END_TO_END_TEST_PLAN.md)
 - **Opening balances & data migration**: design proposal 2026-11-26 ([OPENING_BALANCES_AND_DATA_MIGRATION_DESIGN.md](04-domains/OPENING_BALANCES_AND_DATA_MIGRATION_DESIGN.md)); ADR-020; **not** finance-approved; execute at blueprint P12
 - **Syrian tax & statutory accounting**: design proposal 2026-11-26 ([SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md](03-accounting/SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md)); ADR-021; GATE-TAX-LEGAL-1; **not** finance/legal-approved; **no rates activated**
-- **Bank reconciliation & treasury**: design proposal 2026-11-28 ([BANK_RECONCILIATION_AND_TREASURY_DESIGN.md](04-domains/BANK_RECONCILIATION_AND_TREASURY_DESIGN.md)); ADR-022; live liquidity **101401–101404/101701**; **not** finance/legal-approved; `asas_cash_bank` still conditional
-- **Document management & archiving**: design proposal 2026-11-28 ([DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md](04-domains/DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md)); ADR-023; native attachments first; optional `asas_document_archive`; **not** finance/legal-approved
+- **Bank reconciliation & treasury**: design proposal 2026-11-28 ([BANK_RECONCILIATION_AND_TREASURY_DESIGN.md](04-domains/BANK_RECONCILIATION_AND_TREASURY_DESIGN.md)); ADR-022; live liquidity **101401–101404/101701**; **not** finance/legal-approved; `daftar_cash_bank` still conditional
+- **Document management & archiving**: design proposal 2026-11-28 ([DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md](04-domains/DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md)); ADR-023; native attachments first; optional `daftar_document_archive`; **not** finance/legal-approved
 - **Infrastructure, environments, backup & DR**: design proposal 2026-11-28 ([INFRASTRUCTURE_AND_DEPLOYMENT_DESIGN.md](05-infrastructure/INFRASTRUCTURE_AND_DEPLOYMENT_DESIGN.md), [BACKUP_AND_DISASTER_RECOVERY_DESIGN.md](05-infrastructure/BACKUP_AND_DISASTER_RECOVERY_DESIGN.md)); ADR-024; **not** IT/production-approved; **not** production-ready; DOC-BK-1 drills open
 - **Design closure**: 2026-11-28 — [DESIGN_CLOSURE_REPORT.md](06-delivery/DESIGN_CLOSURE_REPORT.md); Class A blockers none; Class B/C/D remain
 - **Feature execution system**: 2026-11-28 — [`../PROJECT_CONTROL.md`](../PROJECT_CONTROL.md), [FEATURE_INDEX.md](FEATURE_INDEX.md) (F00–F12); next recommended **F00**

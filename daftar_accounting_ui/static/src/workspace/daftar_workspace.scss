@@ -1,0 +1,268 @@
+/* Daftar homepage content (inside persistent shell outlet) */
+
+.o_daftar_home {
+    direction: rtl;
+    min-height: 100%;
+    background: var(--daftar-ws-bg, #f4f6f9);
+    color: var(--daftar-ws-text, #0f172a);
+}
+
+.o_daftar_page_header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.25rem 0.75rem;
+    background: var(--daftar-ws-surface, #fff);
+    border-block-end: 1px solid var(--daftar-ws-border, #e6ebf2);
+}
+
+.o_daftar_page_header_start {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    min-width: 0;
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+}
+
+.o_daftar_page_titles {
+    flex: 1 1 14rem;
+    min-width: 0;
+}
+
+.o_daftar_h1 {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 750;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+}
+
+.o_daftar_lead {
+    margin: 0.2rem 0 0;
+    color: var(--daftar-ws-muted, #64748b);
+    font-size: 0.875rem;
+    line-height: 1.45;
+    max-inline-size: 36rem;
+}
+
+.o_daftar_page_header_actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-inline-start: auto;
+}
+
+.o_daftar_btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border-radius: 0.5rem;
+    border: 1px solid transparent;
+    min-height: 2.35rem;
+    padding: 0.4rem 0.85rem;
+    font-size: 0.85rem;
+    font-weight: 650;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.o_daftar_btn_primary {
+    background: var(--daftar-ws-brand, #1d4f91);
+    border-color: var(--daftar-ws-brand, #1d4f91);
+    color: #fff;
+
+    &:hover {
+        background: #163a6b;
+        border-color: #163a6b;
+    }
+}
+
+.o_daftar_btn_secondary {
+    background: #fff;
+    border-color: var(--daftar-ws-border, #e6ebf2);
+    color: var(--daftar-ws-text, #0f172a);
+
+    &:hover {
+        background: #f8fafc;
+    }
+}
+
+.o_daftar_content {
+    padding: 1.1rem 1.35rem 1.75rem;
+}
+
+.o_daftar_section {
+    margin-block-end: 1.35rem;
+}
+
+.o_daftar_section_head {
+    margin-block-end: 0.75rem;
+}
+
+.o_daftar_h2 {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.o_daftar_muted {
+    margin: 0.2rem 0 0;
+    color: var(--daftar-ws-muted, #64748b);
+    font-size: 0.8rem;
+}
+
+.o_daftar_finance_strip {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-block-end: 1.15rem;
+}
+
+.o_daftar_finance_card {
+    width: 100%;
+    background: var(--daftar-ws-surface, #fff);
+    border: 1px solid var(--daftar-ws-border, #e6ebf2);
+    border-radius: var(--daftar-ws-radius, 10px);
+    padding: 0.9rem 1rem;
+}
+
+.o_daftar_finance_label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--daftar-ws-muted, #64748b);
+}
+
+.o_daftar_finance_value {
+    margin-block-start: 0.35rem;
+    font-size: 1.35rem;
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+    display: flex;
+    align-items: baseline;
+    gap: 0.35rem;
+}
+
+.o_daftar_currency {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--daftar-ws-muted, #64748b);
+}
+
+.o_daftar_queue_grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr));
+    gap: 0.7rem;
+}
+
+.o_daftar_queue_tile {
+    position: relative;
+    text-align: start;
+    border: 1px solid var(--daftar-ws-border, #e6ebf2);
+    background: var(--daftar-ws-surface, #fff);
+    border-radius: var(--daftar-ws-radius, 10px);
+    padding: 0.95rem 1rem 1.05rem;
+    cursor: pointer;
+    min-height: 6.25rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+
+    &:hover {
+        border-color: #bfd0ea;
+        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    }
+
+    &.tone-warning .o_daftar_queue_count {
+        color: #b45309;
+    }
+
+    &.tone-info .o_daftar_queue_count {
+        color: var(--daftar-ws-brand, #1d4f91);
+    }
+
+    &.tone-muted .o_daftar_queue_count {
+        color: #475569;
+    }
+}
+
+.o_daftar_queue_count {
+    font-size: 1.85rem;
+    font-weight: 780;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+}
+
+.o_daftar_queue_label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #334155;
+    line-height: 1.35;
+}
+
+.o_daftar_queue_go {
+    position: absolute;
+    inset-block-end: 0.7rem;
+    inset-inline-start: 0.85rem;
+    color: #94a3b8;
+}
+
+.o_daftar_empty {
+    background: var(--daftar-ws-surface, #fff);
+    border: 1px dashed var(--daftar-ws-border, #e6ebf2);
+    border-radius: var(--daftar-ws-radius, 10px);
+    padding: 1.25rem;
+    color: var(--daftar-ws-muted, #64748b);
+    font-size: 0.875rem;
+}
+
+.o_daftar_state {
+    background: var(--daftar-ws-surface, #fff);
+    border: 1px solid var(--daftar-ws-border, #e6ebf2);
+    border-radius: var(--daftar-ws-radius, 10px);
+    padding: 2rem 1.25rem;
+    text-align: center;
+    color: var(--daftar-ws-muted, #64748b);
+}
+
+.o_daftar_state_title {
+    font-weight: 700;
+    color: var(--daftar-ws-text, #0f172a);
+    margin-block-end: 0.35rem;
+}
+
+.o_daftar_state_error {
+    border-color: #fecaca;
+    background: #fff7f7;
+}
+
+.o_daftar_spinner {
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-inline: auto 0.5rem;
+    border: 2px solid #cbd5e1;
+    border-top-color: var(--daftar-ws-brand, #1d4f91);
+    border-radius: 50%;
+    animation: daftar-spin 0.7s linear infinite;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+@keyframes daftar-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (max-width: 640px) {
+    .o_daftar_content,
+    .o_daftar_page_header {
+        padding-inline: 0.85rem;
+    }
+
+    .o_daftar_queue_grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}

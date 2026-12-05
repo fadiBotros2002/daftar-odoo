@@ -1,0 +1,7 @@
+id,name,model_id,group_id/id,operation,domain
+access_daftar_office_expense_type_invoice,daftar.office.expense.type invoice,daftar.office.expense.type,account.group_account_invoice,r,
+access_daftar_office_expense_type_user,daftar.office.expense.type user,daftar.office.expense.type,account.group_account_user,crud,
+access_daftar_office_expense_type_manager,daftar.office.expense.type manager,daftar.office.expense.type,account.group_account_manager,crud,
+access_daftar_office_expense_invoice,daftar.office.expense invoice,daftar.office.expense,account.group_account_invoice,cru,
+access_daftar_office_expense_user,daftar.office.expense user,daftar.office.expense,account.group_account_user,crud,
+access_daftar_office_expense_manager,daftar.office.expense manager,daftar.office.expense,account.group_account_manager,crud,

@@ -1,33 +1,33 @@
-# Syrian Tax & Statutory Accounting Design — ASAS Ventures
+# Syrian Tax & Statutory Accounting Design — Daftar
 
 **Status**: `design` proposal — **NOT finance-approved** — **NOT legal-approved**  
 **Date**: 2026-11-26  
-**Scope**: Documentation only. No modules, installs, DB/config changes, tax activation, commits, or restore of `asas_account_base`.  
-**Company**: ASAS Ventures (Syria)  
+**Scope**: Documentation only. No modules, installs, DB/config changes, tax activation, commits, or restore of `daftar_account_base`.  
+**Company**: Daftar (Syria)  
 **Books currency**: USD (ADR-008); SYP for transactions  
 **Engine**: Odoo 20 Community `account` + `analytic`  
 **Related**: [CHART_OF_ACCOUNTS_DESIGN.md](CHART_OF_ACCOUNTS_DESIGN.md), [PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md](../04-domains/PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md), [ASSET_MANAGEMENT_DESIGN.md](../04-domains/ASSET_MANAGEMENT_DESIGN.md), [FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md](../04-domains/FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md), [OPENING_BALANCES_AND_DATA_MIGRATION_DESIGN.md](../04-domains/OPENING_BALANCES_AND_DATA_MIGRATION_DESIGN.md), [DECISION_AND_BLOCKER_REGISTER.md](../02-decisions/DECISION_AND_BLOCKER_REGISTER.md), [DECISIONS.md](../02-decisions/DECISIONS.md) (ADR-003, ADR-008, ADR-010, ADR-012, ADR-016, ADR-018, ADR-021), [KNOWN_ISSUES.md](../02-decisions/KNOWN_ISSUES.md) (KI-004)
 
 ### Validation note (important)
 
-1. This document designs **how** ASAS may configure and account for taxes once a Syrian professional defines the applicable regime.  
-2. It does **not** declare that any specific tax, rate, deadline, exemption, or filing form applies to ASAS Ventures.  
+1. This document designs **how** Daftar may configure and account for taxes once a Syrian professional defines the applicable regime.  
+2. It does **not** declare that any specific tax, rate, deadline, exemption, or filing form applies to Daftar.  
 3. Legal claims cite authoritative or secondary sources and carry an explicit **verification status**.  
-4. **Rates, brackets, and deadlines that appear in source excerpts are research notes for the local adviser — not ASAS configuration values.**  
+4. **Rates, brackets, and deadlines that appear in source excerpts are research notes for the local adviser — not Daftar configuration values.**  
 5. CoA / tax / fiscal policies remain **unapproved**. Do **not** activate tax rules without the Legal Sign-off Gate (§12).  
-6. There is **no** `l10n_sy*` pack in Odoo 20 Community (ADR-003, KI-004). Do **not** restore `asas_account_base` (ADR-010).
+6. There is **no** `l10n_sy*` pack in Odoo 20 Community (ADR-003, KI-004). Do **not** restore `daftar_account_base` (ADR-010).
 
 ---
 
 ## 1. Design principles
 
 1. Prefer the **native Community tax engine** (`account.tax`, groups, repartition, fiscal positions, tags, locks).  
-2. Treat ASAS books as **management USD books** first; statutory SYP presentation is a **reporting / conversion** concern pending C-LEGAL-1.  
+2. Treat Daftar books as **management USD books** first; statutory SYP presentation is a **reporting / conversion** concern pending C-LEGAL-1.  
 3. Keep tax accounts as **placeholders** until C-TAX-1 / C-TAX-2 are signed.  
 4. Separate **invoice transaction taxes**, **withholding**, **payroll statutory**, and **corporate income tax accrual** — they are different accounting patterns.  
 5. Do **not** claim that Community’s Generic Tax Report satisfies Syrian law.  
 6. Propose a custom localization / filing addon **only** after a verified legal or functional gap (TAX-MOD-1).  
-7. Never invent statutory account codes, VAT-like rates, or e-invoice obligations for ASAS.
+7. Never invent statutory account codes, VAT-like rates, or e-invoice obligations for Daftar.
 
 ### Native vs custom (summary)
 
@@ -38,9 +38,9 @@
 | Tax tags / grids | **Native** `account.account.tag` (applicability=`taxes`) |
 | Tax lock date | **Native** `res.company.tax_lock_date` |
 | Generic Tax Report **definitions** | **Native** data (`account.report`) — **no** Enterprise interactive closing UI in this tree |
-| Management tax ledger / period summary | **Custom extracts** via `asas_account_reports` (or interim AML pivots) — not statutory |
+| Management tax ledger / period summary | **Custom extracts** via `daftar_account_reports` (or interim AML pivots) — not statutory |
 | Syrian filing forms / e-invoice API link | **Deferred** until applicability confirmed (TAX-MOD-1 / TAX-EINV-1) |
-| Payroll statutory calc | **Custom** `asas_payroll_accounting` after legal rates (ADR-016) |
+| Payroll statutory calc | **Custom** `daftar_payroll_accounting` after legal rates (ADR-016) |
 | Corporate income tax accrual | **Manual / misc JE** until adviser defines method |
 
 ---
@@ -52,7 +52,7 @@
 - Official Syrian Ministry of Finance / General Commission for Taxes and Fees (GCTF) pages.  
 - Official Social Insurance Institution materials.  
 - Parliamentary / law aggregators citing primary texts.  
-- Secondary guides (embassy investor handbook, professional digests) — **never** sole authority for ASAS rates.  
+- Secondary guides (embassy investor handbook, professional digests) — **never** sole authority for Daftar rates.  
 - Odoo 20 Community source inspection under `addons/account/`.
 
 ### 2.2 Confidence / verification status
@@ -60,10 +60,10 @@
 | Status | Meaning |
 |--------|---------|
 | **FRAMEWORK-VERIFIED** | Primary instrument exists and is relevant to Syrian companies generally |
-| **CONDITIONALLY APPLICABLE** | Framework exists; ASAS application depends on activity, taxpayer category, location, or contracts |
-| **RATE-CITED / NEEDS CONFIRMATION** | Published rates found in sources; **must not** be loaded into Odoo until local adviser confirms currency-year, amendments, and ASAS facts |
+| **CONDITIONALLY APPLICABLE** | Framework exists; Daftar application depends on activity, taxpayer category, location, or contracts |
+| **RATE-CITED / NEEDS CONFIRMATION** | Published rates found in sources; **must not** be loaded into Odoo until local adviser confirms currency-year, amendments, and Daftar facts |
 | **UNVERIFIED** | Insufficient trustworthy primary evidence for this design task, or conflicting secondary reports |
-| **NOT ASSUMED FOR ASAS** | Topic researched; no automatic applicability claim |
+| **NOT ASSUMED FOR Daftar** | Topic researched; no automatic applicability claim |
 
 Every legal topic below requires **local accountant / lawyer confirmation** before configuration or go-live.
 
@@ -71,7 +71,7 @@ Every legal topic below requires **local accountant / lawyer confirmation** befo
 
 ## 3. Potentially applicable Syrian statutory topics
 
-> **Do not assume all topics apply to ASAS Ventures** (architecture/engineering, construction/contracting, IT/software).
+> **Do not assume all topics apply to Daftar** (architecture/engineering, construction/contracting, IT/software).
 
 ### 3.1 Business income taxation
 
@@ -79,10 +79,10 @@ Every legal topic below requires **local accountant / lawyer confirmation** befo
 |-------|---------|
 | Topic | Tax on business / professional profits (ضريبة الدخل على الأرباح) |
 | Primary references | Law No. **24 of 2003** (Income Tax Law) — GCTF listing; amendments including Legislative Decree No. **30 of 2023** (Ministry of Finance announcement, published 2023-08-28) |
-| Articles / notes | Decree 30/2023 amends Law 24/2003 (e.g. Art. 16 progressive bands for certain taxpayers; tourism / agricultural exemptions described in MoF summary). Exact article text for each ASAS fact pattern needs adviser pull of consolidated law. |
+| Articles / notes | Decree 30/2023 amends Law 24/2003 (e.g. Art. 16 progressive bands for certain taxpayers; tourism / agricultural exemptions described in MoF summary). Exact article text for each Daftar fact pattern needs adviser pull of consolidated law. |
 | Publication / effective | Law 24/2003; Decree 30/2023 (MoF page dated 2023-08-28; amendment effective dates per decree text — **confirm**) |
 | Applicability conditions | Depends on legal form, registration, profit assessment method (e.g. actual profits vs other assessment categories), investment incentives (e.g. Investment Law No. 18/2021 mentioned in secondary handbook) |
-| Confidence | **FRAMEWORK-VERIFIED**; ASAS method/rates **RATE-CITED / NEEDS CONFIRMATION** — **NOT ASSUMED** |
+| Confidence | **FRAMEWORK-VERIFIED**; Daftar method/rates **RATE-CITED / NEEDS CONFIRMATION** — **NOT ASSUMED** |
 | Required confirmation | Entity classification; assessment category; current year brackets/add-ons; filing calendar; whether USD books are acceptable with SYP conversion schedules |
 
 **Accounting implication (design only):** year-end / periodic **income tax expense** and **tax payable** via misc JE — not automatic invoice tax. Placeholder liability may use **252000** (EXISTING-REVIEW) only after C-TAX-1.
@@ -95,9 +95,9 @@ Every legal topic below requires **local accountant / lawyer confirmation** befo
 | Primary references | Legislative Decree No. **11 of 2015**; amended by Law No. **14 of 2017** and Law No. **15 of 2024** (Damascus Chamber of Industry posting of Law 15/2024; law text aggregators) |
 | Articles / notes | Art. 1 imposes duty on materials/services in appended tables (1–4). Art. 2 defines collection points (service invoice add-on; customs; local sales; etc.). Art. 3 imposes registration, invoicing, books, and monthly declaration duties for covered operators. |
 | Publication / effective | Decree 11/2015 (28/1/2015 cited in implementing instructions); Law 15/2024 amendment |
-| Applicability conditions | Only if ASAS supplies **listed** goods/services or is otherwise a collection point under the tables. Construction / design / IT services are **not** automatically covered. |
-| Confidence | **FRAMEWORK-VERIFIED**; ASAS coverage **CONDITIONALLY APPLICABLE** / **NOT ASSUMED** |
-| Required confirmation | Map ASAS product/service catalog to Decree 11 tables; confirm any construction- or software-specific circulars |
+| Applicability conditions | Only if Daftar supplies **listed** goods/services or is otherwise a collection point under the tables. Construction / design / IT services are **not** automatically covered. |
+| Confidence | **FRAMEWORK-VERIFIED**; Daftar coverage **CONDITIONALLY APPLICABLE** / **NOT ASSUMED** |
+| Required confirmation | Map Daftar product/service catalog to Decree 11 tables; confirm any construction- or software-specific circulars |
 
 **Design implication:** If adviser confirms non-applicability, do **not** create fake “VAT 0%” packs that imply a VAT regime. If applicable for specific lines, configure **named** `account.tax` records tied to those products only.
 
@@ -106,9 +106,9 @@ Every legal topic below requires **local accountant / lawyer confirmation** befo
 | Field | Content |
 |-------|---------|
 | Topic | Withholding / source deduction on certain payments to suppliers or non-employees |
-| Primary references | Law **24/2003** and implementing instructions discuss source deduction for salaries (Title IV). Broader commercial withholdings / “contract tax” concepts appear in secondary investor materials — **primary article coverage for ASAS vendor types is incomplete in this research pass**. |
-| Confidence | Payroll withholding **FRAMEWORK-VERIFIED** (§3.4). Non-payroll withholding **UNVERIFIED** for ASAS until adviser cites instruments. |
-| Required confirmation | Whether ASAS must withhold on contractor fees, rent, professional services, foreign payments; rates; remittance accounts |
+| Primary references | Law **24/2003** and implementing instructions discuss source deduction for salaries (Title IV). Broader commercial withholdings / “contract tax” concepts appear in secondary investor materials — **primary article coverage for Daftar vendor types is incomplete in this research pass**. |
+| Confidence | Payroll withholding **FRAMEWORK-VERIFIED** (§3.4). Non-payroll withholding **UNVERIFIED** for Daftar until adviser cites instruments. |
+| Required confirmation | Whether Daftar must withhold on contractor fees, rent, professional services, foreign payments; rates; remittance accounts |
 
 **Design implication:** Keep Odoo capable of **purchase taxes with negative factor / payable-to-authority pattern** (native reverse-charge style repartition) **or** payroll-like liability accounts — activate only after TAX-WHT-1.
 
@@ -120,7 +120,7 @@ Every legal topic below requires **local accountant / lawyer confirmation** befo
 | Primary references | Law **24/2003** Title IV (Arts. **66–77** summarized on GCTF); implementing instructions for Law 24/2003 (GCTF); amendments via Decree **30/2023** (salary tax reductions described by MoF) |
 | Articles / notes | Art. 66 scope; Art. 67 exemptions; Art. 68–69 rates & exemption threshold (**historical text on GCTF — superseded brackets likely**); Art. 72 tax due at payment; Art. 76 employer withholds; Art. 77 semi-annual lists to tax authority within 15 days after each six months (per GCTF implementing instructions excerpt) |
 | FX note | Implementing instructions discuss converting foreign-currency wages to SYP using a specified public-sector rate for tax calculation — **current operative rate source for 2026 is UNVERIFIED** (historical 48.50 example is obsolete for configuration). |
-| Confidence | **FRAMEWORK-VERIFIED**; current brackets **RATE-CITED / NEEDS CONFIRMATION**; ASAS employee coverage **CONDITIONALLY APPLICABLE** |
+| Confidence | **FRAMEWORK-VERIFIED**; current brackets **RATE-CITED / NEEDS CONFIRMATION**; Daftar employee coverage **CONDITIONALLY APPLICABLE** |
 | Required confirmation | Current brackets & exemption after Decree 30/2023 and later acts; filing frequency still semi-annual vs amended; FX conversion rule for USD payroll (PAY-CUR-1) |
 
 **Accounting implication:** Use payroll module liabilities **230100** (employee statutory) — labels TBD (C-PAY-1). Do not use invoice `account.tax` as the primary salary-tax engine.
@@ -132,7 +132,7 @@ Every legal topic below requires **local accountant / lawyer confirmation** befo
 | Topic | اشتراكات التأمينات الاجتماعية |
 | Primary references | Social Insurance Law No. **92 of 1959** (parliamentary text); General Organization for Social Insurance contribution guide (`taminat.gov.sy` / `taminat.sy`) |
 | Articles / notes | Law Art. 2 coverage/exclusions; Art. 21 work-injury employer share; Art. 56 old-age/disability/survivor financing (employer + employee shares); Art. 75 monthly fee one-per-mille. Official GESS guide states employee **7%**, employer **14%** (pensions), employer **3%** (work injury), employer **0.1%** monthly fee — **confirm against current GESS circulars and wage base caps**. |
-| Confidence | **FRAMEWORK-VERIFIED**; published % **RATE-CITED / NEEDS CONFIRMATION**; ASAS employee categories & registered-wage caps **CONDITIONALLY APPLICABLE** |
+| Confidence | **FRAMEWORK-VERIFIED**; published % **RATE-CITED / NEEDS CONFIRMATION**; Daftar employee categories & registered-wage caps **CONDITIONALLY APPLICABLE** |
 | Required confirmation | Mandatory registration timing; contribution base (registered vs contractual wage); construction-site casual labor exclusions; remittance deadlines |
 
 **Accounting implication:** Employer cost → expense (e.g. **630000** / PAY-ER-1); employer payable → **230200**; employee deduction → **230100**.
@@ -143,7 +143,7 @@ Every legal topic below requires **local accountant / lawyer confirmation** befo
 |-------|---------|
 | Topic | Whether invoices carry consumption duty, stamp considerations, or other add-ons |
 | Primary references | Decree **11/2015** Art. 2–3 (invoice/contract for covered services); Stamp Duty Legislative Decree No. **44 of 2005** (GCTF) for contracts/documents |
-| Confidence | Invoice formalities for covered consumption-duty operators **FRAMEWORK-VERIFIED**. Stamp duty on contracts **FRAMEWORK-VERIFIED**. Whether ordinary ASAS customer invoices must show a sales tax line **UNVERIFIED / NOT ASSUMED**. |
+| Confidence | Invoice formalities for covered consumption-duty operators **FRAMEWORK-VERIFIED**. Stamp duty on contracts **FRAMEWORK-VERIFIED**. Whether ordinary Daftar customer invoices must show a sales tax line **UNVERIFIED / NOT ASSUMED**. |
 | Required confirmation | Mandatory invoice fields; bilingual requirements; tax ID display; when stamp duty is on contract vs invoice |
 
 ### 3.7 Fixed-asset depreciation for tax purposes
@@ -151,8 +151,8 @@ Every legal topic below requires **local accountant / lawyer confirmation** befo
 | Field | Content |
 |-------|---------|
 | Topic | Tax-accepted useful lives / capital allowances vs management (IAS-style) depreciation |
-| Primary references | Law 24/2003 profit determination rules + MoF instructions (detailed schedules **not fully retrieved** in this pass); ASAS asset design already flags FA-TAX-1 / FA-TAXBOOK-1 |
-| Confidence | Existence of tax vs accounting differences is **plausible** but **UNVERIFIED** as to ASAS schedules |
+| Primary references | Law 24/2003 profit determination rules + MoF instructions (detailed schedules **not fully retrieved** in this pass); Daftar asset design already flags FA-TAX-1 / FA-TAXBOOK-1 |
+| Confidence | Existence of tax vs accounting differences is **plausible** but **UNVERIFIED** as to Daftar schedules |
 | Required confirmation | Acceptable lives by asset class; whether dual tax book required (working recommendation remains **no dual book in pilot** — FA-TAXBOOK-1) |
 
 ### 3.8 Foreign-currency accounting and statutory presentation
@@ -161,7 +161,7 @@ Every legal topic below requires **local accountant / lawyer confirmation** befo
 |-------|---------|
 | Topic | USD management books vs SYP statutory / tax presentation |
 | Primary references | ADR-008 (company policy USD + SYP txns); Law 24 implementing instructions (FX conversion for wage tax); secondary Deloitte Syria Highlights 2019 (SYP currency; Syrian GAAP / IFRS for certain entities); U.S. Embassy *Investors Handbook* (draft Apr 2026) on tax file opening and record-keeping |
-| Confidence | ASAS **management** currency policy **accepted** (ADR-008). Statutory presentation currency and conversion methodology for income-tax filing **UNVERIFIED** for ASAS. |
+| Confidence | Daftar **management** currency policy **accepted** (ADR-008). Statutory presentation currency and conversion methodology for income-tax filing **UNVERIFIED** for Daftar. |
 | Required confirmation | C-LEGAL-1; which FX rate table tax authority accepts; whether dual ledgers required or conversion schedules suffice |
 
 ### 3.9 Filing, reporting, and record retention
@@ -170,7 +170,7 @@ Every legal topic below requires **local accountant / lawyer confirmation** befo
 |-------|---------|
 | Topic | Declarations, remittances, inspections, retention |
 | Primary references | Law 24/2003 (penalties Art. 107 excerpt on GCTF); Decree 11/2015 Art. 3 monthly sales/service statements for covered operators; Art. 77 payroll lists; Stamp Decree 44/2005 remittance rules; secondary investor handbook on tax file & inspections |
-| Retention | Tax-filing retention for ASAS **UNVERIFIED** (TAX-RET-1). Separately, Commercial Code Law **33/2007** Art. **19** requires **10 years** for *commercial books* after closing (**FRAMEWORK-VERIFIED**); Labor Law **17/2010** Art. **91** requires employee files **≥1 year** after termination — see [DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md](../04-domains/DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md). Do not treat Art. 19 as automatic approval of all tax archives or of Odoo e-storage. |
+| Retention | Tax-filing retention for Daftar **UNVERIFIED** (TAX-RET-1). Separately, Commercial Code Law **33/2007** Art. **19** requires **10 years** for *commercial books* after closing (**FRAMEWORK-VERIFIED**); Labor Law **17/2010** Art. **91** requires employee files **≥1 year** after termination — see [DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md](../04-domains/DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md). Do not treat Art. 19 as automatic approval of all tax archives or of Odoo e-storage. |
 | Confidence | Filing duties **CONDITIONALLY APPLICABLE** by tax type; tax retention **UNVERIFIED**; commercial books retention framework cited |
 | Required confirmation | Calendar of returns; payment channels; tax retention years; Arabic filing captions (C-AR-1); DOC-LEGAL-1 / DOC-ELEC-1 |
 
@@ -180,8 +180,8 @@ Every legal topic below requires **local accountant / lawyer confirmation** befo
 |-------|---------|
 | Topic | آلية الربط الالكتروني للفواتير / approved accounting software / EVC portal |
 | Primary references | GCTF / MoF notices: Decision **1019** dated **8/10/2024** (transmission windows by taxpayer category); Decision **638ق.م** **21/5/2024** (Aleppo subset mandate example); MoF note **27/6/2024** on **65** tax-approved accounting programs + `evc.gov.sy` PDF issuance; Decision **2285/ق.و** **31/12/2024** (waiver of certain e-link violations through end-2024). Secondary press (Arab News Jul 2025) reports draft reforms including mandatory e-invoicing/QR **proposed** for early 2026 — **not treated as enacted law here**. |
-| Confidence | Electronic linking regime **FRAMEWORK-VERIFIED** as an existing tax-administration mechanism; **ASAS mandate CONDITIONALLY APPLICABLE / UNVERIFIED** (depends on directorate decisions, taxpayer category, activity). |
-| Required confirmation | TAX-EINV-1 — whether ASAS is currently obligated; whether Odoo must be certified; API vs portal workaround |
+| Confidence | Electronic linking regime **FRAMEWORK-VERIFIED** as an existing tax-administration mechanism; **Daftar mandate CONDITIONALLY APPLICABLE / UNVERIFIED** (depends on directorate decisions, taxpayer category, activity). |
+| Required confirmation | TAX-EINV-1 — whether Daftar is currently obligated; whether Odoo must be certified; API vs portal workaround |
 
 **Design implication:** Do **not** build an e-invoice connector in Phase 1. Track as optional future integration after legal confirmation.
 
@@ -191,7 +191,7 @@ Every legal topic below requires **local accountant / lawyer confirmation** befo
 |-------|---------|
 | Topic | Stamp duty on contracts and documents |
 | Primary references | Legislative Decree No. **44 of 2005**; GCTF implementing instructions |
-| Confidence | **FRAMEWORK-VERIFIED**; ASAS document set **CONDITIONALLY APPLICABLE** |
+| Confidence | **FRAMEWORK-VERIFIED**; Daftar document set **CONDITIONALLY APPLICABLE** |
 | Accounting | Usually expense or prepaid when paid; rarely an `account.tax` on every invoice — adviser decides TAX-STAMP-1 |
 
 ---
@@ -218,7 +218,7 @@ Every legal topic below requires **local accountant / lawyer confirmation** befo
 | `account.report` + Generic Tax Report **data** | Yes | Definitions in `account_reports_data.xml` (“Generic Tax report” + Account>Tax / Tax>Account variants) |
 | Interactive Enterprise tax closing / return UI | **No** | Requires Enterprise `account_reports` (absent) |
 
-### 4.2 What Community can do well for ASAS
+### 4.2 What Community can do well for Daftar
 
 - Configurable sale/purchase taxes, groups of taxes, tax-included/excluded pricing.  
 - Multi-line repartition (e.g. recoverable vs expense portion via factor %).  
@@ -228,7 +228,7 @@ Every legal topic below requires **local accountant / lawyer confirmation** befo
 - Tax return lock date to freeze tax-affecting moves after a period.  
 - Chatter tracking on tax master changes (including repartition string tracking).
 
-### 4.3 What Community does **not** provide (for ASAS)
+### 4.3 What Community does **not** provide (for Daftar)
 
 - Syrian localization pack / chart / taxes (`l10n_sy*`).  
 - Legal Syrian tax return forms or e-invoice API.  
@@ -241,7 +241,7 @@ Every legal topic below requires **local accountant / lawyer confirmation** befo
 | Item | Source capability | Runtime on `odoo_20` (docs) |
 |------|-------------------|-----------------------------|
 | Tax engine code | Present | Engine available with `account` **installed** |
-| ASAS Syrian taxes | N/A | **Not** configured / **must not** invent |
+| Daftar Syrian taxes | N/A | **Not** configured / **must not** invent |
 | Fiscal country | Field exists | Likely still generic/US assumption from `generic_coa` — **C-TAX-2 open**; runtime value UNVERIFIED this task |
 | Tax accounts 131000/251000/252000 | In CoA inventory | Present as **REVIEW** placeholders |
 
@@ -358,7 +358,7 @@ Ideal migrate-only bands (113–116 tax assets, 231 tax liabilities) remain **C-
 
 ## 7. Illustrative accounting entries
 
-> **HYPOTHETICAL EXAMPLES ONLY.** Amounts and tax % are **not** Syrian legal requirements and **must not** be configured as ASAS rates. Currency USD for management books.
+> **HYPOTHETICAL EXAMPLES ONLY.** Amounts and tax % are **not** Syrian legal requirements and **must not** be configured as Daftar rates. Currency USD for management books.
 
 ### 7.1 Customer invoice with configured tax (example)
 
@@ -441,7 +441,7 @@ See [PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md](../04-domains/PAYROLL_AND_EMPLOY
 | Source | Posted AML with `tax_line_id` / tax tags / tax accounts 131/251/252 |
 | Grain | Move line + partner + tax + currency + rate + analytic |
 | Native | Journal Items / Tax filters |
-| Custom | Optional `asas_account_reports` extract — **management** |
+| Custom | Optional `daftar_account_reports` extract — **management** |
 
 ### 8.2 Tax summary by period
 
@@ -484,17 +484,17 @@ Maintain register (attachment or DMS later): tax returns filed, remittance recei
 |------|----------|
 | Compute & post invoice/bill taxes | **Native only** |
 | Fiscal positions | **Native only** |
-| Management tax extracts | Prefer AML pivots → then `asas_account_reports` tax section |
+| Management tax extracts | Prefer AML pivots → then `daftar_account_reports` tax section |
 | Syrian return forms / grids | Custom **only after** signed form mapping (TAX-MOD-1 = defer) |
 | E-invoice linking API | Custom **only if** TAX-EINV-1 confirms obligation and portal workaround insufficient |
-| Payroll statutory | `asas_payroll_accounting` (already designed) — not a tax localization pack |
-| Speculative `l10n_sy` / restore `asas_account_base` | **Forbidden** |
+| Payroll statutory | `daftar_payroll_accounting` (already designed) — not a tax localization pack |
+| Speculative `l10n_sy` / restore `daftar_account_base` | **Forbidden** |
 
-**Working recommendation (TAX-MOD-1):** **No** ASAS tax localization module in the near roadmap. Reopen only behind verified gap + Legal Sign-off.
+**Working recommendation (TAX-MOD-1):** **No** Daftar tax localization module in the near roadmap. Reopen only behind verified gap + Legal Sign-off.
 
 ---
 
-## 10. Integration with other ASAS designs
+## 10. Integration with other Daftar designs
 
 | Domain | Link |
 |--------|------|
@@ -514,11 +514,11 @@ Maintain register (attachment or DMS later): tax returns filed, remittance recei
 | Stable ID | Description | Working recommendation | Class | Blocks | Approval |
 |-----------|-------------|------------------------|-------|--------|----------|
 | **ADR-021** | Adopt this tax architecture design | Accept as design baseline; no rates | Legal + Finance | P1 / GO | proposed |
-| **C-TAX-1** | Applicable taxes & rates for ASAS | Adviser sheet only | LEGAL | P1 / GO | open |
+| **C-TAX-1** | Applicable taxes & rates for Daftar | Adviser sheet only | LEGAL | P1 / GO | open |
 | **C-TAX-2** | Fiscal country / positions | Set Syria; no blind `l10n_*` | LEGAL | P1 / GO | open |
 | **C-LEGAL-1** | Statutory vs management CoA / SYP pack | Management first; conversion schedules | LEGAL | GO | open |
 | **C-PAY-1** | Payroll statutory GL labels | Keep 230xxx REVIEW until named | LEGAL | P8 / GO | open |
-| **TAX-SCOPE-1** | Consumption duty applicable to ASAS lines? | Confirm vs Decree 11 tables | LEGAL | P1 / GO | open |
+| **TAX-SCOPE-1** | Consumption duty applicable to Daftar lines? | Confirm vs Decree 11 tables | LEGAL | P1 / GO | open |
 | **TAX-WHT-1** | Non-payroll withholding | Confirm instruments | LEGAL | P4 / GO | open |
 | **TAX-STAMP-1** | Stamp duty process | Expense/misc vs tax engine | LEGAL | P4 / GO | open |
 | **TAX-EINV-1** | Electronic invoice linking mandate | Confirm directorate decisions | LEGAL | GO | open |
@@ -542,9 +542,9 @@ Maintain register (attachment or DMS later): tax returns filed, remittance recei
 
 | # | Check | Owner | Status |
 |---|-------|-------|--------|
-| CV-01 | ASAS legal form, tax file number, financial directorate identified | Legal / Finance | open |
+| CV-01 | Daftar legal form, tax file number, financial directorate identified | Legal / Finance | open |
 | CV-02 | Income-tax assessment category confirmed | Tax adviser | open |
-| CV-03 | Decree 11 consumption-duty tables mapped to ASAS catalog | Tax adviser | open |
+| CV-03 | Decree 11 consumption-duty tables mapped to Daftar catalog | Tax adviser | open |
 | CV-04 | Non-payroll WHT obligations listed with articles | Tax adviser | open |
 | CV-05 | Current salary-tax brackets & exemption (post Decree 30/2023+) | Tax adviser | open |
 | CV-06 | GESS registration & contribution base/rates confirmed | HR + Legal | open |
@@ -567,7 +567,7 @@ Maintain register (attachment or DMS later): tax returns filed, remittance recei
 
 | Role | Signs that… |
 |------|-------------|
-| External Syrian tax adviser / CPA | Applicable regime sheet (taxes, rates, bases, calendars) is correct for ASAS as of stated date |
+| External Syrian tax adviser / CPA | Applicable regime sheet (taxes, rates, bases, calendars) is correct for Daftar as of stated date |
 | Company legal counsel | Employment/social/stamp/e-invoice conclusions accepted |
 | Finance Controller | CoA mappings & settlement process accepted |
 | Managing Director (or delegate) | Authorization to configure production taxes |
@@ -586,7 +586,7 @@ Maintain register (attachment or DMS later): tax returns filed, remittance recei
 | P2 | Restrict tax config rights; tax_lock_date SOP |
 | P4 | Invoice/bill tax pilot only with approved taxes |
 | P8 | Payroll statutory components from signed rates |
-| P10 | Management tax ledger/summary in `asas_account_reports`; statutory pack only if RPT-TAX-1 approved |
+| P10 | Management tax ledger/summary in `daftar_account_reports`; statutory pack only if RPT-TAX-1 approved |
 | P12 | MIG-TAX-1; GATE-TAX-LEGAL-1 required for GO |
 
 ---
@@ -612,4 +612,4 @@ Maintain register (attachment or DMS later): tax returns filed, remittance recei
 
 | Date | Change |
 |------|--------|
-| 2026-11-26 | Initial Syrian tax & statutory accounting design: legal topic research with sources/confidence; Community tax engine source verification; architecture; illustrative JEs; reports; native-first decision; compliance checklist & Legal Sign-off Gate; ADR-021 proposed. **Not** finance/legal-approved. Documentation only; no rates activated; `asas_account_base` not restored. |
+| 2026-11-26 | Initial Syrian tax & statutory accounting design: legal topic research with sources/confidence; Community tax engine source verification; architecture; illustrative JEs; reports; native-first decision; compliance checklist & Legal Sign-off Gate; ADR-021 proposed. **Not** finance/legal-approved. Documentation only; no rates activated; `daftar_account_base` not restored. |

@@ -1,0 +1,33 @@
+/* Daftar Design System — tokens (Odoo 20 backend)
+ * Arabic-first · Western digits for money · restrained SaaS look
+ */
+
+:root {
+    --daftar-bg: #f5f7fa;
+    --daftar-surface: #ffffff;
+    --daftar-border: #e2e8f0;
+    --daftar-border-strong: #cbd5e1;
+    --daftar-text: #0f172a;
+    --daftar-text-muted: #64748b;
+    --daftar-brand: #1d4f91;
+    --daftar-brand-hover: #163a6b;
+    --daftar-brand-soft: #e8eef7;
+    --daftar-accent: #0f766e;
+    --daftar-warning: #b45309;
+    --daftar-danger: #b91c1c;
+    --daftar-info: #1e40af;
+    --daftar-radius-sm: 0.375rem;
+    --daftar-radius-md: 0.625rem;
+    --daftar-space-1: 0.25rem;
+    --daftar-space-2: 0.5rem;
+    --daftar-space-3: 0.75rem;
+    --daftar-space-4: 1rem;
+    --daftar-space-5: 1.5rem;
+    --daftar-space-6: 2rem;
+    --daftar-font-display: 1.5rem;
+    --daftar-font-title: 1.125rem;
+    --daftar-font-body: 0.9375rem;
+    --daftar-font-label: 0.8125rem;
+    --daftar-font-meta: 0.75rem;
+    --daftar-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+}

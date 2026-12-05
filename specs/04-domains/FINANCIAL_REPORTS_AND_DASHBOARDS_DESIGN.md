@@ -1,9 +1,9 @@
-# Financial Reports & Management Dashboards Design — ASAS Ventures
+# Financial Reports & Management Dashboards Design — Daftar
 
 **Status**: `design` proposal — **NOT finance/legal-approved**  
 **Date**: 2026-11-26  
-**Scope**: Documentation only. No modules, no database changes, no restore of `asas_account_base`.  
-**Company**: ASAS Ventures (Syria)  
+**Scope**: Documentation only. No modules, no database changes, no restore of `daftar_account_base`.  
+**Company**: Daftar (Syria)  
 **Books currency**: USD (ADR-008); SYP for transactions  
 **Engine**: Odoo 20 Community `account` + `analytic` (+ purchase / stock / project / HR / budget / assets designs when approved)  
 **Related**: [ACCOUNTING_CORE_AUDIT.md](../03-accounting/ACCOUNTING_CORE_AUDIT.md), [ACCOUNTING_FEATURE_MATRIX.md](../03-accounting/ACCOUNTING_FEATURE_MATRIX.md), [CHART_OF_ACCOUNTS_DESIGN.md](../03-accounting/CHART_OF_ACCOUNTS_DESIGN.md), [ANALYTIC_ACCOUNTING_DESIGN.md](../03-accounting/ANALYTIC_ACCOUNTING_DESIGN.md), [INVENTORY_AND_PROJECT_COSTING_DESIGN.md](INVENTORY_AND_PROJECT_COSTING_DESIGN.md), [PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md](PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md), [BUDGET_MANAGEMENT_DESIGN.md](BUDGET_MANAGEMENT_DESIGN.md), [ASSET_MANAGEMENT_DESIGN.md](ASSET_MANAGEMENT_DESIGN.md), [SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md](../03-accounting/SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md), [BUSINESS_WORKFLOWS.md](../01-overview/BUSINESS_WORKFLOWS.md), [ACCOUNTING_ROADMAP.md](../03-accounting/ACCOUNTING_ROADMAP.md), [DECISIONS.md](../02-decisions/DECISIONS.md) (ADR-005/008/009/010/011/012/015/017/018/021)
@@ -13,7 +13,7 @@
 1. Prefer **native** Community data (`account.move`, `account.move.line`, `account.account`, analytic lines, bank statement lines, PO lines) as sources of truth. Do **not** recreate the general ledger or duplicate accounting balances.
 2. Do **not** assume Enterprise `account_reports` — **absent** from this Odoo 20 Community tree (source-verified 2026-11-26).
 3. Working CoA is **Preserve + Add** (ADR-012) — **not finance-approved**. Report line maps target proposed account codes/types when approved.
-4. Never restore `asas_account_base` (ADR-010). No Enterprise Accounting subscription dependency.
+4. Never restore `daftar_account_base` (ADR-010). No Enterprise Accounting subscription dependency.
 5. Distinguish **posted GL results**, **analytic estimates**, **commitments**, and **forecast** values. Do not mix them into one accounting total without explicit reconciliation rules.
 6. Distinguish **management reporting** from **Syrian statutory / tax reporting** — do not invent legal formats or tax rates (ADR-003).
 7. Cash-flow classification must **not** be inferred solely from GL account prefixes or unverified generic CoA tags.
@@ -43,7 +43,7 @@
 | BR-RPT-17 | Statement totals reconcile to posted AML / TB | Must |
 | BR-RPT-18 | Posted-only for statutory/financial statement totals | Must |
 
-**Out of scope for pilot reports module:** Enterprise OWL Accounting report runner clone; full statutory Syrian filing pack without legal review; multi-company consolidation; cash-flow forecasting engine; restoring `asas_account_base`.
+**Out of scope for pilot reports module:** Enterprise OWL Accounting report runner clone; full statutory Syrian filing pack without legal review; multi-company consolidation; cash-flow forecasting engine; restoring `daftar_account_base`.
 
 ---
 
@@ -77,7 +77,7 @@
 | Audit Trail | Yes | Messages | `action_account_audit_trail_report` |
 | Inventory valuation report helper | Yes (when stock_account) | Partial | `account/report/account_stock_valuation_report*` — stock apps **uninstalled** on `odoo_20` (KI-012) |
 | Cash-flow **account tags** (direct + indirect) | Yes | Config | `account_tag_operating` / `_investing` / `_financing` + adjustment/wcap tags in `account/data/account_data.xml` |
-| Opening / unaffected earnings helpers | Yes | Company API | `get_unaffected_earnings_account()`; type `equity_unaffected` (999999 on ASAS CoA) |
+| Opening / unaffected earnings helpers | Yes | Company API | `get_unaffected_earnings_account()`; type `equity_unaffected` (999999 on Daftar CoA) |
 
 ### 2.3 Native vs custom summary
 
@@ -85,9 +85,9 @@
 |---------------------|------|
 | Invoice / payment / statement PDFs; Invoice Analysis; Analytic pivot; Journal Items; Partner Ledger list | **Native** (use as interim / drill-down) |
 | Cashflow Analysis (bank lines) | **Native** treasury analytics — **not** CFS |
-| Balance Sheet, P&L, TB, GL statement, Aged AR/AP, formal Partner Ledger, Journal Report pack, Cash Flow Statement | **Custom** `asas_account_reports` |
+| Balance Sheet, P&L, TB, GL statement, Aged AR/AP, formal Partner Ledger, Journal Report pack, Cash Flow Statement | **Custom** `daftar_account_reports` |
 | Tax report interactive closing | **Custom** (or limited native data + custom runner) — subject to Syrian legal review |
-| Management profitability / budget vs actual boards | **Custom** reports (+ later `asas_financial_dashboard`) reading native + designed modules |
+| Management profitability / budget vs actual boards | **Custom** reports (+ later `daftar_financial_dashboard`) reading native + designed modules |
 | Enterprise `account_reports` | **Do not depend** |
 
 **Conclusion:** Community gives a strong **data engine** and limited **operational/management pivots**, plus an incomplete `account.report` **definition** layer used mainly for tax tags. It does **not** ship legal financial statements. Feature matrix row #11 remains CUSTOM for the statement pack.
@@ -218,7 +218,7 @@ Full treasury report pack: [BANK_RECONCILIATION_AND_TREASURY_DESIGN.md](BANK_REC
 | Item | Spec |
 |------|------|
 | Native | Generic Tax Report **definitions** + tax tags on repartition — **not** a Syrian statutory filing pack |
-| Custom | Management tax transaction ledger, period summary, payable/receivable recon (REC-TAX-*) via `asas_account_reports` extracts or AML pivots; interactive Enterprise tax closing **absent** |
+| Custom | Management tax transaction ledger, period summary, payable/receivable recon (REC-TAX-*) via `daftar_account_reports` extracts or AML pivots; interactive Enterprise tax closing **absent** |
 | Policy | Full regime design: [SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md](../03-accounting/SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md) (ADR-021). **Syrian legal review required** (ADR-003). Do not invent VAT returns. Do not claim Generic Tax Report satisfies Syrian law. Status: RPT-TAX-1 open; GATE-TAX-LEGAL-1 before production claims |
 | Until approved | Management tax extract from tax tags / tax lines only as draft / watermarked |
 
@@ -288,7 +288,7 @@ Group posted income by analytic (project type / department) and/or product categ
 
 | Balance | Account (proposed CoA) | Module |
 |---------|------------------------|--------|
-| Employee advances | **111500** | `asas_employee_advances` |
+| Employee advances | **111500** | `daftar_employee_advances` |
 | Employee overspend / payable | **214000** / **214100** | advances / payroll |
 | Net wages / deductions payable | **230000** / **230100** / **230200** | payroll design |
 
@@ -296,7 +296,7 @@ Report = partner/employee residual on those accounts; reconcile to TB.
 
 ### 4.7 Fixed asset register / depreciation
 
-Consume `asas_asset_management` register: cost, accum dep, NBV, period depreciation. Reconcile NBV to GL **151xxx − 152xxx**; period dep to **619000** (and impairment/disposal accounts when approved). Legal BS notes later via statement engine.
+Consume `daftar_asset_management` register: cost, accum dep, NBV, period depreciation. Reconcile NBV to GL **151xxx − 152xxx**; period dep to **619000** (and impairment/disposal accounts when approved). Legal BS notes later via statement engine.
 
 ### 4.8 Inventory valuation and reconciliation
 
@@ -324,16 +324,16 @@ Company total remains USD. Do not revalue historical AML with today’s rate for
 
 ### 5.1 Recommended approach
 
-Build **`asas_account_reports`** with:
+Build **`daftar_account_reports`** with:
 
-1. **ASAS report definitions** (lines, hierarchy, account mappings, formulas).  
+1. **Daftar report definitions** (lines, hierarchy, account mappings, formulas).  
 2. A **computation service** that aggregates posted AML (and, for management reports, AAL / POL / budget APIs).  
 3. **UI wizards / client actions** for filters, on-screen results, drill-down, PDF/XLSX.  
 4. **Reconciliation harness** comparing report outputs to TB/AML.
 
 **Do not** depend on Enterprise `account_reports`.
 
-**Optional reuse of Community `account.report`:** definitions/tax tags may be reused or mirrored. Do **not** assume Community ships a runnable statement UI — it does not. Prefer ASAS-owned definition models for BS/P&L clarity and upgrade isolation (RPT-ENGINE-1).
+**Optional reuse of Community `account.report`:** definitions/tax tags may be reused or mirrored. Do **not** assume Community ships a runnable statement UI — it does not. Prefer Daftar-owned definition models for BS/P&L clarity and upgrade isolation (RPT-ENGINE-1).
 
 ### 5.2 Report definitions and line hierarchy
 
@@ -341,10 +341,10 @@ Proposed models (design):
 
 | Model | Role |
 |-------|------|
-| `asas.financial.report` | Report header (BS, P&L, TB, …); default filters; company |
-| `asas.financial.report.line` | Hierarchical lines (`parent_id`, sequence, code, name) |
-| `asas.financial.report.line.map` | Account domain / account_type / code prefixes / explicit account_ids |
-| `asas.financial.report.run` (optional transient or stored) | Snapshot of parameters + computed lines for audit/export |
+| `daftar.financial.report` | Report header (BS, P&L, TB, …); default filters; company |
+| `daftar.financial.report.line` | Hierarchical lines (`parent_id`, sequence, code, name) |
+| `daftar.financial.report.line.map` | Account domain / account_type / code prefixes / explicit account_ids |
+| `daftar.financial.report.run` (optional transient or stored) | Snapshot of parameters + computed lines for audit/export |
 
 Line types: `account_sum`, `aggregation` (children/formula), `current_year_earnings`, `blank`/`title`.
 
@@ -455,7 +455,7 @@ Mandatory checks (automated tests + Controller UAT):
 
 ### 6.1 Direct vs indirect
 
-| Method | Pros | Cons for ASAS |
+| Method | Pros | Cons for Daftar |
 |--------|------|----------------|
 | **Indirect** | Ties to net profit + BS changes; common management presentation | Needs correct WC and non-cash classification |
 | **Direct** | Clear receipts/payments | Needs reliable cash tagging of every cash move; generic CoA tags are **wrong** for several expenses (e.g. rent tagged investing in `generic_coa`) |
@@ -479,7 +479,7 @@ Mandatory checks (automated tests + Controller UAT):
 
 ### 6.3 Why tags alone are insufficient today
 
-Community ships operating/investing/financing tags and indirect adjustment tags, but `generic_coa` assigns **investing** to rent, sales expenses, RD, cash difference, etc. ([CHART_OF_ACCOUNTS_DESIGN.md](../03-accounting/CHART_OF_ACCOUNTS_DESIGN.md) RECLASSIFY notes). Until finance retags accounts (RPT-CF-TAG-1), CFS must use **ASAS classification maps**, not raw tag sums.
+Community ships operating/investing/financing tags and indirect adjustment tags, but `generic_coa` assigns **investing** to rent, sales expenses, RD, cash difference, etc. ([CHART_OF_ACCOUNTS_DESIGN.md](../03-accounting/CHART_OF_ACCOUNTS_DESIGN.md) RECLASSIFY notes). Until finance retags accounts (RPT-CF-TAG-1), CFS must use **Daftar classification maps**, not raw tag sums.
 
 ### 6.4 Missing metadata / custom requirements
 
@@ -508,8 +508,8 @@ Community ships operating/investing/financing tags and indirect adjustment tags,
 
 | Module | Role | Timing |
 |--------|------|--------|
-| `asas_account_reports` | Statement engine + statutory/management **reports** + exports | Roadmap Phase 3 |
-| `asas_financial_dashboard` | Role **KPI boards**, tiles, lightweight graphs | Phase 9 — after reports + data exist |
+| `daftar_account_reports` | Statement engine + statutory/management **reports** + exports | Roadmap Phase 3 |
+| `daftar_financial_dashboard` | Role **KPI boards**, tiles, lightweight graphs | Phase 9 — after reports + data exist |
 
 Dashboards must call the same aggregation services / domains as reports (or shared query helpers). No second balance store.
 
@@ -581,10 +581,10 @@ Dashboards must call the same aggregation services / domains as reports (or shar
 
 | Module | Status after this design | Depends (proposed) |
 |--------|--------------------------|--------------------|
-| `asas_account_reports` | **design** | `account`, `analytic`; soft: `purchase`, `project`, `stock_account`, budget/asset/payroll/advances when present |
-| `asas_financial_dashboard` | planned (unchanged timing) | `asas_account_reports` (+ analytic) |
+| `daftar_account_reports` | **design** | `account`, `analytic`; soft: `purchase`, `project`, `stock_account`, budget/asset/payroll/advances when present |
+| `daftar_financial_dashboard` | planned (unchanged timing) | `daftar_account_reports` (+ analytic) |
 
-Never depend on / restore `asas_account_base`.
+Never depend on / restore `daftar_account_base`.
 
 ### 8.2 Data flow
 
@@ -592,9 +592,9 @@ Never depend on / restore `asas_account_base`.
 account.move.line (posted) ──► statement engine ──► BS / P&L / TB / GL / Aged / Partner
 account.analytic.line      ──► management P&L / budget actuals (AN)
 purchase.order.line        ──► commitments C / R
-asas.budget* (design)      ──► B / V / Avail
-asas.asset* (design)       ──► FA register reports
-asas.employee.advance      ──► advance residuals
+daftar.budget* (design)      ──► B / V / Avail
+daftar.asset* (design)       ──► FA register reports
+daftar.employee.advance      ──► advance residuals
         │
         ▼
 PDF / XLSX / Dashboard KPIs (read-only consumers)
@@ -602,7 +602,7 @@ PDF / XLSX / Dashboard KPIs (read-only consumers)
 
 ### 8.3 UI
 
-- Accounting → Reporting → ASAS Statements (BS, P&L, TB, GL, Journal, Partner, Aged, CFS).  
+- Accounting → Reporting → Daftar Statements (BS, P&L, TB, GL, Journal, Partner, Aged, CFS).  
 - Management → Project/Dept profitability; Budget vs actual (or open budget module actions).  
 - Wizards for date/comparative/export.  
 - Reuse native list views for drill-down targets.
@@ -611,9 +611,9 @@ PDF / XLSX / Dashboard KPIs (read-only consumers)
 
 | Group (proposed) | Access |
 |------------------|--------|
-| `group_asas_report_user` | Run company financial reports; export |
-| `group_asas_report_manager` | Configure report definitions/maps |
-| `group_asas_report_management` | Management profitability reports |
+| `group_daftar_report_user` | Run company financial reports; export |
+| `group_daftar_report_manager` | Configure report definitions/maps |
+| `group_daftar_report_management` | Management profitability reports |
 | Dashboard roles | Align with Controllers / Accountants / PM / Dept managers |
 
 Respect `group_account_readonly` / invoice groups where overlapping. SoD: report config ≠ sole posting authority ( Controllers configure; accountants run).
@@ -705,7 +705,7 @@ Cross-reference — still open:
 
 | ID | Decision | Options | Status |
 |----|----------|---------|--------|
-| RPT-ENGINE-1 | Definition store | ASAS models vs extend Community `account.report` | **proposed**: ASAS models + AML engine |
+| RPT-ENGINE-1 | Definition store | Daftar models vs extend Community `account.report` | **proposed**: Daftar models + AML engine |
 | RPT-CF-1 | CFS method | Indirect pilot vs Direct vs both | **proposed**: Indirect pilot |
 | RPT-CF-TAG-1 | Remediate generic cash-flow tags | Retag with CoA approval vs ignore tags | open |
 | RPT-CF-LEGAL-1 | Statutory CFS | Required format by Syrian adviser | open |
@@ -731,7 +731,7 @@ Cross-reference — still open:
 5. PDF/XLSX exports match on-screen totals.  
 6. Dashboards (when built) drill to the same domains.  
 7. CoA/tax/CFS legal policies remain explicitly **unapproved** until finance/legal sign-off.  
-8. `asas_account_base` not restored; no core patches; no Enterprise dependency.
+8. `daftar_account_base` not restored; no core patches; no Enterprise dependency.
 
 ---
 
@@ -740,4 +740,4 @@ Cross-reference — still open:
 | Date | Change |
 |------|--------|
 | 2026-11-26 | Tax reports §3.11 cross-link to [SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md](../03-accounting/SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md) (ADR-021); clarify Generic Tax Report ≠ Syrian law; GATE-TAX-LEGAL-1. Still **not** finance/legal-approved. |
-| 2026-11-26 | Initial design: Community reporting source verification; statutory + management reports; statement engine; CFS; dashboards; `asas_account_reports` architecture; budget/costing QA; ADR-018. **Not finance/legal-approved.** |
+| 2026-11-26 | Initial design: Community reporting source verification; statutory + management reports; statement engine; CFS; dashboards; `daftar_account_reports` architecture; budget/costing QA; ADR-018. **Not finance/legal-approved.** |

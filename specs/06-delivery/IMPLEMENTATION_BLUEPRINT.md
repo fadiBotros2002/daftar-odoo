@@ -1,8 +1,8 @@
-# Implementation Blueprint — ASAS Ventures Accounting (Design Only)
+# Implementation Blueprint — Daftar Accounting (Design Only)
 
 **Status**: design roadmap — **NOT executed**  
 **Date**: 2026-11-26; **design closure 2026-11-28**  
-**Constraint**: Documentation only in this task. Do **not** implement, install, configure DB, or restore `asas_account_base`.  
+**Constraint**: Documentation only in this task. Do **not** implement, install, configure DB, or restore `daftar_account_base`.  
 **Authority**: Execution order for future work. Module-centric history remains in [ACCOUNTING_ROADMAP.md](../03-accounting/ACCOUNTING_ROADMAP.md). Open items: [DECISION_AND_BLOCKER_REGISTER.md](../02-decisions/DECISION_AND_BLOCKER_REGISTER.md). Audit: [FINAL_SPEC_AUDIT.md](FINAL_SPEC_AUDIT.md). Closure: [DESIGN_CLOSURE_REPORT.md](DESIGN_CLOSURE_REPORT.md) — **DESIGN COMPLETE**; implementation still gated.  
 **Feature IDs**: Stable **F00–F12** map 1:1 to P0–P12/P12a — see [FEATURE_INDEX.md](../FEATURE_INDEX.md) and owner board [`../PROJECT_CONTROL.md`](../../PROJECT_CONTROL.md).
 
@@ -100,7 +100,7 @@ Phases may overlap slightly after gates (e.g. P10 design scaffolding while P4 pi
 
 ### Module dependencies
 - Native `account`, `analytic`  
-- CoA packaging: manual first (C-PACK-1); later new data module — **never** `asas_account_base`  
+- CoA packaging: manual first (C-PACK-1); later new data module — **never** `daftar_account_base`  
 - Tax: native engine only until TAX-MOD-1 reopened
 
 ### Completion gate
@@ -125,15 +125,15 @@ Phases may overlap slightly after gates (e.g. P10 design scaffolding while P4 pi
 
 ### Work
 1. Manual grant path: assign `group_account_user` / readonly as needed (**do not** change global manager imply — ADR-007).  
-2. Implement thin `asas_security_access` when SEC-MOD-1 approved: role packs, grant wizard, approval matrix skeleton, optional lock UI.  
+2. Implement thin `daftar_security_access` when SEC-MOD-1 approved: role packs, grant wizard, approval matrix skeleton, optional lock UI.  
 3. Finance sets SEC-THRESH-1 numbers.  
 4. Confirm W-LOCK-1: Controller owns lock dates.  
 5. Document SoD matrix operational SOP for core AR/AP until domain modules exist.  
 6. Restrict `base.group_system` to named admins (SEC-ADMIN-1).  
-7. Adopt attachment SOP from [DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md](../04-domains/DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md) (ADR-023): checklists, no public payroll files, DOC-DEL-1; defer `asas_document_archive` until DOC-MOD-1.
+7. Adopt attachment SOP from [DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md](../04-domains/DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md) (ADR-023): checklists, no public payroll files, DOC-DEL-1; defer `daftar_document_archive` until DOC-MOD-1.
 
 ### Module dependencies
-- `asas_security_access` (design → implement) depends on `base`, `account`  
+- `daftar_security_access` (design → implement) depends on `base`, `account`  
 - Consumed by later domain modules  
 - Document archive remains native+SOP unless DOC-MOD-1
 
@@ -156,7 +156,7 @@ Phases may overlap slightly after gates (e.g. P10 design scaffolding while P4 pi
 
 ### Work
 1. Ensure native Project Plan intact.  
-2. Create Departments plan + starter analytic accounts (UI or `asas_analytic_accounting` seed).  
+2. Create Departments plan + starter analytic accounts (UI or `daftar_analytic_accounting` seed).  
 3. If D8 = yes: install `project`, `project_account` on target DB.  
 4. Link projects via native Departments plan column (D3).  
 5. Configure applicability (D4: optional pilot → mandatory later).  
@@ -165,7 +165,7 @@ Phases may overlap slightly after gates (e.g. P10 design scaffolding while P4 pi
 
 ### Module dependencies
 - Native `analytic`, optional `project`/`project_account`  
-- `asas_analytic_accounting` (thin)
+- `daftar_analytic_accounting` (thin)
 
 ### Completion gate
 - [ ] Departments plan exists with ≥ starter depts  
@@ -192,14 +192,14 @@ Phases may overlap slightly after gates (e.g. P10 design scaffolding while P4 pi
 5. Pilot cash count difference (**442000/642000**) and bank fee (**620000**).  
 6. Pilot WF-ACC-008 expense reimbursement if `hr_expense` installed.  
 7. Pilot WF-ACC-017 draft→review→post→reconcile (chatter/SOP per W-APPR-1).  
-8. Trial bank recon UX → decide `asas_cash_bank` (KI-006 / TREAS-UX-1); confirm TREAS-XFER-1 / TREAS-IMP-1.  
+8. Trial bank recon UX → decide `daftar_cash_bank` (KI-006 / TREAS-UX-1); confirm TREAS-XFER-1 / TREAS-IMP-1.  
 9. Commercial advances native pilot: WF-ACC-018/019 (needs 112000 + DP 212000).  
 10. Run T-TREAS-01..16 sample set (design tests; not executed in docs phase).
 
 ### Module dependencies
 - Native `account` (+ `sale`/`purchase`/`hr_expense` as scoped)  
 - No custom AR/AP / payment / recon engine  
-- `asas_cash_bank` only if TREAS-UX-1 fails
+- `daftar_cash_bank` only if TREAS-UX-1 fails
 
 ### Completion gate
 - [ ] Balanced sample AR/AP/FX/transfer posted  
@@ -207,7 +207,7 @@ Phases may overlap slightly after gates (e.g. P10 design scaffolding while P4 pi
 - [ ] Outstanding receipt/payment (**101403/101404**) clear to **101401** correctly  
 - [ ] **101701** clears after two-leg transfers  
 - [ ] Month-end recon pack evidence (GL vs statement)  
-- [ ] Bank UX decision recorded (build / defer `asas_cash_bank`)  
+- [ ] Bank UX decision recorded (build / defer `daftar_cash_bank`)  
 - [ ] ADV-CUST-1 verified (DP not income)  
 - [ ] KI-014 pilot blockers cleared for core scope  
 
@@ -222,15 +222,15 @@ Phases may overlap slightly after gates (e.g. P10 design scaffolding while P4 pi
 - `hr` installed if employee advances in scope
 
 ### Work
-1. Implement `asas_employee_advances` (ADV-A/B lifecycle).  
+1. Implement `daftar_employee_advances` (ADV-A/B lifecycle).  
 2. SoD: requestor ≠ approver ≠ payer.  
 3. Settlement vs repayment / `hr_expense` / manual payroll recovery.  
 4. Month-end 111500 reconciliation procedure.  
 5. Harden supplier/customer advance SOPs.
 
 ### Module dependencies
-- `asas_employee_advances` → `account`, `hr` (+ `hr_expense`)  
-- Later bridge to `asas_payroll_accounting` (ADV-PAY-1)
+- `daftar_employee_advances` → `account`, `hr` (+ `hr_expense`)  
+- Later bridge to `daftar_payroll_accounting` (ADV-PAY-1)
 
 ### Completion gate
 - [ ] Issue/settle/overspend examples match design JEs  
@@ -249,14 +249,14 @@ Phases may overlap slightly after gates (e.g. P10 design scaffolding while P4 pi
 - P3 if FA-ANA-1 requires dept
 
 ### Work
-1. Implement `asas_asset_management` register, categories, SL schedule, cron/wizards.  
+1. Implement `daftar_asset_management` register, categories, SL schedule, cron/wizards.  
 2. Capitalize from bill / opening.  
 3. Depreciation draft-then-review (FA-AUTO-1).  
 4. Transfer, improvement, impairment, disposal.  
 5. Reconcile NBV to 151xxx−152xxx.
 
 ### Module dependencies
-- `asas_asset_management` → `account`, `analytic`, `mail` (+ optional `hr`)
+- `daftar_asset_management` → `account`, `analytic`, `mail` (+ optional `hr`)
 
 ### Completion gate
 - [ ] Cap/dep/dispose UAT examples posted  
@@ -281,12 +281,12 @@ Phases may overlap slightly after gates (e.g. P10 design scaffolding while P4 pi
 2. Enable `analytic_costs` on project issue picking types.  
 3. SOP Path 1 vs Path 2 (anti double-count).  
 4. Pilot WF-PUR-001 → WF-INV-001/002/003/004.  
-5. Project cost visibility via Analytic Items; margin sheet only if gap → `asas_project_costing` (PC-MOD-1).  
+5. Project cost visibility via Analytic Items; margin sheet only if gap → `daftar_project_costing` (PC-MOD-1).  
 6. WIP automation only if C-REV-1 approves (else WF-PROJ-005 off).
 
 ### Module dependencies
 - Native stack above  
-- Optional thin `asas_project_costing` after pilot
+- Optional thin `daftar_project_costing` after pilot
 
 ### Completion gate
 - [ ] Stock value reconciles to 110100/(110200)  
@@ -306,14 +306,14 @@ Phases may overlap slightly after gates (e.g. P10 design scaffolding while P4 pi
 - Advances module if recovery automated
 
 ### Work
-1. Implement `asas_payroll_accounting` (calc/import separate from posting).  
+1. Implement `daftar_payroll_accounting` (calc/import separate from posting).  
 2. Monthly cycle: inputs → calc → approve → post → pay → reconcile.  
 3. Pay-Split labor (512000 vs 630000) — no double expense with timesheets.  
 4. Settlements / termination accounting per approved policy only.  
 5. Confidentiality ACLs for wage.
 
 ### Module dependencies
-- `asas_payroll_accounting` → `account`, `analytic`, `hr` (+ optional timesheet, advances)
+- `daftar_payroll_accounting` → `account`, `analytic`, `hr` (+ optional timesheet, advances)
 
 ### Completion gate
 - [ ] Register = GL  
@@ -329,16 +329,16 @@ Phases may overlap slightly after gates (e.g. P10 design scaffolding while P4 pi
 - Analytic seed (P3)  
 - Purchase/project installed for live commitments (BUD-INSTALL-1)  
 - BUD-CTRL-1 / BUD-APPR-1 / BUD-ACT-STK-1 decided  
-- BUD-OCA-1 = ASAS-native (proposed)
+- BUD-OCA-1 = Daftar-native (proposed)
 
 ### Work
-1. Implement `asas_budget_management` headers/lines/revisions/exceptions/reservations.  
+1. Implement `daftar_budget_management` headers/lines/revisions/exceptions/reservations.  
 2. Wire Actual from AML/AAL; Commitment from POL; never payments; never GL on approve.  
 3. Warn/block on PO/bill/expense per matrix.  
 4. Align Path 1/2 with inventory design.
 
 ### Module dependencies
-- `asas_budget_management` → `account`, `analytic`, `mail` (+ soft purchase/project)
+- `daftar_budget_management` → `account`, `analytic`, `mail` (+ soft purchase/project)
 
 ### Completion gate
 - [ ] Avail formula verified on sample  
@@ -357,7 +357,7 @@ Phases may overlap slightly after gates (e.g. P10 design scaffolding while P4 pi
 - RPT-CLOSE-1 procedure drafted  
 
 ### Work
-1. Implement `asas_account_reports` statement engine on posted AML.  
+1. Implement `daftar_account_reports` statement engine on posted AML.  
 2. BS, P&L, TB, GL, Journal, Partner Ledger, Aged AR/AP.  
 3. CFS indirect pilot with explicit classification maps (not raw tags alone).  
 4. 999998/999999 anti double-count.  
@@ -365,7 +365,7 @@ Phases may overlap slightly after gates (e.g. P10 design scaffolding while P4 pi
 6. Watermark management-only until legal sign-off.
 
 ### Module dependencies
-- `asas_account_reports` → `account`, `analytic` (+ soft links)
+- `daftar_account_reports` → `account`, `analytic` (+ soft links)
 
 ### Completion gate
 - [ ] TB ties to BS/P&L  
@@ -383,12 +383,12 @@ Phases may overlap slightly after gates (e.g. P10 design scaffolding while P4 pi
 - Role packs from P2  
 
 ### Work
-1. Implement late `asas_financial_dashboard` consuming report APIs.  
+1. Implement late `daftar_financial_dashboard` consuming report APIs.  
 2. Role-based tiles (Controller, Accountant, PM, Management).  
 3. No duplicate GL balances.
 
 ### Module dependencies
-- `asas_financial_dashboard` → reports + analytic
+- `daftar_financial_dashboard` → reports + analytic
 
 ### Completion gate
 - [ ] KPI numbers match underlying reports for sample period  
@@ -422,7 +422,7 @@ Phases may overlap slightly after gates (e.g. P10 design scaffolding while P4 pi
 - [ ] **GATE-TAX-LEGAL-1** signed (or scoped waiver that production posts carry **no** statutory tax claim)  
 - [ ] Currency, access, locks verified  
 - [ ] No Enterprise dependency  
-- [ ] `asas_account_base` absent  
+- [ ] `daftar_account_base` absent  
 - [ ] Explicit **production approval** sign-off — until then system is **not** production-ready  
 
 ---
@@ -447,9 +447,9 @@ P12 wraps go-live
 | Roadmap | Blueprint |
 |---------|-----------|
 | Phase 1 foundation design | Done (docs); remaining approvals → P1/P2 |
-| 1b `asas_security_access` | P2 |
-| 2 `asas_analytic_accounting` | P3 |
-| 3 `asas_account_reports` | P10 |
+| 1b `daftar_security_access` | P2 |
+| 2 `daftar_analytic_accounting` | P3 |
+| 3 `daftar_account_reports` | P10 |
 | 4 bank UX decision (ADR-022 / TREAS-UX-1) | P4 |
 | 5 advances (+ optional expenses) | P5 |
 | 6 assets | P6 |

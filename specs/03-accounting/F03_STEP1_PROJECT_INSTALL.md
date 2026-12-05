@@ -34,7 +34,7 @@
 
 - Departments plan / starter depts  
 - Sample project  
-- `asas_analytic_accounting` module  
+- `daftar_analytic_accounting` module  
 - D4 mandatory applicability  
 - D9 auto-create  
 

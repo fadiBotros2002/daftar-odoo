@@ -8,7 +8,7 @@
 
 | Check | Value | Verdict |
 |-------|-------|---------|
-| Company | ASAS Ventures (`res_company` id=1) | OK |
+| Company | Daftar (`res_company` id=1) | OK |
 | `currency_id` → | **USD** (`$`, active) | **PASS** vs ADR-008 |
 | SYP currency row | active=`t` | Present |
 | EUR currency row | active=`f` | Inactive (info) |

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record model="ir.module.category" id="module_category_daftar_payroll">
+        <field name="name">رواتب الدفتر</field>
+        <field name="sequence">40</field>
+    </record>
+
+    <record model="res.groups.privilege" id="res_groups_privilege_daftar_payroll">
+        <field name="name">رواتب الدفتر</field>
+        <field name="sequence">10</field>
+        <field name="category_id" ref="module_category_daftar_payroll"/>
+        <field name="description">صلاحيات مسير الرواتب المبسط وحماية بيانات الراتب.</field>
+        <field name="placeholder">بدون صلاحية رواتب</field>
+    </record>
+
+    <record id="group_daftar_payroll_user" model="res.groups">
+        <field name="name">مستخدم رواتب مبسطة</field>
+        <field name="sequence">10</field>
+        <field name="privilege_id" ref="res_groups_privilege_daftar_payroll"/>
+        <field name="implied_ids" eval="[
+            (4, ref('account.group_account_invoice')),
+            (4, ref('hr.group_hr_user')),
+            (4, ref('daftar_security_access.group_daftar_ui_home')),
+            (4, ref('daftar_security_access.group_daftar_ui_employees')),
+        ]"/>
+        <field name="comment">عرض وإنشاء مسيرات الرواتب المبسطة وبيانات الراتب الأساسي.</field>
+    </record>
+
+    <record id="group_daftar_payroll_manager" model="res.groups">
+        <field name="name">مدير رواتب مبسطة</field>
+        <field name="sequence">20</field>
+        <field name="privilege_id" ref="res_groups_privilege_daftar_payroll"/>
+        <field name="implied_ids" eval="[(4, ref('group_daftar_payroll_user')), (4, ref('account.group_account_user'))]"/>
+        <field name="comment">اعتماد ودفع المسيرات وإدارة الصلاحيات الحساسة.</field>
+    </record>
+
+    <record id="seq_daftar_payroll_run" model="ir.sequence">
+        <field name="name">مسير رواتب الدفتر</field>
+        <field name="code">daftar.payroll.run</field>
+        <field name="prefix">PAY/%(year)s/</field>
+        <field name="padding">3</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>
+

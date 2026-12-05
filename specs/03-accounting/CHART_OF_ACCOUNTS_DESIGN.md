@@ -1,9 +1,9 @@
-# Chart of Accounts Design — ASAS Ventures
+# Chart of Accounts Design — Daftar
 
 **Status**: `design` proposal — **NOT finance-approved**  
 **Date**: 2026-11-26 (QA / conflict resolution); liquidity codes **re-verified 2026-11-28**  
-**Scope**: Documentation only. No database changes, no modules, no migrations, no restore of `asas_account_base`.  
-**Company**: ASAS Ventures (Syria)  
+**Scope**: Documentation only. No database changes, no modules, no migrations, no restore of `daftar_account_base`.  
+**Company**: Daftar (Syria)  
 **Books currency**: USD (ADR-008); SYP for transactions  
 **Engine**: Odoo 20 Community `account` + `analytic`  
 **Related**: [BUSINESS_WORKFLOWS.md](../01-overview/BUSINESS_WORKFLOWS.md), [ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md), [ASSET_MANAGEMENT_DESIGN.md](../04-domains/ASSET_MANAGEMENT_DESIGN.md), [INVENTORY_AND_PROJECT_COSTING_DESIGN.md](../04-domains/INVENTORY_AND_PROJECT_COSTING_DESIGN.md), [PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md](../04-domains/PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md), [SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md](SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md), [DECISIONS.md](../02-decisions/DECISIONS.md) (ADR-003, ADR-008, ADR-009, ADR-010, ADR-011, ADR-012, ADR-014, ADR-015, ADR-016, ADR-021), [ACCOUNTING_ROADMAP.md](ACCOUNTING_ROADMAP.md)
@@ -25,8 +25,8 @@ Sample codes confirmed present: `101300` (Accounts Receivable PoS), `101401` (Ba
 1. **One GL chart for the company**; **departments and projects are analytic dimensions**, not separate GL accounts (ADR-009).
 2. **Preserve existing account codes** unless a future renumbering migration is **explicitly approved** (C-NUM-1). Zero moves make migration *possible*, not *automatic*.
 3. **NEW accounts must use free codes** that do not collide with any code in the documented inventory.
-4. **Do not treat `generic_coa` as Syrian statutory compliance** (ADR-003). This design is an **ASAS management CoA** ready for a qualified Syrian accountant to adapt for legal filing.
-5. Prefer **native** Odoo `account.account` configuration. Custom packaging later must **not** restore `asas_account_base` (ADR-010).
+4. **Do not treat `generic_coa` as Syrian statutory compliance** (ADR-003). This design is an **Daftar management CoA** ready for a qualified Syrian accountant to adapt for legal filing.
+5. Prefer **native** Odoo `account.account` configuration. Custom packaging later must **not** restore `daftar_account_base` (ADR-010).
 6. Split revenue and direct costs by **business line / cost nature**; use analytics for dept/project detail.
 7. Keep **liquidity journals** explicit for USD bank, SYP bank, and SYP cash (ADR-008).
 8. Arabic names are **proposed UI labels**; legal Arabic statutory captions need accountant confirmation.
@@ -40,10 +40,10 @@ Sample codes confirmed present: `101300` (Accounts Receivable PoS), `101401` (Ba
 | Company default income/expense/receivable/payable/FX/transfer accounts | **Native** (`res.company` fields) |
 | Bank/cash journals and payment method outstanding accounts | **Native** |
 | Analytic mandatory rules | **Native** applicability (design ADR-009) |
-| Syrian tax groups/rates/fiscal positions | **Finance-defined data**; packaging module TBD (not `asas_account_base`) |
-| Fixed-asset depreciation automation | **Custom** later (`asas_asset_management`) — GL accounts still designed now |
-| Employee advances workflow | **Custom** later (`asas_employee_advances`) — GL accounts designed now |
-| Legal BS/P&L presentation | **Custom** later (`asas_account_reports`) |
+| Syrian tax groups/rates/fiscal positions | **Finance-defined data**; packaging module TBD (not `daftar_account_base`) |
+| Fixed-asset depreciation automation | **Custom** later (`daftar_asset_management`) — GL accounts still designed now |
+| Employee advances workflow | **Custom** later (`daftar_employee_advances`) — GL accounts designed now |
+| Legal BS/P&L presentation | **Custom** later (`daftar_account_reports`) |
 
 ---
 
@@ -89,14 +89,14 @@ Full treasury QA: [BANK_RECONCILIATION_AND_TREASURY_DESIGN.md](../04-domains/BAN
 | KEEP | Suitable to keep (possibly under same code after mapping decision) |
 | REVIEW | Needs Syrian accountant / finance clarification |
 | RENAME | Keep account; improve English/Arabic name |
-| RECLASSIFY | `account_type` and/or cash-flow tag intent may be wrong for ASAS |
+| RECLASSIFY | `account_type` and/or cash-flow tag intent may be wrong for Daftar |
 | ARCHIVE | Candidate to deactivate after impact analysis (safe only with zero moves + no default/journal links) |
 
 ### 2.3 Existing account mapping table
 
-| Code (expected) | English name (as loaded) | `account_type` | Classification | Proposed ASAS fate | Notes |
+| Code (expected) | English name (as loaded) | `account_type` | Classification | Proposed Daftar fate | Notes |
 |-----------------|--------------------------|----------------|----------------|--------------------|-------|
-| 101000 | Current Assets | `asset_current` | ARCHIVE | Archive after go-live mapping | Generic placeholder; ASAS uses specific asset accounts |
+| 101000 | Current Assets | `asset_current` | ARCHIVE | Archive after go-live mapping | Generic placeholder; Daftar uses specific asset accounts |
 | 101401 | Bank | `asset_cash` | RENAME | **Preserve 101401** as Bank USD; **ADD** 101200 Bank SYP | Live id=46; journal default — **not** outstanding |
 | 101402 | Bank Suspense Account | `asset_current` | KEEP / RENAME | **Preserve 101402** | Live id=47; MIGRATE-ONLY → 101900 |
 | 101403 | Outstanding Receipts | `asset_current` | KEEP / RENAME | **Preserve 101403** | Live id=49; MIGRATE-ONLY → 101910 |
@@ -127,7 +127,7 @@ Full treasury QA: [BANK_RECONCILIATION_AND_TREASURY_DESIGN.md](../04-domains/BAN
 | 291000 | Non-current Liabilities | `liability_non_current` | KEEP / RENAME | **Preserve** | |
 | 301000 | Capital | `equity` | KEEP / RENAME | **Preserve**; rename Share Capital | Legal capital confirmation |
 | 302000 | Dividends | `equity` | KEEP / RENAME | **Preserve** | Do not overwrite with Retained Earnings |
-| 400000 | Product Sales | `income` | RENAME / split | Replace with 41xxxx line revenues | Too generic for ASAS lines |
+| 400000 | Product Sales | `income` | RENAME / split | Replace with 41xxxx line revenues | Too generic for Daftar lines |
 | 441000 | Foreign Exchange Gain | `income` | KEEP / RENAME | **Preserve** | WF-ACC-016; MIGRATE-ONLY → 710000 |
 | 442000 | Cash Difference Gain | `income` | KEEP / RENAME | **Preserve** | |
 | 443000 | Cash Discount Gain | `income` | KEEP / RENAME | **Preserve** | |
@@ -192,7 +192,7 @@ Inventory basis: **§2.3 list**, subsequently **re-verified live** on `odoo_20` 
 
 | Code | Issue | Flag |
 |------|-------|------|
-| 101300 | Receivable dedicated to PoS while ASAS has no PoS | ARCHIVE candidate; type itself is valid |
+| 101300 | Receivable dedicated to PoS while Daftar has no PoS | ARCHIVE candidate; type itself is valid |
 | 141000 | Prepaid Expenses uses tag `account_tag_wcap_deferred_revenue` in template | Tag intent questionable — finance REVIEW |
 | 612000 / 611000 / 961000 / 962000 | Generic “investing” cash-flow tags on operating expenses | RECLASSIFY tags after finance review |
 | 152xxx Accum. Dep. | Proposed as `asset_fixed` (contra) — Community has no separate contra type | Acceptable Odoo pattern; confirm presentation with accountant |
@@ -243,7 +243,7 @@ Inventory basis: **§2.3 list**, subsequently **re-verified live** on `odoo_20` 
 
 - Codes are **6 digits**.
 - **Do not** encode department or project in the GL code.
-- **Working numbering recommendation (pending formal approval):** **Preserve + Add** — preserve existing codes; add free NEW codes only. **Ideal ASAS band** (111000, 710000, …) = C-NUM-1 only (not applied until explicitly approved).
+- **Working numbering recommendation (pending formal approval):** **Preserve + Add** — preserve existing codes; add free NEW codes only. **Ideal Daftar band** (111000, 710000, …) = C-NUM-1 only (not applied until explicitly approved).
 
 ---
 
@@ -310,7 +310,7 @@ Inventory basis: **§2.3 list**, subsequently **re-verified live** on `odoo_20` 
 | 152400 | Accum. Dep. — Tools & Site | مجمع اهتلاك — معدات موقع | `asset_fixed` | Contra | NEW (free) | WF-ACC-010 | No | |
 | 191000 | Other Non-current Assets | أصول غير متداولة أخرى | `asset_non_current` | Deposits, long-term | EXISTING-RENAME | | No | MIGRATE-ONLY → 159000 |
 
-*Depreciation posting automation = custom `asas_asset_management`; accounts are native.*
+*Depreciation posting automation = custom `daftar_asset_management`; accounts are native.*
 
 ### 4.4 Payables, payroll, taxes, equity
 
@@ -405,7 +405,7 @@ Plus ARCHIVE candidates retained inactive. Final count depends on REVIEW outcome
 
 ### 4.10 Optional renumber map (C-NUM-1 only — not working design)
 
-| Keep (today) | Ideal ASAS code after approved migration | Notes |
+| Keep (today) | Ideal Daftar code after approved migration | Notes |
 |--------------|------------------------------------------|-------|
 | 121000 | 111000 | Trade receivables |
 | 121200 | 111200 | Accrued revenue |
@@ -533,7 +533,7 @@ Fiscal country on company is currently generic/`base.us` from `generic_coa` — 
 | 4 | Repoint company defaults, journals, products, taxes | Broken defaults block posting |
 | 5 | Activate USD/SYP rates; create SYP bank/cash journals | KI-010 |
 | 6 | Configure analytic plans/applicability | ADR-009 |
-| 7 | Package approved CoA as data in a **new** localization/data module later (name TBD) | **Do not restore** `asas_account_base` |
+| 7 | Package approved CoA as data in a **new** localization/data module later (name TBD) | **Do not restore** `daftar_account_base` |
 
 **Safe because:** no `account.move` on `odoo_20`.  
 **Unsafe if:** any moves, payments, or statements are created before migration — freeze posting until CoA cutover.
@@ -560,18 +560,18 @@ Fiscal country on company is currently generic/`base.us` from `generic_coa` — 
 | ID | Decision | Options | Recommendation |
 |----|----------|---------|----------------|
 | **ADR-012** | Adopt this CoA design as working baseline | Accept / accept with edits / reject | Accept as **management** baseline pending Syrian accountant review — **still not finance-approved** (inventory verified ≠ design approved) |
-| C-NUM-1 | Full renumber to ideal ASAS bands vs preserve codes + add-only | Preserve+add (working) / staged renumber / full renumber | **Preserve + Add** as the **working recommendation**, pending formal approval; §4.10 is optional migration-only |
+| C-NUM-1 | Full renumber to ideal Daftar bands vs preserve codes + add-only | Preserve+add (working) / staged renumber / full renumber | **Preserve + Add** as the **working recommendation**, pending formal approval; §4.10 is optional migration-only |
 | C-TAX-1..2 | Tax accounts & fiscal country | Accountant-defined per [SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md](SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md) | Mandatory before go-live (GATE-TAX-LEGAL-1); do not invent rates |
 | C-REV-1 | Construction recognition | Invoice-based only vs WIP/% completion | Invoice-based for pilot; WIP accounts reserved |
 | C-INV-1 | Inventory accounts active? | Keep / archive | **Keep & configure** when stock go-live approved ([INVENTORY_AND_PROJECT_COSTING_DESIGN.md](../04-domains/INVENTORY_AND_PROJECT_COSTING_DESIGN.md), ADR-015); was “archive until process starts” |
 | INV-SCRAP-1 | Scrap/adjustment expense account | NEW **511500** / reuse 514000 | Prefer NEW free **511500** Inventory Adjustments & Scrap |
 | C-FA-1 | Asset categories & lives | As proposed / simplify to fewer classes | Keep four classes; detailed lives = FA-LIFE-1 in [ASSET_MANAGEMENT_DESIGN.md](../04-domains/ASSET_MANAGEMENT_DESIGN.md) |
 | FA-GL-NEW | Approve NEW PPE P&L accounts **451000** / **619100** / **619200** | Accept / alternate free codes | Accept when CoA approved; required for disposal/impairment examples |
-| C-EMP-1 | Employee advance GL now | Create 111500 now / wait for module | **Create when CoA approved** (workflow-ready); lifecycle = `asas_employee_advances` ([ADVANCES_AND_PREPAYMENTS_DESIGN.md](../04-domains/ADVANCES_AND_PREPAYMENTS_DESIGN.md), ADR-013) |
+| C-EMP-1 | Employee advance GL now | Create 111500 now / wait for module | **Create when CoA approved** (workflow-ready); lifecycle = `daftar_employee_advances` ([ADVANCES_AND_PREPAYMENTS_DESIGN.md](../04-domains/ADVANCES_AND_PREPAYMENTS_DESIGN.md), ADR-013) |
 | C-OH-1 | Shared overhead clearing 619500 | Use / skip (W-OH-1) | Skip for pilot; analytic split on 611000 |
 | C-OWN-1 | Owner's current account | Keep 111900 / archive | Review with management |
 | C-POS-1 | PoS receivable | Archive | **Archive** |
-| C-PACK-1 | Future data module name for CoA | New module vs manual config | Manual/config first; package later — never `asas_account_base` |
+| C-PACK-1 | Future data module name for CoA | New module vs manual config | Manual/config first; package later — never `daftar_account_base` |
 
 **Not finance-approved:** this entire document remains a design proposal until explicitly accepted.
 
@@ -598,7 +598,7 @@ Fiscal country on company is currently generic/`base.us` from `generic_coa` — 
 | FX gains & losses | Preserve **441000** / **641000** | Ideal 710000 / 720000 only if C-NUM-1 |
 | No per-dept/project GL | Enforced in principles §1 / §7 | — |
 | Workflows link | Columns + §8; shorthand in BUSINESS_WORKFLOWS | — |
-| `asas_account_base` | Not used / not restored | — |
+| `daftar_account_base` | Not used / not restored | — |
 
 ---
 
@@ -606,7 +606,7 @@ Fiscal country on company is currently generic/`base.us` from `generic_coa` — 
 
 | Date | Change |
 |------|--------|
-| 2026-11-26 | Initial CoA design from `generic_coa` reconstruction (50 accounts), ASAS proposed chart, mapping, open finance decisions. Documentation only; not finance-approved. |
+| 2026-11-26 | Initial CoA design from `generic_coa` reconstruction (50 accounts), Daftar proposed chart, mapping, open finance decisions. Documentation only; not finance-approved. |
 | 2026-11-26 | **QA / conflict resolution**: documented exact collisions (101300 cash vs PoS AR; 212000 employee payables vs deferred revenue; 302000 RE vs dividends; 611000/612000 rent/salary swaps); revised working design to preserve existing codes + free NEW codes; separated C-NUM-1 migration map; still **not finance-approved**. |
 | 2026-11-26 | **Live inventory verification (read-only):** `odoo_20` `account.account` = 50; codes/names/types match §2.3 (incl. 101300, 101402, 212000, 302000, 611000, 612000, 630000, 999998). Working numbering recommendation remains **Preserve + Add**, pending formal approval. Still **NOT finance-approved**. |
 | 2026-11-26 | Asset design cross-link: proposed NEW free PPE P&L accounts **451000** (disposal gain), **619100** (disposal/write-off loss), **619200** (impairment loss); open FA-GL-NEW. Still **NOT finance-approved**. See [ASSET_MANAGEMENT_DESIGN.md](../04-domains/ASSET_MANAGEMENT_DESIGN.md). |

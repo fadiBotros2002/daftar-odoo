@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_daftar_payroll_run_list" model="ir.ui.view">
+        <field name="name">daftar.payroll.run.list</field>
+        <field name="model">daftar.payroll.run</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="period_key"/>
+                <field name="date_end"/>
+                <field name="amount_gross"/>
+                <field name="amount_deduction"/>
+                <field name="amount_net"/>
+                <field name="currency_id"/>
+                <field name="state" widget="badge"
+                        decoration-info="state == 'draft'"
+                        decoration-warning="state == 'accrued'"
+                        decoration-success="state == 'paid'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_daftar_payroll_run_form" model="ir.ui.view">
+        <field name="name">daftar.payroll.run.form</field>
+        <field name="model">daftar.payroll.run</field>
+        <field name="arch" type="xml">
+            <form string="مسير رواتب">
+                <header>
+                    <button name="action_generate_lines" type="object" string="توليد من الموظفين"
+                            invisible="state != 'draft'"
+                            groups="daftar_payroll_accounting.group_daftar_payroll_user"/>
+                    <button name="action_accrue" type="object" string="استحقاق" class="oe_highlight"
+                            invisible="state != 'draft'"
+                            groups="daftar_payroll_accounting.group_daftar_payroll_manager"
+                            confirm="ترحيل قيد استحقاق الرواتب؟"/>
+                    <button name="action_pay" type="object" string="دفع الصافي" class="oe_highlight"
+                            invisible="state != 'accrued'"
+                            groups="daftar_payroll_accounting.group_daftar_payroll_manager"
+                            confirm="تسجيل دفع صافي الرواتب؟"/>
+                    <button name="action_cancel" type="object" string="إلغاء"
+                            invisible="state != 'draft'"
+                            groups="daftar_payroll_accounting.group_daftar_payroll_manager"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,accrued,paid"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_move" type="object" class="oe_stat_button" icon="fa-book"
+                                invisible="not move_id" string="قيد الاستحقاق"/>
+                        <button name="action_open_payment_move" type="object" class="oe_stat_button" icon="fa-money"
+                                invisible="not payment_move_id" string="قيد الدفع"/>
+                    </div>
+                    <div class="alert alert-warning" role="alert">
+                        <field name="no_statutory_notice" nolabel="1"/>
+                    </div>
+                    <div class="mb-2">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group string="الفترة">
+                            <field name="year" readonly="state != 'draft'"/>
+                            <field name="month" readonly="state != 'draft'"/>
+                            <field name="period_key"/>
+                            <field name="date_start"/>
+                            <field name="date_end"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="1"/>
+                        </group>
+                        <group string="الحسابات" groups="daftar_payroll_accounting.group_daftar_payroll_user">
+                            <field name="journal_id" readonly="state != 'draft'"/>
+                            <field name="payment_journal_id" readonly="state == 'paid'"/>
+                            <field name="expense_account_id" readonly="state != 'draft'"/>
+                            <field name="payable_account_id" readonly="state != 'draft'"/>
+                            <field name="amount_gross"/>
+                            <field name="amount_deduction"/>
+                            <field name="amount_net"/>
+                            <field name="currency_id"/>
+                            <field name="move_id" readonly="1"/>
+                            <field name="payment_move_id" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="الموظفون">
+                            <field name="line_ids" readonly="state != 'draft'">
+                                <list editable="bottom">
+                                    <field name="employee_id"/>
+                                    <field name="partner_id" optional="hide"/>
+                                    <field name="currency_id"/>
+                                    <field name="gross_amount" sum="إجمالي"/>
+                                    <field name="deduction_amount" sum="خصم"/>
+                                    <field name="net_amount" sum="صافي"/>
+                                    <field name="advance_id" optional="show"/>
+                                    <field name="note" optional="hide"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="ملاحظات">
+                            <field name="notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_daftar_payroll_run_search" model="ir.ui.view">
+        <field name="name">daftar.payroll.run.search</field>
+        <field name="model">daftar.payroll.run</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="period_key"/>
+                <filter name="draft" string="مسودة" domain="[('state', '=', 'draft')]"/>
+                <filter name="accrued" string="مستحق" domain="[('state', '=', 'accrued')]"/>
+                <filter name="paid" string="مدفوع" domain="[('state', '=', 'paid')]"/>
+                <group>
+                    <filter name="group_state" string="الحالة" context="{'group_by': 'state'}"/>
+                    <filter name="group_period" string="الفترة" context="{'group_by': 'period_key'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_daftar_payroll_run" model="ir.actions.act_window">
+        <field name="name">مسيرات الرواتب</field>
+        <field name="res_model">daftar.payroll.run</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">أنشئ مسير رواتب شهري</p>
+            <p>مسودة → توليد من الموظفين → استحقاق → دفع. بلا ضرائب/تأمينات مخترعة.</p>
+        </field>
+    </record>
+</odoo>

@@ -1,9 +1,9 @@
-# Budget Management & Financial Controls Design — ASAS Ventures
+# Budget Management & Financial Controls Design — Daftar
 
 **Status**: `design` proposal — **NOT finance/legal-approved**  
 **Date**: 2026-11-26  
-**Scope**: Documentation only. No modules, no database changes, no restore of `asas_account_base`.  
-**Company**: ASAS Ventures (Syria)  
+**Scope**: Documentation only. No modules, no database changes, no restore of `daftar_account_base`.  
+**Company**: Daftar (Syria)  
 **Books currency**: USD (ADR-008); SYP for transactions  
 **Engine**: Odoo 20 Community `account` + `analytic` (+ purchase / stock / project / HR when installed)  
 **Related**: [ANALYTIC_ACCOUNTING_DESIGN.md](../03-accounting/ANALYTIC_ACCOUNTING_DESIGN.md), [CHART_OF_ACCOUNTS_DESIGN.md](../03-accounting/CHART_OF_ACCOUNTS_DESIGN.md), [INVENTORY_AND_PROJECT_COSTING_DESIGN.md](INVENTORY_AND_PROJECT_COSTING_DESIGN.md), [PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md](PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md), [ASSET_MANAGEMENT_DESIGN.md](ASSET_MANAGEMENT_DESIGN.md), [BUSINESS_WORKFLOWS.md](../01-overview/BUSINESS_WORKFLOWS.md), [ACCOUNTING_ROADMAP.md](../03-accounting/ACCOUNTING_ROADMAP.md), [ACCOUNTING_FEATURE_MATRIX.md](../03-accounting/ACCOUNTING_FEATURE_MATRIX.md), [DECISIONS.md](../02-decisions/DECISIONS.md) (ADR-008/009/010/011/012/015/016/017)
@@ -16,7 +16,7 @@
 4. Departments and projects stay on **analytic** dimensions (ADR-009); do not encode org structure in budget GL codes.
 5. Prevent **double counting** across PO → receipt → vendor bill → payment → project analytic costing (align with ADR-015 Path 1/2).
 6. Working CoA is **Preserve + Add** (ADR-012) — **not finance-approved**. Budget categories map to proposed expense/asset accounts when approved.
-7. Never restore `asas_account_base` (ADR-010). No Enterprise Approvals / Accounting subscription dependency.
+7. Never restore `daftar_account_base` (ADR-010). No Enterprise Approvals / Accounting subscription dependency.
 8. Distinguish **management budgeting policy** from **Syrian statutory / tax rules** — do not invent legal appropriation or tax-budget requirements.
 
 ---
@@ -41,7 +41,7 @@
 | BR-BUD-14 | Budget owner responsibilities and dept/project access restrictions | Must |
 | BR-BUD-15 | Reports: budget vs actual, commitment aging, revision history, exception log | Must |
 
-**Out of scope for pilot module (unless later approved):** cash-flow forecasting engine; statutory appropriation accounting; Enterprise Budget UI clone; OCA `account_budget_oca` as a hard dependency (evaluate later — BUD-OCA-1); automatic board-pack dashboards (later `asas_financial_dashboard`).
+**Out of scope for pilot module (unless later approved):** cash-flow forecasting engine; statutory appropriation accounting; Enterprise Budget UI clone; OCA `account_budget_oca` as a hard dependency (evaluate later — BUD-OCA-1); automatic board-pack dashboards (later `daftar_financial_dashboard`).
 
 ---
 
@@ -80,7 +80,7 @@
 
 | Capability | Path |
 |------------|------|
-| Planned budget amounts, periods, revisions, states | **Custom** `asas_budget_management` |
+| Planned budget amounts, periods, revisions, states | **Custom** `daftar_budget_management` |
 | Budget vs actual / commitment / available | **Custom** (reads native sources) |
 | Soft/hard spend control + exception approvals | **Custom** (hooks PO/bill/expense) |
 | Analytic / GL actuals | **Native** |
@@ -252,7 +252,7 @@ Do **not** also subtract “open PO total” as a fifth layer: open PO = \(C + R
 
 | Measure | Source record(s) | Include when | Exclude / notes |
 |---------|------------------|--------------|-----------------|
-| **\(B\)** | `asas.budget` / lines current approved | Budget `active` or per report | Draft/submitted do not control |
+| **\(B\)** | `daftar.budget` / lines current approved | Budget `active` or per report | Draft/submitted do not control |
 | **\(A\)** opex | Posted `account.move.line` with expense (or direct cost) accounts in category domain **and** analytic distribution matching line; equivalently sum qualifying `account.analytic.line` linked to those AMLs | `move.state == 'posted'`; date in period (BUD-ACT-DATE-1) | **Payments** (`account.payment`); AP/AR balance-sheet lines; draft bills; pure inventory asset receipts without P&L |
 | **\(A\)** Path 1 materials | Analytic lines from project issue (`project_stock_account` when `analytic_costs`) **and/or** COR/expense AML on issue valuation — pick **one** policy (BUD-ACT-STK-1) | Done issue | Do not also count the supplier bill that capitalized inventory if Path 1 |
 | **\(A\)** Path 2 materials | Posted vendor bill expense AML + analytic | Bill posted | Do not invent a stock issue actual |
@@ -398,7 +398,7 @@ Same user must not both request and approve the same exception (hard rule).
 ### 6.1 Separation of concerns
 
 ```text
-asas.budget*  ──(controls/reads)──►  purchase.order.line (C, R)
+daftar.budget*  ──(controls/reads)──►  purchase.order.line (C, R)
                  │
                  ├──► account.move.line / account.analytic.line (A)
                  │
@@ -469,7 +469,7 @@ Native GL (`account.move`) remains authoritative for trial balance, BS, P&L. Bud
 
 ---
 
-## 7. Architecture — `asas_budget_management`
+## 7. Architecture — `daftar_budget_management`
 
 ### 7.1 Why a custom module?
 
@@ -486,13 +486,13 @@ Custom module should **read** native PO/AML/AAL/stock bridges — **not** fork p
 ### 7.2 Proposed dependencies
 
 ```text
-asas_budget_management
+daftar_budget_management
   depends: account, analytic, mail
-  optional / soft: purchase, project, hr_expense, stock, asas_analytic_accounting,
-                    asas_asset_management (capex hooks), asas_payroll_accounting (labor actuals)
+  optional / soft: purchase, project, hr_expense, stock, daftar_analytic_accounting,
+                    daftar_asset_management (capex hooks), daftar_payroll_accounting (labor actuals)
 ```
 
-Do **not** depend on: `asas_account_base`, Enterprise `account_budget`, Approvals app.
+Do **not** depend on: `daftar_account_base`, Enterprise `account_budget`, Approvals app.
 
 Suggested roadmap position: after analytic seed + purchase/project install pilot (Phase **7b**); controls on PO need `purchase` installed.
 
@@ -500,13 +500,13 @@ Suggested roadmap position: after analytic seed + purchase/project install pilot
 
 | Model | Kind | Purpose |
 |-------|------|---------|
-| `asas.budget.type` / category | New | Opex/capex categories + GL domain |
-| `asas.budget` | New | Header: scope, period, owner, state, originals/current |
-| `asas.budget.line` | New | Lines: analytic, category, amounts, computed A/C/R/V/Avail |
-| `asas.budget.revision` (+ lines) | New | Revision packs + audit |
-| `asas.budget.reservation` | New (optional) | Soft \(V\) holds |
-| `asas.budget.exception` | New | Over-budget exception requests |
-| `asas.budget.control.config` | New / company settings | Warn/block matrices |
+| `daftar.budget.type` / category | New | Opex/capex categories + GL domain |
+| `daftar.budget` | New | Header: scope, period, owner, state, originals/current |
+| `daftar.budget.line` | New | Lines: analytic, category, amounts, computed A/C/R/V/Avail |
+| `daftar.budget.revision` (+ lines) | New | Revision packs + audit |
+| `daftar.budget.reservation` | New (optional) | Soft \(V\) holds |
+| `daftar.budget.exception` | New | Over-budget exception requests |
+| `daftar.budget.control.config` | New / company settings | Warn/block matrices |
 | Inherit `purchase.order` / `purchase.order.line` | Thin | Confirm-time budget check |
 | Inherit `account.move` | Thin | Post-time check for bills/entries |
 | Inherit `hr.expense` / sheets | Thin | Optional |
@@ -522,9 +522,9 @@ Suggested roadmap position: after analytic seed + purchase/project install pilot
 
 | Group | Rights |
 |-------|--------|
-| `group_asas_budget_user` | Create/edit own drafts; see own budgets |
-| `group_asas_budget_manager` | Approve limited; see dept/project set |
-| `group_asas_budget_controller` | Approve/activate/close; configure controls; all exceptions |
+| `group_daftar_budget_user` | Create/edit own drafts; see own budgets |
+| `group_daftar_budget_manager` | Approve limited; see dept/project set |
+| `group_daftar_budget_controller` | Approve/activate/close; configure controls; all exceptions |
 | Record rules | By owner / project members / department membership |
 
 ### 7.6 UI / reports (proposed)
@@ -542,10 +542,10 @@ Suggested roadmap position: after analytic seed + purchase/project install pilot
 | `analytic` | Actuals; applicability still native |
 | `purchase` | \(C\)/\(R\); confirm constraints |
 | `stock` / bridges | Path 1 actuals timing |
-| `asas_project_costing` | Margin views may display \(B\) vs cost sheet — budgets remain this module |
-| `asas_asset_management` | Capex consumption events |
-| `asas_payroll_accounting` | Labor actuals after GL post |
-| `asas_account_reports` | Optional later columns — do not require Enterprise `filter_budgets` |
+| `daftar_project_costing` | Margin views may display \(B\) vs cost sheet — budgets remain this module |
+| `daftar_asset_management` | Capex consumption events |
+| `daftar_payroll_accounting` | Labor actuals after GL post |
+| `daftar_account_reports` | Optional later columns — do not require Enterprise `filter_budgets` |
 
 ---
 
@@ -605,7 +605,7 @@ Suggested roadmap position: after analytic seed + purchase/project install pilot
 | BUD-FAC-1 | ETC method | Manual only vs % complete bridge | open |
 | BUD-DEP-1 | Depreciation in budgets | Exclude / memo funding line | open |
 | BUD-ROLLOVER-1 | Year rollover wizard | Yes/no pilot | open |
-| BUD-OCA-1 | Consider OCA `account_budget_oca` | Build ASAS-native vs vendor/OCA base | **proposed: ASAS-native** (OCA lacks commitments/controls/SYP policy depth; v20 not assumed) |
+| BUD-OCA-1 | Consider OCA `account_budget_oca` | Build Daftar-native vs vendor/OCA base | **proposed: Daftar-native** (OCA lacks commitments/controls/SYP policy depth; v20 not assumed) |
 | BUD-INSTALL-1 | Purchase/project install prerequisite | Block Phase 7b until KI-012 resolved | open |
 
 ---
@@ -613,7 +613,7 @@ Suggested roadmap position: after analytic seed + purchase/project install pilot
 ## 10. Implementation blockers
 
 1. CoA / category↔account maps **not finance-approved** (KI-004 / KI-015).
-2. Analytic Departments plan not seeded; `asas_analytic_accounting` not implemented (ADR-009).
+2. Analytic Departments plan not seeded; `daftar_analytic_accounting` not implemented (ADR-009).
 3. `purchase` / `project` / stock bridges **uninstalled** on `odoo_20` (KI-012) — commitment and Path 1 actuals need them.
 4. USD/SYP runtime rates UNVERIFIED (KI-010).
 5. Open BUD-* policy items above.
@@ -624,7 +624,7 @@ Suggested roadmap position: after analytic seed + purchase/project install pilot
 
 ## 11. Related documents
 
-- Module spec: [modules/asas_budget_management.md](../modules/asas_budget_management.md)
+- Module spec: [modules/daftar_budget_management.md](../modules/daftar_budget_management.md)
 - Inventory commitments: [INVENTORY_AND_PROJECT_COSTING_DESIGN.md](INVENTORY_AND_PROJECT_COSTING_DESIGN.md) §4.3
 - Analytic plans: [ANALYTIC_ACCOUNTING_DESIGN.md](../03-accounting/ANALYTIC_ACCOUNTING_DESIGN.md)
 - ADR-017 (this design)

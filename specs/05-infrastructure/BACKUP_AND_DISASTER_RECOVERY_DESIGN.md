@@ -1,11 +1,11 @@
-# Backup & Disaster Recovery Design — ASAS Ventures
+# Backup & Disaster Recovery Design — Daftar
 
 **Status**: `design` proposal — **NOT IT/finance/production-approved**; **not** production-ready  
 **Date**: 2026-11-28  
 **Scope**: Documentation only. Complements [INFRASTRUCTURE_AND_DEPLOYMENT_DESIGN.md](INFRASTRUCTURE_AND_DEPLOYMENT_DESIGN.md). No backup jobs implemented in this task.  
 **Related**: DOC-BK-1, ADR-023/024, [DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md](../04-domains/DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md), [OPENING_BALANCES_AND_DATA_MIGRATION_DESIGN.md](../04-domains/OPENING_BALANCES_AND_DATA_MIGRATION_DESIGN.md), [SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md](../04-domains/SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md)  
 
-**Never restore `asas_account_base`.** Git is **not** an operational backup of the database or filestore.
+**Never restore `daftar_account_base`.** Git is **not** an operational backup of the database or filestore.
 
 ---
 
@@ -25,7 +25,7 @@ Sessions directory is **not** a recovery critical asset (users re-login).
 
 ## 1. Consistency: database ↔ filestore
 
-Odoo stores attachment **metadata** in PostgreSQL (`ir.attachment`) and **bytes** in the filestore (or DB storage if configured — ASAS default is filesystem under `data_dir`).
+Odoo stores attachment **metadata** in PostgreSQL (`ir.attachment`) and **bytes** in the filestore (or DB storage if configured — Daftar default is filesystem under `data_dir`).
 
 | Rule | Detail |
 |------|--------|
@@ -117,7 +117,7 @@ Store under path pattern: `backups/<env>/<backup_id>/db.dump` + `filestore.tar.z
 | **PITR** | Replay WAL to a timestamp | Accidental delete discovered quickly (if WAL enabled) |
 | **High availability** | Hot standby / failover | Continuity without restore — **out of scope** for Phase 1; not a substitute for backups |
 
-ASAS Phase 1 working posture: **backups + tested restore**; HA deferred (INFRA-HA-1).
+Daftar Phase 1 working posture: **backups + tested restore**; HA deferred (INFRA-HA-1).
 
 ---
 
@@ -167,7 +167,7 @@ Working *illustrative* targets for discussion only (not approved): RPO ≤ 24h (
 1. Freeze related operations.  
 2. Estimate deletion time → choose dump before event or PITR.  
 3. Prefer restore to **side DB**, extract needed rows/attachments, merge carefully — or full restore if catastrophic.  
-4. Never “fix” `asas_account_base` or unrelated legacy DBs into PROD.
+4. Never “fix” `daftar_account_base` or unrelated legacy DBs into PROD.
 
 **F. Missing / damaged filestore**
 

@@ -1,0 +1,18 @@
+/* Office expense Arabic RTL shell — align with daftar_accounting_ui */
+.o_daftar_office_expense {
+    text-align: start;
+    direction: rtl;
+
+    .o_daftar_page_title {
+        margin: 0;
+        font-size: clamp(1.25rem, 2vw, 1.75rem);
+        font-weight: 800;
+        color: #1f2a44;
+    }
+
+    .o_daftar_page_subtitle {
+        margin: 0.15rem 0 0;
+        color: #4b5563;
+        font-size: 0.92rem;
+    }
+}

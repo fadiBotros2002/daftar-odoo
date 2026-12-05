@@ -1,4 +1,4 @@
-# AGENTS.md — custom_addons (ASAS Ventures)
+# AGENTS.md — custom_addons (Daftar)
 
 This directory is the custom addons root and the nested project docs repo.
 

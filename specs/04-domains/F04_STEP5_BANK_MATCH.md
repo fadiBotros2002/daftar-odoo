@@ -4,7 +4,7 @@
 **Date**: 2026-12-01  
 **DB**: `odoo_20`  
 **Backup before**: `custom_addons/backups/dev/20261201_154959/`  
-**Tool**: ASAS wizard `asas.bank.match.wizard` (Community path)
+**Tool**: Daftar wizard `daftar.bank.match.wizard` (Community path)
 
 ## Result
 
@@ -22,4 +22,4 @@ Pilot AR receipt cash is now on operating bank **101401**. Outstanding receipts 
 
 ## Script
 
-`asas_accounting_ui/scripts/f04_step5_bank_match.py` (shell one-shot).
+`daftar_accounting_ui/scripts/f04_step5_bank_match.py` (shell one-shot).

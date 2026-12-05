@@ -4,18 +4,18 @@
 **قاعدة:** `odoo_20`  
 **نسخة احتياطية قبل التثبيت:** `custom_addons/backups/dev/20261202_110148/`  
 **الحالة:** جاهز لتجربة المالك (UAT) — **ليس** اعتماد إنتاج  
-**اختبار آلي:** **16/16 PASS** (`asas_office_expenses` + `asas_employee_advances` + `asas_payroll_accounting`)
+**اختبار آلي:** **16/16 PASS** (`daftar_office_expenses` + `daftar_employee_advances` + `daftar_payroll_accounting`)
 
 ---
 
 ## 1) الوحدات المثبّتة
 
-| وحدة | إصدار | قوائم تحت «محاسبة أساس» |
+| وحدة | إصدار | قوائم تحت «الدفتر» |
 |------|--------|--------------------------|
-| `asas_office_expenses` | 20.0.1.0.0 | مصاريف المكتب |
-| `asas_payroll_accounting` | 20.0.1.0.0 | الرواتب المبسطة |
-| `asas_employee_advances` | 20.0.1.0.0 | سلف الموظفين |
-| `hr` (Community) | مثبت كاعتماد | موظفون عبر شاشة ASAS المبسطة |
+| `daftar_office_expenses` | 20.0.1.0.0 | مصاريف المكتب |
+| `daftar_payroll_accounting` | 20.0.1.0.0 | الرواتب المبسطة |
+| `daftar_employee_advances` | 20.0.1.0.0 | سلف الموظفين |
+| `hr` (Community) | مثبت كاعتماد | موظفون عبر شاشة Daftar المبسطة |
 
 ---
 
@@ -47,10 +47,10 @@
 4. تتبع `remaining_amount`؛ منع التسوية الزائدة/المزدوجة
 
 ### رواتب مبسطة
-1. موظف: راتب أساسي + عملة + تاريخ سريان (`asas_*` على `hr.employee`)  
+1. موظف: راتب أساسي + عملة + تاريخ سريان (`daftar_*` على `hr.employee`)  
 2. مسير شهري → توليد بنود → **استحقاق**: Dr 630000 / Cr 230000 (+ Cr 111500 عند خصم سلفة)  
 3. **دفع**: Dr 230000 / Cr سيولة  
-4. منع تكرار مسير لنفس الشهر؛ منع تكرار موظف في المسير؛ صلاحيات `group_asas_payroll_*`
+4. منع تكرار مسير لنفس الشهر؛ منع تكرار موظف في المسير؛ صلاحيات `group_daftar_payroll_*`
 
 ---
 
@@ -60,7 +60,7 @@
 
 ```text
 odoo-bin -c odoo20.conf -d odoo_20 --test-enable --stop-after-init
-  --test-tags=/asas_office_expenses,/asas_employee_advances,/asas_payroll_accounting
+  --test-tags=/daftar_office_expenses,/daftar_employee_advances,/daftar_payroll_accounting
 ```
 
 النتيجة: **0 failed, 0 error(s) of 16 tests** — انظر `custom_addons/_test_mvp_ext2.log`.

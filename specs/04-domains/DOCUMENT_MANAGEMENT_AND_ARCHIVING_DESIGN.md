@@ -1,8 +1,8 @@
-# Document Management & Accounting Archive Design — ASAS Ventures
+# Document Management & Accounting Archive Design — Daftar
 
 **Status**: `design` proposal — **NOT finance/legal/IT-security-approved**  
 **Date**: 2026-11-28  
-**Scope**: Documentation only — no modules, installs, DB/config changes, commits, or restore of `asas_account_base`  
+**Scope**: Documentation only — no modules, installs, DB/config changes, commits, or restore of `daftar_account_base`  
 **Engine**: Odoo 20 Community `ir.attachment` + `mail.thread` / `mail.activity` (native-first)  
 **Related**: [SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md](SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md), [BUSINESS_WORKFLOWS.md](../01-overview/BUSINESS_WORKFLOWS.md), [SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md](../03-accounting/SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md), [OPENING_BALANCES_AND_DATA_MIGRATION_DESIGN.md](OPENING_BALANCES_AND_DATA_MIGRATION_DESIGN.md), [BANK_RECONCILIATION_AND_TREASURY_DESIGN.md](BANK_RECONCILIATION_AND_TREASURY_DESIGN.md), ADR-023  
 
@@ -16,7 +16,7 @@
 4. Distinguish **application controls** (ACL, SOP, soft restrict) from **legally compliant immutable archival** — the latter is **not** claimed for Community Odoo without legal sign-off (align SEC-AUDIT-1).  
 5. Retention periods are **configurable**; statutory durations require local legal confirmation (DOC-LEGAL-1 / TAX-RET-1).  
 6. CoA and financial policies remain **unapproved**; this design does not approve them.  
-7. Never restore `asas_account_base` (ADR-010).
+7. Never restore `daftar_account_base` (ADR-010).
 
 ---
 
@@ -55,7 +55,7 @@
 | Layer | Status |
 |-------|--------|
 | Source models/ACL | Verified in Community tree |
-| Filestore path / backup practice on ASAS servers | Filestore path **observed** under local AppData `data_dir` for `odoo_20` (2026-11-28 read-only); **formal backup/restore drills still open** (DOC-BK-1 → [BACKUP_AND_DISASTER_RECOVERY_DESIGN.md](../05-infrastructure/BACKUP_AND_DISASTER_RECOVERY_DESIGN.md)) |
+| Filestore path / backup practice on Daftar servers | Filestore path **observed** under local AppData `data_dir` for `odoo_20` (2026-11-28 read-only); **formal backup/restore drills still open** (DOC-BK-1 → [BACKUP_AND_DISASTER_RECOVERY_DESIGN.md](../05-infrastructure/BACKUP_AND_DISASTER_RECOVERY_DESIGN.md)) |
 | Which domain models currently inherit `mail.thread` on `odoo_20` install set | Partially known (`account` yes; HR/stock/purchase often **uninstalled** — KI-012/KI-019) |
 
 ---
@@ -89,7 +89,7 @@ Business record (account.move, account.payment, purchase.order, …)
         └── mail.activity                        ← “upload missing docs” tasks
 ```
 
-Optional thin registry (`asas.document.requirement` / checklist) **references** attachments; it does **not** duplicate binary blobs.
+Optional thin registry (`daftar.document.requirement` / checklist) **references** attachments; it does **not** duplicate binary blobs.
 
 ### 3.2 Categories (working taxonomy)
 
@@ -100,7 +100,7 @@ Optional thin registry (`asas.document.requirement` / checklist) **references** 
 | DOC-PAY | Payment voucher / receipt / remittance advice | `account.payment` | Normal |
 | DOC-BANK | Bank statement PDF / recon pack | `account.bank.statement` / period close folder | Normal |
 | DOC-PO | Purchase order / contract / bid | `purchase.order` / partner | Normal–High |
-| DOC-ADV | Advance request / settlement / repayment proof | `asas.employee.advance` (when live) | High |
+| DOC-ADV | Advance request / settlement / repayment proof | `daftar.employee.advance` (when live) | High |
 | DOC-EXP | Expense receipts | `hr.expense` | Normal–High |
 | DOC-PAYROLL | Payslip register, bank file, statutory lists | Payroll run / employee | **Confidential** |
 | DOC-FA | Asset invoice, title, disposal/sale evidence | Asset register / bill | Normal–High |
@@ -215,15 +215,15 @@ Store TB extracts, aged AR/AP, bank confirmations, inventory counts, asset regis
 | Tag | Meaning |
 |-----|---------|
 | **FRAMEWORK-VERIFIED** | Cited from primary law text available to this task |
-| **CONDITIONALLY APPLICABLE** | Law exists; ASAS fit needs adviser |
-| **UNVERIFIED** | Not established for ASAS; do not hard-code as policy |
+| **CONDITIONALLY APPLICABLE** | Law exists; Daftar fit needs adviser |
+| **UNVERIFIED** | Not established for Daftar; do not hard-code as policy |
 
 ### 5.2 Syrian research (authoritative sources)
 
-| Topic | Finding | Source | Confidence | ASAS action |
+| Topic | Finding | Source | Confidence | Daftar action |
 |-------|---------|--------|------------|-------------|
 | Commercial books retention | Trader must keep commercial books **ten years after closing** | Commercial Code **Law 33/2007** Art. **19**(1) — [parliament.gov.sy](http://parliament.gov.sy/arabic/eindex.php?cat=4864&nid=4864&node=55114&pm=1&print=1); also WIPO Lex | **FRAMEWORK-VERIFIED** for *commercial books* | Baseline for journal books / mandatory commercial books class |
-| Electronic copy of books | Allowed for institutions **designated** by Minister of Economy & Trade; electronic means **approved** by Ministry; copy has force of original | Law 33/2007 Art. **19**(2) | **CONDITIONALLY APPLICABLE** — ASAS designation & approved means **UNVERIFIED** | DOC-ELEC-1 legal sign-off before claiming e-archive equivalence |
+| Electronic copy of books | Allowed for institutions **designated** by Minister of Economy & Trade; electronic means **approved** by Ministry; copy has force of original | Law 33/2007 Art. **19**(2) | **CONDITIONALLY APPLICABLE** — Daftar designation & approved means **UNVERIFIED** | DOC-ELEC-1 legal sign-off before claiming e-archive equivalence |
 | Electronic accounting | Permitted per executive instructions of Ministry | Law 33/2007 Art. **22** | **FRAMEWORK-VERIFIED** existence; instructions content **UNVERIFIED** | Adviser to confirm operative instructions |
 | Correspondence | Keep and organize received correspondence and copies of sent | Law 33/2007 Art. **16**(2) | **FRAMEWORK-VERIFIED** duty; duration not separately stated as “10 years” for all mail | Map contracts/letters to retention classes with legal advice |
 | Employee personal file | Keep file **at least one year** after employment contract ends; access only to legally authorized persons | Labor Law **17/2010** Art. **91** — [parliament.gov.sy](http://parliament.gov.sy/arabic/index.php?cat=4598&node=5589); WIPO Lex | **FRAMEWORK-VERIFIED** minimum for *worker files* | HR class ≥ 1 year post-termination; may keep longer by policy |
@@ -248,7 +248,7 @@ System stores **class + retain_until** as metadata when custom module exists; un
 
 - Community attachments are **not** proven WORM / court-immutable.  
 - SHA1 checksum ≠ qualified electronic signature.  
-- Art. 19 electronic route does **not** automatically validate ASAS Odoo storage.
+- Art. 19 electronic route does **not** automatically validate Daftar Odoo storage.
 
 ---
 
@@ -294,7 +294,7 @@ Align roles R1–R12 from security design; cashiers see payment evidence for the
 
 ---
 
-## 7. Native vs custom (`asas_document_archive`)
+## 7. Native vs custom (`daftar_document_archive`)
 
 ### 7.1 Prefer native
 
@@ -306,7 +306,7 @@ Align roles R1–R12 from security design; cashiers see payment evidence for the
 
 ### 7.2 Thin custom — **justified if** DOC-MOD-1 = yes after pilot
 
-Proposed optional module **`asas_document_archive`** (`design` / conditional):
+Proposed optional module **`daftar_document_archive`** (`design` / conditional):
 
 | Feature | Why not pure SOP |
 |---------|------------------|
@@ -363,7 +363,7 @@ All operational reports remain **management**; legal archive certification is ou
 
 | ID | Topic | Options | Working recommendation | Blocks |
 |----|-------|---------|------------------------|--------|
-| DOC-MOD-1 | Build `asas_document_archive`? | Defer / thin custom | **Native+SOP first**; thin custom after P4 checklist pain | P2/P4 |
+| DOC-MOD-1 | Build `daftar_document_archive`? | Defer / thin custom | **Native+SOP first**; thin custom after P4 checklist pain | P2/P4 |
 | DOC-LEGAL-1 | Confirm Art. 19 applicability + e-archive | Lawyer | **Mandatory before GO claims** | GO |
 | DOC-ELEC-1 | Ministry-approved electronic means | Adviser | Open | GO |
 | DOC-DEL-1 | Hard-block unlink on posted | SOP / constrain | Soft SOP pilot → constrain if needed | P4 |
@@ -380,9 +380,9 @@ All operational reports remain **management**; legal archive certification is ou
 
 1. P0: document filestore path + paired DB backup (DOC-BK-1 / ADR-024 BDR design); execute restore drills.  
 2. P2/P4: SOP checklists + activities; optional matrix `require_attachment`.  
-3. After pilot: DOC-MOD-1 decision for `asas_document_archive`.  
+3. After pilot: DOC-MOD-1 decision for `daftar_document_archive`.  
 4. GO: DOC-LEGAL-1 / TAX-RET-1 / DOC-ELEC-1 signed.  
-5. Never restore `asas_account_base`.
+5. Never restore `daftar_account_base`.
 
 ---
 
@@ -391,4 +391,4 @@ All operational reports remain **management**; legal archive certification is ou
 | Date | Change |
 |------|--------|
 | 2026-11-28 | Cross-link ADR-024 BDR design for DOC-BK-1; note observed local filestore path; drills still open. |
-| 2026-11-28 | Initial design: Community attachment/mail source audit; document taxonomy & workflows; security; retention research (Law 33/2007 Art. 19; Labor 17/2010 Art. 91) with UNVERIFIED gaps; native-first + conditional `asas_document_archive`; tests. **Not** finance/legal-approved. Documentation only. |
+| 2026-11-28 | Initial design: Community attachment/mail source audit; document taxonomy & workflows; security; retention research (Law 33/2007 Art. 19; Labor 17/2010 Art. 91) with UNVERIFIED gaps; native-first + conditional `daftar_document_archive`; tests. **Not** finance/legal-approved. Documentation only. |

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_daftar_employee_advances_root"
+              name="سلف الموظفين"
+              parent="daftar_accounting_ui.menu_daftar_hr_ops_root"
+              sequence="10"
+              groups="daftar_security_access.group_daftar_ui_employees"/>
+
+    <menuitem id="menu_daftar_employee_advance"
+              name="السلف"
+              parent="menu_daftar_employee_advances_root"
+              action="action_daftar_employee_advance"
+              sequence="10"
+              groups="daftar_security_access.group_daftar_ui_employees"/>
+</odoo>

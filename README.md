@@ -1,6 +1,6 @@
-# ASAS Ventures — Custom Odoo Addons
+# Daftar — Custom Odoo Addons
 
-Custom ERP extensions for **ASAS Ventures** on **Odoo 20 Community**, covering architecture/engineering, construction/contracting, IT/software, and shared back-office (accounting, purchasing, inventory, HR, projects).
+Custom ERP extensions for **Daftar** on **Odoo 20 Community**, covering architecture/engineering, construction/contracting, IT/software, and shared back-office (accounting, purchasing, inventory, HR, projects).
 
 This repository directory is the `custom_addons` root on the Odoo `addons_path`. **Official project memory** lives under [`specs/`](specs/).
 
@@ -15,7 +15,7 @@ This repository directory is the `custom_addons` root on the Odoo `addons_path`.
 | Community accounting audit | Done (source review) |
 | Flexible departments & project analytic design | Done — see [`specs/ANALYTIC_ACCOUNTING_DESIGN.md`](specs/ANALYTIC_ACCOUNTING_DESIGN.md) |
 | Custom accounting modules in this tree | **None implemented** |
-| `asas_account_base` | **Intentionally deleted — do not restore** |
+| `daftar_account_base` | **Intentionally deleted — do not restore** |
 
 Confirmed policy:
 
@@ -34,7 +34,7 @@ custom_addons/
 ├── specs/
 │   ├── FEATURE_INDEX.md / NAVIGATION.md / README.md
 │   ├── 01-overview/ … 06-delivery/   # designs by role
-│   └── modules/                      # asas_* stubs
+│   └── modules/                      # daftar_* stubs
 ├── README.md
 └── .gitignore
 ```

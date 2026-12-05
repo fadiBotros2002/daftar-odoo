@@ -4,7 +4,7 @@ Locked for implementation. Agent may refine usability details without re-asking.
 
 | Decision | Value |
 |----------|--------|
-| Workspace | One coherent **محاسبة أساس** |
+| Workspace | One coherent **الدفتر** |
 | Expenses | **Independent** navigation section |
 | Transaction lists | **List-first** |
 | Numerals | **Western** digits for amounts |

@@ -1,4 +1,4 @@
-# Feature Progress Log — ASAS Ventures
+# Feature Progress Log — Daftar
 
 **Purpose**: Single technical progress ledger per Feature ID.  
 **Human summary**: [`../PROJECT_CONTROL.md`](../PROJECT_CONTROL.md)  
@@ -12,7 +12,7 @@
 
 **DEV database policy (locked 2026-11-29)**  
 - Primary development DB: **`odoo_20`** only (Build + Learn; owner UI tests on `localhost:8069`).  
-- **`odoo_asas_learn`**: do **not** use again; do **not** delete for now (archived lab).  
+- **`odoo_daftar_learn`**: do **not** use again; do **not** delete for now (archived lab).  
 - Do **not** auto-copy learn pilot data into `odoo_20`.  
 - Before impactful writes to `odoo_20`: restorable backup (e.g. `scripts/backup-odoo.*`), explain step first, one small step, then stop.
 
@@ -35,7 +35,7 @@
 ## F00 — Infrastructure, environments, backup & DR
 
 - **Status**: TESTED (local DEV)
-- **Last completed action**: **Policy lock** — primary DEV DB is **`odoo_20`**; `odoo_asas_learn` archived (keep, do not use); docs/AGENTS/Cursor rules updated (docs-only; no DB mutation this step)
+- **Last completed action**: **Policy lock** — primary DEV DB is **`odoo_20`**; `odoo_daftar_learn` archived (keep, do not use); docs/AGENTS/Cursor rules updated (docs-only; no DB mutation this step)
 - **Evidence**: `../PROJECT_CONTROL.md` (DEV DB section), root `AGENTS.md`, `.cursor/rules/feature-execution.mdc`; prior lab `F00_BUILD_LEARN_LAB.md` (historical)
 - **Open blockers (GO only)**: INFRA-HOST-1, INFRA-RPO-1, INFRA-RTO-1, INFRA-OFFSITE-1 — deferred to production prep
 - **Next action**: Use `scripts/backup-odoo.*` before impactful `odoo_20` changes; optional later cleanup of scratch DBs only with owner OK
@@ -53,8 +53,8 @@
 ## F02 — Security
 
 - **Status**: **IMPLEMENTED** (DEV / management scope on **`odoo_20`**)
-- **Last completed action**: Built & installed thin `asas_security_access` **20.0.1.1.0** after backup `20261130_155442`: 7 role packs (KI-005 dual grant; ADR-007 preserved), grant wizard, Controller lock wizard, approval matrix skeleton + 4 interim SOP rows (`threshold_set=False`), pilot SoD SOP. Unit tests **13/13 PASS**.
-- **Evidence**: `04-domains/F02_DEV_PACKAGE.md`, `modules/asas_security_access.md`, `asas_security_access/F02_SOD_PILOT_SOP.md`, `tests/test_role_packs.py`
+- **Last completed action**: Built & installed thin `daftar_security_access` **20.0.1.1.0** after backup `20261130_155442`: 7 role packs (KI-005 dual grant; ADR-007 preserved), grant wizard, Controller lock wizard, approval matrix skeleton + 4 interim SOP rows (`threshold_set=False`), pilot SoD SOP. Unit tests **13/13 PASS**.
+- **Evidence**: `04-domains/F02_DEV_PACKAGE.md`, `modules/daftar_security_access.md`, `daftar_security_access/F02_SOD_PILOT_SOP.md`, `tests/test_role_packs.py`
 - **Open for GO only**: SEC-THRESH-1 amounts, SEC-AUDIT-1, KI-022 policy approval, full T-SEC-01..16 needing HR/domain apps — **do not block F03 design work**
 - **Next action**: Owner UI smoke (Grant pack / Lock dates menus); then F03 when project-install blocker cleared
 - **Date updated**: 2026-11-30
@@ -71,7 +71,7 @@
 ## F04 — Core AR/AP / treasury / documents SOP
 
 - **Status**: **IN_PROGRESS** — MVP V1 + Persistent OWL App Shell + USD/SYP payment journals on `odoo_20` (2026-12-05).
-- **Last completed action**: Fixed payment-wizard liquidity set: USD Cash **CSH1→101500**; clear Arabic/EN names on USD bank/cash; verified AR/AP partial+full, OR/OP, `asas.bank.match.wizard` onto **101500**. (Prior: persistent shell / theme — see UX evidence.)
+- **Last completed action**: Fixed payment-wizard liquidity set: USD Cash **CSH1→101500**; clear Arabic/EN names on USD bank/cash; verified AR/AP partial+full, OR/OP, `daftar.bank.match.wizard` onto **101500**. (Prior: persistent shell / theme — see UX evidence.)
 - **Evidence**: `03-accounting/F01_ADD_101500.md`; UX: `ux-redesign/10_PERSISTENT_SHELL_EVIDENCE_2026-12-05.md`
 - **Open**: Owner UI smoke of journal list on Register Payment; shell visual APPROVE; Phase 4–5; finance/legal GO
 - **Next action**: Owner confirms **صندوق نقدي — دولار** on `:8069` payment wizard
@@ -88,8 +88,8 @@
 ## F05 — Advances & prepayments
 
 - **Status**: **IN_PROGRESS** (MVP subset on `odoo_20` — salary advances only)
-- **Last completed action**: Installed `asas_employee_advances` **20.0.1.0.0** after backup `20261202_110148`: draft→approve→disburse (Dr **111500**)→cash/payroll settle; account **111500** seeded; tests in shared suite **16/16 PASS**.
-- **Evidence**: `03-accounting/MVP_V1_EXT_EXPENSES_PAYROLL_ADVANCES.md`, `modules/asas_employee_advances.md`, `asas_employee_advances/tests/`
+- **Last completed action**: Installed `daftar_employee_advances` **20.0.1.0.0** after backup `20261202_110148`: draft→approve→disburse (Dr **111500**)→cash/payroll settle; account **111500** seeded; tests in shared suite **16/16 PASS**.
+- **Evidence**: `03-accounting/MVP_V1_EXT_EXPENSES_PAYROLL_ADVANCES.md`, `modules/daftar_employee_advances.md`, `daftar_employee_advances/tests/`
 - **Open blockers (full F05 / GO)**: ADV-LEGAL-1, ADV-TAX-1, commercial DP native path, `hr_expense` expense-advance settle
 - **Next action**: Owner UAT; do not invent legal deduction caps
 - **Date updated**: 2026-12-02
@@ -115,8 +115,8 @@
 ## F08 — Payroll accounting
 
 - **Status**: **IN_PROGRESS** (MVP simple monthly run on `odoo_20`)
-- **Last completed action**: Installed `asas_payroll_accounting` **20.0.1.0.0** + `hr`; simple employee wage fields; accrue **630000/230000** + advance recovery; payroll groups; **no** statutory rates invented; suite **16/16 PASS**.
-- **Evidence**: `03-accounting/MVP_V1_EXT_EXPENSES_PAYROLL_ADVANCES.md`, `modules/asas_payroll_accounting.md`, `asas_payroll_accounting/tests/`
+- **Last completed action**: Installed `daftar_payroll_accounting` **20.0.1.0.0** + `hr`; simple employee wage fields; accrue **630000/230000** + advance recovery; payroll groups; **no** statutory rates invented; suite **16/16 PASS**.
+- **Evidence**: `03-accounting/MVP_V1_EXT_EXPENSES_PAYROLL_ADVANCES.md`, `modules/daftar_payroll_accounting.md`, `daftar_payroll_accounting/tests/`
 - **Open blockers (full F08 / GO)**: PAY statutory, PAY-CUR-1, PAY-TERM-1, Pay-Split, KI-019 full HR suite
 - **Next action**: Owner UAT with fake employees only; grant payroll manager group to tester
 - **Date updated**: 2026-12-02
@@ -133,8 +133,8 @@
 ## F10 — Financial reports
 
 - **Status**: **IN_PROGRESS** (MVP V1 subset only)
-- **Last completed action**: Installed `asas_account_reports` **20.0.1.0.0** on `odoo_20` — TB / P&L / BS / Partner Ledger + PDF; tests **4/4 PASS** (suite with UI = 8/8).
-- **Evidence**: `MVP_V1_TEST_EVIDENCE.md`; `custom_addons/asas_account_reports/**`
+- **Last completed action**: Installed `daftar_account_reports` **20.0.1.0.0** on `odoo_20` — TB / P&L / BS / Partner Ledger + PDF; tests **4/4 PASS** (suite with UI = 8/8).
+- **Evidence**: `MVP_V1_TEST_EVIDENCE.md`; `custom_addons/daftar_account_reports/**`
 - **Open blockers**: Aged AR/AP & cash flow deferred post-V1; statutory GO / CoA map approval
 - **Next action**: Owner UAT of report figures vs known pilots
 - **Date updated**: 2026-12-02

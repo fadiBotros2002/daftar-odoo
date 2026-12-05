@@ -1,0 +1,10 @@
+id,name,model_id,group_id/id,operation,domain
+access_daftar_bank_match_wizard_invoice,daftar.bank.match.wizard invoice,daftar.bank.match.wizard,account.group_account_invoice,crud,
+access_daftar_bank_match_wizard_user,daftar.bank.match.wizard user,daftar.bank.match.wizard,account.group_account_user,crud,
+access_daftar_accounting_dashboard_invoice,daftar.accounting.dashboard invoice,daftar.accounting.dashboard,account.group_account_invoice,crud,
+access_daftar_accounting_dashboard_user,daftar.accounting.dashboard user,daftar.accounting.dashboard,account.group_account_user,crud,
+access_daftar_accounting_dashboard_readonly,daftar.accounting.dashboard readonly,daftar.accounting.dashboard,account.group_account_readonly,cr,
+access_daftar_ui_theme_admin,daftar.ui.theme admin,daftar.ui.theme,daftar_security_access.group_daftar_ui_admin,crud,
+access_daftar_ui_theme_system,daftar.ui.theme system,daftar.ui.theme,base.group_system,crud,
+access_daftar_ui_theme_manager,daftar.ui.theme manager,daftar.ui.theme,account.group_account_manager,crud,
+access_daftar_ui_theme_invoice_read,daftar.ui.theme invoice read,daftar.ui.theme,account.group_account_invoice,r,

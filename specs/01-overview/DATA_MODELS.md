@@ -17,44 +17,44 @@ Standard Odoo models appear only when customized or central to a documented work
 | Model (`_name`) | Module | Kind | Purpose | Status |
 |-----------------|--------|------|---------|--------|
 | *(none in tree)* | — | — | No custom models implemented | — |
-| `asas.employee.advance` | `asas_employee_advances` | New (proposed) | Salary / expense advance header & residual | **design** (not coded) |
-| `asas.employee.advance.line` | `asas_employee_advances` | New (proposed, optional) | Settlement lines (payment, expense, payroll, repayment) | **design** (not coded) |
-| `asas.asset.category` | `asas_asset_management` | New (proposed) | PPE category defaults (accounts, life, method) | **design** (not coded) |
-| `asas.asset` | `asas_asset_management` | New (proposed) | Fixed asset register header / NBV | **design** (not coded) |
-| `asas.asset.depreciation.line` | `asas_asset_management` | New (proposed) | Depreciation schedule lines ↔ moves | **design** (not coded) |
-| `asas.asset.event` | `asas_asset_management` | New (proposed, optional) | Transfer / maintenance / disposal log | **design** (not coded) |
-| `asas.asset.location` | `asas_asset_management` | New (proposed, optional) | Physical locations | **design** (not coded) |
-| `asas.project.wip.move` | `asas_project_costing` | New (proposed, optional) | WIP capitalize/release helper (C-REV-1 only) | **design** (not coded; deferred) |
-| `asas.payroll.period` | `asas_payroll_accounting` | New (proposed) | Payroll date range | **design** (not coded) |
-| `asas.payroll.run` | `asas_payroll_accounting` | New (proposed) | Payroll batch / approval / move link | **design** (not coded) |
-| `asas.payroll.run.line` | `asas_payroll_accounting` | New (proposed) | Per-employee earnings/deductions/net/allocation | **design** (not coded) |
-| `asas.payroll.structure` (+ lines) | `asas_payroll_accounting` | New (proposed) | ASAS management salary components (not Enterprise rules) | **design** (not coded) |
-| `asas.budget` | `asas_budget_management` | New (proposed) | Budget header (scope, period, state, original/current) | **design** (not coded) |
-| `asas.budget.line` | `asas_budget_management` | New (proposed) | Budget lines + computed A/C/R/V/Avail | **design** (not coded) |
-| `asas.budget.revision` (+ lines) | `asas_budget_management` | New (proposed) | Revision packs / audit | **design** (not coded) |
-| `asas.budget.category` | `asas_budget_management` | New (proposed) | Opex/capex categories ↔ GL domain | **design** (not coded) |
-| `asas.budget.exception` | `asas_budget_management` | New (proposed) | Over-budget exception approvals | **design** (not coded) |
-| `asas.budget.reservation` | `asas_budget_management` | New (proposed, optional) | Soft reserved amounts \(V\) | **design** (not coded) |
-| `asas.financial.report` | `asas_account_reports` | New (proposed) | Statement definition header (BS/P&L/TB/…) | **design** (not coded) |
-| `asas.financial.report.line` | `asas_account_reports` | New (proposed) | Hierarchical report lines / formulas | **design** (not coded) |
-| `asas.financial.report.line.map` | `asas_account_reports` | New (proposed) | Account / type / domain mappings | **design** (not coded) |
-| `asas.financial.report.run` | `asas_account_reports` | New (proposed, optional) | Run snapshot / export audit | **design** (not coded) |
-| `asas.approval.matrix` | `asas_security_access` | New | Configurable approval thresholds by document type | **implemented** (skeleton; SEC-THRESH-1 amounts unset) |
-| `asas.audit.event` | `asas_security_access` | New (optional) | Structured security/audit events if chatter insufficient | **design** (not coded; SEC-EVT-1) |
-| `asas.role.grant.wizard` | `asas_security_access` | Transient | Grant ASAS role packs without Settings for clerks | **implemented** |
-| `asas.lock.date.wizard` | `asas_security_access` | Transient | Controller lock-date UI (SEC-LOCK-UI-1) | **implemented** |
-| `asas.grant.accounting.access.wizard` | `asas_account_base` | New (transient) | Historical only | **deprecated** (module deleted) |
+| `daftar.employee.advance` | `daftar_employee_advances` | New (proposed) | Salary / expense advance header & residual | **design** (not coded) |
+| `daftar.employee.advance.line` | `daftar_employee_advances` | New (proposed, optional) | Settlement lines (payment, expense, payroll, repayment) | **design** (not coded) |
+| `daftar.asset.category` | `daftar_asset_management` | New (proposed) | PPE category defaults (accounts, life, method) | **design** (not coded) |
+| `daftar.asset` | `daftar_asset_management` | New (proposed) | Fixed asset register header / NBV | **design** (not coded) |
+| `daftar.asset.depreciation.line` | `daftar_asset_management` | New (proposed) | Depreciation schedule lines ↔ moves | **design** (not coded) |
+| `daftar.asset.event` | `daftar_asset_management` | New (proposed, optional) | Transfer / maintenance / disposal log | **design** (not coded) |
+| `daftar.asset.location` | `daftar_asset_management` | New (proposed, optional) | Physical locations | **design** (not coded) |
+| `daftar.project.wip.move` | `daftar_project_costing` | New (proposed, optional) | WIP capitalize/release helper (C-REV-1 only) | **design** (not coded; deferred) |
+| `daftar.payroll.period` | `daftar_payroll_accounting` | New (proposed) | Payroll date range | **design** (not coded) |
+| `daftar.payroll.run` | `daftar_payroll_accounting` | New (proposed) | Payroll batch / approval / move link | **design** (not coded) |
+| `daftar.payroll.run.line` | `daftar_payroll_accounting` | New (proposed) | Per-employee earnings/deductions/net/allocation | **design** (not coded) |
+| `daftar.payroll.structure` (+ lines) | `daftar_payroll_accounting` | New (proposed) | Daftar management salary components (not Enterprise rules) | **design** (not coded) |
+| `daftar.budget` | `daftar_budget_management` | New (proposed) | Budget header (scope, period, state, original/current) | **design** (not coded) |
+| `daftar.budget.line` | `daftar_budget_management` | New (proposed) | Budget lines + computed A/C/R/V/Avail | **design** (not coded) |
+| `daftar.budget.revision` (+ lines) | `daftar_budget_management` | New (proposed) | Revision packs / audit | **design** (not coded) |
+| `daftar.budget.category` | `daftar_budget_management` | New (proposed) | Opex/capex categories ↔ GL domain | **design** (not coded) |
+| `daftar.budget.exception` | `daftar_budget_management` | New (proposed) | Over-budget exception approvals | **design** (not coded) |
+| `daftar.budget.reservation` | `daftar_budget_management` | New (proposed, optional) | Soft reserved amounts \(V\) | **design** (not coded) |
+| `daftar.financial.report` | `daftar_account_reports` | New (proposed) | Statement definition header (BS/P&L/TB/…) | **design** (not coded) |
+| `daftar.financial.report.line` | `daftar_account_reports` | New (proposed) | Hierarchical report lines / formulas | **design** (not coded) |
+| `daftar.financial.report.line.map` | `daftar_account_reports` | New (proposed) | Account / type / domain mappings | **design** (not coded) |
+| `daftar.financial.report.run` | `daftar_account_reports` | New (proposed, optional) | Run snapshot / export audit | **design** (not coded) |
+| `daftar.approval.matrix` | `daftar_security_access` | New | Configurable approval thresholds by document type | **implemented** (skeleton; SEC-THRESH-1 amounts unset) |
+| `daftar.audit.event` | `daftar_security_access` | New (optional) | Structured security/audit events if chatter insufficient | **design** (not coded; SEC-EVT-1) |
+| `daftar.role.grant.wizard` | `daftar_security_access` | Transient | Grant Daftar role packs without Settings for clerks | **implemented** |
+| `daftar.lock.date.wizard` | `daftar_security_access` | Transient | Controller lock-date UI (SEC-LOCK-UI-1) | **implemented** |
+| `daftar.grant.accounting.access.wizard` | `daftar_account_base` | New (transient) | Historical only | **deprecated** (module deleted) |
 
 ## Inherited / Extended Models
 
 | Model | Module | Key fields / methods added | Status |
 |-------|--------|----------------------------|--------|
-| `res.company` / `res.config.settings` / `account.chart.template` | `asas_account_base` | Historical localization/currency markers & hooks | **deprecated** (do not restore) |
-| `project.project` | Community `project` (+ planned thin `asas_analytic_accounting`) | Native `account_id` (Project Plan) + native `x_plan{id}_id` for Departments once that plan exists; custom inherit only if auto-create / validation / UX needed | **native capable**; custom **design** optional (KI-012) |
-| `hr.expense` | planned thin inherit in `asas_employee_advances` | Optional `asas_advance_id` link for expense-advance settlement | **design** |
-| `hr.employee` / `hr.version` | planned thin inherit in `asas_payroll_accounting` | Optional default structure link; **reuse** native `wage` (no duplicate) | **design** |
-| `account.move` | planned thin inherit in `asas_payroll_accounting` | `asas_payroll_run_id` traceability | **design** |
-| `purchase.order` / POL / `account.move` / optional `hr.expense` / `project.project` | planned thin inherit in `asas_budget_management` | Confirm/post budget checks; project smart button | **design** |
+| `res.company` / `res.config.settings` / `account.chart.template` | `daftar_account_base` | Historical localization/currency markers & hooks | **deprecated** (do not restore) |
+| `project.project` | Community `project` (+ planned thin `daftar_analytic_accounting`) | Native `account_id` (Project Plan) + native `x_plan{id}_id` for Departments once that plan exists; custom inherit only if auto-create / validation / UX needed | **native capable**; custom **design** optional (KI-012) |
+| `hr.expense` | planned thin inherit in `daftar_employee_advances` | Optional `daftar_advance_id` link for expense-advance settlement | **design** |
+| `hr.employee` / `hr.version` | planned thin inherit in `daftar_payroll_accounting` | Optional default structure link; **reuse** native `wage` (no duplicate) | **design** |
+| `account.move` | planned thin inherit in `daftar_payroll_accounting` | `daftar_payroll_run_id` traceability | **design** |
+| `purchase.order` / POL / `account.move` / optional `hr.expense` / `project.project` | planned thin inherit in `daftar_budget_management` | Confirm/post budget checks; project smart button | **design** |
 
 ## Relationship Map
 
@@ -67,20 +67,20 @@ account.move.line ──analytic_distribution──► account.analytic.line
                              └── x_plan{N}_id (departments plan column)
 
 hr.employee ──work_contact_id──► res.partner
-asas.employee.advance (design) ──► hr.employee / account.payment / hr.expense / asas.payroll.run.line
-asas.payroll.run (design) ──► asas.payroll.run.line ──► account.move / hr.employee / hr.version
+daftar.employee.advance (design) ──► hr.employee / account.payment / hr.expense / daftar.payroll.run.line
+daftar.payroll.run (design) ──► daftar.payroll.run.line ──► account.move / hr.employee / hr.version
 sale/purchase down payments (native) ──► account.move (212000 / 112000)
 
-asas.asset.category (design) ──► account.account (gross / accum / expense)
-asas.asset (design) ──► asas.asset.category / hr.employee / account.move
-asas.asset.depreciation.line (design) ──► asas.asset / account.move
+daftar.asset.category (design) ──► account.account (gross / accum / expense)
+daftar.asset (design) ──► daftar.asset.category / hr.employee / account.move
+daftar.asset.depreciation.line (design) ──► daftar.asset / account.move
 
-asas.budget (design) ──► asas.budget.line / revision / exception
-asas.budget.line (design) ──reads──► account.analytic.line / purchase.order.line / account.move.line
+daftar.budget (design) ──► daftar.budget.line / revision / exception
+daftar.budget.line (design) ──reads──► account.analytic.line / purchase.order.line / account.move.line
   (no account.move created on budget approve/activate)
 
-asas.financial.report (design) ──► asas.financial.report.line ──► line.map
-asas.financial.report.* (design) ──reads──► account.move.line (posted) / analytic / POL / budget APIs
+daftar.financial.report (design) ──► daftar.financial.report.line ──► line.map
+daftar.financial.report.* (design) ──reads──► account.move.line (posted) / analytic / POL / budget APIs
   (no duplicate GL balances; no account.move created by reports)
 
 purchase.order (native) ──project_id──► project.project

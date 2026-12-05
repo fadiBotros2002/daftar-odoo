@@ -9,10 +9,10 @@
 
 | Item | Result |
 |------|--------|
-| Module | `asas_analytic_accounting` **20.0.1.0.0** installed |
+| Module | `daftar_analytic_accounting` **20.0.1.0.0** installed |
 | Plan | **Departments** (`id=2`), `default_applicability=optional` (D4 pilot lean) |
 | Dynamic column | `x_plan2_id` on `project.project` and `account.analytic.line` |
-| Starter depts | DEPT-ARCH, DEPT-CONST, DEPT-IT, DEPT-ADMIN (company ASAS Ventures) |
+| Starter depts | DEPT-ARCH, DEPT-CONST, DEPT-IT, DEPT-ADMIN (company Daftar) |
 | Project Plan | Unchanged (`id=1`, optional) |
 | Projects | Still 0 |
 

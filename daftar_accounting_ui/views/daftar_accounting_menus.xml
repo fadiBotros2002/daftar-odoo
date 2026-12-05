@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Daftar App Shell menus — Arabic-first task IA (F04 UX).
+        Visibility via daftar_security_access UI groups (no ACL expansion).
+    -->
+
+    <menuitem id="menu_daftar_accounting_root"
+              name="الدفتر"
+              sequence="40"
+              web_icon="daftar_accounting_ui,static/description/icon.png"
+              groups="daftar_security_access.group_daftar_ui_home,account.group_account_invoice,account.group_account_readonly"/>
+
+    <!-- ===== الرئيسية ===== -->
+    <menuitem id="menu_daftar_dashboard"
+              name="الرئيسية"
+              parent="menu_daftar_accounting_root"
+              action="action_daftar_workspace"
+              sequence="1"
+              groups="daftar_security_access.group_daftar_ui_home,account.group_account_invoice,account.group_account_readonly"/>
+
+    <!-- ===== العملاء ===== -->
+    <menuitem id="menu_daftar_ar_root"
+              name="العملاء"
+              parent="menu_daftar_accounting_root"
+              sequence="10"
+              groups="daftar_security_access.group_daftar_ui_ar"/>
+
+    <menuitem id="menu_daftar_accounting_customer_invoices"
+              name="فواتير العملاء"
+              parent="menu_daftar_ar_root"
+              action="action_daftar_customer_invoice"
+              sequence="10"
+              groups="daftar_security_access.group_daftar_ui_ar"/>
+
+    <menuitem id="menu_daftar_customer_credit_notes"
+              name="إشعارات تخفيض"
+              parent="menu_daftar_ar_root"
+              action="action_daftar_customer_credit_notes"
+              sequence="15"
+              groups="daftar_security_access.group_daftar_ui_ar"/>
+
+    <menuitem id="menu_daftar_customer_payments"
+              name="المقبوضات"
+              parent="menu_daftar_ar_root"
+              action="action_daftar_customer_payments"
+              sequence="20"
+              groups="daftar_security_access.group_daftar_ui_ar"/>
+
+    <menuitem id="menu_daftar_customers"
+              name="بطاقات العملاء"
+              parent="menu_daftar_ar_root"
+              action="action_daftar_customers"
+              sequence="30"
+              groups="daftar_security_access.group_daftar_ui_ar"/>
+
+    <!-- ===== الموردون ===== -->
+    <menuitem id="menu_daftar_ap_root"
+              name="الموردون"
+              parent="menu_daftar_accounting_root"
+              sequence="20"
+              groups="daftar_security_access.group_daftar_ui_ap"/>
+
+    <menuitem id="menu_daftar_vendor_bills"
+              name="فواتير الموردين"
+              parent="menu_daftar_ap_root"
+              action="action_daftar_vendor_bill"
+              sequence="10"
+              groups="daftar_security_access.group_daftar_ui_ap"/>
+
+    <menuitem id="menu_daftar_vendor_refunds"
+              name="مرتجعات الموردين"
+              parent="menu_daftar_ap_root"
+              action="action_daftar_vendor_refunds"
+              sequence="15"
+              groups="daftar_security_access.group_daftar_ui_ap"/>
+
+    <menuitem id="menu_daftar_vendor_payments"
+              name="المدفوعات"
+              parent="menu_daftar_ap_root"
+              action="action_daftar_vendor_payments"
+              sequence="20"
+              groups="daftar_security_access.group_daftar_ui_ap"/>
+
+    <menuitem id="menu_daftar_vendors"
+              name="بطاقات الموردين"
+              parent="menu_daftar_ap_root"
+              action="action_daftar_vendors"
+              sequence="30"
+              groups="daftar_security_access.group_daftar_ui_ap"/>
+
+    <!-- ===== المصاريف (section parent — children from daftar_office_expenses) ===== -->
+    <menuitem id="menu_daftar_expenses_section"
+              name="المصاريف"
+              parent="menu_daftar_accounting_root"
+              sequence="25"
+              groups="daftar_security_access.group_daftar_ui_expenses"/>
+
+    <!-- ===== الصندوق والبنك ===== -->
+    <menuitem id="menu_daftar_treasury_root"
+              name="الصندوق والبنك"
+              parent="menu_daftar_accounting_root"
+              sequence="30"
+              groups="daftar_security_access.group_daftar_ui_treasury"/>
+
+    <menuitem id="menu_daftar_bank_transactions"
+              name="حركات للتسوية"
+              parent="menu_daftar_treasury_root"
+              action="action_daftar_bank_transactions"
+              sequence="10"
+              groups="daftar_security_access.group_daftar_ui_treasury"/>
+
+    <menuitem id="menu_daftar_bank_statements"
+              name="كشوف البنك والصندوق"
+              parent="menu_daftar_treasury_root"
+              action="action_daftar_bank_statements"
+              sequence="40"
+              groups="daftar_security_access.group_daftar_ui_treasury"/>
+
+    <!-- ===== الموظفون والسلف (children from advances/payroll) ===== -->
+    <menuitem id="menu_daftar_hr_ops_root"
+              name="الموظفون والسلف"
+              parent="menu_daftar_accounting_root"
+              sequence="35"
+              groups="daftar_security_access.group_daftar_ui_employees"/>
+
+    <!-- ===== التقارير ===== -->
+    <menuitem id="menu_daftar_reports_ops_root"
+              name="التقارير المالية"
+              parent="menu_daftar_accounting_root"
+              sequence="50"
+              groups="daftar_security_access.group_daftar_ui_reports"/>
+
+    <menuitem id="menu_daftar_ui_report_tb"
+              name="ميزان مراجعة"
+              parent="menu_daftar_reports_ops_root"
+              action="daftar_account_reports.action_daftar_report_trial_balance"
+              sequence="10"
+              groups="daftar_security_access.group_daftar_ui_reports"/>
+
+    <menuitem id="menu_daftar_ui_report_pl"
+              name="قائمة الدخل"
+              parent="menu_daftar_reports_ops_root"
+              action="daftar_account_reports.action_daftar_report_profit_loss"
+              sequence="20"
+              groups="daftar_security_access.group_daftar_ui_reports"/>
+
+    <menuitem id="menu_daftar_ui_report_bs"
+              name="الميزانية"
+              parent="menu_daftar_reports_ops_root"
+              action="daftar_account_reports.action_daftar_report_balance_sheet"
+              sequence="30"
+              groups="daftar_security_access.group_daftar_ui_reports"/>
+
+    <menuitem id="menu_daftar_ui_report_partner"
+              name="كشف حساب شريك"
+              parent="menu_daftar_reports_ops_root"
+              action="daftar_account_reports.action_daftar_report_partner_ledger"
+              sequence="40"
+              groups="daftar_security_access.group_daftar_ui_reports"/>
+
+    <!-- ===== محاسبة متقدمة ===== -->
+    <menuitem id="menu_daftar_accounting_ops_root"
+              name="المحاسبة المتقدمة"
+              parent="menu_daftar_accounting_root"
+              sequence="60"
+              groups="daftar_security_access.group_daftar_ui_advanced"/>
+
+    <menuitem id="menu_daftar_journal_entries"
+              name="القيود اليومية"
+              parent="menu_daftar_accounting_ops_root"
+              action="action_daftar_journal_entries"
+              sequence="10"
+              groups="daftar_security_access.group_daftar_ui_advanced,account.group_account_user"/>
+
+    <menuitem id="menu_daftar_accounts"
+              name="دليل الحسابات"
+              parent="menu_daftar_accounting_ops_root"
+              action="action_daftar_accounts"
+              sequence="20"
+              groups="daftar_security_access.group_daftar_ui_advanced"/>
+
+    <menuitem id="menu_daftar_journals"
+              name="الدفاتر"
+              parent="menu_daftar_accounting_ops_root"
+              action="action_daftar_journals"
+              sequence="30"
+              groups="daftar_security_access.group_daftar_ui_advanced,account.group_account_manager"/>
+
+    <menuitem id="menu_daftar_contacts"
+              name="كل جهات الاتصال"
+              parent="menu_daftar_accounting_ops_root"
+              action="action_daftar_contacts"
+              sequence="40"
+              groups="daftar_security_access.group_daftar_ui_advanced"/>
+
+    <!-- ===== الإدارة ===== -->
+    <menuitem id="menu_daftar_admin_root"
+              name="الإدارة"
+              parent="menu_daftar_accounting_root"
+              sequence="90"
+              groups="daftar_security_access.group_daftar_ui_admin"/>
+
+    <menuitem id="menu_daftar_admin_security"
+              name="المستخدمون والصلاحيات"
+              parent="menu_daftar_admin_root"
+              sequence="10"
+              groups="daftar_security_access.group_daftar_ui_admin"/>
+
+    <menuitem id="menu_daftar_admin_role_grant"
+              name="منح حزمة صلاحيات"
+              parent="menu_daftar_admin_security"
+              action="daftar_security_access.action_daftar_role_grant_wizard"
+              sequence="10"
+              groups="daftar_security_access.group_daftar_controller,base.group_system"/>
+
+    <menuitem id="menu_daftar_admin_lock_dates"
+              name="تواريخ إقفال الفترات"
+              parent="menu_daftar_admin_security"
+              action="daftar_security_access.action_daftar_lock_date_wizard"
+              sequence="20"
+              groups="daftar_security_access.group_daftar_controller,base.group_system"/>
+
+    <menuitem id="menu_daftar_admin_approval_matrix"
+              name="مصفوفة الموافقات"
+              parent="menu_daftar_admin_security"
+              action="daftar_security_access.action_daftar_approval_matrix"
+              sequence="30"
+              groups="daftar_security_access.group_daftar_controller,daftar_security_access.group_daftar_accounting_admin,daftar_security_access.group_daftar_auditor,base.group_system"/>
+
+    <menuitem id="menu_daftar_admin_appearance"
+              name="المظهر"
+              parent="menu_daftar_admin_root"
+              sequence="20"
+              groups="daftar_security_access.group_daftar_ui_admin"/>
+
+    <menuitem id="menu_daftar_admin_ui_theme"
+              name="ألوان الواجهة"
+              parent="menu_daftar_admin_appearance"
+              action="action_daftar_ui_theme_open"
+              sequence="10"
+              groups="daftar_security_access.group_daftar_ui_admin,account.group_account_manager,base.group_system"/>
+</odoo>

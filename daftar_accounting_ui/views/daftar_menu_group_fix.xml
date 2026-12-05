@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Force-replace menu visibility groups (Odoo 20: group_ids). -->
+    <record id="menu_daftar_ar_root" model="ir.ui.menu">
+        <field name="group_ids" eval="[(6, 0, [ref('daftar_security_access.group_daftar_ui_ar')])]"/>
+    </record>
+    <record id="menu_daftar_accounting_customer_invoices" model="ir.ui.menu">
+        <field name="group_ids" eval="[(6, 0, [ref('daftar_security_access.group_daftar_ui_ar')])]"/>
+    </record>
+    <record id="menu_daftar_customer_credit_notes" model="ir.ui.menu">
+        <field name="group_ids" eval="[(6, 0, [ref('daftar_security_access.group_daftar_ui_ar')])]"/>
+    </record>
+    <record id="menu_daftar_customer_payments" model="ir.ui.menu">
+        <field name="group_ids" eval="[(6, 0, [ref('daftar_security_access.group_daftar_ui_ar')])]"/>
+    </record>
+    <record id="menu_daftar_customers" model="ir.ui.menu">
+        <field name="group_ids" eval="[(6, 0, [ref('daftar_security_access.group_daftar_ui_ar')])]"/>
+    </record>
+
+    <record id="menu_daftar_ap_root" model="ir.ui.menu">
+        <field name="group_ids" eval="[(6, 0, [ref('daftar_security_access.group_daftar_ui_ap')])]"/>
+    </record>
+    <record id="menu_daftar_vendor_bills" model="ir.ui.menu">
+        <field name="group_ids" eval="[(6, 0, [ref('daftar_security_access.group_daftar_ui_ap')])]"/>
+    </record>
+    <record id="menu_daftar_vendor_refunds" model="ir.ui.menu">
+        <field name="group_ids" eval="[(6, 0, [ref('daftar_security_access.group_daftar_ui_ap')])]"/>
+    </record>
+    <record id="menu_daftar_vendor_payments" model="ir.ui.menu">
+        <field name="group_ids" eval="[(6, 0, [ref('daftar_security_access.group_daftar_ui_ap')])]"/>
+    </record>
+    <record id="menu_daftar_vendors" model="ir.ui.menu">
+        <field name="group_ids" eval="[(6, 0, [ref('daftar_security_access.group_daftar_ui_ap')])]"/>
+    </record>
+
+    <record id="menu_daftar_expenses_section" model="ir.ui.menu">
+        <field name="group_ids" eval="[(6, 0, [ref('daftar_security_access.group_daftar_ui_expenses')])]"/>
+    </record>
+
+    <record id="menu_daftar_treasury_root" model="ir.ui.menu">
+        <field name="group_ids" eval="[(6, 0, [ref('daftar_security_access.group_daftar_ui_treasury')])]"/>
+    </record>
+    <record id="menu_daftar_bank_transactions" model="ir.ui.menu">
+        <field name="group_ids" eval="[(6, 0, [ref('daftar_security_access.group_daftar_ui_treasury')])]"/>
+    </record>
+    <record id="menu_daftar_bank_statements" model="ir.ui.menu">
+        <field name="group_ids" eval="[(6, 0, [ref('daftar_security_access.group_daftar_ui_treasury')])]"/>
+    </record>
+    <record id="menu_daftar_cash_inbound" model="ir.ui.menu">
+        <field name="group_ids" eval="[(6, 0, [ref('daftar_security_access.group_daftar_ui_treasury')])]"/>
+    </record>
+    <record id="menu_daftar_cash_outbound" model="ir.ui.menu">
+        <field name="group_ids" eval="[(6, 0, [ref('daftar_security_access.group_daftar_ui_treasury')])]"/>
+    </record>
+
+    <record id="menu_daftar_hr_ops_root" model="ir.ui.menu">
+        <field name="group_ids" eval="[(6, 0, [ref('daftar_security_access.group_daftar_ui_employees')])]"/>
+    </record>
+
+    <record id="menu_daftar_reports_ops_root" model="ir.ui.menu">
+        <field name="group_ids" eval="[(6, 0, [ref('daftar_security_access.group_daftar_ui_reports')])]"/>
+    </record>
+    <record id="menu_daftar_ui_report_tb" model="ir.ui.menu">
+        <field name="group_ids" eval="[(6, 0, [ref('daftar_security_access.group_daftar_ui_reports')])]"/>
+    </record>
+    <record id="menu_daftar_ui_report_pl" model="ir.ui.menu">
+        <field name="group_ids" eval="[(6, 0, [ref('daftar_security_access.group_daftar_ui_reports')])]"/>
+    </record>
+    <record id="menu_daftar_ui_report_bs" model="ir.ui.menu">
+        <field name="group_ids" eval="[(6, 0, [ref('daftar_security_access.group_daftar_ui_reports')])]"/>
+    </record>
+    <record id="menu_daftar_ui_report_partner" model="ir.ui.menu">
+        <field name="group_ids" eval="[(6, 0, [ref('daftar_security_access.group_daftar_ui_reports')])]"/>
+    </record>
+
+    <record id="menu_daftar_accounting_ops_root" model="ir.ui.menu">
+        <field name="group_ids" eval="[(6, 0, [ref('daftar_security_access.group_daftar_ui_advanced')])]"/>
+    </record>
+    <record id="menu_daftar_accounts" model="ir.ui.menu">
+        <field name="group_ids" eval="[(6, 0, [ref('daftar_security_access.group_daftar_ui_advanced')])]"/>
+    </record>
+    <record id="menu_daftar_contacts" model="ir.ui.menu">
+        <field name="group_ids" eval="[(6, 0, [ref('daftar_security_access.group_daftar_ui_advanced')])]"/>
+    </record>
+
+    <record id="menu_daftar_admin_root" model="ir.ui.menu">
+        <field name="group_ids" eval="[(6, 0, [ref('daftar_security_access.group_daftar_ui_admin')])]"/>
+    </record>
+    <record id="menu_daftar_admin_security" model="ir.ui.menu">
+        <field name="group_ids" eval="[(6, 0, [ref('daftar_security_access.group_daftar_ui_admin')])]"/>
+    </record>
+
+    <record id="menu_daftar_dashboard" model="ir.ui.menu">
+        <field name="group_ids" eval="[(6, 0, [
+            ref('daftar_security_access.group_daftar_ui_home'),
+            ref('account.group_account_invoice'),
+            ref('account.group_account_readonly'),
+        ])]"/>
+    </record>
+    <record id="menu_daftar_accounting_root" model="ir.ui.menu">
+        <field name="group_ids" eval="[(6, 0, [
+            ref('daftar_security_access.group_daftar_ui_home'),
+            ref('account.group_account_invoice'),
+            ref('account.group_account_readonly'),
+        ])]"/>
+    </record>
+</odoo>

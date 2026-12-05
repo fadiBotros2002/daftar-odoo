@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Daftar simplified payment-register wizard (opened from invoice/bill) -->
+    <record id="view_daftar_payment_register_form" model="ir.ui.view">
+        <field name="name">daftar.account.payment.register.form</field>
+        <field name="model">account.payment.register</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <form string="تسجيل قبض / دفع">
+                <field name="line_ids" invisible="1"/>
+                <field name="can_edit_wizard" invisible="1" force_save="1"/>
+                <field name="can_group_payments" invisible="1" force_save="1"/>
+                <field name="early_payment_discount_mode" invisible="1" force_save="1"/>
+                <field name="installments_mode" invisible="1"/>
+                <field name="installments_switch_amount" invisible="1"/>
+                <field name="installments_switch_html" invisible="1"/>
+                <field name="payment_type" invisible="1" force_save="1"/>
+                <field name="partner_type" invisible="1" force_save="1"/>
+                <field name="source_amount" invisible="1" force_save="1"/>
+                <field name="source_amount_currency" invisible="1" force_save="1"/>
+                <field name="source_currency_id" invisible="1" force_save="1"/>
+                <field name="company_id" invisible="1" force_save="1"/>
+                <field name="partner_id" invisible="1" force_save="1"/>
+                <field name="country_code" invisible="1" force_save="1"/>
+                <field name="currency_id" invisible="1"/>
+                <field name="custom_user_amount" invisible="1"/>
+                <field name="custom_user_currency_id" invisible="1"/>
+                <field name="show_partner_bank_account" invisible="1"/>
+                <field name="require_partner_bank_account" invisible="1"/>
+                <field name="available_journal_ids" invisible="1"/>
+                <field name="available_payment_method_line_ids" invisible="1"/>
+                <field name="available_partner_bank_ids" invisible="1"/>
+                <field name="company_currency_id" invisible="1"/>
+                <field name="hide_writeoff_section" invisible="1"/>
+                <field name="writeoff_is_exchange_account" invisible="1"/>
+                <field name="untrusted_bank_ids" invisible="1"/>
+                <field name="missing_account_partners" invisible="1"/>
+                <field name="hide_payment_method" invisible="1"/>
+                <field name="show_payment_difference" invisible="1"/>
+                <field name="is_register_payment_on_draft" invisible="1"/>
+                <field name="actionable_errors" invisible="1"/>
+                <field name="duplicate_payment_ids" invisible="1"/>
+                <field name="untrusted_payments_count" invisible="1"/>
+                <field name="total_payments_amount" invisible="1"/>
+
+                <div class="alert alert-info" role="status">
+                    <strong>تسجيل من الفاتورة</strong>
+                    — اختر الدفتر والمبلغ ثم أكّد. قد يبقى المبلغ معلّقاً حتى مطابقة البنك.
+                </div>
+
+                <group>
+                    <group string="الدفع">
+                        <field name="journal_id" string="دفتر البنك / النقد"
+                               options="{'no_open': True, 'no_create': True}" required="1"/>
+                        <field name="payment_method_line_id" string="طريقة الدفع"
+                               context="{'hide_payment_journal_id': 1}"
+                               invisible="hide_payment_method"
+                               required="1"
+                               options="{'no_create': True, 'no_open': True}"/>
+                        <field name="partner_bank_id" string="حساب بنك الشريك"
+                               invisible="not show_partner_bank_account or not can_edit_wizard or (can_group_payments and not group_payment)"
+                               readonly="payment_type == 'inbound'"
+                               required="require_partner_bank_account and can_edit_wizard and (not can_group_payments or not group_payment)"
+                               widget="many2one_bank"
+                               context="{'default_partner_id': partner_id}"/>
+                        <field name="group_payment" string="تجميع الدفعات"
+                               invisible="not can_group_payments"/>
+                    </group>
+                    <group string="المبلغ والتاريخ">
+                        <label for="amount" string="المبلغ"/>
+                        <div class="o_row">
+                            <field name="amount"/>
+                            <field name="currency_id" readonly="1" groups="base.group_multi_currency"/>
+                        </div>
+                        <field name="payment_date" string="التاريخ"/>
+                        <field name="communication" string="المرجع / البيان"/>
+                        <field name="payment_difference" string="الفرق"
+                               invisible="not show_payment_difference"/>
+                        <field name="payment_difference_handling" string="معالجة الفرق"
+                               widget="radio"
+                               invisible="not show_payment_difference or is_register_payment_on_draft"/>
+                    </group>
+                </group>
+                <footer>
+                    <button string="تأكيد التسجيل"
+                            name="action_create_payments"
+                            type="object"
+                            class="btn-primary"
+                            data-hotkey="q"/>
+                    <button string="إلغاء" special="cancel" class="btn-secondary" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

@@ -1,7 +1,7 @@
-# Persistent ASAS App Shell — Evidence 2026-12-05
+# Persistent Daftar App Shell — Evidence 2026-12-05
 
 **Backup:** `custom_addons/backups/dev/20261205_115846/`  
-**Module:** `asas_accounting_ui` **20.0.6.1.0**  
+**Module:** `daftar_accounting_ui` **20.0.6.1.0**  
 **DEV DB:** `odoo_20`
 
 ## Root cause
@@ -13,12 +13,12 @@ Homepage was an OWL **client action**. Sidebar lived inside that action. Calling
 Maintainable extension — **no core edits, no iframes, no DOM relocation**:
 
 1. Patch `WebClient` + inherit `web.WebClient` template.
-2. When current app is محاسبة أساس (`asas_accounting_ui.menu_asas_accounting_root`), wrap `ActionContainer` in `.o_asas_app` with persistent `AsasShellSidebar`.
-3. Native `act_window` / client actions render in `.o_asas_outlet` only.
-4. Homepage `asas_workspace` is **content-only** (queues/CTAs) inside the outlet.
-5. Styles scoped under `body.o_asas_shell_mode` / `.o_asas_app` so other apps stay native.
+2. When current app is الدفتر (`daftar_accounting_ui.menu_daftar_accounting_root`), wrap `ActionContainer` in `.o_daftar_app` with persistent `DaftarShellSidebar`.
+3. Native `act_window` / client actions render in `.o_daftar_outlet` only.
+4. Homepage `daftar_workspace` is **content-only** (queues/CTAs) inside the outlet.
+5. Styles scoped under `body.o_daftar_shell_mode` / `.o_daftar_app` so other apps stay native.
 
-## Browser journey (Playwright, `asas_ui`, 1440×900)
+## Browser journey (Playwright, `daftar_ui`, 1440×900)
 
 | Step | Screenshot | Sidebar | Shell mode | Dark navbar |
 |------|------------|---------|------------|-------------|
@@ -35,10 +35,10 @@ Maintainable extension — **no core edits, no iframes, no DOM relocation**:
 
 ## Files
 
-- `static/src/shell/asas_shell.{js,xml,scss}`
-- `static/src/shell/asas_shell_constants.js`
+- `static/src/shell/daftar_shell.{js,xml,scss}`
+- `static/src/shell/daftar_shell_constants.js`
 - `static/src/workspace/*` (homepage content only)
-- `models/asas_workspace.py` (`action_id` on nav items)
+- `models/daftar_workspace.py` (`action_id` on nav items)
 
 ## Follow-ups
 

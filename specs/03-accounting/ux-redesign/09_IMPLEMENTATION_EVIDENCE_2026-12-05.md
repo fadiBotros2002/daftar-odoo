@@ -1,7 +1,7 @@
 # UX Implementation Evidence — 2026-12-05
 
 **Backup before upgrades:** `custom_addons/backups/dev/20261205_111135/` · `20261205_112624/`  
-**Modules:** `asas_security_access` 20.0.1.3.0 · `asas_accounting_ui` **20.0.5.2.0**
+**Modules:** `daftar_security_access` 20.0.1.3.0 · `daftar_accounting_ui` **20.0.5.2.0**
 
 ## Architecture pivot (owner rejection → OWL App Shell)
 
@@ -9,12 +9,12 @@ Incremental form/CSS dashboard was rejected. Replaced primary home with:
 
 | Piece | Path |
 |-------|------|
-| OWL client action `asas_workspace` | `static/src/workspace/asas_workspace.{js,xml,scss}` |
-| `ir.actions.client` | `views/asas_workspace_action.xml` |
-| Menu الرئيسية | → `action_asas_workspace` |
-| Backend payload | `models/asas_workspace.py` → `get_workspace_data()` |
+| OWL client action `daftar_workspace` | `static/src/workspace/daftar_workspace.{js,xml,scss}` |
+| `ir.actions.client` | `views/daftar_workspace_action.xml` |
+| Menu الرئيسية | → `action_daftar_workspace` |
+| Backend payload | `models/daftar_workspace.py` → `get_workspace_data()` |
 
-Shell provides RTL sidebar, page header, role-aware queues/quick actions, and opens **native** ASAS `act_window` actions (ACLs preserved).
+Shell provides RTL sidebar, page header, role-aware queues/quick actions, and opens **native** Daftar `act_window` actions (ACLs preserved).
 
 ## Visual evidence (Playwright, headless Chromium)
 
@@ -29,7 +29,7 @@ Saved under `ux-redesign/evidence/`:
 Verified in browser:
 
 - Title «الرئيسية» + Arabic subtitle  
-- Persistent RTL dark sidebar (محاسبة أساس / ASAS Ventures)  
+- Persistent RTL dark sidebar (الدفتر / Daftar)  
 - Nav: العمل اليومي + الإدارة المالية  
 - Quick actions: فاتورة عميل / فاتورة مورد / مصروف مكتب  
 - Finance strip + attention queues (e.g. 2 مسودات فواتير)  
@@ -40,7 +40,7 @@ Verified in browser:
 ## Tests / upgrade
 
 - Module upgrade on `odoo_20` clean (no CRITICAL)  
-- Workspace RPC `get_workspace_data` returns role-aware payload for `asas_ui`
+- Workspace RPC `get_workspace_data` returns role-aware payload for `daftar_ui`
 
 ## Known follow-ups (not milestone blockers)
 

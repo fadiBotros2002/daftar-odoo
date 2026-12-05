@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_daftar_employee_simple_list" model="ir.ui.view">
+        <field name="name">hr.employee.daftar.simple.list</field>
+        <field name="model">hr.employee</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="work_email"/>
+                <field name="department_id"/>
+                <field name="daftar_basic_salary" groups="daftar_payroll_accounting.group_daftar_payroll_user"/>
+                <field name="daftar_salary_currency_id" groups="daftar_payroll_accounting.group_daftar_payroll_user"/>
+                <field name="daftar_salary_effective_date" groups="daftar_payroll_accounting.group_daftar_payroll_user"/>
+                <field name="daftar_payroll_active" groups="daftar_payroll_accounting.group_daftar_payroll_user"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_daftar_employee_simple_form" model="ir.ui.view">
+        <field name="name">hr.employee.daftar.simple.form</field>
+        <field name="model">hr.employee</field>
+        <field name="arch" type="xml">
+            <form string="موظف — راتب مبسّط">
+                <sheet>
+                    <div class="mb-3">
+                        <h1><field name="name" placeholder="اسم الموظف"/></h1>
+                        <p class="text-muted">بيانات الحد الأدنى لمسير الرواتب المبسط — ليست نظام HR كامل</p>
+                    </div>
+                    <group>
+                        <group string="التعريف">
+                            <field name="name"/>
+                            <field name="work_email"/>
+                            <field name="work_phone"/>
+                            <field name="department_id"/>
+                            <field name="job_id"/>
+                            <field name="work_contact_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group string="الراتب المبسط" groups="daftar_payroll_accounting.group_daftar_payroll_user">
+                            <field name="daftar_basic_salary"/>
+                            <field name="daftar_salary_currency_id"/>
+                            <field name="daftar_salary_effective_date"/>
+                            <field name="daftar_payroll_active"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_daftar_simple_employees" model="ir.actions.act_window">
+        <field name="name">الموظفون (راتب مبسّط)</field>
+        <field name="res_model">hr.employee</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('view_daftar_employee_simple_list')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('view_daftar_employee_simple_form')})]"/>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">أضف موظفاً للمسير المبسط</p>
+            <p>حد أدنى من البيانات + راتب أساسي وعملة وتاريخ سريان. لا ضرائب/تأمينات مخترعة.</p>
+        </field>
+    </record>
+</odoo>

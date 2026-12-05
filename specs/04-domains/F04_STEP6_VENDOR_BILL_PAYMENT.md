@@ -9,7 +9,7 @@
 
 | Item | Value |
 |------|-------|
-| Vendor | **ASAS Pilot Vendor** |
+| Vendor | **Daftar Pilot Vendor** |
 | Bill | **BILL/2026/12/0001** · 50 USD · posted → `payment_state=paid`, residual **0** |
 | Payment | **PBNK1/2026/00002** · outbound · `reconciled` · `is_matched=False` |
 | **101404** (OP) | **0 → -50** (outstanding payments credit) |
@@ -23,4 +23,4 @@
 
 ## Next
 
-Outbound bank line −50 + ASAS match wizard → clear **101404** and reduce **101401** by 50.
+Outbound bank line −50 + Daftar match wizard → clear **101404** and reduce **101401** by 50.

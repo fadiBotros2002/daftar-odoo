@@ -1,4 +1,4 @@
-; ASAS Ventures — Odoo 20 Community configuration TEMPLATE
+; Daftar — Odoo 20 Community configuration TEMPLATE
 ; Copy to a local file outside Git (e.g. odoo20.conf) and fill secrets.
 ; Never commit real admin_passwd / db_password.
 ; Related: Feature F00 / ADR-024 / KI-002

@@ -6,16 +6,16 @@ Document end-to-end flows here. Module-specific detail belongs in `modules/<modu
 
 ## Status
 
-No custom workflows are implemented yet. Accounting workflows below reflect **Community capabilities** (source-verified 2026-11-23 / 2026-11-25) plus **planned** ASAS customizations. Core accounting workflow design completed **2026-11-26** (documentation only). Runtime end-to-end tests: **UNVERIFIED**.
+No custom workflows are implemented yet. Accounting workflows below reflect **Community capabilities** (source-verified 2026-11-23 / 2026-11-25) plus **planned** Daftar customizations. Core accounting workflow design completed **2026-11-26** (documentation only). Runtime end-to-end tests: **UNVERIFIED**.
 
-**Preserved decisions:** ADR-005 (Community engine), ADR-008 (USD company / SYP txns), ADR-009 (flexible analytic depts/projects), ADR-010 (do not restore `asas_account_base`).
+**Preserved decisions:** ADR-005 (Community engine), ADR-008 (USD company / SYP txns), ADR-009 (flexible analytic depts/projects), ADR-010 (do not restore `daftar_account_base`).
 
 ### Document conventions
 
 | Label | Meaning |
 |-------|---------|
 | **Native** | Available in Odoo 20 Community with configuration only |
-| **Custom** | Requires a planned ASAS module (not implemented) |
+| **Custom** | Requires a planned Daftar module (not implemented) |
 | **ENT** | Enterprise-only — do not assume available |
 | Illustrative amounts | Example journal lines for training; not live postings |
 
@@ -82,16 +82,16 @@ Codes are a **management CoA proposal** pending finance/Syrian accountant approv
 
 | ID | Workflow | Actors | Status | Owning modules |
 |----|----------|--------|--------|----------------|
-| WF-PROJ-001 | Create engagement/project and analytic structure (optional responsible department) | PM, Finance | planned | `project` (+ optional seed/`asas_analytic_accounting`; department via native plan column) |
+| WF-PROJ-001 | Create engagement/project and analytic structure (optional responsible department) | PM, Finance | planned | `project` (+ optional seed/`daftar_analytic_accounting`; department via native plan column) |
 | WF-PROJ-002 | Plan tasks/phases and assign resources | PM, Team leads | planned | `project` |
 | WF-PROJ-003 | Timesheet / progress capture | Employees, PM | design (native `hr_timesheet` when installed) | `hr_timesheet`, `project` |
-| WF-PROJ-004 | Project costing vs budget / margin — see detail below | PM, Finance | design (mixed) | analytic + optional `asas_project_costing` + `asas_budget_management` (ADR-017) |
-| WF-BUD-001 | Create & activate company/dept/project budget | Owner, Controller | design (**custom**) | `asas_budget_management` |
-| WF-BUD-002 | Budget revision (original / current approved) | Owner, Controller | design (**custom**) | `asas_budget_management` |
-| WF-BUD-003 | Controlled spend (PO / bill / expense checks) | Purchase, Accounting, PM | design (**custom**) | `asas_budget_management` + native docs |
-| WF-BUD-004 | Period-end budget reconciliation & close | Controller, Accounting | design (**custom**) | `asas_budget_management` |
-| WF-BUD-005 | Over-budget exception approval | Requestor, Owner, Controller | design (**custom**) | `asas_budget_management` |
-| WF-PROJ-005 | WIP capitalize & release (optional; C-REV-1) | Controller, Accounting | design (policy-gated) | native JE ± thin `asas_project_costing` |
+| WF-PROJ-004 | Project costing vs budget / margin — see detail below | PM, Finance | design (mixed) | analytic + optional `daftar_project_costing` + `daftar_budget_management` (ADR-017) |
+| WF-BUD-001 | Create & activate company/dept/project budget | Owner, Controller | design (**custom**) | `daftar_budget_management` |
+| WF-BUD-002 | Budget revision (original / current approved) | Owner, Controller | design (**custom**) | `daftar_budget_management` |
+| WF-BUD-003 | Controlled spend (PO / bill / expense checks) | Purchase, Accounting, PM | design (**custom**) | `daftar_budget_management` + native docs |
+| WF-BUD-004 | Period-end budget reconciliation & close | Controller, Accounting | design (**custom**) | `daftar_budget_management` |
+| WF-BUD-005 | Over-budget exception approval | Requestor, Owner, Controller | design (**custom**) | `daftar_budget_management` |
+| WF-PROJ-005 | WIP capitalize & release (optional; C-REV-1) | Controller, Accounting | design (policy-gated) | native JE ± thin `daftar_project_costing` |
 
 ## Domain: Purchasing & Inventory
 
@@ -116,15 +116,15 @@ Lifecycle control points for all posting flows: **WF-ACC-017**.
 |----|----------|--------|--------|----------------|
 | WF-ACC-001 | Vendor bill (PO / project cost) — see detail below | Accounting, Purchase | planned (Community) | `account`, later purchase links |
 | WF-ACC-002 | Customer invoice — see detail below | Accounting, Sales/PM | planned (Community) | `account` |
-| WF-ACC-003 | Analytic distribution for multi-domain jobs (dept ± project) | Accounting, PM | planned | `analytic`, `asas_analytic_accounting` |
+| WF-ACC-003 | Analytic distribution for multi-domain jobs (dept ± project) | Accounting, PM | planned | `analytic`, `daftar_analytic_accounting` |
 | WF-ACC-004 | Register customer/vendor payment and reconcile | Accounting | design (Community) | `account` (`account.payment`, `account.payment.register`) — see treasury design |
 | WF-ACC-005 | Miscellaneous journal entry | Accounting | planned (group-gated) | `account` (accountant group assignment open — KI-005) |
-| WF-ACC-006 | Bank/cash statement matching | Accounting | design (partial Community; widget ENT) | `account`, optional `asas_cash_bank` — [BANK_RECONCILIATION_AND_TREASURY_DESIGN.md](../04-domains/BANK_RECONCILIATION_AND_TREASURY_DESIGN.md) |
-| WF-ACC-007 | Period financial statements (BS/P&L/TB/GL/Aged/CFS) — see detail below | Finance management | design (**custom**) | `asas_account_reports` |
-| WF-ACC-008 | Employee expense reimbursement — see detail below | Employee, Manager, Accounting | planned (Community `hr_expense`) | `hr_expense`, optional `asas_expenses` |
-| WF-ACC-009 | Employee advance issue & recovery (salary + expense) — see detail below | HR, Employee, Manager, Accounting | design (**custom**) | `asas_employee_advances` |
-| WF-ACC-010 | Asset capitalization & depreciation (A–F) — see detail below | Accounting, Controller | design (**custom**) | `asas_asset_management` |
-| WF-ACC-011 | Payroll calculation, GL posting, payment & reconcile — see detail below | HR, Payroll, Accounting, Treasury | design (**custom**) | `asas_payroll_accounting` |
+| WF-ACC-006 | Bank/cash statement matching | Accounting | design (partial Community; widget ENT) | `account`, optional `daftar_cash_bank` — [BANK_RECONCILIATION_AND_TREASURY_DESIGN.md](../04-domains/BANK_RECONCILIATION_AND_TREASURY_DESIGN.md) |
+| WF-ACC-007 | Period financial statements (BS/P&L/TB/GL/Aged/CFS) — see detail below | Finance management | design (**custom**) | `daftar_account_reports` |
+| WF-ACC-008 | Employee expense reimbursement — see detail below | Employee, Manager, Accounting | planned (Community `hr_expense`) | `hr_expense`, optional `daftar_expenses` |
+| WF-ACC-009 | Employee advance issue & recovery (salary + expense) — see detail below | HR, Employee, Manager, Accounting | design (**custom**) | `daftar_employee_advances` |
+| WF-ACC-010 | Asset capitalization & depreciation (A–F) — see detail below | Accounting, Controller | design (**custom**) | `daftar_asset_management` |
+| WF-ACC-011 | Payroll calculation, GL posting, payment & reconcile — see detail below | HR, Payroll, Accounting, Treasury | design (**custom**) | `daftar_payroll_accounting` |
 | WF-ACC-012 | Customer credit notes & receipts (paired with WF-ACC-002) | Accounting | planned (Community) | `account` |
 | WF-ACC-013 | Vendor refunds & payments (paired with WF-ACC-001) | Accounting | planned (Community) | `account` |
 | WF-ACC-014 | Direct project expenses (vendor + company-paid) | Accounting, PM, Employee | planned (Community) | `account`, `hr_expense`, `analytic` |
@@ -133,12 +133,12 @@ Lifecycle control points for all posting flows: **WF-ACC-017**.
 | WF-ACC-017 | Draft → review → post → reconcile → report | All finance actors | planned (mixed) | `account` + planned reports |
 | WF-ACC-018 | Supplier advances (prepayments) & application — see detail below | Purchase, Accounting, Treasury | design (native-first) | `account`, `purchase` |
 | WF-ACC-019 | Customer advances (down payments) & application — see detail below | Sales, Accounting, Treasury | design (native-first) | `account`, `sale` |
-| WF-TREAS-001 | Month-end bank reconciliation pack | Treasurer, Accountant, Controller | design (native + reports) | `account`, later `asas_account_reports` |
+| WF-TREAS-001 | Month-end bank reconciliation pack | Treasurer, Accountant, Controller | design (native + reports) | `account`, later `daftar_account_reports` |
 | WF-TREAS-002 | Petty cash count & replenishment | Cashier, Controller | design (native) | `account` |
 | WF-TREAS-003 | Liquidity transfer (incl. FX conversion) | Treasury, Accountant | design (native) | `account` — via **101701** |
-| WF-DOC-INV..MIG | Supporting document attach / retain / missing-docs — see [DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md](../04-domains/DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md) | All finance/HR actors | design (native attachments; optional `asas_document_archive`) | `ir.attachment`, `mail` |
-| WF-SEC-001 | Role pack grant & access verification | System Admin, Controller | implemented (DEV) | `asas_security_access` |
-| WF-SEC-002 | Period lock / unlock & lock exceptions | Finance Controller | implemented (DEV lock UI; native engine) | `account` + `asas_security_access` |
+| WF-DOC-INV..MIG | Supporting document attach / retain / missing-docs — see [DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md](../04-domains/DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md) | All finance/HR actors | design (native attachments; optional `daftar_document_archive`) | `ir.attachment`, `mail` |
+| WF-SEC-001 | Role pack grant & access verification | System Admin, Controller | implemented (DEV) | `daftar_security_access` |
+| WF-SEC-002 | Period lock / unlock & lock exceptions | Finance Controller | implemented (DEV lock UI; native engine) | `account` + `daftar_security_access` |
 | WF-SEC-003 | SoD exception & detective review | Controller, Internal Auditor | design (pilot SOP published; detective reports later) | reports + domain modules |
 | WF-MIG-001..010 | Opening balances & cutover migration — see detail below | Finance, Accountant, IT, Treasurer, Warehouse, HR | design (native-first) | `account`, `base_import`, domain apps as scoped |
 
@@ -151,7 +151,7 @@ Lifecycle control points for all posting flows: **WF-ACC-017**.
 - **Actors**: Finance Controller (policy/sign-off), Accountant (templates/import), IT (backup/dry-run), Treasurer (bank), Warehouse (counts), HR (payroll liabilities as scoped).
 - **Preconditions**: Approved/watermarked CoA; KI-010 currency verified; MIG-* decisions for scope; freeze window; UAT dry-runs.
 - **Workflow IDs**: WF-MIG-001 freeze → 002 masters → 003 AR/AP/advances → 004 inventory → 005 assets → 006 payroll/WIP → 007 opening move → 008 bank statements → 009 recon sign-off → 010 rollback.
-- **Native vs custom**: Opening move / CoA & invoice & AML import / bank opening statements / stock quants = **Native**. Asset/advance/payroll registers = domain custom when in scope. **No** default `asas_data_migration` module (MIG-TOOL-1).
+- **Native vs custom**: Opening move / CoA & invoice & AML import / bank opening statements / stock quants = **Native**. Asset/advance/payroll registers = domain custom when in scope. **No** default `daftar_data_migration` module (MIG-TOOL-1).
 - **Spec links**: [OPENING_BALANCES_AND_DATA_MIGRATION_DESIGN.md](../04-domains/OPENING_BALANCES_AND_DATA_MIGRATION_DESIGN.md); ADR-020; blueprint P12; T-MIG-*; A-MIG-*
 
 ---
@@ -164,7 +164,7 @@ Lifecycle control points for all posting flows: **WF-ACC-017**.
   | Step | Actor | Approval |
   |------|-------|--------|
   | Draft invoice / credit note | Accountant (or Sales with invoice rights) | Create `account.move` |
-  | Commercial review (optional ASAS policy) | PM / Sales lead | Confirm amounts, project, currency |
+  | Commercial review (optional Daftar policy) | PM / Sales lead | Confirm amounts, project, currency |
   | Post | Accountant | `action_post` |
   | Receipt / payment | Accountant or Treasury | `account.payment.register` or inbound payment |
   | Exception / write-off | Accounting Admin | Partial reconcile write-off account |
@@ -193,7 +193,7 @@ Lifecycle control points for all posting flows: **WF-ACC-017**.
   - Draft invoices must not appear in Analytic Items until posted
   - Credit note without matching original distribution → management P&L distortion (process control)
 - **Custom required**:
-  - Statutory aged AR, partner ledger presentation → `asas_account_reports`
+  - Statutory aged AR, partner ledger presentation → `daftar_account_reports`
   - Mandatory multi-step commercial approval matrix beyond Community chatter → optional later policy module
   - Auto-copy analytic from project on manual invoices without SO → thin helper / distribution model (or train users)
 - **Native vs custom**: Invoice/credit/receipt/payment/reconcile = **Native**. Legal aged AR & structured P&L = **Custom**. Enterprise Accounting dashboard aged widgets = **ENT** (absent).
@@ -238,9 +238,9 @@ Lifecycle control points for all posting flows: **WF-ACC-017**.
   - Refund before credit note → temporary vendor debit; clear with `in_refund` or payment matching
   - Capital vs expense misclassification → assets module later (WF-ACC-010); until then manual GL choice
 - **Custom required**:
-  - Aged AP / statutory payables reporting → `asas_account_reports`
+  - Aged AP / statutory payables reporting → `daftar_account_reports`
   - Strict PO 3-way match enforcement UI → depends on purchase process modules (not yet scoped)
-  - Employee advances mistaken as vendor bills → separate `asas_employee_advances` (do not abuse AP)
+  - Employee advances mistaken as vendor bills → separate `daftar_employee_advances` (do not abuse AP)
 - **Native vs custom**: Bills/refunds/payments = **Native**. Aged AP pack = **Custom**.
 - **Spec links**: Matrix #4–#6; WF-ANA-004; WF-ACC-016; WF-ACC-017
 
@@ -284,8 +284,8 @@ Lifecycle control points for all posting flows: **WF-ACC-017**.
   - Advances / cash floats → **not** covered by `hr_expense`; use planned WF-ACC-009
   - SYP receipt with USD books → enter expense currency + rate; analytic amount in USD
 - **Custom required**:
-  - ASAS approval matrix / project-mandatory rules beyond stock → optional `asas_expenses`
-  - Employee advances & recovery → `asas_employee_advances` (**required** for that scenario)
+  - Daftar approval matrix / project-mandatory rules beyond stock → optional `daftar_expenses`
+  - Employee advances & recovery → `daftar_employee_advances` (**required** for that scenario)
   - Structured project expense report → later reports / dashboard
 - **Native vs custom**: Reimbursable & company-card expenses = **Native**. Advances = **Custom**. Parallel expense engine = **Do not build**.
 - **Spec links**: Matrix #14–#16; design §4.2; WF-ANA-004; WF-ACC-009; [ADVANCES_AND_PREPAYMENTS_DESIGN.md](../04-domains/ADVANCES_AND_PREPAYMENTS_DESIGN.md)
@@ -294,7 +294,7 @@ Lifecycle control points for all posting flows: **WF-ACC-017**.
 
 ### WF-ACC-009 — Employee advances (salary & expense)
 
-- **Status**: design (**custom** `asas_employee_advances`; not implemented)
+- **Status**: design (**custom** `daftar_employee_advances`; not implemented)
 - **Business intent**: Issue and recover **salary advances** (ADV-A) and **expense advances** (ADV-B) as employee receivables on **111500**, without booking income/expense at issuance and without using vendor AP.
 - **Actors & approvals**:
   | Step | Actor | Action |
@@ -324,7 +324,7 @@ Lifecycle control points for all posting flows: **WF-ACC-017**.
   | 6 | Overspend $60 after $300 advance | 514000 360 | 111500 300 + 214000 60 | Project + Dept |
 
 - **Exception cases & controls**: partial balances; overdue without claims; duplicate payment block; SoD approver≠payer; month-end 111500 reconciliation; payroll deduction legal limits (**ADV-LEGAL-1** — professional verification)
-- **Custom required**: full lifecycle document, approvals/states, settlement vs expenses, outstanding/overdue reports → **`asas_employee_advances`**. Payroll automation → later `asas_payroll_accounting`.
+- **Custom required**: full lifecycle document, approvals/states, settlement vs expenses, outstanding/overdue reports → **`daftar_employee_advances`**. Payroll automation → later `daftar_payroll_accounting`.
 - **Native vs custom**: Payment/expense engines = **Native**. Advance request/settlement UX & controls = **Custom**.
 - **Spec links**: [ADVANCES_AND_PREPAYMENTS_DESIGN.md](../04-domains/ADVANCES_AND_PREPAYMENTS_DESIGN.md); ADR-013; Matrix #14; WF-ACC-008; WF-ACC-011
 
@@ -332,7 +332,7 @@ Lifecycle control points for all posting flows: **WF-ACC-017**.
 
 ### WF-ACC-011 — Payroll calculation, GL posting, payment & reconcile
 
-- **Status**: design (**custom** `asas_payroll_accounting`; not implemented). Community has **no** `hr_payroll*` / payslips (source + runtime verified 2026-11-26). Separate `hr_contract` module **absent** — wage lives on Community `hr.version`.
+- **Status**: design (**custom** `daftar_payroll_accounting`; not implemented). Community has **no** `hr_payroll*` / payslips (source + runtime verified 2026-11-26). Separate `hr_contract` module **absent** — wage lives on Community `hr.version`.
 - **Business intent**: Run monthly payroll from employee wage/inputs (or import); approve; post balanced expense and liability moves; pay net; recover advances; allocate project vs admin labor without double-counting timesheet analytic.
 - **Actors & approvals**:
   | Step | Actor | Action |
@@ -364,7 +364,7 @@ Lifecycle control points for all posting flows: **WF-ACC-017**.
   | 6 | Pay-Split project labor | 512000 + 630000 | 230000 | Project+Dept / Admin |
 
 - **Exception cases & controls**: SoD; no silent edit of posted moves (reverse); block pay if missing bank; Cap advance recovery; period accrual rules (PAY-ACCR-1); confidentiality of wage/register
-- **Custom required**: payroll run/structure/posting/payment helpers → **`asas_payroll_accounting`**. Advance docs → `asas_employee_advances`.
+- **Custom required**: payroll run/structure/posting/payment helpers → **`daftar_payroll_accounting`**. Advance docs → `daftar_employee_advances`.
 - **Native vs custom**: HR masters/timesheets/expenses/payments = **Native**. Payslip engine + payroll GL automation = **Custom**. No Enterprise payroll.
 - **Spec links**: [PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md](../04-domains/PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md); ADR-016; Matrix #15; WF-ACC-009; WF-PROJ-003; PC-LAB-1
 
@@ -372,13 +372,13 @@ Lifecycle control points for all posting flows: **WF-ACC-017**.
 
 ### WF-ACC-010 — Fixed asset capitalization, depreciation & disposal
 
-- **Status**: design (**custom** `asas_asset_management`; not implemented). Community has **no** `account_asset` module (source-verified 2026-11-26).
+- **Status**: design (**custom** `daftar_asset_management`; not implemented). Community has **no** `account_asset` module (source-verified 2026-11-26).
 - **Business intent**: Maintain a PPE register; capitalize eligible acquisitions; run straight-line depreciation; assign/transfer; improve; impair; dispose with gain/loss — all posting through native `account.move` into proposed CoA **151xxx / 152xxx / 619000 / 451000 / 619100 / 619200**.
 - **Subflows**: **010-A** register/capitalize; **010-B** periodic depreciation; **010-C** assignment/transfer; **010-D** improvements; **010-E** impairment; **010-F** disposal/sale/write-off.
 - **Actors & approvals**:
   | Step | Actor | Action |
   |------|-------|--------|
-  | Draft asset / link bill | Accountant / Procurement | Create `asas.asset` (future) from bill or opening |
+  | Draft asset / link bill | Accountant / Procurement | Create `daftar.asset` (future) from bill or opening |
   | Approve capitalization | Controller / Accounting Manager (≠ preparer above threshold) | Confirm capex vs **611000** opex |
   | Run depreciation | Accountant | Preview → post dep moves (FA-AUTO-1: draft-then-review for pilot) |
   | Transfer / assign | Admin / Accountant | Location, employee, analytic — usually **no GL** |
@@ -402,7 +402,7 @@ Lifecycle control points for all posting flows: **WF-ACC-017**.
   | 6 | Write-off NBV $3,000 | Accum 7,000 + 619100 3,000 | Gross 10,000 | — |
 
 - **Exception cases & controls**: capex misclassified as opex (reverse/reclass); estimate changes prospective only; no double-post same period; period locks (W-LOCK-1); SYP acquisition stores rate but books cost in USD; do **not** invent tax lives (FA-LIFE-1).
-- **Custom required**: full register, categories, schedules, wizards, reports → **`asas_asset_management`**. Legal BS notes → later `asas_account_reports`.
+- **Custom required**: full register, categories, schedules, wizards, reports → **`daftar_asset_management`**. Legal BS notes → later `daftar_account_reports`.
 - **Native vs custom**: Posting engine = **Native**. Asset lifecycle UX & automation = **Custom**. Enterprise Assets = **ENT absent**.
 - **Spec links**: [ASSET_MANAGEMENT_DESIGN.md](../04-domains/ASSET_MANAGEMENT_DESIGN.md); ADR-014; Matrix #13; CoA §4.3; C-FA-1
 
@@ -475,10 +475,10 @@ Lifecycle control points for all posting flows: **WF-ACC-017**.
   - Duplicate payment → native warning + TREAS-DUP-1; undo recon if needed
   - Cash shortage / overage → **642000** / **442000** with count evidence (WF-TREAS-002)
   - Wrong currency journal → FX noise; correct journal + rate (TREAS-FX-1)
-  - Community statement UX may be insufficient → P4 trial before `asas_cash_bank` (TREAS-UX-1 / KI-006)
+  - Community statement UX may be insufficient → P4 trial before `daftar_cash_bank` (TREAS-UX-1 / KI-006)
 - **Custom required**:
-  - Bank recon assisted UX → `asas_cash_bank` **only if** TREAS-UX-1 fails
-  - Treasury report pack → `asas_account_reports` (outstanding, liquidity, fees/FX, in-transit)
+  - Bank recon assisted UX → `daftar_cash_bank` **only if** TREAS-UX-1 fails
+  - Treasury report pack → `daftar_account_reports` (outstanding, liquidity, fees/FX, in-transit)
   - Optional CSV statement import → TREAS-IMP-1 (still posts native statement lines)
 - **Native vs custom**: Payments, statements, manual reconcile, FX = **Native**. Enterprise widget/sync/import = **ENT absent**. Custom cash UX = **Conditional**.
 - **Spec links**: [BANK_RECONCILIATION_AND_TREASURY_DESIGN.md](../04-domains/BANK_RECONCILIATION_AND_TREASURY_DESIGN.md); ADR-022; Matrix #5, #7, #12; KI-006; WF-TREAS-001..003; WF-ACC-016; WF-ACC-017
@@ -522,9 +522,9 @@ Lifecycle control points for all posting flows: **WF-ACC-017**.
   - `project` app not used → analytic-only “projects” under Project Plan (KI-012 / D8)
   - Department renamed/archived → archive (`active=False`); do not delete accounts with history
 - **Custom required**:
-  - Seed Departments plan + starter accounts → `asas_analytic_accounting` (convenience)
+  - Seed Departments plan + starter accounts → `daftar_analytic_accounting` (convenience)
   - Auto-create project analytic without timesheets → optional thin custom (D9)
-  - Structured management P&L by dept/project → `asas_account_reports` (KI-011)
+  - Structured management P&L by dept/project → `daftar_account_reports` (KI-011)
   - “If project set, department required” beyond stock applicability → optional validation
 - **Native vs custom**: Allocation engine = **Native**. Seed/UX/validation = **Thin custom**. Management P&L = **Custom reports**.
 - **Spec links**: ANALYTIC_ACCOUNTING_DESIGN.md §3–§5; ADR-009; WF-ANA-001..004
@@ -619,7 +619,7 @@ Lifecycle control points for all posting flows: **WF-ACC-017**.
 - **Custom required**:
   - Automated official FX feed → future custom or external import (not Community live rates)
   - SYP presentation of analytic/management P&L → optional later (design §7.2 low priority)
-  - CoA packaging for FX accounts in ASAS chart → open with ADR-003
+  - CoA packaging for FX accounts in Daftar chart → open with ADR-003
 - **Native vs custom**: Multi-currency documents + exchange on reconcile = **Native**. Live rate service = **ENT / custom**. SYP management presentation = **Optional custom**.
 - **Spec links**: ADR-008; Matrix #8; KI-010; analytic design §3.4
 
@@ -627,14 +627,14 @@ Lifecycle control points for all posting flows: **WF-ACC-017**.
 
 ### WF-ACC-007 — Period financial statements (BS / P&L / TB / GL / Aged / CFS)
 
-- **Status**: design (**custom** `asas_account_reports`; ADR-018; **not** finance/legal-approved)
+- **Status**: design (**custom** `daftar_account_reports`; ADR-018; **not** finance/legal-approved)
 - **Business intent**: Produce company financial statements and aged partner reports in **USD** without Enterprise `account_reports`; support management profitability and budget vs actual as separate layered reports.
 - **Actors & approvals**: Accountant runs; Controller reviews REC checklist; report map config = report manager (SoD from sole posting authority).
 - **Native models / capabilities (interim)**:
   - Journal Items / Entries, Partner Ledger **list**, Invoice Analysis, Analytic Items, Cashflow Analysis (bank lines), document PDFs
   - Community `account.report` **definitions** + Generic Tax Report data — **no** Community statement runner UI
   - Soft dashboard links to Enterprise P&L/Aged → absent (do not treat as available)
-- **Custom required**: Statement engine + BS/P&L/TB/GL/Journal/Partner/Aged/CFS pilot + PDF/XLSX + management layers — **`asas_account_reports`**. Role KPI boards → later `asas_financial_dashboard`.
+- **Custom required**: Statement engine + BS/P&L/TB/GL/Journal/Partner/Aged/CFS pilot + PDF/XLSX + management layers — **`daftar_account_reports`**. Role KPI boards → later `daftar_financial_dashboard`.
 - **Required data rules**:
   - Statutory totals = **posted** AML only; company currency `balance`
   - Preserve **999998** (RE) / **999999** (unaffected CYE); BS CY earnings anti double-count per reports design §5.7
@@ -649,7 +649,7 @@ Lifecycle control points for all posting flows: **WF-ACC-017**.
 ### WF-ACC-017 — Draft, review, post, reconcile, and reporting
 
 - **Status**: planned (native lifecycle for moves/payments; statutory reports = custom design ADR-018)
-- **Business intent**: One control spine for all accounting workflows: nothing hits GL/analytic pivots until posted; nothing is “closed” until reconciled where applicable; period reporting uses Community pivots short-term and ASAS statements when built.
+- **Business intent**: One control spine for all accounting workflows: nothing hits GL/analytic pivots until posted; nothing is “closed” until reconciled where applicable; period reporting uses Community pivots short-term and Daftar statements when built.
 - **Actors & approvals** (generic gate model — detailed matrix open decision W-APPR-1):
 
   | Gate | Draft | Review | Post | Reconcile | Report |
@@ -679,7 +679,7 @@ Lifecycle control points for all posting flows: **WF-ACC-017**.
   | 28 | Overhead allocation Pattern B | Misc $3,000 rent split |
   | 29 | Reconcile AR/AP/bank | Clear open items; FX moves auto |
   | 30 | Analytic review | Pivot by dept/project |
-  | 30 | Statutory pack | **Blocked** until `asas_account_reports` implemented — design ready (ADR-018); interim: export journal items / Community pivots |
+  | 30 | Statutory pack | **Blocked** until `daftar_account_reports` implemented — design ready (ADR-018); interim: export journal items / Community pivots |
 
 - **Exception cases & controls**:
   - Posting without `group_account_user` where misc required → KI-005
@@ -687,8 +687,8 @@ Lifecycle control points for all posting flows: **WF-ACC-017**.
   - Reporting off draft data → invalid; enforce posted-only SOP
   - Enterprise dashboard links to Aged/P&L silently absent → do not treat as available
 - **Custom required**:
-  - `asas_account_reports` for BS/P&L/TB/GL/Aged/CFS (+ management layers) — see WF-ACC-007
-  - Accountant access grant via planned `asas_security_access` role packs (ADR-019) — **not** restoring `asas_account_base`
+  - `daftar_account_reports` for BS/P&L/TB/GL/Aged/CFS (+ management layers) — see WF-ACC-007
+  - Accountant access grant via planned `daftar_security_access` role packs (ADR-019) — **not** restoring `daftar_account_base`
   - Optional approval workflow / matrix if dual control mandated beyond chatter (SEC-APPR-1 / W-APPR-1)
 - **Native vs custom**: Draft/post/pay/reconcile/lock = **Native**. Legal & aged statement pack = **Custom** (designed). Enterprise report menus = **ENT**.
 - **Spec links**: KI-003, KI-005, KI-006, KI-021, KI-022; WF-ACC-001..016, WF-ACC-007, WF-SEC-*; [FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md](../04-domains/FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md); [SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md](../04-domains/SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md); roadmap Phase 3 reports
@@ -697,12 +697,12 @@ Lifecycle control points for all posting flows: **WF-ACC-017**.
 
 ### WF-SEC-001 / WF-SEC-002 / WF-SEC-003 — Security & period controls
 
-- **Status**: WF-SEC-001/002 **implemented** (DEV on `odoo_20`, module `asas_security_access` 20.0.1.1.0); WF-SEC-003 pilot SOP only
+- **Status**: WF-SEC-001/002 **implemented** (DEV on `odoo_20`, module `daftar_security_access` 20.0.1.1.0); WF-SEC-003 pilot SOP only
 - **Business intent**: Consistent role grants without Settings privilege for clerks; Controller-owned period locks; detective SoD review.
 - **Actors**: System Admin (packs), Finance Controller (locks/exceptions), Internal Auditor (read-only review).
 - **Native**: `res.groups`, `ir.access`, company lock fields, `account.lock_exception`, audit trail menu, `review_state`.
-- **Custom**: thin `asas_security_access` (role packs, grant wizard, lock UI, approval matrix skeleton); domain module SoD for advances/payroll/budget/assets when those ship.
-- **Evidence**: [F02_DEV_PACKAGE.md](../04-domains/F02_DEV_PACKAGE.md); `asas_security_access/F02_SOD_PILOT_SOP.md`
+- **Custom**: thin `daftar_security_access` (role packs, grant wizard, lock UI, approval matrix skeleton); domain module SoD for advances/payroll/budget/assets when those ship.
+- **Evidence**: [F02_DEV_PACKAGE.md](../04-domains/F02_DEV_PACKAGE.md); `daftar_security_access/F02_SOD_PILOT_SOP.md`
 - **Spec links**: [SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md](../04-domains/SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md); W-APPR-1; W-LOCK-1; KI-005 mitigated in DEV; KI-022 / SEC-THRESH-1 open for GO
 
 ---
@@ -713,7 +713,7 @@ Design reference: [ANALYTIC_ACCOUNTING_DESIGN.md](../03-accounting/ANALYTIC_ACCO
 
 | ID | Workflow | Actors | Status | Owning modules |
 |----|----------|--------|--------|----------------|
-| WF-ANA-001 | Maintain departments as analytic accounts (create/rename/archive) | Finance | implemented (DEV seed); ongoing native UI | `analytic` + `asas_analytic_accounting` |
+| WF-ANA-001 | Maintain departments as analytic accounts (create/rename/archive) | Finance | implemented (DEV seed); ongoing native UI | `analytic` + `daftar_analytic_accounting` |
 | WF-ANA-002 | Create project with optional responsible department | PM, Finance | implemented (DEV sample) | `project` + Departments column `x_plan2_id` |
 | WF-ANA-003 | Post revenue with project/department distribution | Accounting | planned (native) | `account`, `analytic` |
 | WF-ANA-004 | Post direct cost with analytics | Accounting | planned (native) | `account`, `hr_expense`, `analytic` |
@@ -744,7 +744,7 @@ Design reference: [ANALYTIC_ACCOUNTING_DESIGN.md](../03-accounting/ANALYTIC_ACCO
 
 ### WF-ANA-003 / WF-ANA-004 / WF-ANA-005 / WF-ANA-006
 
-See expanded accounting sections WF-ACC-003, WF-ANA-005, and design §6. WF-ANA-006 remains: Analytic Items pivot short-term; structured P&L via `asas_account_reports` medium-term.
+See expanded accounting sections WF-ACC-003, WF-ANA-005, and design §6. WF-ANA-006 remains: Analytic Items pivot short-term; structured P&L via `daftar_account_reports` medium-term.
 
 ---
 
@@ -777,12 +777,12 @@ See expanded accounting sections WF-ACC-003, WF-ANA-005, and design §6. WF-ANA-
 - **Status**: design (analytic **native**; margin/budget **custom**)
 - **Cost inputs**: Materials (issue AAL or bill), labor (timesheet AAL; GL later), subcon/expenses (bills), overhead (WF-ANA-005).
 - **Commitments**: Open PO (no GL). **Actuals**: posted docs + analytic lines.
-- **Reports**: Analytic Items native; structured cost sheet/margin → optional `asas_project_costing`; budget → `asas_budget_management`.
+- **Reports**: Analytic Items native; structured cost sheet/margin → optional `daftar_project_costing`; budget → `daftar_budget_management`.
 - **Spec links**: Inventory design §4, §9; KI-013; [BUDGET_MANAGEMENT_DESIGN.md](../04-domains/BUDGET_MANAGEMENT_DESIGN.md)
 
 ### WF-BUD-001 — Create & activate budget
 
-- **Status**: design (**custom** `asas_budget_management`)
+- **Status**: design (**custom** `daftar_budget_management`)
 - **Flow**: draft → submit → approve (sets **original**) → activate (**current approved** controls; **no** `account.move`).
 - **Scopes**: company annual, department, project; operating and/or capital lines.
 - **Spec links**: Budget design §3; ADR-017; KI-020
@@ -827,7 +827,7 @@ See expanded accounting sections WF-ACC-003, WF-ANA-005, and design §6. WF-ANA-
 | WF-HR-001 | Employee on project assignment | HR, PM | planned | `hr`, `project` |
 | WF-HR-002 | Attendance / leave affecting delivery capacity | HR, Employees | planned | `hr_attendance`, `hr_holidays`, `hr_work_entry` (inputs; **uninstalled**) |
 | WF-HR-003 | HR org departments (separate from analytic costing departments) | HR | planned | `hr.department` (optional future sync to analytic — design decision D2) |
-| WF-HR-PAY-TERM | Termination / final settlement accounting | HR, Payroll, Accounting | design | `asas_payroll_accounting`, `asas_employee_advances` — see [PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md](../04-domains/PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md) |
+| WF-HR-PAY-TERM | Termination / final settlement accounting | HR, Payroll, Accounting | design | `daftar_payroll_accounting`, `daftar_employee_advances` — see [PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md](../04-domains/PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md) |
 
 ---
 
@@ -839,17 +839,17 @@ See expanded accounting sections WF-ACC-003, WF-ANA-005, and design §6. WF-ANA-
 | P2 | CoA + taxes approved and loaded | Open (ADR-003, KI-004) |
 | P3 | Sale/purchase/bank/cash/general journals; payment methods; transfer + FX accounts | Config pending |
 | P4 | Analytic Accounting enabled; Project Plan intact; Departments plan + starter accounts | Design ready; not configured in this task |
-| P5 | Accountant access path (`group_account_user`) without forbidden global imply | Open (KI-005, ADR-007/010); **design** via `asas_security_access` (ADR-019) |
+| P5 | Accountant access path (`group_account_user`) without forbidden global imply | Open (KI-005, ADR-007/010); **design** via `daftar_security_access` (ADR-019) |
 | P6 | Decide use of Odoo `project` (+ install `project` / `project_account` on `odoo_20`) | Open (KI-012); **uninstalled** (re-verified 2026-11-26) — **required** for inventory/project costing bridges (ADR-015) |
 | P7 | Install/configure `hr_expense` if reimbursements in scope for pilot | Process decision |
 | P8 | Dual-control / approval matrix policy (W-APPR-1 / SEC-APPR-1) | Open — see security design |
 | P15 | Security role packs / thresholds / lock UI (SEC-*, ADR-019) | Open — design proposed; not security-approved |
 | P9 | Shared-cost method for first close (A vs B) and whether driver engine needed (D5) | Recommended: native A/B first |
-| P10 | Do **not** restore `asas_account_base` | Accepted (ADR-010) |
+| P10 | Do **not** restore `daftar_account_base` | Accepted (ADR-010) |
 | P11 | Inventory go-live: install `stock`/`stock_account`/`purchase`/`purchase_stock` + INV-VAL-1/INV-COST-1 | Open (ADR-015); all **uninstalled** on `odoo_20` (2026-11-26) |
 | P12 | C-REV-1 before any WIP automation (WF-PROJ-005) | Open |
 | P13 | Install `hr` (+ attendance/leave/timesheet as needed) before payroll pilot | Open (KI-019); all **uninstalled** on `odoo_20` (2026-11-26) |
-| P14 | Payroll statutory/legal policy + PAY-PROD-1 before `asas_payroll_accounting` build | Open (ADR-016) |
+| P14 | Payroll statutory/legal policy + PAY-PROD-1 before `daftar_payroll_accounting` build | Open (ADR-016) |
 
 ---
 

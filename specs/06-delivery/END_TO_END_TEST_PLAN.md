@@ -1,4 +1,4 @@
-# End-to-End Test Plan — ASAS Ventures Accounting
+# End-to-End Test Plan — Daftar Accounting
 
 **Status**: design test plan — **not executed** in this documentation task  
 **Date**: 2026-11-26  

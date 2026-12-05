@@ -51,16 +51,16 @@ Until the first custom module is installed, document any conf change in `CHANGEL
 ## Accounting Layer (Community + planned custom)
 
 ```text
-asas_financial_dashboard          (planned, late — consumes report services)
-asas_payroll_accounting           (design — not implemented)
-asas_budget_management            (design — not implemented)
-asas_asset_management             (design — not implemented)
-asas_project_costing              (design — thin; after native stock/project pilot)
-asas_employee_advances            (design — not implemented)
-asas_account_reports              (design — not implemented; ADR-018)
-asas_analytic_accounting          (design — not implemented)
-asas_security_access              (design — thin role packs / SoD matrix / lock UI; ADR-019)
-asas_account_base                 (deprecated — do not restore)
+daftar_financial_dashboard          (planned, late — consumes report services)
+daftar_payroll_accounting           (design — not implemented)
+daftar_budget_management            (design — not implemented)
+daftar_asset_management             (design — not implemented)
+daftar_project_costing              (design — thin; after native stock/project pilot)
+daftar_employee_advances            (design — not implemented)
+daftar_account_reports              (design — not implemented; ADR-018)
+daftar_analytic_accounting          (design — not implemented)
+daftar_security_access              (design — thin role packs / SoD matrix / lock UI; ADR-019)
+daftar_account_base                 (deprecated — do not restore)
 ─────────────────────────────────────────────────
 account / analytic / hr / hr_expense / hr_timesheet / project / project_account
 (HR/timesheet/project currently uninstalled on odoo_20 — see KI-012 / KI-019)
@@ -69,12 +69,12 @@ account / analytic / hr / hr_expense / hr_timesheet / project / project_account
 Rules specific to accounting:
 
 1. Never reimplement double-entry; inherit `account.move` / lines / payments.
-2. Financial statements that Enterprise ships in `account_reports` are custom Community reports (`asas_account_reports` design — [FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md](../04-domains/FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md)).
-3. Do **not** change global `group_account_manager` implications (ADR-007). Accountant unlock via deliberate grants / planned `asas_security_access` role packs (ADR-019) — **do not** restore `asas_account_base`.
+2. Financial statements that Enterprise ships in `account_reports` are custom Community reports (`daftar_account_reports` design — [FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md](../04-domains/FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md)).
+3. Do **not** change global `group_account_manager` implications (ADR-007). Accountant unlock via deliberate grants / planned `daftar_security_access` role packs (ADR-019) — **do not** restore `daftar_account_base`.
 4. `custom_addons` is on `addons_path` (updated 2026-11-23 in `odoo20.conf`).
 5. Departments/projects costing: two analytic plans (Project Plan + Departments); see [ANALYTIC_ACCOUNTING_DESIGN.md](../03-accounting/ANALYTIC_ACCOUNTING_DESIGN.md) (ADR-009) — **preserve this design**.
-6. Full audit: [ACCOUNTING_CORE_AUDIT.md](../03-accounting/ACCOUNTING_CORE_AUDIT.md). Deprecated module note: [modules/asas_account_base.md](../modules/asas_account_base.md).
-7. Security: native-first groups/`ir.access`/locks/chatter; thin `asas_security_access` only for cross-cutting packs/matrix/lock UI — [SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md](../04-domains/SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md).
+6. Full audit: [ACCOUNTING_CORE_AUDIT.md](../03-accounting/ACCOUNTING_CORE_AUDIT.md). Deprecated module note: [modules/daftar_account_base.md](../modules/daftar_account_base.md).
+7. Security: native-first groups/`ir.access`/locks/chatter; thin `daftar_security_access` only for cross-cutting packs/matrix/lock UI — [SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md](../04-domains/SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md).
 
 ## Cross-Cutting Concerns (planned)
 
@@ -83,8 +83,8 @@ Rules specific to accounting:
 | Multi-company | Follow standard Odoo company rules unless decided otherwise | planned |
 | Company currency | USD company; SYP (and others) on transactions | accepted (ADR-008; supersedes ADR-004) |
 | Analytic / project costing | Departments plan (dynamic analytic accounts) + Project Plan; optional project→department field | **design** (ADR-009); module not implemented |
-| Localization (Syria) | CoA/taxes still planned (no `l10n_sy`); packaging approach TBD without `asas_account_base` | planned (ADR-003) |
-| Security / SoD / audit | Native groups + locks + chatter; ASAS role packs / approval matrix / domain SoD; never Settings for clerks | **design** (ADR-019); not security-approved |
+| Localization (Syria) | CoA/taxes still planned (no `l10n_sy`); packaging approach TBD without `daftar_account_base` | planned (ADR-003) |
+| Security / SoD / audit | Native groups + locks + chatter; Daftar role packs / approval matrix / domain SoD; never Settings for clerks | **design** (ADR-019); not security-approved |
 | External integrations | Document per module when introduced | none yet |
 
 ## Related Documents

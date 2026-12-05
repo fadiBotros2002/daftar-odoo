@@ -1,9 +1,9 @@
-# Payroll & Employee Accounting Design — ASAS Ventures
+# Payroll & Employee Accounting Design — Daftar
 
 **Status**: `design` proposal — **NOT finance/legal/HR-policy-approved**  
 **Date**: 2026-11-26  
-**Scope**: Documentation only. No modules, no database changes, no restore of `asas_account_base`.  
-**Company**: ASAS Ventures (Syria)  
+**Scope**: Documentation only. No modules, no database changes, no restore of `daftar_account_base`.  
+**Company**: Daftar (Syria)  
 **Books currency**: USD (ADR-008); SYP for transactions  
 **Engine**: Odoo 20 Community `account` + `analytic` (+ Community HR apps when installed)  
 **Related**: [CHART_OF_ACCOUNTS_DESIGN.md](../03-accounting/CHART_OF_ACCOUNTS_DESIGN.md), [ADVANCES_AND_PREPAYMENTS_DESIGN.md](ADVANCES_AND_PREPAYMENTS_DESIGN.md), [INVENTORY_AND_PROJECT_COSTING_DESIGN.md](INVENTORY_AND_PROJECT_COSTING_DESIGN.md), [ANALYTIC_ACCOUNTING_DESIGN.md](../03-accounting/ANALYTIC_ACCOUNTING_DESIGN.md), [BUSINESS_WORKFLOWS.md](../01-overview/BUSINESS_WORKFLOWS.md), [ACCOUNTING_ROADMAP.md](../03-accounting/ACCOUNTING_ROADMAP.md), [DECISIONS.md](../02-decisions/DECISIONS.md) (ADR-008/009/010/011/012/013/015 + ADR-016)
@@ -17,7 +17,7 @@
 5. Departments/projects stay on **analytic** dimensions (ADR-009); do not encode them in GL wage accounts beyond nature splits already in CoA (**512000** vs **630000**).
 6. Working CoA numbering = **Preserve + Add** (ADR-012); codes below are the working proposal — **not finance-approved**.
 7. Do **not** invent Syrian employment-law requirements, tax rates, social-insurance rates, mandatory benefits, or payroll deduction limits.
-8. Do **not** restore `asas_account_base` (ADR-010).
+8. Do **not** restore `daftar_account_base` (ADR-010).
 
 ---
 
@@ -77,9 +77,9 @@ Read-only probe via `odoo-bin shell` (no installs, no config changes).
 | Gap | Implication |
 |-----|-------------|
 | Payslips / salary structures / salary rules / payroll batches | Custom calculation or external payroll file |
-| Payroll journal automation | Custom `asas_payroll_accounting` posting service |
+| Payroll journal automation | Custom `daftar_payroll_accounting` posting service |
 | Employer/employee statutory computation | Policy + rates from Syrian professionals (**not invented here**) |
-| Payroll ↔ advance deduction automation | Bridge after `asas_employee_advances` + payroll product |
+| Payroll ↔ advance deduction automation | Bridge after `daftar_employee_advances` + payroll product |
 | Enterprise Approvals app | Use document states + activities + SoD |
 
 ### 2.4 Native vs custom matrix (summary)
@@ -90,10 +90,10 @@ Read-only probe via `odoo-bin shell` (no installs, no config changes).
 | Attendance, leave, work entries | **Native** (inputs) |
 | Timesheet analytic labor estimates | **Native** `hr_timesheet` |
 | Expense reimbursements | **Native** `hr_expense` |
-| Salary / expense advances lifecycle | **Custom** `asas_employee_advances` (ADR-013) |
-| Payslip / payroll run calculation | **Custom** (inside or feeding `asas_payroll_accounting`) **or** external import |
-| GL payroll accrual, liabilities, payment, accrual/reversal | **Custom** `asas_payroll_accounting` posting to native `account.move` |
-| Project cost sheet / margin | Thin `asas_project_costing` after pilot (ADR-015) — not a second payroll ledger |
+| Salary / expense advances lifecycle | **Custom** `daftar_employee_advances` (ADR-013) |
+| Payslip / payroll run calculation | **Custom** (inside or feeding `daftar_payroll_accounting`) **or** external import |
+| GL payroll accrual, liabilities, payment, accrual/reversal | **Custom** `daftar_payroll_accounting` posting to native `account.move` |
+| Project cost sheet / margin | Thin `daftar_project_costing` after pilot (ADR-015) — not a second payroll ledger |
 
 ---
 
@@ -111,7 +111,7 @@ Read-only probe via `odoo-bin shell` (no installs, no config changes).
 | Payment method | Bank accounts on employee; cash/bank journal chosen at payment |
 | Confidentiality | Wage/structure type restricted to `hr.group_hr_manager`; private PII to `hr.group_hr_user`; payroll run amounts to custom payroll confidentiality groups (see §9) |
 
-**Policy open:** Whether ASAS stores only USD wage, only SYP wage, or dual contractual amounts (PAY-CUR-1). Books remain USD.
+**Policy open:** Whether Daftar stores only USD wage, only SYP wage, or dual contractual amounts (PAY-CUR-1). Books remain USD.
 
 ### 3.B Salary structure (business components — not statutory rates)
 
@@ -317,8 +317,8 @@ Never delete posted `account.move` rows; never edit amounts in place after post.
 
 | Module | Status | Responsibility |
 |--------|--------|----------------|
-| **`asas_payroll_accounting`** | **design** (this doc) | Payroll period/run/lines (**calculation layer**), approval, **GL posting service**, payment helpers, registers, confidentiality |
-| **`asas_employee_advances`** | design (ADR-013) | Advance documents; recovery lines consumed by payroll |
+| **`daftar_payroll_accounting`** | **design** (this doc) | Payroll period/run/lines (**calculation layer**), approval, **GL posting service**, payment helpers, registers, confidentiality |
+| **`daftar_employee_advances`** | design (ADR-013) | Advance documents; recovery lines consumed by payroll |
 | Optional thin HR helpers | deferred | Only if native wage/version UX insufficient — **do not** fork `hr.employee` into a second master |
 
 **Hard rule:** Calculation methods must not post moves; a dedicated posting method/service creates `account.move` after approval. Analytic allocation helpers must not create a second ledger.
@@ -327,22 +327,22 @@ Never delete posted `account.move` rows; never edit amounts in place after post.
 
 | Model | Kind | Purpose |
 |-------|------|---------|
-| `asas.payroll.period` | New | Date range, company, state (`open`/`closed`) |
-| `asas.payroll.run` | New | Batch for a period; state machine; totals; move link |
-| `asas.payroll.run.line` | New | One employee per run: earnings, deductions, employer, net, allocation |
-| `asas.payroll.structure` | New | Named set of components (ASAS management structure — **not** Enterprise salary rules) |
-| `asas.payroll.structure.line` | New | Component code, type (earn/deduct/employer), default account, sequence |
-| `asas.payroll.input` | New (optional) | Overtime hours, bonus amounts, one-off deductions |
-| `asas.payroll.allocation` | New (optional) | Per line split to project/dept analytic + GL nature |
-| `asas.payroll.payment.wizard` | Transient | Batch pay net from run |
+| `daftar.payroll.period` | New | Date range, company, state (`open`/`closed`) |
+| `daftar.payroll.run` | New | Batch for a period; state machine; totals; move link |
+| `daftar.payroll.run.line` | New | One employee per run: earnings, deductions, employer, net, allocation |
+| `daftar.payroll.structure` | New | Named set of components (Daftar management structure — **not** Enterprise salary rules) |
+| `daftar.payroll.structure.line` | New | Component code, type (earn/deduct/employer), default account, sequence |
+| `daftar.payroll.input` | New (optional) | Overtime hours, bonus amounts, one-off deductions |
+| `daftar.payroll.allocation` | New (optional) | Per line split to project/dept analytic + GL nature |
+| `daftar.payroll.payment.wizard` | Transient | Batch pay net from run |
 
 **Inherit (thin):**
 
 | Model | Extension |
 |-------|-----------|
 | `hr.employee` / `hr.version` | Optional link to default structure; **no duplicate wage field** |
-| `asas.employee.advance` | Recovery amount consumed by run line |
-| `account.move` | `asas_payroll_run_id` for traceability |
+| `daftar.employee.advance` | Recovery amount consumed by run line |
+| `account.move` | `daftar_payroll_run_id` for traceability |
 
 ### 5.3 Key fields (run line — illustrative)
 
@@ -352,7 +352,7 @@ Never delete posted `account.move` rows; never edit amounts in place after post.
 - `move_id`, `payment_ids`, `state`  
 - Constraints: balanced posting; net ≥ 0 unless policy allows; advance recovery ≤ open 111500; unique employee per run
 
-### 5.4 State machine (`asas.payroll.run`)
+### 5.4 State machine (`daftar.payroll.run`)
 
 `draft` → `calculated` → `hr_approved` → `finance_approved` → `posted` → `paid` / `partially_paid`  
 From `posted`: `cancelled` only via reverse moves.  
@@ -402,10 +402,10 @@ Confidential menus/actions restricted by groups (§9).
 
 | ID | Title | Status | Owner |
 |----|-------|--------|-------|
-| **WF-ACC-011** | Payroll calculation → approval → GL post → pay → reconcile | **design** | `asas_payroll_accounting` |
+| **WF-ACC-011** | Payroll calculation → approval → GL post → pay → reconcile | **design** | `daftar_payroll_accounting` |
 | **WF-ACC-011-ACC** | Period-end payroll accrual / reverse | design | same |
 | **WF-ACC-011-REV** | Payroll corrections & reversals | design | same |
-| **WF-ACC-009-A/B** | Salary / expense advances | design | `asas_employee_advances` |
+| **WF-ACC-009-A/B** | Salary / expense advances | design | `daftar_employee_advances` |
 | **WF-ACC-008** | Expense reimbursement | planned native | `hr_expense` |
 | **WF-HR-PAY-TERM** | Termination final settlement | design | HR + payroll + advances |
 | **WF-PROJ-003** | Timesheet capture | design native | `hr_timesheet` |
@@ -419,11 +419,11 @@ Detail for WF-ACC-011 is mirrored in [BUSINESS_WORKFLOWS.md](../01-overview/BUSI
 
 | Group (proposed) | Access |
 |------------------|--------|
-| `asas.group_payroll_officer` | Create/calculate runs; see non-sensitive HR inputs |
-| `asas.group_payroll_hr_approver` | HR approve; read wage-derived run lines |
-| `asas.group_payroll_finance` | Finance approve; post; see GL links |
-| `asas.group_payroll_treasury` | Pay nets / remittances (no structure edit) |
-| `asas.group_payroll_manager` | Structures, full registers, confidential reports |
+| `daftar.group_payroll_officer` | Create/calculate runs; see non-sensitive HR inputs |
+| `daftar.group_payroll_hr_approver` | HR approve; read wage-derived run lines |
+| `daftar.group_payroll_finance` | Finance approve; post; see GL links |
+| `daftar.group_payroll_treasury` | Pay nets / remittances (no structure edit) |
+| `daftar.group_payroll_manager` | Structures, full registers, confidential reports |
 | Native `hr.group_hr_manager` | Wage on `hr.version` |
 | Native accounting groups | Post/pay per KI-005 / ADR-007 constraints |
 
@@ -448,7 +448,7 @@ Detail for WF-ACC-011 is mirrored in [BUSINESS_WORKFLOWS.md](../01-overview/BUSI
 | Labor reconciliation | Timesheet analytic vs 512000 / allocated payroll |
 | Variance vs prior month | Exception review |
 
-Legal BS/P&L remain `asas_account_reports` (KI-003).
+Legal BS/P&L remain `daftar_account_reports` (KI-003).
 
 ---
 
@@ -501,12 +501,12 @@ Legal BS/P&L remain `asas_account_reports` (KI-003).
 | Install `hr_expense` for reimbursements / expense advances | **uninstalled** |
 | Install `hr_attendance` / `hr_holidays` / `hr_work_entry` if used as inputs | **uninstalled** |
 | Install `project` + `hr_timesheet` for labor allocation keys | **uninstalled** (KI-012) |
-| `asas_employee_advances` | design; needed for automated recovery |
+| `daftar_employee_advances` | design; needed for automated recovery |
 | Syrian statutory rates / deduction limits | **open** — legal/HR |
 | Payroll product choice: full custom calc vs external import | **open** PAY-PROD-1 |
 | Accountant access path (KI-005) | open |
 | USD/SYP runtime (KI-010) | unverified |
-| Never restore `asas_account_base` | ADR-010 |
+| Never restore `daftar_account_base` | ADR-010 |
 
 **Roadmap phase:** after advances (Phase 5) and preferably after analytic/project install decisions — roadmap Phase 8 refined to **design → implement when approved**.
 
@@ -517,7 +517,7 @@ Legal BS/P&L remain `asas_account_reports` (KI-003).
 | ID | Topic | Options | Recommendation |
 |----|-------|---------|----------------|
 | **ADR-016** | Adopt this payroll & employee accounting design | Accept / edit / reject | Accept as **working design**; not final approval |
-| **PAY-PROD-1** | Payroll calculation product | Full custom in `asas_payroll_accounting` / external file import + GL-only / hybrid | **Hybrid**: custom run model; allow import; no Enterprise |
+| **PAY-PROD-1** | Payroll calculation product | Full custom in `daftar_payroll_accounting` / external file import + GL-only / hybrid | **Hybrid**: custom run model; allow import; no Enterprise |
 | **PAY-CUR-1** | Contract wage currency | USD only / SYP only / dual | Finance+HR |
 | **PAY-ALL-1** | Allowances on 612100 vs 630000 | Split / all 630000 | Split benefits to 612100 when material |
 | **PAY-ER-1** | Employer cost expense account | 630000 / 612100 | Accountant |
@@ -544,7 +544,7 @@ Legal BS/P&L remain `asas_account_reports` (KI-003).
 Explicit checklist (non-exhaustive):
 
 1. Syrian personal income tax / withholding on salaries (existence, base, rates, filing).  
-2. Social insurance / employer–employee contribution schemes applicable to ASAS.  
+2. Social insurance / employer–employee contribution schemes applicable to Daftar.  
 3. Mandatory allowances, overtime multipliers, leave encashment, end-of-service.  
 4. Maximum lawful salary-advance recovery per payroll.  
 5. Written consent / payslip delivery obligations.  
@@ -560,4 +560,4 @@ Explicit checklist (non-exhaustive):
 
 | Date | Change |
 |------|--------|
-| 2026-11-26 | Initial design: Community HR verification (source vs `odoo_20` uninstalled; no `hr_payroll` / no separate `hr_contract`); employee master; salary structure; payroll cycle; settlements; project labor dual-layer rules; 10 illustrative USD journals; models for `asas_payroll_accounting`; security; UAT; open PAY-* decisions. Documentation only; **not** finance/legal/HR-approved. |
+| 2026-11-26 | Initial design: Community HR verification (source vs `odoo_20` uninstalled; no `hr_payroll` / no separate `hr_contract`); employee master; salary structure; payroll cycle; settlements; project labor dual-layer rules; 10 illustrative USD journals; models for `daftar_payroll_accounting`; security; UAT; open PAY-* decisions. Documentation only; **not** finance/legal/HR-approved. |

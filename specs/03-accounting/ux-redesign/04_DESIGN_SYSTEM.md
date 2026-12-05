@@ -1,6 +1,6 @@
-# 04 — ASAS Design System (Arabic-First)
+# 04 — Daftar Design System (Arabic-First)
 
-**Purpose:** Unified visual and interaction language for `asas_*` backend UIs on Odoo 20 Community.  
+**Purpose:** Unified visual and interaction language for `daftar_*` backend UIs on Odoo 20 Community.  
 **References (usability only):** Linear (task queues, keyboard, calm density), Stripe (clear hierarchy, trustworthy forms), Ramp (ops lists, status clarity), Notion (progressive disclosure, readable empty states).  
 **Not a clone:** Do not copy purple gradients, Stripe blush, or Notion editorial layouts. Stay operational and Arabic-first inside Odoo shell.
 
@@ -13,7 +13,7 @@
 3. **Task over ledger** — clerks see work queues; ledgers stay behind accountant gates.  
 4. **Consistency over decoration** — fewer cards, less shadow; more alignment and type scale.  
 5. **Honesty** — no fake analytics; no sensitive totals on home.  
-6. **Native engine respect** — ASAS styles the shell; Odoo posts the move.  
+6. **Native engine respect** — Daftar styles the shell; Odoo posts the move.  
 7. **Accessibility** — aim WCAG AA contrast; visible focus; don’t rely on color alone for status.
 
 ---
@@ -22,21 +22,21 @@
 
 ### 2.1 Color tokens (proposed)
 
-Implement later as SCSS variables under `asas_accounting_ui/static/src/scss/_tokens.scss` (shared via assets).
+Implement later as SCSS variables under `daftar_accounting_ui/static/src/scss/_tokens.scss` (shared via assets).
 
 | Token | Light value | Usage |
 |-------|-------------|--------|
-| `--asas-bg` | `#F7F8FA` | App content wash (optional) |
-| `--asas-surface` | `#FFFFFF` | Sheets / panels |
-| `--asas-border` | `#E2E8F0` | Dividers, inputs |
-| `--asas-text` | `#0F172A` | Primary text |
-| `--asas-text-muted` | `#64748B` | Subtitles, hints |
-| `--asas-brand` | `#1D4F91` | ASAS primary (deep blue — professional, not purple) |
-| `--asas-brand-hover` | `#163A6B` | Hover |
-| `--asas-accent` | `#0F766E` | Success / paid (teal, not neon) |
-| `--asas-warning` | `#B45309` | Partial / attention |
-| `--asas-danger` | `#B91C1C` | Unpaid / error |
-| `--asas-info` | `#1E40AF` | Draft / info banners |
+| `--daftar-bg` | `#F7F8FA` | App content wash (optional) |
+| `--daftar-surface` | `#FFFFFF` | Sheets / panels |
+| `--daftar-border` | `#E2E8F0` | Dividers, inputs |
+| `--daftar-text` | `#0F172A` | Primary text |
+| `--daftar-text-muted` | `#64748B` | Subtitles, hints |
+| `--daftar-brand` | `#1D4F91` | Daftar primary (deep blue — professional, not purple) |
+| `--daftar-brand-hover` | `#163A6B` | Hover |
+| `--daftar-accent` | `#0F766E` | Success / paid (teal, not neon) |
+| `--daftar-warning` | `#B45309` | Partial / attention |
+| `--daftar-danger` | `#B91C1C` | Unpaid / error |
+| `--daftar-info` | `#1E40AF` | Draft / info banners |
 
 Avoid: purple-on-white AI cliché, cream+terracotta editorial theme, glow shadows.
 
@@ -63,8 +63,8 @@ Form vertical rhythm: 16 between field groups, 24 between major sections.
 
 | Token | Value | Use |
 |-------|-------|-----|
-| `--asas-radius-sm` | 6px | Inputs, pills |
-| `--asas-radius-md` | 10px | Panels |
+| `--daftar-radius-sm` | 6px | Inputs, pills |
+| `--daftar-radius-md` | 10px | Panels |
 | Elevation | **none or 1 soft** | Prefer border over shadow |
 
 ### 2.5 Iconography
@@ -123,7 +123,7 @@ Arabic string names; persist via Odoo search defaults where possible.
 ### 3.5 DataTable (list-first)
 
 - Default view for operational docs = **list** (D-IA-2 recommended).
-- Sticky header styling via ASAS class.
+- Sticky header styling via Daftar class.
 - Row density comfortable for Arabic (not ultra-compact).
 - Optional columns for tax/analytic — **hidden by default** for clerks.
 
@@ -215,8 +215,8 @@ Touch targets ≥ 44px for primary actions.
 
 | Layer | Location |
 |-------|----------|
-| Tokens + components SCSS | `asas_accounting_ui/static/src/scss/` |
-| Optional shared SCSS | Other `asas_*` depend on UI module or duplicate import via assets |
+| Tokens + components SCSS | `daftar_accounting_ui/static/src/scss/` |
+| Optional shared SCSS | Other `daftar_*` depend on UI module or duplicate import via assets |
 | OWL | **Not required** for Phase 1 redesign — XML+SCSS first; OWL only if dashboard outgrows form view |
 
 ---

@@ -1,9 +1,9 @@
-# Security, Permissions & Audit Controls Design — ASAS Ventures
+# Security, Permissions & Audit Controls Design — Daftar
 
-**Status**: `design` + **DEV implemented** (`asas_security_access` on `odoo_20` 2026-11-30) — **NOT finance/legal/HR/IT-security GO-approved**  
+**Status**: `design` + **DEV implemented** (`daftar_security_access` on `odoo_20` 2026-11-30) — **NOT finance/legal/HR/IT-security GO-approved**  
 **Date**: 2026-11-26 (design); 2026-11-30 (DEV module)  
-**Scope**: Design + thin module. Evidence: [F02_DEV_PACKAGE.md](F02_DEV_PACKAGE.md). No restore of `asas_account_base`.  
-**Company**: ASAS Ventures (Syria)  
+**Scope**: Design + thin module. Evidence: [F02_DEV_PACKAGE.md](F02_DEV_PACKAGE.md). No restore of `daftar_account_base`.  
+**Company**: Daftar (Syria)  
 **Books currency**: USD (ADR-008); SYP for transactions  
 **Engine**: Odoo 20 Community native security (`res.groups`, `ir.access`, field `groups=`, `mail.thread`) + planned custom module groups  
 **Related**: [BUSINESS_WORKFLOWS.md](../01-overview/BUSINESS_WORKFLOWS.md), [ACCOUNTING_FEATURE_MATRIX.md](../03-accounting/ACCOUNTING_FEATURE_MATRIX.md), [ACCOUNTING_ROADMAP.md](../03-accounting/ACCOUNTING_ROADMAP.md), [DECISIONS.md](../02-decisions/DECISIONS.md) (ADR-007/010/011–018), domain designs (advances, assets, inventory, payroll, budget, reports)
@@ -13,7 +13,7 @@
 1. Prefer **native** Odoo 20 Community security first — do not reimplement ACL/record-rule engines.
 2. Never grant `base.group_system` (Settings / technical admin) to normal accounting users.
 3. Do **not** change global `group_account_manager` implications (ADR-007). Assign `group_account_user` / `group_account_readonly` deliberately.
-4. Never restore `asas_account_base` (ADR-010). A differently named thin security layer may host role packs / grant UX if approved.
+4. Never restore `daftar_account_base` (ADR-010). A differently named thin security layer may host role packs / grant UX if approved.
 5. No Enterprise Approvals, Studio field-security UI, or Enterprise Accounting subscription.
 6. Custom modules own their model ACLs/groups; shared cross-cutting controls stay thin.
 7. Do **not** claim mail chatter, restrictive audit trail, or hash chains are legally tamper-proof without Syrian legal adviser confirmation (SEC-AUDIT-1).
@@ -161,9 +161,9 @@ Runtime on `odoo_20`: HR / purchase / stock / project often **uninstalled** (KI-
 
 ---
 
-## 3. Proposed ASAS business roles
+## 3. Proposed Daftar business roles
 
-Business roles are **logical personas**. Each maps to a **privilege pack** of native + planned ASAS groups. Users receive packs; they do **not** receive `base.group_system` unless they are System Administrators.
+Business roles are **logical personas**. Each maps to a **privilege pack** of native + planned Daftar groups. Users receive packs; they do **not** receive `base.group_system` unless they are System Administrators.
 
 | # | Business role | Intent | Must NOT have |
 |---|---------------|--------|---------------|
@@ -180,24 +180,24 @@ Business roles are **logical personas**. Each maps to a **privilege pack** of na
 | R11 | Employee | Own expenses, own advances, own timesheets, public employee directory | Others’ advances/wages; post accounting |
 | R12 | Internal Auditor / Read-only reviewer | Read accounting, audit trail, reports; no post | Create/post/pay/approve operational docs |
 
-### 3.1 Privilege pack → native / ASAS groups (proposed)
+### 3.1 Privilege pack → native / Daftar groups (proposed)
 
-| Role | Native groups (minimum) | Planned ASAS groups | Notes |
+| Role | Native groups (minimum) | Planned Daftar groups | Notes |
 |------|-------------------------|---------------------|-------|
 | R1 System Admin | `base.group_system` | — | Break-glass; dual control offline for production changes |
-| R2 Finance Controller | `group_account_readonly` + `group_account_manager` (+ `group_account_user` if must supervise/post) | `group_asas_budget_controller`, `group_asas_asset_controller`, `group_asas_report_manager`, payroll manager/finance as needed | Owns locks (W-LOCK-1) via Settings or custom lock UI |
+| R2 Finance Controller | `group_account_readonly` + `group_account_manager` (+ `group_account_user` if must supervise/post) | `group_daftar_budget_controller`, `group_daftar_asset_controller`, `group_daftar_report_manager`, payroll manager/finance as needed | Owns locks (W-LOCK-1) via Settings or custom lock UI |
 | R3 Accountant | `group_account_user` (implies basic+readonly+invoice path) | Report user; asset user/manager as assigned; advances accountant | Deliberate `group_account_user` grant (KI-005) |
 | R4 AP Clerk | `group_account_invoice` (+ purchase user) | — | Optionally **omit** `group_account_user` to hide misc JE |
 | R5 AR Clerk | `group_account_invoice` | — | Same; sales rights if needed |
-| R6 Treasury | `group_account_invoice` + ideally `group_account_basic` | `asas.group_payroll_treasury` when payroll live | Statement write needs basic/user |
+| R6 Treasury | `group_account_invoice` + ideally `group_account_basic` | `daftar.group_payroll_treasury` when payroll live | Statement write needs basic/user |
 | R7 Procurement | `purchase.group_purchase_user` (± manager) | — | Bill post remains Accounting |
 | R8 PM | `project.group_project_user` (+ analytic) | Budget user; report management scoped | Record rules: own projects |
 | R9 Dept Manager | Analytic + expense approver | Budget user | Record rules: own dept analytic |
-| R10 HR Manager | `hr.group_hr_manager` | `asas.group_payroll_hr_approver` / manager | Wage field already manager-gated |
+| R10 HR Manager | `hr.group_hr_manager` | `daftar.group_payroll_hr_approver` / manager | Wage field already manager-gated |
 | R11 Employee | `base.group_user` (+ expense user) | — | Own-only record rules on advances |
 | R12 Internal Auditor | `group_account_readonly` (+ report user read) | Read-only on custom models | No invoice CRUD; verify ACL strips write |
 
-**ASAS role-pack composition** (optional module — §8): store these mappings as data so grants are consistent without changing Odoo’s global imply graph.
+**Daftar role-pack composition** (optional module — §8): store these mappings as data so grants are consistent without changing Odoo’s global imply graph.
 
 ---
 
@@ -292,7 +292,7 @@ Pilot lean (aligns W-APPR-1): **T5 + native review_state** for core AR/AP; **T3/
 
 ### 6.1 Configurable matrix (logical model)
 
-Proposed config entity (lives in thin `asas_security_access` or per-module until shared):
+Proposed config entity (lives in thin `daftar_security_access` or per-module until shared):
 
 | Field | Purpose |
 |-------|---------|
@@ -316,7 +316,7 @@ Proposed config entity (lives in thin `asas_security_access` or per-module until
 | Employee advance | 0–X | Manager | Pay ≠ Approver |
 | Employee advance | >X | Manager + HR/Controller | ADV-APPR-1 |
 | Supplier advance | >X | Purchase Mgr + Finance | ADV SoD-3 |
-| PO | Native `po_double_validation` ± ASAS | Purchase manager | Not full matrix |
+| PO | Native `po_double_validation` ± Daftar | Purchase manager | Not full matrix |
 | Stock adjust/scrap | >X | Controller | INV-ADJ-1 |
 | Asset capitalize | ≥ FA-CAP-1 | Asset manager / Controller | |
 | Asset disposal / impairment | Any | **Controller** | Attachments mandatory |
@@ -378,7 +378,7 @@ Proposed config entity (lives in thin `asas_security_access` or per-module until
 | `FA.DISPOSE` / `FA.IMPAIR` | Assets |
 | `RPT.EXPORT` | Sensitive report download |
 
-Storage: `mail.message` where possible; optional `asas.audit.event` only if detective reporting needs structured query (SEC-EVT-1). **Not** claimed legally tamper-proof.
+Storage: `mail.message` where possible; optional `daftar.audit.event` only if detective reporting needs structured query (SEC-EVT-1). **Not** claimed legally tamper-proof.
 
 ### 7.4 Attachments
 
@@ -488,32 +488,32 @@ Automate as HTTP case / `TransactionCase` with multiple `env` users when modules
 |--------|------|------|
 | A. SOP + native groups only | Zero code | Inconsistent grants; KI-005 persists; no matrix |
 | B. Groups only inside each feature module | Matches Odoo norms | Duplicated role packs; no shared approval matrix |
-| C. Thin `asas_security_access` + feature-module ACLs | Role packs, lock UI, shared matrix, grant wizard **without** restoring `asas_account_base` | Extra module dependency |
+| C. Thin `daftar_security_access` + feature-module ACLs | Role packs, lock UI, shared matrix, grant wizard **without** restoring `daftar_account_base` | Extra module dependency |
 
 **Decision (proposed ADR-019):** adopt **Option C** — thin modular layer **only** for cross-cutting concerns. Do **not** recreate `ir.access` / rule engines. Feature modules keep their model ACLs/groups.
 
-### 9.2 `asas_security_access` (DEV implemented 2026-11-30)
+### 9.2 `daftar_security_access` (DEV implemented 2026-11-30)
 
 | Item | Spec |
 |------|------|
 | Status | `implemented` (DEV); GO policy gates open |
 | Depends | `account`, `mail` |
 | Version on `odoo_20` | `20.0.1.1.0` |
-| Must not depend on | deprecated `asas_account_base` |
-| Contains | ASAS privilege/role groups that **imply** native packs; grant wizard/UI; approval matrix model; optional lock-date wizard; optional structured audit event; security test helpers |
+| Must not depend on | deprecated `daftar_account_base` |
+| Contains | Daftar privilege/role groups that **imply** native packs; grant wizard/UI; approval matrix model; optional lock-date wizard; optional structured audit event; security test helpers |
 | Does not contain | CoA data, invoices engine, report engine, payroll calc |
 
 Suggested groups (composition only):
 
 | XML ID (proposed) | Implies (conceptually) |
 |-------------------|------------------------|
-| `asas_security_access.group_asas_accountant` | `account.group_account_user` |
-| `asas_security_access.group_asas_accounting_admin` | `account.group_account_manager` + `group_account_user` (explicit dual grant) |
-| `asas_security_access.group_asas_controller` | readonly + manager + custom controller flags |
-| `asas_security_access.group_asas_auditor` | readonly (+ custom read ACLs) |
-| `asas_security_access.group_asas_treasury` | invoice + basic |
-| `asas_security_access.group_asas_ap_clerk` | invoice (no user) |
-| `asas_security_access.group_asas_ar_clerk` | invoice (no user) |
+| `daftar_security_access.group_daftar_accountant` | `account.group_account_user` |
+| `daftar_security_access.group_daftar_accounting_admin` | `account.group_account_manager` + `group_account_user` (explicit dual grant) |
+| `daftar_security_access.group_daftar_controller` | readonly + manager + custom controller flags |
+| `daftar_security_access.group_daftar_auditor` | readonly (+ custom read ACLs) |
+| `daftar_security_access.group_daftar_treasury` | invoice + basic |
+| `daftar_security_access.group_daftar_ap_clerk` | invoice (no user) |
+| `daftar_security_access.group_daftar_ar_clerk` | invoice (no user) |
 
 These replace the **intent** of deleted base-module grant UX (ADR-007) under a **new name**.
 
@@ -522,10 +522,10 @@ These replace the **intent** of deleted base-module grant UX (ADR-007) under a *
 ```text
 base.group_* / account.group_* / hr.* / purchase.* / stock.* / project.*
         ▲ implied by
-asas_security_access role packs + approval matrix + lock UI
+daftar_security_access role packs + approval matrix + lock UI
         ▲ used by
-asas_employee_advances / asas_asset_management / asas_payroll_accounting /
-asas_budget_management / asas_account_reports / asas_project_costing (thin)
+daftar_employee_advances / daftar_asset_management / daftar_payroll_accounting /
+daftar_budget_management / daftar_account_reports / daftar_project_costing (thin)
         ▲ post into
 account.move / account.payment / analytic (unchanged engines)
 ```
@@ -538,7 +538,7 @@ account.move / account.payment / analytic (unchanged engines)
 | Over-grant on upgrade | Post-upgrade checklist T-SEC-*; no imply of `group_system` |
 | Lock date wipe | Never reset company locks in data XML |
 | Duplicate ACL rows | Module ownership clarity; no parallel ACL for same model/group |
-| Deleted `asas_account_base` leftovers | Do not reintroduce; migrate any remembered groups to `asas_security_access` only if needed |
+| Deleted `daftar_account_base` leftovers | Do not reintroduce; migrate any remembered groups to `daftar_security_access` only if needed |
 
 ### 9.5 Testing strategy
 
@@ -557,18 +557,18 @@ account.move / account.payment / analytic (unchanged engines)
 |----|-------|---------|------|--------|
 | SEC-APPR-1 | Formal dual-control before post vs chatter+SOP | Align W-APPR-1 | Pilot SOP+review_state; custom matrix for advances/payroll/budget/disposal | Core AR/AP custom approve |
 | SEC-THRESH-1 | USD thresholds for all bands | Finance sets numbers | Placeholders only here | Matrix go-live |
-| SEC-LOCK-UI-1 | Custom lock wizard vs Settings-only | Custom thin UI | Custom wizard in `asas_security_access` | Controller UX |
+| SEC-LOCK-UI-1 | Custom lock wizard vs Settings-only | Custom thin UI | Custom wizard in `daftar_security_access` | Controller UX |
 | SEC-AUDIT-1 | Legal weight of Odoo audit trail/hash | Adviser opinion | Do not claim tamper-proof | External audit assertions |
-| SEC-EVT-1 | Structured `asas.audit.event` vs chatter-only | Extra model vs mail | Chatter first; structured later if reporting needs | Event module scope |
+| SEC-EVT-1 | Structured `daftar.audit.event` vs chatter-only | Extra model vs mail | Chatter first; structured later if reporting needs | Event module scope |
 | SEC-JRNL-1 | Journal-level record rules | Yes/No | No for single-company pilot | Multi-cashier segregation |
 | SEC-DUP-1 | Strengthen duplicate bill detection | Native vs custom | Verify runtime then decide | AP risk |
 | SEC-FX-1 | FX rate change approval | Manager write + SOP vs dual approve | Manager + chatter | FX control |
 | SEC-DUAL-1 | Controller also posting | Allowed dual-hat vs pure oversight | Dual-hat OK small team with Auditor detective | Role purity |
 | SEC-CFO-1 | Extra CFO role above Controller | Separate vs Controller=CFO | Controller sufficient until scale | Budget revision band |
 | SEC-ADMIN-1 | Production Settings access | Named admins only | 1–2 System Admins; no finance clerks | Ops security |
-| SEC-MOD-1 | Confirm `asas_security_access` module | Build vs SOP-only | **Build thin** (ADR-019 proposed) | Phase 1→2 security |
+| SEC-MOD-1 | Confirm `daftar_security_access` module | Build vs SOP-only | **Build thin** (ADR-019 proposed) | Phase 1→2 security |
 | W-LOCK-1 | Lock ownership | Controller | **Accepted lean** | Period close |
-| KI-005 / ADR-007 | Accountant `group_account_user` grant | Role pack / wizard | Via `asas_security_access` | JE menus |
+| KI-005 / ADR-007 | Accountant `group_account_user` grant | Role pack / wizard | Via `daftar_security_access` | JE menus |
 | ADV-APPR-1 / BUD-APPR-1 / FA-CAP-1 / INV-ADJ-1 | Domain thresholds | Finance | Still open in domain designs | Domain SoD |
 
 **Still unapproved:** CoA, tax, Syrian statutory, payroll deduction law, asset tax lives — unchanged by this document.
@@ -584,7 +584,7 @@ account.move / account.payment / analytic (unchanged engines)
 5. Domain modules not coded — their groups/SoD cannot be enforced yet.  
 6. Lock UI gap until SEC-LOCK-UI-1.  
 7. Legal opinion SEC-AUDIT-1 before external “tamper-proof” claims.  
-8. Do not restore `asas_account_base`.
+8. Do not restore `daftar_account_base`.
 
 ---
 
@@ -594,7 +594,7 @@ account.move / account.payment / analytic (unchanged engines)
 |----------|--------------|
 | [BUSINESS_WORKFLOWS.md](../01-overview/BUSINESS_WORKFLOWS.md) | Actors, WF-ACC-017, W-APPR-1, W-LOCK-1, WF-SEC-* |
 | [ACCOUNTING_FEATURE_MATRIX.md](../03-accounting/ACCOUNTING_FEATURE_MATRIX.md) | Feature #20 Security & audit |
-| [ACCOUNTING_ROADMAP.md](../03-accounting/ACCOUNTING_ROADMAP.md) | Phase 1/0k + `asas_security_access` |
+| [ACCOUNTING_ROADMAP.md](../03-accounting/ACCOUNTING_ROADMAP.md) | Phase 1/0k + `daftar_security_access` |
 | [DECISIONS.md](../02-decisions/DECISIONS.md) | ADR-019 proposed; ADR-007 preserved |
 | Domain designs | Module-specific groups/SoD remain authoritative for that domain |
 | [KNOWN_ISSUES.md](../02-decisions/KNOWN_ISSUES.md) | KI-005, KI-022, KI-028 |
@@ -607,8 +607,8 @@ account.move / account.payment / analytic (unchanged engines)
 
 | Date | Change | Why |
 |------|--------|-----|
-| 2026-11-30 | DEV implement thin `asas_security_access` (packs/grant/lock/matrix skeleton); F02 DEV close | SEC-MOD-1 lean; KI-005 mitigated without changing native manager imply |
+| 2026-11-30 | DEV implement thin `daftar_security_access` (packs/grant/lock/matrix skeleton); F02 DEV close | SEC-MOD-1 lean; KI-005 mitigated without changing native manager imply |
 | 2026-11-28 | Cross-link ADR-024 infra/BDR designs; SEC-ADMIN-1 ↔ PROD Settings; backup dump ACL | Align security with environments and restore controls |
 | 2026-11-28 | Cross-link document archive design (ADR-023); BR-SEC-08 points to attachment/checklist design | Align attachments/SoD with [DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md](DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md) |
 | 2026-11-28 | Cross-link treasury design; add SoD-BANK-1; SoD-PAY-* note ADR-022 | Align cash/bank SoD with [BANK_RECONCILIATION_AND_TREASURY_DESIGN.md](BANK_RECONCILIATION_AND_TREASURY_DESIGN.md) |
-| 2026-11-26 | Initial design: roles, matrices, SoD, native capability audit, thin `asas_security_access`, test cases, open SEC-* | Phase 1 foundation; documentation only |
+| 2026-11-26 | Initial design: roles, matrices, SoD, native capability audit, thin `daftar_security_access`, test cases, open SEC-* | Phase 1 foundation; documentation only |

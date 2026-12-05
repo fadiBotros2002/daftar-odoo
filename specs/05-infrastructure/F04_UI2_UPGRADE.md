@@ -1,8 +1,8 @@
-# F04-UI-2 — تحديث `asas_accounting_ui` على `odoo_20`
+# F04-UI-2 — تحديث `daftar_accounting_ui` على `odoo_20`
 
 **Date:** 2026-11-29  
 **DB:** `odoo_20` only  
-**Command:** `odoo-bin -c odoo20.conf -d odoo_20 -u asas_accounting_ui --stop-after-init`  
+**Command:** `odoo-bin -c odoo20.conf -d odoo_20 -u daftar_accounting_ui --stop-after-init`  
 **Agent-created invoices:** none
 
 ---
@@ -23,7 +23,7 @@
 
 | مقياس | قبل | بعد |
 |--------|-----|-----|
-| `asas_accounting_ui` version | 20.0.1.0.0 | **20.0.1.1.0** |
+| `daftar_accounting_ui` version | 20.0.1.0.0 | **20.0.1.1.0** |
 | `account_move` count | 1 | **1** |
 | existing move | draft `out_invoice` 500.00 | **نفسه** (id=1, draft, 500.00) |
 | `account_payment` | 0 | **0** |
@@ -38,12 +38,12 @@
 | exit code | **0** |
 | ERROR / Traceback | **لا** |
 | WARNING غير حرج | `markdown2` غير مثبت |
-| View يحتوي `o_asas_draft_banner` | **نعم** (1 view) |
+| View يحتوي `o_daftar_draft_banner` | **نعم** (1 view) |
 | SCSS في manifest → `web.assets_backend` | **نعم** |
 | ملف SCSS موجود على القرص | **نعم** (`file_path` OK) |
 | صفوف `ir_asset` للموديول | 0 (طبيعي في Odoo 20: أصول الـ manifest تُحمَّل من التعريف لا من جدول إلزامي) |
 
-Logs/evidence: `upgrade_asas_accounting_ui.log`, `post_upgrade_verify.txt` تحت مجلد النسخة.
+Logs/evidence: `upgrade_daftar_accounting_ui.log`, `post_upgrade_verify.txt` تحت مجلد النسخة.
 
 ---
 
@@ -56,7 +56,7 @@ Logs/evidence: `upgrade_asas_accounting_ui.log`, `post_upgrade_verify.txt` تح�
   - البنود ظاهرة مباشرة
   - الإجماليات واضحة
   - فاتورة 500 USD السابقة ما زالت موجودة
-- ترحيل/دفع من واجهة ASAS: **غير مختبَرين**
+- ترحيل/دفع من واجهة Daftar: **غير مختبَرين**
 - F04-UI-3: **لم يبدأ** — backlog موثّق في `FEATURE_PROGRESS.md` (زر حفظ كمسودة، ارتفاع جدول البنود، وضوح New، اختصار الرسالة، RTL)
 
-لا تُعلَّم دورة فواتير ASAS كاملة **TESTED** (ترحيل/دفع) من هذا الاختبار البصري وحده.
+لا تُعلَّم دورة فواتير Daftar كاملة **TESTED** (ترحيل/دفع) من هذا الاختبار البصري وحده.

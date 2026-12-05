@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <!--
+            Thin MENU VISIBILITY groups only.
+            Do NOT grant accounting ACLs. Do NOT use role-pack privilege_id (radio).
+            Role packs imply these groups for AR/AP split without expanding rights.
+        -->
+        <record model="ir.module.category" id="module_category_daftar_ui">
+            <field name="name">Daftar UI Visibility</field>
+            <field name="sequence">56</field>
+        </record>
+
+        <record id="group_daftar_ui_home" model="res.groups">
+            <field name="name">واجهة: الرئيسية</field>
+            <field name="sequence">10</field>
+            <field name="comment">Home / اليوم menu visibility only.</field>
+        </record>
+        <record id="group_daftar_ui_ar" model="res.groups">
+            <field name="name">واجهة: العملاء</field>
+            <field name="sequence">20</field>
+            <field name="comment">Customers AR menus — visibility only.</field>
+        </record>
+        <record id="group_daftar_ui_ap" model="res.groups">
+            <field name="name">واجهة: الموردون</field>
+            <field name="sequence">30</field>
+            <field name="comment">Vendors AP menus — visibility only.</field>
+        </record>
+        <record id="group_daftar_ui_expenses" model="res.groups">
+            <field name="name">واجهة: المصاريف</field>
+            <field name="sequence">40</field>
+            <field name="comment">Office expenses section — visibility only.</field>
+        </record>
+        <record id="group_daftar_ui_treasury" model="res.groups">
+            <field name="name">واجهة: الصندوق والبنك</field>
+            <field name="sequence">50</field>
+            <field name="comment">Cash/bank/treasury menus — visibility only.</field>
+        </record>
+        <record id="group_daftar_ui_employees" model="res.groups">
+            <field name="name">واجهة: الموظفون والسلف</field>
+            <field name="sequence">60</field>
+            <field name="comment">Advances/payroll menus — visibility only.</field>
+        </record>
+        <record id="group_daftar_ui_reports" model="res.groups">
+            <field name="name">واجهة: التقارير</field>
+            <field name="sequence">70</field>
+            <field name="comment">Financial reports menus — visibility only.</field>
+        </record>
+        <record id="group_daftar_ui_advanced" model="res.groups">
+            <field name="name">واجهة: محاسبة متقدمة</field>
+            <field name="sequence">80</field>
+            <field name="comment">JE / CoA / journals — visibility only.</field>
+        </record>
+        <record id="group_daftar_ui_admin" model="res.groups">
+            <field name="name">واجهة: الإدارة</field>
+            <field name="sequence">90</field>
+            <field name="comment">Security admin menus — visibility only.</field>
+        </record>
+
+        <!-- Wire UI groups into existing role packs (no ACL change). -->
+        <record id="group_daftar_ar_clerk" model="res.groups">
+            <field name="implied_ids" eval="[
+                (4, ref('account.group_account_invoice')),
+                (4, ref('group_daftar_ui_home')),
+                (4, ref('group_daftar_ui_ar')),
+            ]"/>
+        </record>
+        <record id="group_daftar_ap_clerk" model="res.groups">
+            <field name="implied_ids" eval="[
+                (4, ref('account.group_account_invoice')),
+                (4, ref('group_daftar_ui_home')),
+                (4, ref('group_daftar_ui_ap')),
+                (4, ref('group_daftar_ui_expenses')),
+            ]"/>
+        </record>
+        <record id="group_daftar_treasury" model="res.groups">
+            <field name="implied_ids" eval="[
+                (4, ref('account.group_account_basic')),
+                (4, ref('group_daftar_ui_home')),
+                (4, ref('group_daftar_ui_treasury')),
+                (4, ref('group_daftar_ui_ar')),
+                (4, ref('group_daftar_ui_ap')),
+            ]"/>
+        </record>
+        <record id="group_daftar_accountant" model="res.groups">
+            <field name="implied_ids" eval="[
+                (4, ref('account.group_account_user')),
+                (4, ref('group_daftar_ui_home')),
+                (4, ref('group_daftar_ui_ar')),
+                (4, ref('group_daftar_ui_ap')),
+                (4, ref('group_daftar_ui_expenses')),
+                (4, ref('group_daftar_ui_treasury')),
+                (4, ref('group_daftar_ui_employees')),
+                (4, ref('group_daftar_ui_reports')),
+                (4, ref('group_daftar_ui_advanced')),
+            ]"/>
+        </record>
+        <record id="group_daftar_accounting_admin" model="res.groups">
+            <field name="implied_ids" eval="[
+                (4, ref('account.group_account_manager')),
+                (4, ref('account.group_account_user')),
+                (4, ref('group_daftar_ui_home')),
+                (4, ref('group_daftar_ui_ar')),
+                (4, ref('group_daftar_ui_ap')),
+                (4, ref('group_daftar_ui_expenses')),
+                (4, ref('group_daftar_ui_treasury')),
+                (4, ref('group_daftar_ui_employees')),
+                (4, ref('group_daftar_ui_reports')),
+                (4, ref('group_daftar_ui_advanced')),
+                (4, ref('group_daftar_ui_admin')),
+            ]"/>
+        </record>
+        <record id="group_daftar_controller" model="res.groups">
+            <field name="implied_ids" eval="[
+                (4, ref('account.group_account_manager')),
+                (4, ref('account.group_account_user')),
+                (4, ref('group_daftar_ui_home')),
+                (4, ref('group_daftar_ui_ar')),
+                (4, ref('group_daftar_ui_ap')),
+                (4, ref('group_daftar_ui_expenses')),
+                (4, ref('group_daftar_ui_treasury')),
+                (4, ref('group_daftar_ui_employees')),
+                (4, ref('group_daftar_ui_reports')),
+                (4, ref('group_daftar_ui_advanced')),
+                (4, ref('group_daftar_ui_admin')),
+            ]"/>
+        </record>
+        <record id="group_daftar_auditor" model="res.groups">
+            <field name="implied_ids" eval="[
+                (4, ref('account.group_account_readonly')),
+                (4, ref('group_daftar_ui_home')),
+                (4, ref('group_daftar_ui_ar')),
+                (4, ref('group_daftar_ui_ap')),
+                (4, ref('group_daftar_ui_treasury')),
+                (4, ref('group_daftar_ui_reports')),
+                (4, ref('group_daftar_ui_advanced')),
+            ]"/>
+        </record>
+    </data>
+</odoo>

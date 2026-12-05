@@ -1,10 +1,10 @@
-# Final Cross-Specification Audit — ASAS Ventures Accounting
+# Final Cross-Specification Audit — Daftar Accounting
 
 **Audit date**: 2026-11-26 (initial); **closure re-audit 2026-11-28**  
 **Scope**: Documentation quality audit of all specs under `custom_addons/specs/`  
 **Constraint**: Documentation only — no code, installs, DB changes, or commits  
-**Company**: ASAS Ventures (Syria); Odoo 20 Community; DB `odoo_20`; company currency policy USD + SYP txns  
-**Non-claims**: System is **not** production-ready; CoA/policies are **not** finance/legal-approved; `asas_account_base` must **not** be restored  
+**Company**: Daftar (Syria); Odoo 20 Community; DB `odoo_20`; company currency policy USD + SYP txns  
+**Non-claims**: System is **not** production-ready; CoA/policies are **not** finance/legal-approved; `daftar_account_base` must **not** be restored  
 **Design closure**: see [DESIGN_CLOSURE_REPORT.md](DESIGN_CLOSURE_REPORT.md) — **DESIGN COMPLETE** (documentation package); approvals and production remain open
 
 **Companion deliverables**:
@@ -41,7 +41,7 @@
 | README.md | Specs index & agent rules | — | — | maintained | — | all specs | Must index new audit deliverables | — |
 | PROJECT_OVERVIEW.md | Company domains, scope, phase | All | All planned | design-phase | CoA/tax/app installs | ADR-005..024 | Infra/BDR designed (ADR-024); still not production-ready | — |
 | ARCHITECTURE.md | Layering, accounting stack | All | Full stack | design | Localization packaging | Community apps | Multi-company TBD | — |
-| MODULE_REGISTRY.md | Custom module inventory | — | All | accurate (design) | — | native list | Missing `asas_analytic_accounting.md` pointer file (corrected this audit) | — |
+| MODULE_REGISTRY.md | Custom module inventory | — | All | accurate (design) | — | native list | Missing `daftar_analytic_accounting.md` pointer file (corrected this audit) | — |
 | BUSINESS_WORKFLOWS.md | End-to-end process catalog | WF-ACC/ANA/PUR/INV/PROJ/BUD/SEC/HR | Mixed native/custom | design | W-*/D*/ADV*/PAY* | CoA, access, installs | Some HR workflows thin | Illustrative JE; UAT in domain docs |
 | DATA_MODELS.md | Proposed custom models | Cross | All design modules | design | — | domain designs | No coded models | — |
 | CHANGELOG.md | Chronological changes | — | — | maintained | — | — | — | — |
@@ -51,23 +51,23 @@
 | ACCOUNTING_CORE_AUDIT.md | Community source audit | Engine | — | done 2026-11-23 | — | `account`/`analytic` | Runtime UI UNVERIFIED items remain | Source evidence |
 | ACCOUNTING_FEATURE_MATRIX.md | Feature vs Community/custom | All features | Mapping table | updated 2026-11-26 | — | audit | Stale UNVERIFIED § corrected this audit | Matrix notes |
 | ACCOUNTING_ROADMAP.md | Module order & phases | All | Roadmap modules | design | §5 opens | ADR set | Align with blueprint phases | Success criteria later |
-| ANALYTIC_ACCOUNTING_DESIGN.md | Dept/project analytic | WF-ANA-*, WF-PROJ-001 | `asas_analytic_accounting` | design accepted | D4/D5/D7–D9 | `analytic`, `project` | Module stub file was missing | Design scenarios |
+| ANALYTIC_ACCOUNTING_DESIGN.md | Dept/project analytic | WF-ANA-*, WF-PROJ-001 | `daftar_analytic_accounting` | design accepted | D4/D5/D7–D9 | `analytic`, `project` | Module stub file was missing | Design scenarios |
 | CHART_OF_ACCOUNTS_DESIGN.md | Management CoA | All posting WFs | Data packaging TBD | design **not approved** | C-*, FA-GL-NEW | `generic_coa` 50 accts | Statutory map open; tax pack → ADR-021 design; §12 migrate vs preserve wording corrected | Mapping QA |
-| **SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md** | Syrian tax & statutory architecture | WF-ACC invoices/bills; payroll; filings | Native tax ± deferred localization | **design** (2026-11-26) | ADR-021, C-TAX-*, TAX-*, GATE-TAX-LEGAL-1 | `account` tax engine; CoA placeholders | Rates/applicability unapproved; e-invoice mandate UNVERIFIED for ASAS | T-TAX-*; CV-* |
-| ADVANCES_AND_PREPAYMENTS_DESIGN.md | ADV-A..D | WF-ACC-009/018/019 | `asas_employee_advances` | design | ADV-* | CoA, hr, sale, purchase | Legal deduction limits | Exception scenarios |
-| ASSET_MANAGEMENT_DESIGN.md | PPE lifecycle | WF-ACC-010 | `asas_asset_management` | design | FA-* | CoA, account | Tax lives | UAT list §13 |
-| INVENTORY_AND_PROJECT_COSTING_DESIGN.md | Stock + project costs | WF-PUR/INV/PROJ | thin `asas_project_costing` | design | INV-*, C-REV-1, PC-* | stock/purchase/project | Apps uninstalled | §13 tests |
-| PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md | Payroll GL & labor | WF-ACC-011, HR-PAY | `asas_payroll_accounting` | design | PAY-* | hr*, advances | No hr_payroll; statutory | §12 UAT |
-| BUDGET_MANAGEMENT_DESIGN.md | Budgets & controls | WF-BUD-*, WF-PROJ-004 | `asas_budget_management` | design | BUD-* | analytic, purchase | No account_budget | Formulas + controls |
-| FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md | BS/P&L/TB/GL/Aged/CFS | WF-ACC-007/017 | `asas_account_reports`, dashboard late | design | RPT-* | AML, CoA maps | ENT reports absent | UAT-RPT-* |
-| SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md | Roles, SoD, audit | WF-SEC-*, W-LOCK | `asas_security_access` | design | SEC-* | account security | Thresholds unset | T-SEC-01..16 |
+| **SYRIAN_TAX_AND_STATUTORY_ACCOUNTING_DESIGN.md** | Syrian tax & statutory architecture | WF-ACC invoices/bills; payroll; filings | Native tax ± deferred localization | **design** (2026-11-26) | ADR-021, C-TAX-*, TAX-*, GATE-TAX-LEGAL-1 | `account` tax engine; CoA placeholders | Rates/applicability unapproved; e-invoice mandate UNVERIFIED for Daftar | T-TAX-*; CV-* |
+| ADVANCES_AND_PREPAYMENTS_DESIGN.md | ADV-A..D | WF-ACC-009/018/019 | `daftar_employee_advances` | design | ADV-* | CoA, hr, sale, purchase | Legal deduction limits | Exception scenarios |
+| ASSET_MANAGEMENT_DESIGN.md | PPE lifecycle | WF-ACC-010 | `daftar_asset_management` | design | FA-* | CoA, account | Tax lives | UAT list §13 |
+| INVENTORY_AND_PROJECT_COSTING_DESIGN.md | Stock + project costs | WF-PUR/INV/PROJ | thin `daftar_project_costing` | design | INV-*, C-REV-1, PC-* | stock/purchase/project | Apps uninstalled | §13 tests |
+| PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md | Payroll GL & labor | WF-ACC-011, HR-PAY | `daftar_payroll_accounting` | design | PAY-* | hr*, advances | No hr_payroll; statutory | §12 UAT |
+| BUDGET_MANAGEMENT_DESIGN.md | Budgets & controls | WF-BUD-*, WF-PROJ-004 | `daftar_budget_management` | design | BUD-* | analytic, purchase | No account_budget | Formulas + controls |
+| FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md | BS/P&L/TB/GL/Aged/CFS | WF-ACC-007/017 | `daftar_account_reports`, dashboard late | design | RPT-* | AML, CoA maps | ENT reports absent | UAT-RPT-* |
+| SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md | Roles, SoD, audit | WF-SEC-*, W-LOCK | `daftar_security_access` | design | SEC-* | account security | Thresholds unset | T-SEC-01..16 |
 | **FINAL_SPEC_AUDIT.md** | This audit | Cross | Cross | **new** | See register | All specs | — | Points to test plan |
 | **IMPLEMENTATION_BLUEPRINT.md** | Phased build plan | Cross | Cross | **new** | Gates | Register | Design only | Phase gates |
 | **DECISION_AND_BLOCKER_REGISTER.md** | All open decisions | Cross | Cross | **new** | Full register | ADRs/KI | — | — |
 | **END_TO_END_TEST_PLAN.md** | Cross-module test matrix | Sample lifecycle | Cross | **new** | — | Blueprint | Evidence templates | Full matrix |
 | **OPENING_BALANCES_AND_DATA_MIGRATION_DESIGN.md** | Cutover, opening TB, subledgers, recon | WF-MIG-001..010 | Native + scripts (no module by default) | **design** (2026-11-26) | ADR-020, MIG-* | CoA, currency, domain policies | Was audit gap §6 — now designed; **not** approved | A-MIG-*; T-MIG-* |
-| **BANK_RECONCILIATION_AND_TREASURY_DESIGN.md** | Bank recon & treasury | WF-ACC-004/006/015; WF-TREAS-* | Native; `asas_cash_bank` conditional | **design** (2026-11-28) | ADR-022, TREAS-*, KI-006/026 | `account` banking; live **101401–404/701** | Not finance-approved; ENT widget/import absent | T-TREAS-*; T-BNK-* |
-| **DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md** | Attachments & archive | WF-DOC-*; BR-SEC-08 | Native `ir.attachment`; optional `asas_document_archive` | **design** (2026-11-28) | ADR-023, DOC-*, KI-027 | `ir.attachment`, `mail`; Law 33/2007 Art.19; Labor 17/2010 Art.91 | Not finance/legal-approved; ENT Documents absent; e-archive UNVERIFIED | T-DOC-* |
+| **BANK_RECONCILIATION_AND_TREASURY_DESIGN.md** | Bank recon & treasury | WF-ACC-004/006/015; WF-TREAS-* | Native; `daftar_cash_bank` conditional | **design** (2026-11-28) | ADR-022, TREAS-*, KI-006/026 | `account` banking; live **101401–404/701** | Not finance-approved; ENT widget/import absent | T-TREAS-*; T-BNK-* |
+| **DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md** | Attachments & archive | WF-DOC-*; BR-SEC-08 | Native `ir.attachment`; optional `daftar_document_archive` | **design** (2026-11-28) | ADR-023, DOC-*, KI-027 | `ir.attachment`, `mail`; Law 33/2007 Art.19; Labor 17/2010 Art.91 | Not finance/legal-approved; ENT Documents absent; e-archive UNVERIFIED | T-DOC-* |
 | **INFRASTRUCTURE_AND_DEPLOYMENT_DESIGN.md** | DEV/UAT/PROD, hosting, release | Blueprint P0 | Ops / config | **design** (2026-11-28) | ADR-024, INFRA-*, KI-028 | Odoo Community; Linux PROD preferred | Not IT/production-approved; Python 3.10 below 3.12 on DEV | T-INFRA-* |
 | **BACKUP_AND_DISASTER_RECOVERY_DESIGN.md** | Backup, DR, RPO/RTO | DOC-BK-1; GO | Ops | **design** (2026-11-28) | ADR-024, INFRA-RPO/RTO, DOC-BK-1 | Paired PG + filestore | Drills not executed; not production-ready | T-BDR-* |
 
@@ -75,18 +75,18 @@
 
 | Filename | Purpose | Status | Related design |
 |----------|---------|--------|----------------|
-| asas_account_base.md | Deprecated base | **deprecated** | ADR-010 |
-| asas_analytic_accounting.md | Thin analytic seed/validation | **design** (created this audit as registry stub) | ANALYTIC_ACCOUNTING_DESIGN.md |
-| asas_employee_advances.md | Employee advances | design | ADVANCES… |
-| asas_asset_management.md | Fixed assets | design | ASSET… |
-| asas_project_costing.md | Thin cost sheet/WIP | design (deferred) | INVENTORY… |
-| asas_payroll_accounting.md | Payroll calc/post | design | PAYROLL… |
-| asas_budget_management.md | Budgets | design | BUDGET… |
-| asas_account_reports.md | Statements | design | FINANCIAL_REPORTS… |
-| asas_security_access.md | Role packs / matrix / lock UI | design | SECURITY… |
+| daftar_account_base.md | Deprecated base | **deprecated** | ADR-010 |
+| daftar_analytic_accounting.md | Thin analytic seed/validation | **design** (created this audit as registry stub) | ANALYTIC_ACCOUNTING_DESIGN.md |
+| daftar_employee_advances.md | Employee advances | design | ADVANCES… |
+| daftar_asset_management.md | Fixed assets | design | ASSET… |
+| daftar_project_costing.md | Thin cost sheet/WIP | design (deferred) | INVENTORY… |
+| daftar_payroll_accounting.md | Payroll calc/post | design | PAYROLL… |
+| daftar_budget_management.md | Budgets | design | BUDGET… |
+| daftar_account_reports.md | Statements | design | FINANCIAL_REPORTS… |
+| daftar_security_access.md | Role packs / matrix / lock UI | design | SECURITY… |
 | README.md | Module template index | maintained | — |
 
-**Missing module stubs (planned only — not created this audit)**: `asas_cash_bank`, `asas_expenses`, `asas_financial_dashboard` — remain roadmap `planned` without dedicated module files (acceptable until design starts).
+**Missing module stubs (planned only — not created this audit)**: `daftar_cash_bank`, `daftar_expenses`, `daftar_financial_dashboard` — remain roadmap `planned` without dedicated module files (acceptable until design starts).
 
 ---
 
@@ -98,8 +98,8 @@
 |----|---------|----------|------------|
 | AUD-01 | `ACCOUNTING_FEATURE_MATRIX.md` UNVERIFIED claimed unknown whether `account`/chart loaded — contradicts KI-015 / CoA live verify (50 accounts) | Medium (docs) | Updated UNVERIFIED section to reflect verified `account`+50 CoA; remaining UNVERIFIED items listed honestly |
 | AUD-02 | `CHART_OF_ACCOUNTS_DESIGN.md` §12 alignment checklist mixed **ideal renumber** codes (113xxx, 114xxx, 710000/720000, 221000) with **working Preserve+Add** codes used everywhere else | Medium (docs) | Clarified working vs migrate-only columns in §12 |
-| AUD-03 | CoA §10 still said C-INV-1 “whether ASAS needs stock TBD” while §11 / ADR-015 recommend keep on go-live | Low | Aligned §10 wording with §11 recommendation (still not approved) |
-| AUD-04 | No `modules/asas_analytic_accounting.md` despite registry entry and ADR-009 | Low | Added thin module stub pointing to design doc |
+| AUD-03 | CoA §10 still said C-INV-1 “whether Daftar needs stock TBD” while §11 / ADR-015 recommend keep on go-live | Low | Aligned §10 wording with §11 recommendation (still not approved) |
+| AUD-04 | No `modules/daftar_analytic_accounting.md` despite registry entry and ADR-009 | Low | Added thin module stub pointing to design doc |
 | AUD-05 | README / overview did not index final audit deliverables | Low | Index updated |
 
 ### 3.2 Remaining contradictions / tensions (not silently resolved)
@@ -139,19 +139,19 @@ None material found beyond already-documented gaps. Re-verification 2026-11-26 c
 - Odoo 20 valuation: move/`product.value` (not SVL)
 - HR wage: `hr.version` (no `hr_contract` module)
 - Manager group does not imply accountant
-- Cash-flow **tags** exist but are **not** trusted for ASAS CFS without remapping (RPT-CF-TAG-1)
+- Cash-flow **tags** exist but are **not** trusted for Daftar CFS without remapping (RPT-CF-TAG-1)
 
 ### 3.5 Duplicate requirements / modules
 
 | Temptation | Status |
 |------------|--------|
 | Parallel invoice/payment engines | Explicitly forbidden |
-| Restore `asas_account_base` | Forbidden (ADR-010) |
+| Restore `daftar_account_base` | Forbidden (ADR-010) |
 | Custom stock valuation engine | Forbidden (ADR-015) |
 | Enterprise budget/reports/assets/payroll | Forbidden |
-| `asas_expenses` vs `hr_expense` | Conditional thin only |
-| `asas_cash_bank` | Deferred until UX trial |
-| Full `asas_project_costing` before native pilot | Deferred (PC-MOD-1) |
+| `daftar_expenses` vs `hr_expense` | Conditional thin only |
+| `daftar_cash_bank` | Deferred until UX trial |
+| Full `daftar_project_costing` before native pilot | Deferred (PC-MOD-1) |
 
 ### 3.6 Missing integration paths (documented gaps)
 
@@ -222,10 +222,10 @@ None material found beyond already-documented gaps. Re-verification 2026-11-26 c
 
 ## 5. Native versus custom dependency matrix
 
-| Native Community module | Source | Runtime on `odoo_20` (docs) | Provides | Missing / gap | Proposed ASAS custom | Integration responsibility | CE/ENT |
+| Native Community module | Source | Runtime on `odoo_20` (docs) | Provides | Missing / gap | Proposed Daftar custom | Integration responsibility | CE/ENT |
 |-------------------------|--------|-----------------------------|---------|---------------|----------------------|---------------------------|--------|
 | `account` | Yes | **Installed** (50 CoA) | Moves, invoices, bills, payments, taxes, journals, locks | Legal statements, assets, budgets, advances lifecycle | Reports, assets, advances, payroll GL, budgets, security packs | All GL posting | CE |
-| `analytic` | Yes | **Installed** | Plans, accounts, distribution, lines | Dept seed/validation UX; mgmt P&L | `asas_analytic_accounting` (thin); reports | Costing dimensions | CE |
+| `analytic` | Yes | **Installed** | Plans, accounts, distribution, lines | Dept seed/validation UX; mgmt P&L | `daftar_analytic_accounting` (thin); reports | Costing dimensions | CE |
 | `account_payment` | Yes | With account | Portal/provider bridge | — | — | Optional portal | CE |
 | `sale` | Yes | UNVERIFIED install | Customer DP wizard | Wrong DP account if misconfigured | Config SOP (212000) | ADV-D | CE |
 | `purchase` / `purchase_stock` | Yes | **Uninstalled** | PO, receipts, bills, DP bill link | — | Budget checks later | ADV-C, INV, BUD | CE |
@@ -233,18 +233,18 @@ None material found beyond already-documented gaps. Re-verification 2026-11-26 c
 | `project` / `project_account` | Yes | **Uninstalled** | Project masters, Analytic Items | Profitability pack (KI-013) | Thin costing after pilot | Analytic, INV | CE |
 | `project_purchase` / `project_stock` / `project_stock_account` | Yes | **Uninstalled** | PO/picking↔project; analytic_costs | — | Config defaults | INV/PROJ | CE |
 | `hr` | Yes | **Uninstalled** | Employees, `hr.version` wage | Payslip engine | Payroll module | PAY | CE |
-| `hr_expense` | Yes | **Uninstalled** | Reimbursements | Not cash advances | Thin `asas_expenses` optional; advances settle | ADV-B, WF-ACC-008 | CE |
+| `hr_expense` | Yes | **Uninstalled** | Reimbursements | Not cash advances | Thin `daftar_expenses` optional; advances settle | ADV-B, WF-ACC-008 | CE |
 | `hr_timesheet` | Yes | **Uninstalled** | Analytic labor hours×cost | No payroll GL | Pay-Split bridge | PC-LAB-1 | CE |
 | `hr_attendance` / `hr_holidays` / `hr_work_entry` | Yes | **Uninstalled** | Inputs | No payslips | Feed payroll calc | PAY | CE |
-| `account_reports` | **No** | N/A | — | Full statement UI | `asas_account_reports` | Reporting | **ENT absent** |
-| `account_budget` | **No** (upsell) | N/A | — | Budgets/controls | `asas_budget_management` | Budgets | **ENT absent** |
-| `account_asset` | **No** | N/A | Types only | Register/depreciation | `asas_asset_management` | Assets | **ENT absent** |
-| `hr_payroll*` | **No** | N/A | — | Payslips | `asas_payroll_accounting` | Payroll | **ENT absent** |
-| `l10n_sy*` | **No** | N/A | — | Syrian CoA/tax | Future data module ≠ `asas_account_base` | Localization | Absent |
+| `account_reports` | **No** | N/A | — | Full statement UI | `daftar_account_reports` | Reporting | **ENT absent** |
+| `account_budget` | **No** (upsell) | N/A | — | Budgets/controls | `daftar_budget_management` | Budgets | **ENT absent** |
+| `account_asset` | **No** | N/A | Types only | Register/depreciation | `daftar_asset_management` | Assets | **ENT absent** |
+| `hr_payroll*` | **No** | N/A | — | Payslips | `daftar_payroll_accounting` | Payroll | **ENT absent** |
+| `l10n_sy*` | **No** | N/A | — | Syrian CoA/tax | Future data module ≠ `daftar_account_base` | Localization | Absent |
 
 **Custom modules (all design-only; none installable):**  
-`asas_security_access`, `asas_analytic_accounting`, `asas_account_reports`, `asas_employee_advances`, `asas_asset_management`, `asas_project_costing` (thin/deferred), `asas_payroll_accounting`, `asas_budget_management`, `asas_financial_dashboard` (planned late), conditional `asas_cash_bank` / `asas_expenses`.  
-**Deprecated:** `asas_account_base` — do not restore.
+`daftar_security_access`, `daftar_analytic_accounting`, `daftar_account_reports`, `daftar_employee_advances`, `daftar_asset_management`, `daftar_project_costing` (thin/deferred), `daftar_payroll_accounting`, `daftar_budget_management`, `daftar_financial_dashboard` (planned late), conditional `daftar_cash_bank` / `daftar_expenses`.  
+**Deprecated:** `daftar_account_base` — do not restore.
 
 ---
 
@@ -294,7 +294,7 @@ None material found beyond already-documented gaps. Re-verification 2026-11-26 c
 | Are they finance/legal approved? | **No** |
 | Can implementation start tomorrow? | **Only** behind blueprint Phase 0–1 gates (env, Python ≥3.12, currency verify, CoA approval, installs) — not full stack; no invented rates |
 | Is the system production-ready? | **No** |
-| Should `asas_account_base` be restored? | **No** |
+| Should `daftar_account_base` be restored? | **No** |
 | Class A design blockers remaining? | **None** |
 
 ---

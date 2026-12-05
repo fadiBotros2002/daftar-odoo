@@ -1,8 +1,8 @@
-# Infrastructure & Deployment Design — ASAS Ventures
+# Infrastructure & Deployment Design — Daftar
 
 **Status**: `design` proposal — **NOT IT/finance/production-approved**; **not** production-ready  
 **Date**: 2026-11-28  
-**Scope**: Documentation only. Read-only environment inspection. No installs, config changes, environments created, commits, or restore of `asas_account_base`.  
+**Scope**: Documentation only. Read-only environment inspection. No installs, config changes, environments created, commits, or restore of `daftar_account_base`.  
 **Related**: [ARCHITECTURE.md](../01-overview/ARCHITECTURE.md), [BACKUP_AND_DISASTER_RECOVERY_DESIGN.md](BACKUP_AND_DISASTER_RECOVERY_DESIGN.md), [DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md](../04-domains/DOCUMENT_MANAGEMENT_AND_ARCHIVING_DESIGN.md), [SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md](../04-domains/SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md), [IMPLEMENTATION_BLUEPRINT.md](../06-delivery/IMPLEMENTATION_BLUEPRINT.md), ADR-024  
 
 **Secrets**: This document never records passwords, `admin_passwd`, DB credentials, or tokens. Local conf files remain untracked (KI-002).
@@ -15,7 +15,7 @@
 2. Treat Windows source install as a **development workstation**, not the assumed production platform.  
 3. Prefer Linux for production Odoo Community (systemd + reverse proxy + PostgreSQL).  
 4. Git tracks **custom code/specs**; it does **not** replace operational backups (see BDR design).  
-5. Never restore `asas_account_base` (ADR-010).  
+5. Never restore `daftar_account_base` (ADR-010).  
 6. Do not mark infrastructure production-ready until INFRA-* gates and restore drills pass.
 
 ---
@@ -31,7 +31,7 @@
 | Upstream remote (root) | `https://github.com/odoo/odoo.git` |
 | Custom addons | `custom_addons/` — **nested Git** repo; remote GitLab `accounting.git`; contents: `specs/` + README (no installable modules yet) |
 | Primary conf | `odoo20.conf` (local; contains secrets — **do not commit**) |
-| Secondary conf | `odoo20_asas_test.conf` (local test DB name `asas_account_base_test`; secrets redacted) |
+| Secondary conf | `odoo20_daftar_test.conf` (local test DB name `daftar_account_base_test`; secrets redacted) |
 | `addons_path` | `odoo/addons`, `addons`, `custom_addons` (absolute Windows paths) — aligns KI-001 locally |
 | `db_name` | `odoo_20` |
 | `db_host` / port / user | `localhost` / `5432` / `odoo20` |
@@ -68,7 +68,7 @@
 |-----|---------|----|-----------|-----|-------------|
 | **DEV** | Coding, unit tests, experimental modules | `odoo_dev_*` (not shared PROD) | Separate under env `data_dir` | Developers | Synthetic / anonymized; never live payroll |
 | **UAT** | Acceptance, training, migration dry-runs | `odoo_uat` | Separate | Finance + IT | Sanitized copy or synthetic; refresh controlled |
-| **PROD** | Live ASAS books | `odoo_prod` (name TBD) | Dedicated durable volume | Ops + break-glass admins | Live; strict ACL + backups |
+| **PROD** | Live Daftar books | `odoo_prod` (name TBD) | Dedicated durable volume | Ops + break-glass admins | Live; strict ACL + backups |
 
 ### 2.1 Isolation rules
 
@@ -96,7 +96,7 @@
 | Upstream Odoo | Prefer tagged Community 20.0 maintenance commits; avoid mixing Enterprise |
 | `custom_addons` | Versioned releases; never deploy unreviewed `main` to PROD |
 | Standard apps | Install set recorded per env (account/analytic now; stock/HR later per KI-012/019) |
-| Deprecated | `asas_account_base` must not appear on any `addons_path` |
+| Deprecated | `daftar_account_base` must not appear on any `addons_path` |
 
 ---
 

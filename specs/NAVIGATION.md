@@ -20,7 +20,7 @@ specs/
 ├── 04-domains/               ← مجالات الأعمال (سلف، أصول، مخزون…)
 ├── 05-infrastructure/        ← بيئات ونسخ احتياطي
 ├── 06-delivery/              ← خطة تنفيذ، اختبار، تدقيق، إغلاق تصميم
-└── modules/                  ← مواصفات موديولات asas_*
+└── modules/                  ← مواصفات موديولات daftar_*
 ```
 
 ---
@@ -64,14 +64,14 @@ specs/
 
 ## 3b. موديولات مخصّصة — `modules/` + الكود
 
-- [asas_accounting_ui.md](modules/asas_accounting_ui.md) — F04-UI-1 واجهة مسودة فاتورة
+- [daftar_accounting_ui.md](modules/daftar_accounting_ui.md) — F04-UI-1 واجهة مسودة فاتورة
 - [F04_UI1_INSTALL.md](05-infrastructure/F04_UI1_INSTALL.md) — دليل تثبيت على `odoo_20` (2026-11-29)
-- [`asas_accounting_ui/F04_UI2_REVIEW.md`](../../asas_accounting_ui/F04_UI2_REVIEW.md) — مراجعة كود تبسيط UX
+- [`daftar_accounting_ui/F04_UI2_REVIEW.md`](../../daftar_accounting_ui/F04_UI2_REVIEW.md) — مراجعة كود تبسيط UX
 - [F04_UI2_UPGRADE.md](05-infrastructure/F04_UI2_UPGRADE.md) — تحديث 20.0.1.1.0 على `odoo_20` (2026-11-29)
-- [F04_APPS_CATEGORY_UPGRADE.md](05-infrastructure/F04_APPS_CATEGORY_UPGRADE.md) — تصنيف Apps ASAS Custom Modules على `odoo_20` (2026-11-29)
-- [`asas_accounting_ui/F04_UI3_REVIEW.md`](../../asas_accounting_ui/F04_UI3_REVIEW.md) — مراجعة كود UI-3 (قبل `-u`)
-- [`asas_accounting_ui/F04_UI4_REVIEW.md`](../../asas_accounting_ui/F04_UI4_REVIEW.md) — مراجعة كود UI-4 Full-Width حديث (قبل `-u`)
-- [`asas_accounting_ui/F04_UI5_REVIEW.md`](../../asas_accounting_ui/F04_UI5_REVIEW.md) — مراجعة كود UI-5 (RTL/Responsive وتحسين القائمة/البطاقات) قبل `-u`
+- [F04_APPS_CATEGORY_UPGRADE.md](05-infrastructure/F04_APPS_CATEGORY_UPGRADE.md) — تصنيف Apps Daftar على `odoo_20` (2026-11-29)
+- [`daftar_accounting_ui/F04_UI3_REVIEW.md`](../../daftar_accounting_ui/F04_UI3_REVIEW.md) — مراجعة كود UI-3 (قبل `-u`)
+- [`daftar_accounting_ui/F04_UI4_REVIEW.md`](../../daftar_accounting_ui/F04_UI4_REVIEW.md) — مراجعة كود UI-4 Full-Width حديث (قبل `-u`)
+- [`daftar_accounting_ui/F04_UI5_REVIEW.md`](../../daftar_accounting_ui/F04_UI5_REVIEW.md) — مراجعة كود UI-5 (RTL/Responsive وتحسين القائمة/البطاقات) قبل `-u`
 
 ## 4. قرارات — `02-decisions/`
 
@@ -82,7 +82,7 @@ specs/
 
 ---
 
-## 5. محاسبة أساسية — `03-accounting/`
+## 5. الدفترية — `03-accounting/`
 
 - [ACCOUNTING_CORE_AUDIT.md](03-accounting/ACCOUNTING_CORE_AUDIT.md)
 - [ACCOUNTING_FEATURE_MATRIX.md](03-accounting/ACCOUNTING_FEATURE_MATRIX.md)
@@ -117,7 +117,7 @@ specs/
 
 ## 7. بنية تحتية — `05-infrastructure/` (F00)
 
-- [F00_BUILD_LEARN_LAB.md](05-infrastructure/F00_BUILD_LEARN_LAB.md) — قاعدة التعلّم `odoo_asas_learn` (2026-11-29)
+- [F00_BUILD_LEARN_LAB.md](05-infrastructure/F00_BUILD_LEARN_LAB.md) — قاعدة التعلّم `odoo_daftar_learn` (2026-11-29)
 - [INFRASTRUCTURE_AND_DEPLOYMENT_DESIGN.md](05-infrastructure/INFRASTRUCTURE_AND_DEPLOYMENT_DESIGN.md)
 - [BACKUP_AND_DISASTER_RECOVERY_DESIGN.md](05-infrastructure/BACKUP_AND_DISASTER_RECOVERY_DESIGN.md)
 - [F00_ENV_VERIFICATION.md](05-infrastructure/F00_ENV_VERIFICATION.md) — سجل تحقق DEV
@@ -131,7 +131,7 @@ specs/
 
 ## 8. موديولات — `modules/`
 
-[modules/](modules/) — مواصفات `asas_*` (بما فيها الموقوف `asas_account_base` — لا يُستعاد).
+[modules/](modules/) — مواصفات `daftar_*` (بما فيها الموقوف `daftar_account_base` — لا يُستعاد).
 
 ---
 

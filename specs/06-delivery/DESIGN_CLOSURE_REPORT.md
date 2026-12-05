@@ -1,10 +1,10 @@
-# Design Closure Report — ASAS Ventures Phase 1
+# Design Closure Report — Daftar Phase 1
 
 **Date**: 2026-11-28  
 **Scope**: Documentation-only final cross-specification audit  
 **Companion**: [FINAL_SPEC_AUDIT.md](FINAL_SPEC_AUDIT.md), [DECISION_AND_BLOCKER_REGISTER.md](../02-decisions/DECISION_AND_BLOCKER_REGISTER.md), [IMPLEMENTATION_BLUEPRINT.md](IMPLEMENTATION_BLUEPRINT.md)  
 
-**Non-claims**: This report does **not** approve CoA, tax, legal, or production go-live. It does **not** authorize restoring `asas_account_base`. Infrastructure is **not** production-ready.
+**Non-claims**: This report does **not** approve CoA, tax, legal, or production go-live. It does **not** authorize restoring `daftar_account_base`. Infrastructure is **not** production-ready.
 
 ---
 
@@ -13,7 +13,7 @@
 | Category | Count | Notes |
 |----------|------:|-------|
 | Root specs (`specs/*.md`) | **30** | Includes treasury, tax, migration, document archive, infra, BDR, this report |
-| Module stubs (`specs/modules/*.md`) | **11** | Includes deprecated `asas_account_base.md` |
+| Module stubs (`specs/modules/*.md`) | **11** | Includes deprecated `daftar_account_base.md` |
 | **Total Markdown files** | **41** | Full tree under `custom_addons/specs/` |
 
 Control documents cross-checked: `FINAL_SPEC_AUDIT`, `IMPLEMENTATION_BLUEPRINT`, `DECISION_AND_BLOCKER_REGISTER`, `END_TO_END_TEST_PLAN`, `ACCOUNTING_ROADMAP`, `MODULE_REGISTRY`.
@@ -34,7 +34,7 @@ Control documents cross-checked: `FINAL_SPEC_AUDIT`, `IMPLEMENTATION_BLUEPRINT`,
 **Liquidity authority (unchanged):** 101401 Bank · 101402 Suspense · 101403 OR · 101404 OP · 101701 Transit.
 
 **No Enterprise-as-required dependency found** in designs (gaps documented; Community-first).  
-**No instruction to restore `asas_account_base`.**  
+**No instruction to restore `daftar_account_base`.**  
 **USD books + SYP transactions** consistent (ADR-008); runtime company currency still UNVERIFIED (KI-010) — class B/C, not a doc contradiction.
 
 ---
@@ -83,9 +83,9 @@ Open finance/legal/IT items are **not** treated as Class A: they block approval 
 | Multi-company / intercompany |
 | Manufacturing / MRP / landed costs |
 | HA / optional PITR / immutable backup tier |
-| `asas_cash_bank` if Community UX suffices |
-| `asas_document_archive` if SOP suffices |
-| `asas_financial_dashboard` wireframes (late P11) |
+| `daftar_cash_bank` if Community UX suffices |
+| `daftar_document_archive` if SOP suffices |
+| `daftar_financial_dashboard` wireframes (late P11) |
 | Ideal full CoA renumber (only if C-NUM-1 chooses migrate) |
 | Detailed multi-partial FX settlement cookbook expansion |
 
@@ -98,9 +98,9 @@ Full A/B/C/D table: [DECISION_AND_BLOCKER_REGISTER.md](../02-decisions/DECISION_
 | Layer | Status |
 |-------|--------|
 | Installable custom modules | **None** |
-| Design modules | `asas_security_access`, `asas_analytic_accounting`, `asas_account_reports`, `asas_employee_advances`, `asas_asset_management`, `asas_project_costing` (thin), `asas_payroll_accounting`, `asas_budget_management` |
-| Conditional / planned | `asas_cash_bank`, `asas_document_archive`, `asas_expenses`, `asas_financial_dashboard` |
-| Deprecated | `asas_account_base` — **do not restore** |
+| Design modules | `daftar_security_access`, `daftar_analytic_accounting`, `daftar_account_reports`, `daftar_employee_advances`, `daftar_asset_management`, `daftar_project_costing` (thin), `daftar_payroll_accounting`, `daftar_budget_management` |
+| Conditional / planned | `daftar_cash_bank`, `daftar_document_archive`, `daftar_expenses`, `daftar_financial_dashboard` |
+| Deprecated | `daftar_account_base` — **do not restore** |
 | Blueprint order | P0→P12 intact; Python ≥3.12; DEV/UAT/PROD; finance/legal gates; paired backup/rollback; E2E tests referenced |
 | Native apps on `odoo_20` | `project`/`stock`/`purchase`/HR family **uninstalled** (KI-012/019) |
 
@@ -129,7 +129,7 @@ Full A/B/C/D table: [DECISION_AND_BLOCKER_REGISTER.md](../02-decisions/DECISION_
 - Not finance/legal approved  
 - Not implementation-ready for uncontrolled coding  
 - Not production-ready  
-- Not a green light to invent tax rates or restore `asas_account_base`
+- Not a green light to invent tax rates or restore `daftar_account_base`
 
 **Next step:** Begin blueprint **P0** (environment, Python ≥3.12, paired backup drills) and parallel **policy approval tracks** (CoA, tax legal, domain policies) per [IMPLEMENTATION_BLUEPRINT.md](IMPLEMENTATION_BLUEPRINT.md).
 

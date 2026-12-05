@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Standalone app root disabled — reports live under الدفتر only. -->
+    <menuitem id="menu_daftar_reports_root"
+              name="تقارير الدفتر"
+              sequence="45"
+              active="False"
+              web_icon="daftar_account_reports,static/description/icon.png"
+              groups="account.group_account_readonly"/>
+
+    <menuitem id="menu_daftar_report_trial_balance"
+              name="ميزان مراجعة"
+              parent="menu_daftar_reports_root"
+              action="action_daftar_report_trial_balance"
+              sequence="10"
+              active="False"
+              groups="account.group_account_readonly"/>
+
+    <menuitem id="menu_daftar_report_profit_loss"
+              name="قائمة الدخل"
+              parent="menu_daftar_reports_root"
+              action="action_daftar_report_profit_loss"
+              sequence="20"
+              active="False"
+              groups="account.group_account_readonly"/>
+
+    <menuitem id="menu_daftar_report_balance_sheet"
+              name="الميزانية"
+              parent="menu_daftar_reports_root"
+              action="action_daftar_report_balance_sheet"
+              sequence="30"
+              active="False"
+              groups="account.group_account_readonly"/>
+
+    <menuitem id="menu_daftar_report_partner_ledger"
+              name="كشف حساب شريك"
+              parent="menu_daftar_reports_root"
+              action="action_daftar_report_partner_ledger"
+              sequence="40"
+              active="False"
+              groups="account.group_account_readonly"/>
+</odoo>

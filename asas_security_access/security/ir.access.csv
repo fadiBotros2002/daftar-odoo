@@ -1,9 +1,0 @@
-id,name,model_id,group_id/id,operation,domain
-access_asas_approval_matrix_controller,asas.approval.matrix controller,asas.approval.matrix,asas_security_access.group_asas_controller,crud,
-access_asas_approval_matrix_accounting_admin,asas.approval.matrix accounting admin,asas.approval.matrix,asas_security_access.group_asas_accounting_admin,crud,
-access_asas_approval_matrix_auditor,asas.approval.matrix auditor,asas.approval.matrix,asas_security_access.group_asas_auditor,r,
-access_asas_approval_matrix_system,asas.approval.matrix system,asas.approval.matrix,base.group_system,crud,
-access_asas_role_grant_wizard_controller,asas.role.grant.wizard controller,asas.role.grant.wizard,asas_security_access.group_asas_controller,cru,
-access_asas_role_grant_wizard_system,asas.role.grant.wizard system,asas.role.grant.wizard,base.group_system,cru,
-access_asas_lock_date_wizard_controller,asas.lock.date.wizard controller,asas.lock.date.wizard,asas_security_access.group_asas_controller,cru,
-access_asas_lock_date_wizard_system,asas.lock.date.wizard system,asas.lock.date.wizard,base.group_system,cru,

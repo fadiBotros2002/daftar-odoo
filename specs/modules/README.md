@@ -4,18 +4,18 @@ One file per custom module: `<technical_module_name>.md`.
 
 Module specs:
 
-- [asas_account_base.md](asas_account_base.md) — **deprecated**; intentionally deleted; **do not restore**
+- [daftar_account_base.md](daftar_account_base.md) — **deprecated**; intentionally deleted; **do not restore**
 
 Design docs (no module folder yet):
 
-- [asas_analytic_accounting.md](asas_analytic_accounting.md) — status **design**; full design [../ANALYTIC_ACCOUNTING_DESIGN.md](../03-accounting/ANALYTIC_ACCOUNTING_DESIGN.md)
-- [../ADVANCES_AND_PREPAYMENTS_DESIGN.md](../04-domains/ADVANCES_AND_PREPAYMENTS_DESIGN.md) — advances/prepayments; module [asas_employee_advances.md](asas_employee_advances.md) status **design**
-- [../ASSET_MANAGEMENT_DESIGN.md](../04-domains/ASSET_MANAGEMENT_DESIGN.md) — fixed assets & depreciation; module [asas_asset_management.md](asas_asset_management.md) status **design**
-- [../INVENTORY_AND_PROJECT_COSTING_DESIGN.md](../04-domains/INVENTORY_AND_PROJECT_COSTING_DESIGN.md) — inventory & project costing; module [asas_project_costing.md](asas_project_costing.md) status **design** (thin; after native pilot)
-- [../PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md](../04-domains/PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md) — payroll & employee accounting; module [asas_payroll_accounting.md](asas_payroll_accounting.md) status **design**
-- [../BUDGET_MANAGEMENT_DESIGN.md](../04-domains/BUDGET_MANAGEMENT_DESIGN.md) — budgets & financial controls; module [asas_budget_management.md](asas_budget_management.md) status **design**
-- [../FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md](../04-domains/FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md) — financial statements & dashboards; module [asas_account_reports.md](asas_account_reports.md) status **design**
-- [../SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md](../04-domains/SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md) — roles, SoD, audit; module [asas_security_access.md](asas_security_access.md) status **design**
+- [daftar_analytic_accounting.md](daftar_analytic_accounting.md) — status **design**; full design [../ANALYTIC_ACCOUNTING_DESIGN.md](../03-accounting/ANALYTIC_ACCOUNTING_DESIGN.md)
+- [../ADVANCES_AND_PREPAYMENTS_DESIGN.md](../04-domains/ADVANCES_AND_PREPAYMENTS_DESIGN.md) — advances/prepayments; module [daftar_employee_advances.md](daftar_employee_advances.md) status **design**
+- [../ASSET_MANAGEMENT_DESIGN.md](../04-domains/ASSET_MANAGEMENT_DESIGN.md) — fixed assets & depreciation; module [daftar_asset_management.md](daftar_asset_management.md) status **design**
+- [../INVENTORY_AND_PROJECT_COSTING_DESIGN.md](../04-domains/INVENTORY_AND_PROJECT_COSTING_DESIGN.md) — inventory & project costing; module [daftar_project_costing.md](daftar_project_costing.md) status **design** (thin; after native pilot)
+- [../PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md](../04-domains/PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md) — payroll & employee accounting; module [daftar_payroll_accounting.md](daftar_payroll_accounting.md) status **design**
+- [../BUDGET_MANAGEMENT_DESIGN.md](../04-domains/BUDGET_MANAGEMENT_DESIGN.md) — budgets & financial controls; module [daftar_budget_management.md](daftar_budget_management.md) status **design**
+- [../FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md](../04-domains/FINANCIAL_REPORTS_AND_DASHBOARDS_DESIGN.md) — financial statements & dashboards; module [daftar_account_reports.md](daftar_account_reports.md) status **design**
+- [../SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md](../04-domains/SECURITY_PERMISSIONS_AND_AUDIT_DESIGN.md) — roles, SoD, audit; module [daftar_security_access.md](daftar_security_access.md) status **design**
 
 Other modules: [../MODULE_REGISTRY.md](../01-overview/MODULE_REGISTRY.md), [../ACCOUNTING_ROADMAP.md](../03-accounting/ACCOUNTING_ROADMAP.md).
 

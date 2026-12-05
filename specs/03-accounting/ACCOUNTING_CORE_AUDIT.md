@@ -2,9 +2,9 @@
 
 **Audit date**: 2026-11-23  
 **Scope**: Source-code inspection of local Odoo 20 Community (`addons/`), no runtime install, no journal posting, no database mutation.  
-**Company context (audit-time wording)**: ASAS Ventures (Syria); audit text originally assumed SYP company currency and four fixed departments.  
+**Company context (audit-time wording)**: Daftar (Syria); audit text originally assumed SYP company currency and four fixed departments.  
 **Superseding policy (2026-11-25)**: company currency **USD** with **SYP** transactions (ADR-008); departments/projects are **flexible** analytic dimensions ([ANALYTIC_ACCOUNTING_DESIGN.md](ANALYTIC_ACCOUNTING_DESIGN.md), ADR-009). Recommendations below that say “configure SYP as company currency” or “four departments in code” are **historical audit notes** — follow current ADRs.  
-**`asas_account_base`**: mentioned in audit recommendations as a proposed first module; later briefly coded then **intentionally deleted** — **do not restore** (ADR-010).  
+**`daftar_account_base`**: mentioned in audit recommendations as a proposed first module; later briefly coded then **intentionally deleted** — **do not restore** (ADR-010).  
 **Method**: Manifests, models, views, security, reports, and cross-module references. Items not executed against a live UI/DB are marked **UNVERIFIED**.
 
 ---
@@ -159,7 +159,7 @@ Source: `addons/account/security/account_security.xml`
 | `group_account_user` | Show Full Accounting Features | `group_account_basic` + `group_account_readonly` | Technical; required for many accountant buttons |
 | `group_account_manager` | Administrator | `group_account_invoice` only | Yes |
 
-**Implication for ASAS**: Assigning only Administrator (`group_account_manager`) does **not** imply `group_account_user` / `group_account_readonly`. Journal Entry menu (`menu_finance_entries`) requires `group_account_readonly`. Accountant access must be configured deliberately (ADR-007). Former proposal to do this via `asas_account_base` is obsolete — that module is **deprecated / do not restore** (ADR-010); approach remains an open foundation topic (KI-005).
+**Implication for Daftar**: Assigning only Administrator (`group_account_manager`) does **not** imply `group_account_user` / `group_account_readonly`. Journal Entry menu (`menu_finance_entries`) requires `group_account_readonly`. Accountant access must be configured deliberately (ADR-007). Former proposal to do this via `daftar_account_base` is obsolete — that module is **deprecated / do not restore** (ADR-010); approach remains an open foundation topic (KI-005).
 
 ACLs: `addons/account/security/ir.access.csv` — invoicing users get CRUD on `account.move` / payments; chart/tax/journal config CRUD mostly on manager; bank statement CRUD on `group_account_basic`.
 
@@ -212,7 +212,7 @@ See also [ACCOUNTING_FEATURE_MATRIX.md](ACCOUNTING_FEATURE_MATRIX.md) for the co
 - Models: `account.account`, `account.chart.template`
 - UI: Configuration → Chart of Accounts (`action_account_form`)
 - Requires: chart template load + accountant/manager groups for useful access
-- Custom needed: Syrian (or ASAS-specific) CoA/taxes template under custom module
+- Custom needed: Syrian (or Daftar-specific) CoA/taxes template under custom module
 
 ### 7.2 General Journal Entries — Yes (group-gated)
 
@@ -254,7 +254,7 @@ See also [ACCOUNTING_FEATURE_MATRIX.md](ACCOUNTING_FEATURE_MATRIX.md) for the co
 
 - Plans, accounts, lines, distribution models, mixin on move lines & expenses
 - Project links via `project.project.account_id` → `account.analytic.account`
-- Custom: ASAS department/project plan structure and mandatory distribution rules
+- Custom: Daftar department/project plan structure and mandatory distribution rules
 
 ### 7.11 Financial Reporting — Partial
 
@@ -266,22 +266,22 @@ See also [ACCOUNTING_FEATURE_MATRIX.md](ACCOUNTING_FEATURE_MATRIX.md) for the co
 | Analytic Report | Aged Receivable / Aged Payable |
 | Generic Tax Report data + `account.report` engine | Partner Ledger / full statement pack UI |
 
-Custom `asas_account_reports` recommended to implement legal/management statements on Community data.
+Custom `daftar_account_reports` recommended to implement legal/management statements on Community data.
 
 ### 7.12 Bank Reconciliation — Partial
 
 - **Implemented**: statement models, suspense posting, reconcile models, `account.move.line.reconcile()`, payment matching fields
 - **Missing**: dedicated Enterprise reconciliation widget (explicitly noted in Community tests)
-- Custom `asas_cash_bank` only if UX/process beyond manual journal/statement workflows is required
+- Custom `daftar_cash_bank` only if UX/process beyond manual journal/statement workflows is required
 
 ### 7.13 Fixed Assets — Not available
 
-- No asset module in Community tree → custom `asas_asset_management` if required
+- No asset module in Community tree → custom `daftar_asset_management` if required
 
 ### 7.14 Employee Advances — Not available as product feature
 
 - `hr_expense` covers reimbursable expenses, not salary advances / employee loans
-- Custom `asas_employee_advances` required for advance issue, recovery, and accounting
+- Custom `daftar_employee_advances` required for advance issue, recovery, and accounting
 
 ### 7.15 Payroll Accounting — Not available
 
@@ -291,7 +291,7 @@ Custom `asas_account_reports` recommended to implement legal/management statemen
 
 - Departments: `hr.department`
 - Projects + analytic accounts: `project` + `analytic` + `project_account`
-- Missing: ASAS four-department costing standards, construction job costing depth, consolidated cost reports → extend via `asas_analytic_accounting` (+ later project modules)
+- Missing: Daftar four-department costing standards, construction job costing depth, consolidated cost reports → extend via `daftar_analytic_accounting` (+ later project modules)
 
 ---
 
@@ -313,7 +313,7 @@ Custom `asas_account_reports` recommended to implement legal/management statemen
 ## 9. Implications for Custom Development
 
 1. Reuse Community `account` + `analytic` engines; do not reimplement double-entry.
-2. ~~First custom module must configure company (SYP), unlock accountant groups, and provide ASAS CoA/tax baseline.~~ **Update (2026-11-25):** company currency is **USD** with **SYP** transactions (ADR-008); accountant unlock and CoA/tax remain open foundation topics; do **not** restore deprecated `asas_account_base` (ADR-010). Current Phase 1 is design-only.
+2. ~~First custom module must configure company (SYP), unlock accountant groups, and provide Daftar CoA/tax baseline.~~ **Update (2026-11-25):** company currency is **USD** with **SYP** transactions (ADR-008); accountant unlock and CoA/tax remain open foundation topics; do **not** restore deprecated `daftar_account_base` (ADR-010). Current Phase 1 is design-only.
 3. Financial statements and aged reports are the largest Community gap for a “complete internal accounting system.”
 4. Assets, budgets, employee advances, and payroll accounting are greenfield custom modules.
 5. Prefer extending `hr_expense` over inventing a parallel expense engine.

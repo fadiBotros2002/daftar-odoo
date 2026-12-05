@@ -1,22 +1,22 @@
-# Inventory Management & Project Cost Accounting Design — ASAS Ventures
+# Inventory Management & Project Cost Accounting Design — Daftar
 
 **Status**: `design` proposal — **NOT finance/legal-approved**  
 **Date**: 2026-11-26  
-**Scope**: Documentation only. No modules, no database changes, no restore of `asas_account_base`.  
-**Company**: ASAS Ventures (Syria)  
+**Scope**: Documentation only. No modules, no database changes, no restore of `daftar_account_base`.  
+**Company**: Daftar (Syria)  
 **Books currency**: USD (ADR-008); SYP for transactions  
 **Engine**: Odoo 20 Community `account` + `analytic` + (when installed) `stock` / `stock_account` / `purchase` / `purchase_stock` / `project` / bridges  
 **Related**: [CHART_OF_ACCOUNTS_DESIGN.md](../03-accounting/CHART_OF_ACCOUNTS_DESIGN.md), [BUSINESS_WORKFLOWS.md](../01-overview/BUSINESS_WORKFLOWS.md), [ANALYTIC_ACCOUNTING_DESIGN.md](../03-accounting/ANALYTIC_ACCOUNTING_DESIGN.md), [ASSET_MANAGEMENT_DESIGN.md](ASSET_MANAGEMENT_DESIGN.md), [ADVANCES_AND_PREPAYMENTS_DESIGN.md](ADVANCES_AND_PREPAYMENTS_DESIGN.md), [ACCOUNTING_ROADMAP.md](../03-accounting/ACCOUNTING_ROADMAP.md), [DECISIONS.md](../02-decisions/DECISIONS.md) (ADR-008/009/010/011/012/015)
 
 ### Principles (preserved)
 
-1. Prefer **native** Community stock, purchase, project, and analytic engines; custom only for proven gaps (profitability pack, WIP helpers, budget vs actual, ASAS SOP enforcement).
+1. Prefer **native** Community stock, purchase, project, and analytic engines; custom only for proven gaps (profitability pack, WIP helpers, budget vs actual, Daftar SOP enforcement).
 2. Departments and projects remain **flexible analytic dimensions** (ADR-009); do not encode them in GL product accounts.
 3. Working CoA = **Preserve + Add** (ADR-012). Inventory/WIP use **existing** **110100 / 110200 / 110500** until C-NUM-1; direct costs use NEW **511xxx**.
 4. Distinguish **source availability** from **runtime install** on `odoo_20` (verified 2026-11-26: stock/purchase/project family **uninstalled**).
 5. Do **not** assume Enterprise inventory valuation UX, project profitability dashboard, or `account_budget`.
 6. Do **not** invent Syrian statutory valuation rules, tax rates, or construction-contract revenue methods (C-REV-1 / INV-TAX-1 remain open).
-7. Never restore `asas_account_base` (ADR-010).
+7. Never restore `daftar_account_base` (ADR-010).
 
 ---
 
@@ -38,14 +38,14 @@
 - Manufacturing MRP as a required pilot path (`mrp` exists in source but **out of pilot** unless approved — INV-MRP-1)
 - Enterprise project update profitability UI
 - Full IFRS 15 % of completion automation without finance choice (C-REV-1)
-- Restoring `asas_account_base`
+- Restoring `daftar_account_base`
 
 ### 1.3 Layered architecture
 
 ```text
-┌─ Reporting / margin / WIP helpers ─┐  optional thin custom: asas_project_costing
-│  (+ later asas_budget_management,  │  (+ asas_account_reports for legal BS/P&L)
-│   asas_account_reports)            │
+┌─ Reporting / margin / WIP helpers ─┐  optional thin custom: daftar_project_costing
+│  (+ later daftar_budget_management,  │  (+ daftar_account_reports for legal BS/P&L)
+│   daftar_account_reports)            │
 ├─ Analytic profitability items ─────┤  account.analytic.line (native)
 ├─ GL double-entry ──────────────────┤  account.move (native)
 ├─ Stock valuation ──────────────────┤  stock_account (native; Odoo 20 move-value model)
@@ -108,7 +108,7 @@
 | Goods vs service | `product.template.type`: `consu` (Goods), `service` |
 | Track inventory (stockable) | `is_storable` on goods |
 | Consumable (not tracked) | Goods with `is_storable=False` |
-| Fixed assets | Not a product type — capitalize via bills/`asas_asset_management` (ADR-014); optional service/goods products for purchasing only |
+| Fixed assets | Not a product type — capitalize via bills/`daftar_asset_management` (ADR-014); optional service/goods products for purchasing only |
 
 ---
 
@@ -116,12 +116,12 @@
 
 ### 3.1 A — Product and material master data
 
-| Class | Odoo setup | Valuation | Typical ASAS use |
+| Class | Odoo setup | Valuation | Typical Daftar use |
 |-------|------------|-----------|------------------|
 | Stockable materials | Goods + `is_storable=True` | Category cost method + valuation mode | Cement, cable, hardware held in warehouse |
 | Consumables (untracked) | Goods + `is_storable=False` | No qty tracking; expense on bill or issue policy | Small site consumables |
 | Services | `type=service` | No stock; expense/revenue on bill/invoice | Subcontract, design fees, rentals |
-| Fixed assets | Purchase as goods/service → **capitalize** (not inventory asset long-term) | Capex policy FA-CAP-1 | Laptops, tools above threshold → `asas_asset_management` |
+| Fixed assets | Purchase as goods/service → **capitalize** (not inventory asset long-term) | Capex policy FA-CAP-1 | Laptops, tools above threshold → `daftar_asset_management` |
 
 **Masters to configure (native):**
 
@@ -223,7 +223,7 @@
 | Direct materials (from stock) | Per INV-VAL-1 (see §5.3) | Project **Yes** via picking | Stock picking issue |
 | Direct materials (direct buy) | **511000** | Project **Yes** on bill | Vendor bill |
 | Direct labor (timesheet) | Optional later payroll GL; analytic **amount** from hourly cost | Project **Yes** | `hr_timesheet` → analytic line |
-| Direct labor (payroll bridge) | **512000** when `asas_payroll_accounting` exists | Project/Dept | Future |
+| Direct labor (payroll bridge) | **512000** when `daftar_payroll_accounting` exists | Project/Dept | Future |
 | Subcontractors | **513000** | Project **Yes** | Vendor bill |
 | Equipment rentals | **514000** (or dedicated later) | Project **Yes** | Vendor bill / service PO |
 | Travel & site expenses | **514000** / expense products | Project **Yes** | `hr_expense` / bill |
@@ -249,7 +249,7 @@
 |---------|--------|-----|
 | Purchase commitment | Open PO lines (qty/price not yet billed) | **No** (native PO) |
 | Actual cost | Posted bills, valued issues, timesheets, expenses | Yes / analytic yes |
-| Budget | Planned amounts per project/analytic | Custom `asas_budget_management` (ENT `account_budget` absent) — [BUDGET_MANAGEMENT_DESIGN.md](BUDGET_MANAGEMENT_DESIGN.md), ADR-017 |
+| Budget | Planned amounts per project/analytic | Custom `daftar_budget_management` (ENT `account_budget` absent) — [BUDGET_MANAGEMENT_DESIGN.md](BUDGET_MANAGEMENT_DESIGN.md), ADR-017 |
 
 ### 4.4 WIP, advances, billing, margin
 
@@ -261,7 +261,7 @@
 | Progress billing | Customer invoices on project analytic (WF-ACC-002); % completion rules **not invented** |
 | Margin | Revenue analytic − cost analytic (materials, labor, subcon, expenses, allocated OH) — report via custom pack |
 
-### 4.5 Is `asas_project_costing` necessary?
+### 4.5 Is `daftar_project_costing` necessary?
 
 | Need | Native enough? | Custom? |
 |------|----------------|---------|
@@ -271,11 +271,11 @@
 | Timesheet labor analytic | **Yes** (`hr_timesheet`) | GL labor later |
 | Analytic Items list | **Yes** (`project_account`) | No |
 | Project profitability / margin dashboard | **No** (KI-013) | **Yes** — thin |
-| Budget vs actual | **No** | **`asas_budget_management`** (separate) |
+| Budget vs actual | **No** | **`daftar_budget_management`** (separate) |
 | WIP capitalize/release wizards | **No** | **Yes** only if C-REV-1 requires |
 | Double-costing hard block | Partial | Soft validation / warnings useful |
 
-**Decision (proposed ADR-015):** Introduce a **thin** `asas_project_costing` module **after** native stack is installed and piloted — scope = project cost sheet / margin views, optional WIP helpers, configuration defaults (e.g. suggest `analytic_costs` on issue types), and tests/docs. **Do not** reimplement stock or analytic engines. If finance accepts Analytic Items + spreadsheets for pilot margin, defer the module.
+**Decision (proposed ADR-015):** Introduce a **thin** `daftar_project_costing` module **after** native stack is installed and piloted — scope = project cost sheet / margin views, optional WIP helpers, configuration defaults (e.g. suggest `analytic_costs` on issue types), and tests/docs. **Do not** reimplement stock or analytic engines. If finance accepts Analytic Items + spreadsheets for pilot margin, defer the module.
 
 ---
 
@@ -498,10 +498,10 @@ hr_timesheet ──► account.analytic.line (labor, no GL)
 | Picking project + analytic costs | **Yes** | Config | `project_stock_account` |
 | Timesheet analytic labor | **Yes** | No GL | `hr_timesheet` |
 | Analytic Items on project | **Yes** | No | `project_account` |
-| Project profitability dashboard | **No** | **Yes** thin | `asas_project_costing` |
-| Budget vs actual | **No** (ENT absent) | **Yes** | `asas_budget_management` |
-| WIP capitalize/release UX | **No** | Optional | `asas_project_costing` if C-REV-1 |
-| Legal BS inventory / WIP notes | Partial | **Yes** | `asas_account_reports` |
+| Project profitability dashboard | **No** | **Yes** thin | `daftar_project_costing` |
+| Budget vs actual | **No** (ENT absent) | **Yes** | `daftar_budget_management` |
+| WIP capitalize/release UX | **No** | Optional | `daftar_project_costing` if C-REV-1 |
+| Legal BS inventory / WIP notes | Partial | **Yes** | `daftar_account_reports` |
 | Double-costing hard stop | **No** | Optional warnings | thin custom / SOP |
 | Landed costs | **Yes** optional | No | `stock_landed_costs` |
 | Enterprise Accounting inventory | ENT absent | Do not use | — |
@@ -530,12 +530,12 @@ hr_timesheet ──► account.analytic.line (labor, no GL)
 | On-hand & inventory value | Qty, USD value by warehouse/product | Native stock / stock_account |
 | Inventory vs GL | 110100 (± 110200) reconciliation | Controller checklist + native value reports |
 | Project material issues | Qty, unit cost, total, picking, analytic | Native moves + analytic; custom cost sheet |
-| Project cost sheet | Materials, labor, subcon, expenses, OH allocated | **`asas_project_costing`** |
+| Project cost sheet | Materials, labor, subcon, expenses, OH allocated | **`daftar_project_costing`** |
 | Commitments vs actual | Open PO vs billed/issued | Native PO + custom merge |
-| Budget vs actual | By project/analytic | `asas_budget_management` |
+| Budget vs actual | By project/analytic | `daftar_budget_management` |
 | Margin / profitability | Revenue − costs analytic | Custom (not Community `project_account`) |
 | WIP aging | Open 110500 by project | Custom if WIP used |
-| Legal statements | Inventory & WIP presentation | `asas_account_reports` |
+| Legal statements | Inventory & WIP presentation | `daftar_account_reports` |
 
 ---
 
@@ -550,7 +550,7 @@ hr_timesheet ──► account.analytic.line (labor, no GL)
 | Period valuation close | Accounting Manager; lock dates (W-LOCK-1) |
 | SoD | PO requestor ≠ sole bill poster for material thresholds (align W-APPR-1) |
 
-Proposed groups lean on native `stock` / `purchase` / `account` / `project` groups; custom groups only inside `asas_project_costing` for WIP/margin publish.
+Proposed groups lean on native `stock` / `purchase` / `account` / `project` groups; custom groups only inside `daftar_project_costing` for WIP/margin publish.
 
 ---
 
@@ -570,12 +570,12 @@ Proposed groups lean on native `stock` / `purchase` / `account` / `project` grou
 | `project.project` | `account_id` + plan columns |
 | `hr.expense` / `account.analytic.line` (timesheet) | Expenses / labor analytic |
 
-### 11.2 Custom proposed (`asas_project_costing`) — only if justified after pilot
+### 11.2 Custom proposed (`daftar_project_costing`) — only if justified after pilot
 
 | Model | Kind | Purpose |
 |-------|------|---------|
-| `asas.project.cost.report` | Transient / SQL view | Cost sheet / margin wizard |
-| `asas.project.wip.move` | Optional New | WIP capitalize/release header linking projects ↔ moves |
+| `daftar.project.cost.report` | Transient / SQL view | Cost sheet / margin wizard |
+| `daftar.project.wip.move` | Optional New | WIP capitalize/release header linking projects ↔ moves |
 | Config settings | Inherit `res.config.settings` | Defaults: issue picking types with analytic_costs; WIP journal |
 
 **No** custom stock move engine. **No** parallel valuation tables.
@@ -600,11 +600,11 @@ hr.analytic.line (timesheet) ──project_id──► project.project
 3. Stakeholder accepts **Project app** install (KI-012 / D8) — required for native project↔stock↔purchase bridges.  
 4. Install/configure (future task): `stock`, `stock_account`, `purchase`, `purchase_stock`, `project`, auto bridges, optionally `hr_timesheet`, `stock_landed_costs`.  
 5. USD/SYP rates and accountant access (KI-010 / KI-005).  
-6. Analytic Departments plan seeded (`asas_analytic_accounting` design).  
+6. Analytic Departments plan seeded (`daftar_analytic_accounting` design).  
 7. SOP for Path 1 vs Path 2 materials (anti double-cost).  
 8. C-REV-1 before any WIP automation.  
-9. Only then consider coding `asas_project_costing`.  
-10. Never restore `asas_account_base`; never depend on Enterprise Accounting/Budget.
+9. Only then consider coding `daftar_project_costing`.  
+10. Never restore `daftar_account_base`; never depend on Enterprise Accounting/Budget.
 
 ---
 
@@ -637,7 +637,7 @@ hr.analytic.line (timesheet) ──project_id──► project.project
 | U2 | Finance reconciles inventory GL to stock value at month-end |
 | U3 | PM sees project material + subcon + labor costs without double count |
 | U4 | SYP purchase reflects correctly in USD books |
-| U5 | Specs updated; no `asas_account_base`; no Enterprise dependency |
+| U5 | Specs updated; no `daftar_account_base`; no Enterprise dependency |
 
 ---
 
@@ -656,7 +656,7 @@ hr.analytic.line (timesheet) ──project_id──► project.project
 | **INV-SCRAP-1** | Scrap expense account | NEW **511500** / reuse 514000/611000 | Prefer **511500** |
 | **INV-ADJ-1** | Adjustment approval threshold | Policy amount | Finance sets |
 | **C-REV-1** | Revenue / WIP method | Invoice-based / % completion / WIP | **Invoice-based pilot**; reserve **110500/519000** |
-| **PC-MOD-1** | Build `asas_project_costing` now vs after native pilot | After pilot / now | **After native pilot** |
+| **PC-MOD-1** | Build `daftar_project_costing` now vs after native pilot | After pilot / now | **After native pilot** |
 | **PC-LAB-1** | Labor GL timing | Timesheet analytic only / payroll bridge | Analytic only until payroll; then **Pay-Split** per [PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md](PAYROLL_AND_EMPLOYEE_ACCOUNTING_DESIGN.md) (ADR-016) — do not double-count |
 | KI-012 / D8 | Install Project app | Yes / analytic-only projects | **Yes** required for this design’s native bridges |
 | CoA / ADR-012 | Chart approval | — | Still **NOT finance-approved** |
@@ -669,4 +669,4 @@ hr.analytic.line (timesheet) ──project_id──► project.project
 
 | Date | Change |
 |------|--------|
-| 2026-11-26 | Initial design: inventory lifecycle, Odoo 20 valuation model (no SVL), project material paths, costing distinctions, illustrative journals, native vs thin `asas_project_costing`, open INV/C-REV decisions. Source + runtime install verification. Documentation only; **not** finance/legal-approved. |
+| 2026-11-26 | Initial design: inventory lifecycle, Odoo 20 valuation model (no SVL), project material paths, costing distinctions, illustrative journals, native vs thin `daftar_project_costing`, open INV/C-REV decisions. Source + runtime install verification. Documentation only; **not** finance/legal-approved. |
