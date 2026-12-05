@@ -140,6 +140,13 @@
                             invisible="state != 'posted'
                                        or payment_state not in ('not_paid', 'partial', 'in_payment')
                                        or move_type != 'out_invoice'"/>
+                    <button name="%(asas_accounting_ui.action_report_asas_invoice)d"
+                            type="action"
+                            string="طباعة PDF"
+                            class="btn-secondary"
+                            groups="account.group_account_invoice"
+                            data-hotkey="p"
+                            invisible="not id or move_type != 'out_invoice'"/>
                     <field name="state" widget="statusbar" statusbar_visible="draft,posted" readonly="1"/>
                 </header>
 
